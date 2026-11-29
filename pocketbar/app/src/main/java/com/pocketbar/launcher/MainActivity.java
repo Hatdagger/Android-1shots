@@ -296,16 +296,28 @@ public class MainActivity extends Activity {
     private List<Item> gameItems() {
         List<Item> out = new ArrayList<>();
         List<String> g = games();
-        for (String key : g) {
-            App a = app(key);
-            if (a == null) continue;
-            out.add(new Item(a.label).icon(a.icon).a(() -> launch(a)).opts(() -> menu(
-                    "Start", (Runnable) () -> launch(a),
+        boolean fixed = false;
+        for (int gi = 0; gi < g.size(); gi++) {
+            String k0 = g.get(gi);
+            App a = app(k0);
+            if (a == null) {
+                // an update can rename the app's start screen: keep the game by matching its package
+                String pkg = k0.contains("/") ? k0.substring(0, k0.indexOf('/')) : k0;
+                for (App x : apps) if (x.pkg.equals(pkg)) { a = x; break; }
+                if (a == null) continue;          // not installed right now (or mid-update): kept, just hidden
+                String nk = a.pkg + "/" + a.cls;
+                if (g.contains(nk)) continue;
+                g.set(gi, nk); fixed = true;
+            }
+            final App app = a; final String key = a.pkg + "/" + a.cls;
+            out.add(new Item(app.label).icon(app.icon).a(() -> launch(app)).opts(() -> menu(
+                    "Start", (Runnable) () -> launch(app),
                     "Move up", (Runnable) () -> moveGame(key, -1),
                     "Move down", (Runnable) () -> moveGame(key, 1),
                     "Remove from Games", (Runnable) () -> { List<String> n = games(); n.remove(key); saveGames(n); },
-                    "App info", (Runnable) () -> appInfo(a))));
+                    "App info", (Runnable) () -> appInfo(app))));
         }
+        if (fixed) prefs.edit().putString("games", String.join("\n", g)).apply();
         out.add(new Item("Add a game").sub("Pick any app or emulator to show here").glyph(XmbView.G_ADD).a(this::pickGame));
         out.add(new Item("All apps").sub(apps.size() + " apps").glyph(XmbView.G_FOLDER).a(this::allApps));
         return out;
