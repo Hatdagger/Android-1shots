@@ -45,6 +45,7 @@ A PSP-style home screen for the Retroid Pocket 5: a cross media bar with Setting
 - **Internet:** a simple browser with bookmarks. The left stick moves a mouse pointer, the D-pad jumps it to the nearest link in that direction, A clicks, the right stick scrolls, Select bookmarks a page and Y opens the address bar.
 - **Settings:** Wi-Fi on/off, pick a network and type its password, Bluetooth on/off and paired devices, brightness, volume, battery, storage, wallpaper from your gallery, theme color, update check, and shortcuts into Android's own settings pages.
 - **PSP keyboard** for typing in PocketBar: D-pad picks a key, A presses (again for the next letter), R1 locks the letter in or moves right, L1 moves left, X deletes, Y is space, Start is Enter, B cancels, Select switches abc / ABC / 123, and holding Select turns T9 word guessing on or off.
+- **PSP keyboard everywhere:** the same keyboard works as a normal Android keyboard in every app. *Settings → PSP keyboard for all apps* turns it on (press A once to open Android's keyboard list and switch on "PocketBar PSP Keyboard", then A again to switch to it).
 - **Updates:** *Settings → Check for updates* downloads the newest PocketBar release and installs it over the old one.
 - **Setup:** install the APK, open PocketBar, then *Settings → Set PocketBar as home screen*.
 - **Code:** `pocketbar/app/src/main/java/com/pocketbar/launcher/` — `XmbView.java` draws the bar, `MainActivity.java` fills the categories, `MusicService.java` plays music, `OskView.java` is the keyboard, `Updater.java` checks the releases.

@@ -641,6 +641,7 @@ public class MainActivity extends Activity {
                 .a(() -> startSafe(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY))));
         out.add(new Item("Storage").glyph(XmbView.G_FOLDER).sub(this::storageText).a(() -> startSafe(new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))));
         out.add(new Item("Wallpaper & theme").glyph(XmbView.G_PHOTOS).sub(() -> prefs.contains("wallpaper") ? "Your picture" : "Wave · " + colorName()).a(this::themeMenu));
+        out.add(new Item("PSP keyboard for all apps").glyph(XmbView.G_SETTINGS).sub(this::keyboardText).a(this::keyboardSetup));
         out.add(new Item("Menu sounds").glyph(XmbView.G_MUSIC).sub(() -> Sounds.on ? "On" : "Off").a(() -> {
             Sounds.on = !Sounds.on; prefs.edit().putBoolean("sounds", Sounds.on).apply(); xmb.invalidate(); }));
         out.add(new Item("Music while gaming").glyph(XmbView.G_MUSIC)
@@ -667,6 +668,34 @@ public class MainActivity extends Activity {
         List<Item> l = new ArrayList<>();
         for (String[] e : s) l.add(new Item(e[0]).glyph(XmbView.G_SETTINGS).a(() -> startSafe(new Intent(e[1]))));
         xmb.push(new Level("Android settings", l));
+    }
+
+    // System-wide PSP keyboard
+
+    private String keyboardId() { return new ComponentName(this, PspKeyboardService.class).flattenToShortString(); }
+
+    private boolean keyboardEnabled() {
+        String on = Settings.Secure.getString(getContentResolver(), Settings.Secure.ENABLED_INPUT_METHODS);
+        return on != null && (on.contains(keyboardId()) || on.contains(new ComponentName(this, PspKeyboardService.class).flattenToString()));
+    }
+
+    private boolean keyboardInUse() {
+        String cur = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
+        return cur != null && cur.contains(PspKeyboardService.class.getName());
+    }
+
+    private String keyboardText() {
+        if (keyboardInUse()) return "In use everywhere";
+        return keyboardEnabled() ? "Turned on · A: switch to it" : "Off · A: turn it on in Android settings";
+    }
+
+    private void keyboardSetup() {
+        if (!keyboardEnabled()) {
+            toast("Turn on \"PocketBar PSP Keyboard\", then come back and press A again");
+            startSafe(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS));
+        } else {
+            ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker();
+        }
     }
 
     // Wi-Fi
