@@ -84,7 +84,6 @@
             android:taskAffinity=".lock"
             android:launchMode="singleInstance"
             android:showWhenLocked="true"
-            android:turnScreenOn="true"
             android:screenOrientation="sensorLandscape" />
 
         <receiver

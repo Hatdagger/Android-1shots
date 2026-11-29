@@ -1049,12 +1049,11 @@ public class MainActivity extends Activity {
         // screen went off: have the PSP lock screen ready for when it wakes up
         if (!prefs.getBoolean("pspLock", true)) return;
         prefs.edit().putInt("lockColor", xmb.themeColor).apply();
-        ui.postDelayed(() -> {
-            android.app.KeyguardManager km = (android.app.KeyguardManager) getSystemService(KEYGUARD_SERVICE);
-            if (km.isKeyguardLocked() && !km.isKeyguardSecure()) {
-                try { startActivity(new Intent(this, LockActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
-            }
-        }, 600);
+        // start it right away, while PocketBar is still in front (Android holds back later launches until the
+        // user swipes); it waits on top so it's the first thing seen on wake, with Swipe or with None
+        android.app.KeyguardManager km = (android.app.KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+        if (km.isKeyguardSecure()) return;
+        try { startActivity(new Intent(this, LockActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION)); } catch (Exception ignored) { }
     }
 
     private void displayMenu() {

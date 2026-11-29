@@ -30,7 +30,7 @@ public class LockActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        setShowWhenLocked(true); setTurnScreenOn(true);
+        setShowWhenLocked(true);
         theme = getSharedPreferences("pocketbar", MODE_PRIVATE).getInt("lockColor", theme);
         face = new Face(this);
         setContentView(face);
@@ -40,14 +40,15 @@ public class LockActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         KeyguardManager km = getSystemService(KeyguardManager.class);
-        // nothing to cover (already unlocked), or a real PIN/pattern lock that we must not get in the way of
-        if (!km.isKeyguardLocked() || km.isKeyguardSecure()) finish();
+        // a real PIN/pattern lock must not be covered; with Swipe or None we stay until A is pressed
+        if (km.isKeyguardSecure()) finish();
         face.invalidate();
     }
 
     private void unlock() {
         Sounds.ok();
         KeyguardManager km = getSystemService(KeyguardManager.class);
+        if (!km.isKeyguardLocked()) { finish(); return; }   // screen lock "None": nothing else to get past
         km.requestDismissKeyguard(this, new KeyguardManager.KeyguardDismissCallback() {
             @Override public void onDismissSucceeded() { finish(); }
             @Override public void onDismissCancelled() { }
