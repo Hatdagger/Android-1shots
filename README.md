@@ -41,7 +41,7 @@ A PSP-style home screen for the Retroid Pocket 5: a cross media bar with Setting
 
 - **Games:** starts empty; *Add a game* lists your installed apps and emulators to pick from. Triangle (Y) on a game moves or removes it. *All apps* opens everything else.
 - **Music:** built-in player. Browse folders on internal storage or the SD card, play or shuffle a folder, and it keeps playing in the background with the usual media notification. Select pauses, L2/R2 skip. *Settings → Music while gaming* chooses whether it pauses or keeps playing quietly when a game makes sound.
-- **Photos / Videos:** browse folders and view or play files. Left/right flips photos, Y sets one as wallpaper.
+- **Photos / Videos:** browse folders and view or play files. Left/right flips photos. Triangle (Y) on a photo, song or video can delete it; on a photo it can also set it as wallpaper.
 - **Internet:** a simple browser with bookmarks. The left stick moves a mouse pointer, the D-pad jumps it to the nearest link in that direction, A clicks, the right stick scrolls, Select bookmarks a page and Y opens the address bar.
 - **Settings:** Wi-Fi on/off, pick a network and type its password, Bluetooth on/off and paired devices, brightness, volume, battery, storage, wallpaper from your gallery, theme color, update check, and shortcuts into Android's own settings pages.
 - **PSP keyboard** for typing in PocketBar: D-pad picks a key, A presses (again for the next letter), R1 locks the letter in or moves right, L1 moves left, X deletes, Y is space, Start is Enter, B cancels, Select switches abc / ABC / 123, and holding Select turns T9 word guessing on or off.

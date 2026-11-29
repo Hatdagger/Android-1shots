@@ -63,7 +63,7 @@ public class MainActivity extends Activity {
     private static final Set<String> AUDIO = new HashSet<>(Arrays.asList("mp3", "m4a", "aac", "ogg", "opus", "flac", "wav", "wma", "mid", "midi", "amr", "3gp"));
     private static final Set<String> IMAGES = new HashSet<>(Arrays.asList("jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif"));
     private static final Set<String> VIDEO = new HashSet<>(Arrays.asList("mp4", "mkv", "webm", "avi", "mov", "m4v", "3gp", "ts", "mpg", "mpeg", "wmv", "flv"));
-    private static final int REQ_WALLPAPER = 10, REQ_PERMS = 11;
+    private static final int REQ_WALLPAPER = 10, REQ_PERMS = 11, REQ_DELETE = 12;
 
     private XmbView xmb;
     private OskView osk;
@@ -143,7 +143,7 @@ public class MainActivity extends Activity {
 
     private void askPermissions() {
         List<String> need = new ArrayList<>();
-        for (String p : new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.ACCESS_FINE_LOCATION})
+        for (String p : new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.ACCESS_FINE_LOCATION})
             if (checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) need.add(p);
         if (!need.isEmpty()) requestPermissions(need.toArray(new String[0]), REQ_PERMS);
     }
@@ -438,12 +438,70 @@ public class MainActivity extends Activity {
             String name = f.getName();
             Item it = new Item(exts == IMAGES ? name : stripExt(name)).glyph(exts == AUDIO ? XmbView.G_MUSIC : exts == VIDEO ? XmbView.G_VIDEOS : XmbView.G_PHOTOS)
                     .sub(sizeText(f.length())).a(() -> open.open(files, idx));
-            if (exts == IMAGES) it.opts(() -> menu("View", (Runnable) () -> open.open(files, idx), "Set as wallpaper", (Runnable) () -> setWallpaper(f)));
+            String verb = exts == AUDIO ? "Play" : exts == VIDEO ? "Play" : "View";
+            if (exts == IMAGES) it.opts(() -> menu(verb, (Runnable) () -> open.open(files, idx),
+                    "Set as wallpaper", (Runnable) () -> setWallpaper(f),
+                    "Delete", (Runnable) () -> confirmDelete(f, title, dir, exts, open)));
+            else it.opts(() -> menu(verb, (Runnable) () -> open.open(files, idx),
+                    "Delete", (Runnable) () -> confirmDelete(f, title, dir, exts, open)));
             items.add(it);
         }
         Level l = new Level(title, items);
         xmb.push(l);
         if (exts != AUDIO) loadThumbs(items, folders.size() + (exts == AUDIO && !files.isEmpty() ? 2 : 0), files, exts == VIDEO);
+    }
+
+    // ---- deleting media ----------------------------------------------------------------------
+
+    private Runnable pendingDelete;   // reopens the folder once Android confirms the delete
+
+    private void confirmDelete(File f, String title, File dir, Set<String> exts, FileOpen open) {
+        menu("Delete " + f.getName() + "?", (Runnable) null,
+                "Yes, delete it", (Runnable) () -> delete(f, title, dir, exts, open),
+                "No", (Runnable) null);
+    }
+
+    private void delete(File f, String title, File dir, Set<String> exts, FileOpen open) {
+        int sel = xmb.level().sel;
+        pendingDelete = () -> {
+            if (MusicService.instance != null && f.getName().equals(MusicService.instance.title() + "." + ext(f))) MusicService.instance.next();
+            xmb.back();
+            browse(title, dir, exts, open);
+            xmb.level().sel = Math.max(0, Math.min(sel, xmb.level().items.size() - 1));
+            xmb.invalidate();
+            toast("Deleted " + f.getName());
+        };
+        if (f.delete() || !f.exists()) {
+            try { getContentResolver().delete(android.provider.MediaStore.Files.getContentUri("external"),
+                    android.provider.MediaStore.MediaColumns.DATA + "=?", new String[]{f.getAbsolutePath()}); } catch (Exception ignored) { }
+            afterDelete();
+            return;
+        }
+        // Newer Android won't let apps delete other apps' media directly: ask it to, with its own confirm box.
+        Uri u = mediaUri(f);
+        if (u != null && android.os.Build.VERSION.SDK_INT >= 30) {
+            try {
+                android.app.PendingIntent pi = android.provider.MediaStore.createDeleteRequest(getContentResolver(), Collections.singletonList(u));
+                startIntentSenderForResult(pi.getIntentSender(), REQ_DELETE, null, 0, 0, 0);
+                return;
+            } catch (Exception ignored) { }
+        }
+        pendingDelete = null;
+        toast("Android wouldn't let PocketBar delete " + f.getName());
+    }
+
+    private void afterDelete() {
+        Runnable r = pendingDelete; pendingDelete = null;
+        if (r != null) r.run();
+    }
+
+    private Uri mediaUri(File f) {
+        Uri base = android.provider.MediaStore.Files.getContentUri("external");
+        try (android.database.Cursor c = getContentResolver().query(base, new String[]{android.provider.BaseColumns._ID},
+                android.provider.MediaStore.MediaColumns.DATA + "=?", new String[]{f.getAbsolutePath()}, null)) {
+            if (c != null && c.moveToFirst()) return android.content.ContentUris.withAppendedId(base, c.getLong(0));
+        } catch (Exception ignored) { }
+        return null;
     }
 
     private static String stripExt(String n) { int d = n.lastIndexOf('.'); return d > 0 ? n.substring(0, d) : n; }
@@ -917,6 +975,7 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
+        if (req == REQ_DELETE) { if (res == RESULT_OK) afterDelete(); else pendingDelete = null; return; }
         if (req == REQ_WALLPAPER && res == RESULT_OK && data != null && data.getData() != null) {
             Uri u = data.getData();
             bg.execute(() -> {
