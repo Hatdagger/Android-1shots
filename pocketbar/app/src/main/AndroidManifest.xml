@@ -84,6 +84,7 @@
             android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation" />
         <activity
             android:name=".LockActivity"
+            android:theme="@style/LockTheme"
             android:exported="false"
             android:excludeFromRecents="true"
             android:taskAffinity=".lock"

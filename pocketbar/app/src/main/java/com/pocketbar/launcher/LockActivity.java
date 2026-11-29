@@ -70,12 +70,18 @@ public class LockActivity extends Activity {
         unlocking = true;
         Sounds.ok();
         KeyguardManager km = getSystemService(KeyguardManager.class);
-        if (!km.isKeyguardLocked()) { finish(); return; }   // screen lock "None": nothing else to get past
+        if (!km.isKeyguardLocked()) { close(); return; }   // screen lock "None": nothing else to get past
         km.requestDismissKeyguard(this, new KeyguardManager.KeyguardDismissCallback() {
-            @Override public void onDismissSucceeded() { finish(); overridePendingTransition(0, 0); }
+            @Override public void onDismissSucceeded() { close(); }
             @Override public void onDismissCancelled() { unlocking = false; face.resetPeel(); }
-            @Override public void onDismissError() { finish(); }
+            @Override public void onDismissError() { close(); }
         });
+    }
+
+    /** Leaves the lock screen with the home screen popping in from the centre instead of sliding. */
+    private void close() {
+        finish();
+        overridePendingTransition(R.anim.lock_pop_in, R.anim.lock_none);
     }
 
     private static String btnName(int c) {
