@@ -41,3 +41,7 @@ android {
         abortOnError false
     }
 }
+
+dependencies {
+    implementation 'commons-net:commons-net:3.11.1'   // FTP in the File Manager
+}

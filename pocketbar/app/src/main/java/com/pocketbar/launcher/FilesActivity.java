@@ -3,6 +3,7 @@ package com.pocketbar.launcher;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
@@ -22,21 +23,33 @@ import android.view.View;
 import android.webkit.MimeTypeMap;
 import android.widget.FrameLayout;
 
+import org.apache.commons.net.ftp.FTP;
+import org.apache.commons.net.ftp.FTPClient;
+import org.apache.commons.net.ftp.FTPFile;
+import org.apache.commons.net.ftp.FTPReply;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FilterInputStream;
+import java.io.FilterOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
@@ -44,21 +57,42 @@ import java.util.zip.ZipOutputStream;
 /**
  * Two-pane file manager in the spirit of the UnleashX dashboard on the original Xbox.
  * L1/L2 focus the left pane, R1/R2 the right. A opens, B goes up, Y marks, Start opens the menu.
- * Copy, move and unzip go into the folder shown in the other pane.
+ * Copy, move and unzip go into the folder shown in the other pane. Either pane can also be an FTP server.
  */
 public class FilesActivity extends Activity {
 
-    /** One side of the screen. dir == null means the drive list. */
-    static class Pane {
-        File dir; int cursor, top;
-        final Set<String> marked = new HashSet<>();
-        final List<Entry> items = new ArrayList<>();
+    static final int LOCAL = 0, SERVERS = 1, REMOTE = 2;
+
+    /** A saved FTP server. */
+    static class Srv {
+        String name, host, user, pass; int port = 21;
+        JSONObject json() throws Exception { return new JSONObject().put("name", name).put("host", host).put("port", port).put("user", user).put("pass", pass); }
+        static Srv of(JSONObject o) { Srv s = new Srv(); s.name = o.optString("name"); s.host = o.optString("host"); s.port = o.optInt("port", 21); s.user = o.optString("user"); s.pass = o.optString("pass"); return s; }
     }
 
+    /** One side of the screen. LOCAL with dir == null is the drive list. */
+    static class Pane {
+        int mode = LOCAL;
+        File dir;
+        Srv srv; FTPClient ftp; String rpath = "/";
+        boolean loading;
+        int cursor, top;
+        final Set<String> marked = new HashSet<>();
+        final List<Entry> items = new ArrayList<>();
+        boolean local() { return mode == LOCAL && dir != null; }
+    }
+
+    static final int K_FILE = 0, K_UP = 1, K_DRIVE = 2, K_FTPROOT = 3, K_SERVER = 4, K_ADDSERVER = 5;
+
     static class Entry {
-        final File f; final String name; final boolean up, drive;
-        Entry(File f, String name, boolean up, boolean drive) { this.f = f; this.name = name; this.up = up; this.drive = drive; }
-        boolean isDir() { return up || drive || f.isDirectory(); }
+        final int kind; final String name;
+        File f;                         // local file or drive
+        String rpath; boolean rdir; long rsize;   // remote file
+        Srv srv;
+        Entry(int kind, String name) { this.kind = kind; this.name = name; }
+        static Entry local(File f) { Entry e = new Entry(K_FILE, f.getName()); e.f = f; return e; }
+        boolean real() { return kind == K_FILE; }
+        boolean isDir() { return kind != K_FILE || (f != null ? f.isDirectory() : rdir); }
     }
 
     private final Pane[] panes = {new Pane(), new Pane()};
@@ -68,6 +102,7 @@ public class FilesActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ExecutorService bg = Executors.newSingleThreadExecutor();
     private int theme = 0xFF1C3D8C;
+    private SharedPreferences prefs;
 
     // context menu
     private List<String> menuItems; private List<Runnable> menuActions; private String menuTitle; private int menuSel;
@@ -81,7 +116,8 @@ public class FilesActivity extends Activity {
         super.onCreate(b);
         // allow handing file:// links to other apps (targetSdk 28 launcher)
         android.os.StrictMode.setVmPolicy(new android.os.StrictMode.VmPolicy.Builder().build());
-        theme = getSharedPreferences("pocketbar", MODE_PRIVATE).getInt("lockColor", theme);
+        prefs = getSharedPreferences("pocketbar", MODE_PRIVATE);
+        theme = prefs.getInt("lockColor", theme);
         FrameLayout root = new FrameLayout(this);
         screen = new Screen(this);
         root.addView(screen);
@@ -92,7 +128,7 @@ public class FilesActivity extends Activity {
 
         List<Entry> drives = drives();
         panes[0].dir = drives.get(0).f;
-        panes[1].dir = drives.size() > 1 ? drives.get(1).f : null;
+        panes[1].dir = drives.size() > 1 && drives.get(1).kind == K_DRIVE ? drives.get(1).f : null;
         load(panes[0]); load(panes[1]);
     }
 
@@ -100,109 +136,311 @@ public class FilesActivity extends Activity {
 
     private List<Entry> drives() {
         List<Entry> out = new ArrayList<>();
-        out.add(new Entry(android.os.Environment.getExternalStorageDirectory(), "Internal storage", false, true));
+        Entry in = new Entry(K_DRIVE, "Internal storage"); in.f = android.os.Environment.getExternalStorageDirectory(); out.add(in);
         File[] dirs = getExternalFilesDirs(null);
         int n = 1;
         for (int i = 1; i < dirs.length; i++) {
             if (dirs[i] == null) continue;
             String p = dirs[i].getAbsolutePath();
             int cut = p.indexOf("/Android/");
-            if (cut > 0) out.add(new Entry(new File(p.substring(0, cut)), n++ == 1 ? "SD card" : "Drive " + n, false, true));
+            if (cut > 0) { Entry e = new Entry(K_DRIVE, n++ == 1 ? "SD card" : "Drive " + n); e.f = new File(p.substring(0, cut)); out.add(e); }
         }
+        out.add(new Entry(K_FTPROOT, "FTP servers"));
         return out;
     }
 
     private boolean isDriveRoot(File f) {
-        for (Entry d : drives()) if (d.f.equals(f)) return true;
+        for (Entry d : drives()) if (d.f != null && d.f.equals(f)) return true;
         return false;
     }
 
     private void load(Pane p) {
+        if (p.mode == REMOTE) { loadRemote(p, null); return; }
         p.items.clear();
-        if (p.dir == null) { p.items.addAll(drives()); }
-        else {
-            p.items.add(new Entry(isDriveRoot(p.dir) ? null : p.dir.getParentFile(), "..", true, false));
+        if (p.mode == SERVERS) {
+            p.items.add(new Entry(K_UP, ".."));
+            for (Srv s : servers()) { Entry e = new Entry(K_SERVER, s.name); e.srv = s; p.items.add(e); }
+            p.items.add(new Entry(K_ADDSERVER, "Add a server…"));
+        } else if (p.dir == null) {
+            p.items.addAll(drives());
+        } else {
+            p.items.add(new Entry(K_UP, ".."));
             File[] fs = p.dir.listFiles();
             if (fs != null) {
                 Arrays.sort(fs, (a, b) -> a.isDirectory() != b.isDirectory() ? (a.isDirectory() ? -1 : 1) : a.getName().compareToIgnoreCase(b.getName()));
-                for (File f : fs) p.items.add(new Entry(f, f.getName(), false, false));
+                for (File f : fs) p.items.add(Entry.local(f));
             }
         }
+        settle(p, null);
+    }
+
+    private void settle(Pane p, String selectName) {
         p.marked.retainAll(names(p));
+        if (selectName != null) for (int i = 0; i < p.items.size(); i++) if (p.items.get(i).name.equals(selectName)) { p.cursor = i; break; }
         p.cursor = Math.max(0, Math.min(p.cursor, p.items.size() - 1));
         screen.invalidate();
     }
 
-    private Set<String> names(Pane p) { Set<String> s = new HashSet<>(); for (Entry e : p.items) if (!e.up && !e.drive) s.add(e.name); return s; }
+    /** Lists the FTP folder in the background (connecting first if needed). */
+    private void loadRemote(Pane p, String selectName) {
+        p.loading = true; screen.invalidate();
+        final String path = p.rpath;
+        bg.execute(() -> {
+            List<Entry> out = new ArrayList<>(); String err = null;
+            try {
+                FTPClient c = client(p);
+                FTPFile[] fs = c.listFiles(path);
+                if (fs == null) throw new IOException(c.getReplyString().trim());
+                List<FTPFile> list = new ArrayList<>();
+                for (FTPFile f : fs) if (f != null && !f.getName().equals(".") && !f.getName().equals("..")) list.add(f);
+                Collections.sort(list, (a, b) -> a.isDirectory() != b.isDirectory() ? (a.isDirectory() ? -1 : 1) : a.getName().compareToIgnoreCase(b.getName()));
+                for (FTPFile f : list) { Entry e = new Entry(K_FILE, f.getName()); e.rpath = join(path, f.getName()); e.rdir = f.isDirectory(); e.rsize = f.getSize(); out.add(e); }
+            } catch (Exception e) { err = e.getMessage() != null ? e.getMessage() : e.toString(); }
+            final String fe = err;
+            ui.post(() -> {
+                p.loading = false;
+                if (p.mode != REMOTE || !p.rpath.equals(path)) return;
+                if (fe != null) { say("FTP: " + fe); disconnect(p); p.mode = SERVERS; p.cursor = 0; load(p); return; }
+                p.items.clear();
+                p.items.add(new Entry(K_UP, ".."));
+                p.items.addAll(out);
+                settle(p, selectName);
+            });
+        });
+    }
+
+    private Set<String> names(Pane p) { Set<String> s = new HashSet<>(); for (Entry e : p.items) if (e.real()) s.add(e.name); return s; }
 
     private void enter(Pane p, File dir, String selectName) {
-        p.dir = dir; p.cursor = 0; p.top = 0; p.marked.clear();
+        p.mode = LOCAL; p.dir = dir; p.cursor = 0; p.top = 0; p.marked.clear();
         load(p);
-        if (selectName != null) for (int i = 0; i < p.items.size(); i++) if (p.items.get(i).name.equals(selectName) || (p.items.get(i).f != null && p.items.get(i).f.getName().equals(selectName))) { p.cursor = i; break; }
+        settle(p, selectName);
+    }
+
+    private void enterRemote(Pane p, String path, String selectName) {
+        p.mode = REMOTE; p.rpath = path; p.cursor = 0; p.top = 0; p.marked.clear(); p.items.clear();
+        loadRemote(p, selectName);
+    }
+
+    private void enterServers(Pane p, String selectName) {
+        disconnect(p);
+        p.mode = SERVERS; p.cursor = 0; p.top = 0; p.marked.clear();
+        load(p); settle(p, selectName);
     }
 
     private void goUp(Pane p) {
+        Sounds.back();
+        if (p.mode == SERVERS) { enter(p, null, "FTP servers"); return; }
+        if (p.mode == REMOTE) {
+            if (p.rpath.equals("/") || p.rpath.isEmpty()) { enterServers(p, p.srv.name); return; }
+            String from = p.rpath.substring(p.rpath.lastIndexOf('/') + 1);
+            enterRemote(p, parent(p.rpath), from);
+            return;
+        }
         if (p.dir == null) { finish(); return; }
         String from = p.dir.getName();
-        enter(p, isDriveRoot(p.dir) ? null : p.dir.getParentFile(), from);
-        Sounds.back();
+        if (isDriveRoot(p.dir)) { String dn = from; for (Entry d : drives()) if (d.f != null && d.f.equals(p.dir)) dn = d.name; enter(p, null, dn); }
+        else enter(p, p.dir.getParentFile(), from);
     }
 
     private void open(Pane p) {
-        if (p.items.isEmpty()) return;
+        if (p.items.isEmpty() || p.loading) return;
         Entry e = p.items.get(p.cursor);
-        if (e.up) { goUp(p); return; }
-        if (e.isDir()) { Sounds.ok(); enter(p, e.f, null); return; }
+        switch (e.kind) {
+            case K_UP: goUp(p); return;
+            case K_FTPROOT: Sounds.ok(); enterServers(p, null); return;
+            case K_ADDSERVER: editServer(null); return;
+            case K_SERVER: Sounds.ok(); connect(p, e.srv); return;
+            case K_DRIVE: Sounds.ok(); enter(p, e.f, null); return;
+        }
         Sounds.ok();
-        String ext = ext(e.name);
-        if (ext.equals("zip")) { unzip(java.util.Collections.singletonList(e.f)); return; }
+        if (p.mode == REMOTE) {
+            if (e.rdir) { enterRemote(p, e.rpath, null); return; }
+            // fetch it into the cache, then open it like a local file
+            File dl = new File(new File(getCacheDir(), "ftp"), e.name);
+            run("Downloading", () -> { dl.getParentFile().mkdirs(); download(client(p), e.rpath, false, dl); }, () -> openFile(dl, false));
+            return;
+        }
+        if (e.f.isDirectory()) { enter(p, e.f, null); return; }
+        openFile(e.f, true);
+    }
+
+    private void openFile(File f, boolean allowUnzip) {
+        String ext = ext(f.getName());
+        if (allowUnzip && ext.equals("zip")) { unzip(Collections.singletonList(f)); return; }
         String mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
         if (mime != null && mime.startsWith("video/")) {
-            ArrayList<String> one = new ArrayList<>(); one.add(e.f.getAbsolutePath());
+            ArrayList<String> one = new ArrayList<>(); one.add(f.getAbsolutePath());
             startActivity(new Intent(this, VideoActivity.class).putStringArrayListExtra("files", one).putExtra("index", 0));
             return;
         }
         if (ext.equals("apk")) mime = "application/vnd.android.package-archive";
-        try { startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(Uri.fromFile(e.f), mime != null ? mime : "*/*").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+        try { startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(Uri.fromFile(f), mime != null ? mime : "*/*").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
         catch (Exception ex) { say("No app can open this file"); }
     }
 
     private static String ext(String n) { int i = n.lastIndexOf('.'); return i < 0 ? "" : n.substring(i + 1).toLowerCase(Locale.ROOT); }
 
     /** Marked files, or the one under the cursor if nothing is marked. */
-    private List<File> targets(Pane p) {
-        List<File> out = new ArrayList<>();
-        for (Entry e : p.items) if (!e.up && !e.drive && p.marked.contains(e.name)) out.add(e.f);
-        if (out.isEmpty() && !p.items.isEmpty()) { Entry e = p.items.get(p.cursor); if (!e.up && !e.drive) out.add(e.f); }
+    private List<Entry> targets(Pane p) {
+        List<Entry> out = new ArrayList<>();
+        for (Entry e : p.items) if (e.real() && p.marked.contains(e.name)) out.add(e);
+        if (out.isEmpty() && !p.items.isEmpty() && p.cursor < p.items.size()) { Entry e = p.items.get(p.cursor); if (e.real()) out.add(e); }
         return out;
     }
+
+    private static List<File> files(List<Entry> t) { List<File> out = new ArrayList<>(); for (Entry e : t) out.add(e.f); return out; }
+
+    // ---- FTP -----------------------------------------------------------------------------------
+
+    private List<Srv> servers() {
+        List<Srv> out = new ArrayList<>();
+        try { JSONArray a = new JSONArray(prefs.getString("ftpServers", "[]")); for (int i = 0; i < a.length(); i++) out.add(Srv.of(a.getJSONObject(i))); }
+        catch (Exception ignored) { }
+        return out;
+    }
+
+    private void saveServers(List<Srv> list) {
+        JSONArray a = new JSONArray();
+        try { for (Srv s : list) a.put(s.json()); } catch (Exception ignored) { }
+        prefs.edit().putString("ftpServers", a.toString()).apply();
+        for (Pane p : panes) if (p.mode == SERVERS) load(p);
+    }
+
+    private void ask(String prompt, String initial, boolean password, Consumer<String> done) {
+        osk.open(prompt, initial, password, new OskView.Listener() {
+            @Override public void onDone(String text) { done.accept(text.trim()); }
+            @Override public void onCancel() { }
+        });
+    }
+
+    /** Add (old == null) or edit a server: address, port, user name, password, then a name for the list. */
+    private void editServer(Srv old) {
+        Srv s = new Srv();
+        if (old != null) { s.name = old.name; s.host = old.host; s.port = old.port; s.user = old.user; s.pass = old.pass; }
+        ask("Server address (like 192.168.1.20)", old != null ? old.host : "", false, host -> {
+            if (host.isEmpty()) return;
+            s.host = host.replaceFirst("(?i)^ftp://", "").replaceAll("/.*$", "");
+            ask("Port (usually 21)", String.valueOf(old != null ? old.port : 21), false, port -> {
+                try { s.port = Integer.parseInt(port); } catch (Exception e) { s.port = 21; }
+                ask("User name (leave empty for anonymous)", old != null ? old.user : "", false, user -> {
+                    s.user = user;
+                    ask("Password", old != null ? old.pass : "", true, pass -> {
+                        s.pass = pass;
+                        ask("Name for this server", old != null ? old.name : s.host, false, name -> {
+                            s.name = name.isEmpty() ? s.host : name;
+                            List<Srv> list = servers();
+                            int at = -1;
+                            if (old != null) for (int i = 0; i < list.size(); i++) if (list.get(i).name.equals(old.name) && list.get(i).host.equals(old.host)) at = i;
+                            if (at >= 0) list.set(at, s); else list.add(s);
+                            saveServers(list);
+                            say("Server saved");
+                        });
+                    });
+                });
+            });
+        });
+    }
+
+    private void deleteServer(Srv s) {
+        List<Srv> list = servers();
+        for (int i = 0; i < list.size(); i++) if (list.get(i).name.equals(s.name) && list.get(i).host.equals(s.host)) { list.remove(i); break; }
+        saveServers(list);
+    }
+
+    private void connect(Pane p, Srv s) {
+        disconnect(p);
+        p.srv = s; p.mode = REMOTE; p.items.clear(); p.cursor = 0; p.top = 0; p.marked.clear(); p.loading = true;
+        screen.invalidate();
+        bg.execute(() -> {
+            String start = "/", err = null;
+            try { String w = client(p).printWorkingDirectory(); if (w != null && w.startsWith("/")) start = w; }
+            catch (Exception e) { err = e.getMessage() != null ? e.getMessage() : e.toString(); }
+            final String st = start, fe = err;
+            ui.post(() -> {
+                if (fe != null) { p.loading = false; say("FTP: " + fe); disconnect(p); p.mode = SERVERS; load(p); return; }
+                enterRemote(p, st, null);
+            });
+        });
+    }
+
+    /** The pane's FTP connection, (re)connecting if needed. Only call off the UI thread. */
+    private FTPClient client(Pane p) throws IOException {
+        FTPClient c = p.ftp;
+        if (c != null && c.isConnected()) {
+            try { if (c.sendNoOp()) return c; } catch (IOException ignored) { }
+            try { c.disconnect(); } catch (IOException ignored) { }
+        }
+        Srv s = p.srv;
+        c = new FTPClient();
+        c.setControlEncoding("UTF-8");
+        c.setConnectTimeout(8000);
+        c.setDefaultTimeout(20000);
+        c.connect(s.host, s.port);
+        if (!FTPReply.isPositiveCompletion(c.getReplyCode())) { c.disconnect(); throw new IOException("server refused the connection"); }
+        boolean anon = s.user == null || s.user.isEmpty();
+        if (!c.login(anon ? "anonymous" : s.user, anon ? "pocketbar@" : s.pass)) { c.disconnect(); throw new IOException("wrong user name or password"); }
+        c.enterLocalPassiveMode();
+        c.setFileType(FTP.BINARY_FILE_TYPE);
+        c.setSoTimeout(20000);
+        p.ftp = c;
+        return c;
+    }
+
+    private void disconnect(Pane p) {
+        final FTPClient c = p.ftp; p.ftp = null;
+        if (c != null) bg.execute(() -> { try { c.logout(); } catch (Exception ignored) { } try { c.disconnect(); } catch (Exception ignored) { } });
+    }
+
+    private static String join(String dir, String name) { return dir.endsWith("/") ? dir + name : dir + "/" + name; }
+    private static String parent(String path) { int i = path.lastIndexOf('/'); return i <= 0 ? "/" : path.substring(0, i); }
 
     // ---- the Start menu ------------------------------------------------------------------------
 
     private void openMenu() {
         Pane p = panes[focus], other = panes[1 - focus];
-        List<File> t = targets(p);
+        if (p.loading) return;
         List<String> names = new ArrayList<>(); List<Runnable> acts = new ArrayList<>();
-        if (p.dir != null) {
-            names.add("Select all"); acts.add(() -> { p.marked.addAll(names(p)); });
+        if (p.mode == SERVERS) {
+            Entry e = p.items.isEmpty() ? null : p.items.get(p.cursor);
+            if (e != null && e.kind == K_SERVER) {
+                names.add("Connect"); acts.add(() -> connect(p, e.srv));
+                names.add("Edit server"); acts.add(() -> editServer(e.srv));
+                names.add("Delete server"); acts.add(() -> showMenu("Delete " + e.srv.name + "?", Arrays.asList("No", "Yes, delete"),
+                        Arrays.<Runnable>asList(() -> { }, () -> deleteServer(e.srv))));
+            }
+            names.add("Add a server"); acts.add(() -> editServer(null));
+            showMenu("FTP servers", names, acts);
+            return;
+        }
+        List<Entry> t = targets(p);
+        boolean inFolder = p.local() || p.mode == REMOTE;
+        boolean otherOk = other.local() || other.mode == REMOTE;
+        if (inFolder) {
+            names.add("Select all"); acts.add(() -> p.marked.addAll(names(p)));
             names.add("Select none"); acts.add(() -> p.marked.clear());
         }
-        if (t.size() == 1) { names.add("Rename"); acts.add(() -> rename(t.get(0))); }
-        if (!t.isEmpty() && other.dir != null) {
-            names.add("Copy to other side"); acts.add(() -> transfer(t, other.dir, false));
-            names.add("Move to other side"); acts.add(() -> transfer(t, other.dir, true));
+        if (t.size() == 1) { names.add("Rename"); acts.add(() -> rename(p, t.get(0))); }
+        if (!t.isEmpty() && otherOk && !(p.mode == REMOTE && other.mode == REMOTE)) {
+            String where = other.mode == REMOTE ? " to " + other.srv.name : " to other side";
+            names.add((p.mode == REMOTE ? "Download" : other.mode == REMOTE ? "Upload" : "Copy") + where); acts.add(() -> transfer(p, other, t, false));
+            names.add("Move" + where); acts.add(() -> transfer(p, other, t, true));
         }
-        if (!t.isEmpty()) { names.add("Delete"); acts.add(() -> confirmDelete(t)); }
-        boolean allZip = !t.isEmpty();
-        for (File f : t) if (!ext(f.getName()).equals("zip")) allZip = false;
-        if (allZip) { names.add(other.dir != null ? "Unzip to other side" : "Unzip here"); acts.add(() -> unzip(t)); }
-        else if (!t.isEmpty()) { names.add("Zip"); acts.add(() -> zip(t)); }
-        if (p.dir != null) {
-            names.add("New folder"); acts.add(this::newFolder);
+        if (!t.isEmpty()) { names.add("Delete"); acts.add(() -> confirmDelete(p, t)); }
+        if (p.local() && !t.isEmpty()) {
+            boolean allZip = true;
+            for (Entry e : t) if (!ext(e.name).equals("zip")) allZip = false;
+            if (allZip) { names.add(other.local() ? "Unzip to other side" : "Unzip here"); acts.add(() -> unzip(files(t))); }
+            else { names.add("Zip"); acts.add(() -> zip(files(t))); }
+        }
+        if (inFolder) {
+            names.add("New folder"); acts.add(() -> newFolder(p));
             names.add("Refresh"); acts.add(() -> { load(panes[0]); load(panes[1]); });
         }
+        if (p.mode == REMOTE) { names.add("Disconnect"); acts.add(() -> enterServers(p, p.srv.name)); }
         if (names.isEmpty()) return;
-        String what = t.isEmpty() ? (p.dir == null ? "Drives" : p.dir.getName()) : t.size() == 1 ? t.get(0).getName() : t.size() + " items";
+        String what = !t.isEmpty() ? (t.size() == 1 ? t.get(0).name : t.size() + " items")
+                : p.mode == REMOTE ? p.srv.name + p.rpath : p.dir == null ? "Drives" : p.dir.getName();
         showMenu(what, names, acts);
     }
 
@@ -213,75 +451,102 @@ public class FilesActivity extends Activity {
 
     private void closeMenu() { menuItems = null; screen.invalidate(); }
 
-    private void confirmDelete(List<File> t) {
-        showMenu("Delete " + (t.size() == 1 ? t.get(0).getName() : t.size() + " items") + "?",
+    private void confirmDelete(Pane p, List<Entry> t) {
+        showMenu("Delete " + (t.size() == 1 ? t.get(0).name : t.size() + " items") + "?",
                 Arrays.asList("No", "Yes, delete"),
-                Arrays.<Runnable>asList(() -> { }, () -> run("Deleting", () -> { for (File f : t) { if (cancel) break; step(f.getName()); deleteTree(f); } })));
+                Arrays.<Runnable>asList(() -> { }, () -> run("Deleting", () -> {
+                    for (Entry e : t) {
+                        if (cancel) break;
+                        step(e.name);
+                        if (p.mode == REMOTE) rdelete(client(p), e.rpath, e.rdir); else deleteTree(e.f);
+                    }
+                }, null)));
     }
 
-    private void rename(File f) {
-        osk.open("Rename " + f.getName(), f.getName(), false, new OskView.Listener() {
-            @Override public void onDone(String text) {
-                text = text.trim();
-                if (text.isEmpty() || text.contains("/") || text.equals(f.getName())) return;
-                File to = new File(f.getParentFile(), text);
-                if (to.exists()) { say("Something with that name is already there"); return; }
-                if (f.renameTo(to)) { say("Renamed"); panes[focus].marked.clear(); load(panes[0]); load(panes[1]); }
-                else say("Couldn't rename (the SD card may be read-only for apps)");
+    private void rename(Pane p, Entry e) {
+        ask("Rename " + e.name, e.name, false, text -> {
+            if (text.isEmpty() || text.contains("/") || text.equals(e.name)) return;
+            if (p.mode == REMOTE) {
+                run("Renaming", () -> { FTPClient c = client(p); if (!c.rename(e.rpath, join(parent(e.rpath), text))) throw new IOException(c.getReplyString().trim()); }, null);
+                return;
             }
-            @Override public void onCancel() { }
+            File to = new File(e.f.getParentFile(), text);
+            if (to.exists()) { say("Something with that name is already there"); return; }
+            if (e.f.renameTo(to)) { say("Renamed"); p.marked.clear(); load(panes[0]); load(panes[1]); }
+            else say("Couldn't rename (the SD card may be read-only for apps)");
         });
     }
 
-    private void newFolder() {
-        File dir = panes[focus].dir;
-        osk.open("New folder name", "New folder", false, new OskView.Listener() {
-            @Override public void onDone(String text) {
-                text = text.trim();
-                if (text.isEmpty() || text.contains("/")) return;
-                File f = new File(dir, text);
-                if (f.mkdirs()) { load(panes[0]); load(panes[1]); enter(panes[focus], dir, text); }
-                else say("Couldn't make the folder");
+    private void newFolder(Pane p) {
+        ask("New folder name", "New folder", false, text -> {
+            if (text.isEmpty() || text.contains("/")) return;
+            if (p.mode == REMOTE) {
+                final String path = join(p.rpath, text);
+                run("Making folder", () -> { FTPClient c = client(p); if (!c.makeDirectory(path)) throw new IOException(c.getReplyString().trim()); }, null);
+                return;
             }
-            @Override public void onCancel() { }
+            File f = new File(p.dir, text);
+            if (f.mkdirs()) { load(panes[0]); load(panes[1]); enter(p, p.dir, text); }
+            else say("Couldn't make the folder");
         });
     }
 
-    private void transfer(List<File> t, File dest, boolean move) {
-        for (File f : t) if (dest.getAbsolutePath().startsWith(f.getAbsolutePath() + "/") || dest.equals(f)) { say("Can't put a folder inside itself"); return; }
-        run(move ? "Moving" : "Copying", () -> {
-            for (File f : t) {
-                if (cancel) break;
-                File to = freeName(dest, f.getName());
-                if (move && f.getParentFile() != null && f.getParentFile().equals(dest)) continue;
-                if (move && f.renameTo(to)) { step(f.getName()); continue; }   // same drive: instant
-                copyTree(f, to);
-                if (move && !cancel) deleteTree(f);
-            }
-        });
+    private void transfer(Pane from, Pane to, List<Entry> t, boolean move) {
+        if (from.local() && to.local()) {
+            File dest = to.dir;
+            for (Entry e : t) if (dest.getAbsolutePath().startsWith(e.f.getAbsolutePath() + "/") || dest.equals(e.f)) { say("Can't put a folder inside itself"); return; }
+            run(move ? "Moving" : "Copying", () -> {
+                for (Entry e : t) {
+                    if (cancel) break;
+                    File f = e.f;
+                    if (move && f.getParentFile() != null && f.getParentFile().equals(dest)) continue;
+                    File out = freeName(dest, f.getName());
+                    if (move && f.renameTo(out)) { step(f.getName()); continue; }   // same drive: instant
+                    copyTree(f, out);
+                    if (move && !cancel) deleteTree(f);
+                }
+            }, null);
+        } else if (from.local() && to.mode == REMOTE) {
+            final String rdir = to.rpath;
+            run(move ? "Moving" : "Uploading", () -> {
+                FTPClient c = client(to);
+                for (Entry e : t) {
+                    if (cancel) break;
+                    upload(c, e.f, rdir);
+                    if (move && !cancel) deleteTree(e.f);
+                }
+            }, null);
+        } else if (from.mode == REMOTE && to.local()) {
+            File dest = to.dir;
+            run(move ? "Moving" : "Downloading", () -> {
+                FTPClient c = client(from);
+                for (Entry e : t) {
+                    if (cancel) break;
+                    download(c, e.rpath, e.rdir, freeName(dest, e.name));
+                    if (move && !cancel) rdelete(c, e.rpath, e.rdir);
+                }
+            }, null);
+        }
     }
 
     private void zip(List<File> t) {
         File dir = t.get(0).getParentFile();
         String base = t.size() == 1 ? t.get(0).getName().replaceFirst("\\.[^.]+$", "") : "Archive";
-        osk.open("Name of the zip", base, false, new OskView.Listener() {
-            @Override public void onDone(String text) {
-                text = text.trim(); if (text.isEmpty()) return;
-                if (!text.toLowerCase(Locale.ROOT).endsWith(".zip")) text += ".zip";
-                File out = freeName(dir, text);
-                run("Zipping", () -> {
-                    try (ZipOutputStream z = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(out)))) {
-                        for (File f : t) addToZip(z, f, f.getName());
-                    }
-                    if (cancel) out.delete();
-                });
-            }
-            @Override public void onCancel() { }
+        ask("Name of the zip", base, false, text -> {
+            if (text.isEmpty()) return;
+            if (!text.toLowerCase(Locale.ROOT).endsWith(".zip")) text += ".zip";
+            File out = freeName(dir, text);
+            run("Zipping", () -> {
+                try (ZipOutputStream z = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(out)))) {
+                    for (File f : t) addToZip(z, f, f.getName());
+                }
+                if (cancel) out.delete();
+            }, null);
         });
     }
 
     private void unzip(List<File> t) {
-        File dest = panes[1 - focus].dir != null ? panes[1 - focus].dir : t.get(0).getParentFile();
+        File dest = panes[1 - focus].local() ? panes[1 - focus].dir : t.get(0).getParentFile();
         run("Unzipping", () -> {
             for (File zf : t) {
                 if (cancel) break;
@@ -300,29 +565,30 @@ public class FilesActivity extends Activity {
                     }
                 }
             }
-        });
+        }, null);
     }
 
     // ---- file work (background) ----------------------------------------------------------------
 
     interface Job { void go() throws Exception; }
 
-    private void run(String what, Job job) {
+    private void run(String what, Job job, Runnable after) {
         cancel = false; busy = what + "…"; screen.invalidate();
         bg.execute(() -> {
             String err = null;
-            try { job.go(); } catch (Exception e) { err = e.getMessage(); }
+            try { job.go(); } catch (Exception e) { err = e.getMessage() != null ? e.getMessage() : e.toString(); }
             final String fe = err;
             ui.post(() -> {
                 busy = null;
                 for (Pane p : panes) p.marked.clear();
                 load(panes[0]); load(panes[1]);
-                say(cancel ? "Stopped" : fe != null ? "Failed: " + fe + " (the SD card may be read-only for apps)" : "Done");
+                if (fe == null && !cancel && after != null) { after.run(); return; }
+                say(cancel ? "Stopped" : fe != null ? "Failed: " + fe : "Done");
             });
         });
     }
 
-    private void step(String name) { busy = busy.split("\n")[0] + "\n" + name; ui.post(screen::invalidate); }
+    private void step(String name) { String b = busy; if (b == null) return; busy = b.split("\n")[0] + "\n" + name; ui.post(screen::invalidate); }
 
     private static File freeName(File dir, String name) {
         File f = new File(dir, name);
@@ -336,7 +602,7 @@ public class FilesActivity extends Activity {
     private void copyTree(File from, File to) throws Exception {
         if (cancel) return;
         if (from.isDirectory()) {
-            if (!to.mkdirs() && !to.isDirectory()) throw new Exception("can't write " + to.getName());
+            if (!to.mkdirs() && !to.isDirectory()) throw new Exception("can't write " + to.getName() + " (the SD card may be read-only for apps)");
             File[] kids = from.listFiles();
             if (kids != null) for (File k : kids) copyTree(k, new File(to, k.getName()));
         } else {
@@ -349,6 +615,57 @@ public class FilesActivity extends Activity {
     private void deleteTree(File f) {
         if (f.isDirectory()) { File[] kids = f.listFiles(); if (kids != null) for (File k : kids) deleteTree(k); }
         f.delete();
+    }
+
+    private void upload(FTPClient c, File f, String rdir) throws Exception {
+        if (cancel) return;
+        String r = join(rdir, f.getName());
+        if (f.isDirectory()) {
+            c.makeDirectory(r);   // fine if it's already there
+            File[] kids = f.listFiles();
+            if (kids != null) for (File k : kids) upload(c, k, r);
+        } else {
+            step(f.getName());
+            try (InputStream i = new BufferedInputStream(new FileInputStream(f))) {
+                InputStream w = new FilterInputStream(i) {
+                    @Override public int read(byte[] b, int off, int len) throws IOException { if (cancel) throw new IOException("stopped"); return super.read(b, off, len); }
+                };
+                if (!c.storeFile(r, w)) throw new IOException(c.getReplyString().trim());
+            }
+        }
+    }
+
+    private void download(FTPClient c, String rpath, boolean dir, File local) throws Exception {
+        if (cancel) return;
+        if (dir) {
+            if (!local.mkdirs() && !local.isDirectory()) throw new Exception("can't write " + local.getName());
+            FTPFile[] kids = c.listFiles(rpath);
+            if (kids != null) for (FTPFile k : kids) {
+                if (k == null || k.getName().equals(".") || k.getName().equals("..")) continue;
+                download(c, join(rpath, k.getName()), k.isDirectory(), new File(local, k.getName()));
+            }
+        } else {
+            step(local.getName());
+            try (OutputStream o = new BufferedOutputStream(new FileOutputStream(local))) {
+                OutputStream w = new FilterOutputStream(o) {
+                    @Override public void write(byte[] b, int off, int len) throws IOException { if (cancel) throw new IOException("stopped"); out.write(b, off, len); }
+                };
+                if (!c.retrieveFile(rpath, w)) { w.flush(); throw new IOException(c.getReplyString().trim()); }
+                w.flush();
+            } catch (Exception e) { local.delete(); throw e; }
+        }
+    }
+
+    private void rdelete(FTPClient c, String path, boolean dir) throws Exception {
+        if (cancel) return;
+        if (dir) {
+            FTPFile[] kids = c.listFiles(path);
+            if (kids != null) for (FTPFile k : kids) {
+                if (k == null || k.getName().equals(".") || k.getName().equals("..")) continue;
+                rdelete(c, join(path, k.getName()), k.isDirectory());
+            }
+            if (!c.removeDirectory(path)) throw new IOException(c.getReplyString().trim());
+        } else if (!c.deleteFile(path)) throw new IOException(c.getReplyString().trim());
     }
 
     private void addToZip(ZipOutputStream z, File f, String path) throws Exception {
@@ -370,7 +687,7 @@ public class FilesActivity extends Activity {
         while ((n = i.read(b)) > 0) { if (cancel) throw new Exception("stopped"); o.write(b, 0, n); }
     }
 
-    private void say(String s) { toast = s; toastUntil = System.currentTimeMillis() + 2500; screen.invalidate(); }
+    private void say(String s) { toast = s; toastUntil = System.currentTimeMillis() + 3000; screen.invalidate(); }
 
     // ---- input ---------------------------------------------------------------------------------
 
@@ -423,16 +740,20 @@ public class FilesActivity extends Activity {
             case KeyEvent.KEYCODE_BUTTON_L1: case KeyEvent.KEYCODE_BUTTON_L2: setFocus(0); break;
             case KeyEvent.KEYCODE_BUTTON_R1: case KeyEvent.KEYCODE_BUTTON_R2: setFocus(1); break;
             case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: open(p); break;
-            case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BACK: goUp(p); break;
+            case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BACK: if (!p.loading) goUp(p); break;
             case KeyEvent.KEYCODE_BUTTON_Y: {
                 if (p.items.isEmpty()) break;
                 Entry en = p.items.get(p.cursor);
-                if (en.up || en.drive) break;
+                if (!en.real()) break;
                 if (!p.marked.remove(en.name)) p.marked.add(en.name);
                 Sounds.tick(); screen.invalidate(); break;
             }
-            case KeyEvent.KEYCODE_BUTTON_X: {   // jump the other pane to this folder, like UnleashX's "same path"
-                Pane o = panes[1 - focus]; enter(o, p.dir, null); Sounds.ok(); break;
+            case KeyEvent.KEYCODE_BUTTON_X: {   // show this folder on the other side too, like UnleashX's "same path"
+                Pane o = panes[1 - focus];
+                if (p.mode == REMOTE) { disconnect(o); o.srv = p.srv; o.mode = REMOTE; o.rpath = p.rpath; o.cursor = 0; o.top = 0; o.marked.clear(); loadRemote(o, null); }
+                else if (p.mode == SERVERS) enterServers(o, null);
+                else { disconnect(o); enter(o, p.dir, null); }
+                Sounds.ok(); break;
             }
             case KeyEvent.KEYCODE_BUTTON_START: case KeyEvent.KEYCODE_MENU: openMenu(); break;
             case KeyEvent.KEYCODE_BUTTON_SELECT: setFocus(1 - focus); break;
@@ -442,6 +763,7 @@ public class FilesActivity extends Activity {
     @Override public boolean onGenericMotionEvent(MotionEvent e) {
         if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) != InputDevice.SOURCE_JOYSTICK || e.getAction() != MotionEvent.ACTION_MOVE)
             return super.onGenericMotionEvent(e);
+        if (osk.isOpen()) return super.onGenericMotionEvent(e);
         // D-pad as hat axes, triggers as analog axes
         int hx = Math.round(e.getAxisValue(MotionEvent.AXIS_HAT_X)), hy = Math.round(e.getAxisValue(MotionEvent.AXIS_HAT_Y));
         if (hy != hatY && hy != 0) key(hy < 0 ? KeyEvent.KEYCODE_DPAD_UP : KeyEvent.KEYCODE_DPAD_DOWN);
@@ -457,8 +779,13 @@ public class FilesActivity extends Activity {
         return true;
     }
 
-    @Override protected void onResume() { super.onResume(); load(panes[0]); load(panes[1]); }
-    @Override protected void onDestroy() { cancel = true; bg.shutdownNow(); super.onDestroy(); }
+    @Override protected void onResume() { super.onResume(); for (Pane p : panes) if (p.mode != REMOTE) load(p); }
+    @Override protected void onDestroy() {
+        cancel = true;
+        for (Pane p : panes) disconnect(p);
+        bg.shutdown();
+        super.onDestroy();
+    }
 
     // ---- drawing -------------------------------------------------------------------------------
 
@@ -523,7 +850,7 @@ public class FilesActivity extends Activity {
             float ip = 10 * d;
             // path header
             p.setTextAlign(Paint.Align.LEFT); p.setTextSize(rowH * 0.48f); p.setColor(on ? 0xFFFFE070 : 0xFFAAAAAA);
-            String path = pn.dir == null ? "Drives" : pretty(pn.dir);
+            String path = pn.mode == SERVERS ? "FTP servers" : pn.mode == REMOTE ? "ftp://" + pn.srv.name + pn.rpath : pn.dir == null ? "Drives" : pretty(pn.dir);
             c.drawText(ellipsizeStart(path, pw - ip * 2), x + ip, y + rowH * 0.7f, p);
             p.setColor(0x44FFFFFF); c.drawRect(x + ip, y + rowH, x + pw - ip, y + rowH + 1 * d, p);
 
@@ -536,7 +863,7 @@ public class FilesActivity extends Activity {
             for (int i = 0; i < rows && pn.top + i < pn.items.size(); i++) {
                 Entry e = pn.items.get(pn.top + i);
                 float ry = listTop + i * rowH;
-                boolean cur = pn.top + i == pn.cursor, mark = pn.marked.contains(e.name) && !e.up && !e.drive;
+                boolean cur = pn.top + i == pn.cursor, mark = pn.marked.contains(e.name) && e.real();
                 if (cur) {
                     p.setColor(on ? theme : 0x55FFFFFF);
                     c.drawRoundRect(new RectF(x + 4 * d, ry + 1 * d, x + pw - 4 * d, ry + rowH - 1 * d), 5 * d, 5 * d, p);
@@ -544,8 +871,15 @@ public class FilesActivity extends Activity {
                 if (mark) { p.setColor(0xFFFFD040); c.drawRect(x + 4 * d, ry + 3 * d, x + 8 * d, ry + rowH - 3 * d, p); }
                 // icon
                 float ix = x + ip + 4 * d, iy = ry + rowH * 0.25f, is = rowH * 0.5f;
-                if (e.isDir()) {
-                    p.setColor(e.up ? 0xFFBBBBBB : e.drive ? 0xFF9FD0FF : 0xFFF5C542);
+                if (e.kind == K_ADDSERVER) {
+                    p.setColor(0xFF9FE09F); p.setStrokeWidth(3 * d);
+                    c.drawLine(ix + is * 0.6f, iy, ix + is * 0.6f, iy + is, p); c.drawLine(ix + is * 0.1f, iy + is / 2, ix + is * 1.1f, iy + is / 2, p);
+                } else if (e.kind == K_FTPROOT || e.kind == K_SERVER) {
+                    p.setColor(0xFF9FE09F);
+                    c.drawRoundRect(new RectF(ix, iy, ix + is * 1.25f, iy + is * 0.42f), 2 * d, 2 * d, p);
+                    c.drawRoundRect(new RectF(ix, iy + is * 0.55f, ix + is * 1.25f, iy + is), 2 * d, 2 * d, p);
+                } else if (e.isDir()) {
+                    p.setColor(e.kind == K_UP ? 0xFFBBBBBB : e.kind == K_DRIVE ? 0xFF9FD0FF : 0xFFF5C542);
                     c.drawRoundRect(new RectF(ix, iy + is * 0.15f, ix + is * 1.25f, iy + is), 2 * d, 2 * d, p);
                     c.drawRect(ix, iy, ix + is * 0.55f, iy + is * 0.3f, p);
                 } else {
@@ -555,7 +889,8 @@ public class FilesActivity extends Activity {
                 // name + size
                 p.setTextSize(rowH * 0.5f);
                 p.setColor(mark ? 0xFFFFD040 : Color.WHITE);
-                String size = e.up ? "" : e.drive ? free(e.f) + " free" : e.f.isDirectory() ? "<DIR>" : bytes(e.f.length());
+                String size = e.kind == K_DRIVE ? free(e.f) + " free" : e.kind == K_SERVER ? e.srv.host : !e.real() ? ""
+                        : e.isDir() ? "<DIR>" : bytes(e.f != null ? e.f.length() : e.rsize);
                 p.setTextAlign(Paint.Align.RIGHT); p.setAlpha(mark ? 255 : 190);
                 float sw = p.measureText(size);
                 c.drawText(size, x + pw - ip, ry + rowH * 0.68f, p);
@@ -568,9 +903,11 @@ public class FilesActivity extends Activity {
             }
 
             // footer: counts and free space
-            int files = 0; for (Entry e : pn.items) if (!e.up && !e.drive) files++;
-            String foot = pn.dir == null ? pn.items.size() + " drives" :
-                    files + " items" + (pn.marked.isEmpty() ? "" : " · " + pn.marked.size() + " marked") + "   ·   " + free(pn.dir) + " free";
+            int files = 0; for (Entry e : pn.items) if (e.real()) files++;
+            String marks = pn.marked.isEmpty() ? "" : " · " + pn.marked.size() + " marked";
+            String foot = pn.mode == SERVERS ? "A connect    START edit / delete"
+                    : pn.mode == REMOTE ? (pn.loading ? "Loading…" : files + " items" + marks + "   ·   " + pn.srv.host)
+                    : pn.dir == null ? (pn.items.size() - 1) + " drives" : files + " items" + marks + "   ·   " + free(pn.dir) + " free";
             p.setTextSize(rowH * 0.42f); p.setColor(0xFFBBBBBB); p.setTextAlign(Paint.Align.LEFT);
             c.drawText(foot, x + ip, y + ph - rowH * 0.35f, p);
         }
@@ -611,6 +948,7 @@ public class FilesActivity extends Activity {
     private String pretty(File dir) {
         String a = dir.getAbsolutePath();
         for (Entry d : drives()) {
+            if (d.f == null) continue;
             String r = d.f.getAbsolutePath();
             if (a.equals(r)) return d.name + "/";
             if (a.startsWith(r + "/")) return d.name + a.substring(r.length());
