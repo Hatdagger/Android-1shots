@@ -1,0 +1,35 @@
+package com.pocketbar.launcher;
+
+import android.util.SparseLongArray;
+import android.view.KeyEvent;
+
+/** Stops held buttons from acting like many quick presses. The D-pad is left alone so lists can still scroll when held. */
+final class Keys {
+    private Keys() { }
+    private static final SparseLongArray lastUp = new SparseLongArray();
+
+    static boolean isButton(int c) {
+        switch (c) {
+            case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BUTTON_X:
+            case KeyEvent.KEYCODE_BUTTON_Y: case KeyEvent.KEYCODE_BUTTON_L1: case KeyEvent.KEYCODE_BUTTON_R1:
+            case KeyEvent.KEYCODE_BUTTON_L2: case KeyEvent.KEYCODE_BUTTON_R2: case KeyEvent.KEYCODE_BUTTON_SELECT:
+            case KeyEvent.KEYCODE_BUTTON_START: case KeyEvent.KEYCODE_BUTTON_THUMBL: case KeyEvent.KEYCODE_BUTTON_THUMBR:
+            case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_BACK: case KeyEvent.KEYCODE_BUTTON_MODE:
+            case KeyEvent.KEYCODE_MEDIA_NEXT: case KeyEvent.KEYCODE_MEDIA_PREVIOUS: case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:
+                return true;
+        }
+        return false;
+    }
+
+    /** True when this event should be thrown away: an auto-repeat of a held button, or contact bounce (<60 ms after letting go). */
+    static boolean drop(KeyEvent e) {
+        int c = e.getKeyCode();
+        if (!isButton(c)) return false;
+        long now = e.getEventTime();
+        if (e.getAction() == KeyEvent.ACTION_UP) { lastUp.put(c, now); return false; }
+        if (e.getAction() != KeyEvent.ACTION_DOWN) return false;
+        if (e.getRepeatCount() > 0) return true;
+        long up = lastUp.get(c, -1);
+        return up >= 0 && now - up < 60;
+    }
+}

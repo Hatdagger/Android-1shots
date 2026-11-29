@@ -66,6 +66,7 @@ public class VideoActivity extends Activity {
     private static String fmt(int ms) { int s = ms / 1000; return (s / 60) + ":" + String.format("%02d", s % 60); }
 
     @Override public boolean onKeyDown(int code, KeyEvent e) {
+        if (Keys.drop(e)) return true;
         switch (code) {
             case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_BUTTON_START: case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: case KeyEvent.KEYCODE_SPACE:

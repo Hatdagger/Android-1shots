@@ -741,6 +741,7 @@ public class FilesActivity extends Activity {
     }
 
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
+        if (Keys.drop(e)) return true;
         int c = e.getKeyCode();
         if (osk.isOpen()) {
             if (e.getAction() == KeyEvent.ACTION_DOWN) return osk.key(c, e);
