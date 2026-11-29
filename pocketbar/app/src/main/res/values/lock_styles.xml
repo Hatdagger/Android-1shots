@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="LockAnimations">
-        <item name="android:activityCloseEnterAnimation">@anim/lock_pop_in</item>
+        <item name="android:activityCloseEnterAnimation">@anim/lock_none</item>
         <item name="android:activityCloseExitAnimation">@anim/lock_none</item>
-        <item name="android:taskCloseEnterAnimation">@anim/lock_pop_in</item>
+        <item name="android:taskCloseEnterAnimation">@anim/lock_none</item>
         <item name="android:taskCloseExitAnimation">@anim/lock_none</item>
-        <item name="android:taskToBackEnterAnimation">@anim/lock_pop_in</item>
+        <item name="android:taskToBackEnterAnimation">@anim/lock_none</item>
         <item name="android:taskToBackExitAnimation">@anim/lock_none</item>
         <item name="android:taskToFrontEnterAnimation">@anim/lock_none</item>
         <item name="android:taskToFrontExitAnimation">@anim/lock_none</item>

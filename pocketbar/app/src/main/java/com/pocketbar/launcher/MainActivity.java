@@ -1211,6 +1211,7 @@ public class MainActivity extends Activity {
         android.app.KeyguardManager km = (android.app.KeyguardManager) getSystemService(KEYGUARD_SERVICE);
         if (km.isKeyguardSecure()) return;
         LockActivity.behind = snapshot();
+        LockActivity.homeBehind = resumed;
         try { startActivity(new Intent(this, LockActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION)); } catch (Exception ignored) { }
     }
 

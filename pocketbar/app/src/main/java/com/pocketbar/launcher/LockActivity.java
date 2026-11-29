@@ -32,6 +32,9 @@ import android.view.View;
 public class LockActivity extends Activity {
 
     private static final int PRESSES = 4;
+    /** True when the home screen (not a game) was on screen as it turned off. */
+    static boolean homeBehind = true;
+
     /** A picture of the home screen taken as the screen turned off; shown under the peeled corner. */
     static Bitmap behind;
     private Face face;
@@ -78,10 +81,16 @@ public class LockActivity extends Activity {
         });
     }
 
-    /** Leaves the lock screen with the home screen popping in from the centre instead of sliding. */
+    /** Leaves the lock screen with no animation at all: the home screen is simply there. */
     private void close() {
+        // bring the home screen forward ourselves with no animation (only if it was what was showing)
+        if (homeBehind) try {
+            startActivity(new android.content.Intent(this, MainActivity.class)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION
+                            | android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+        } catch (Exception ignored) { }
         finish();
-        overridePendingTransition(R.anim.lock_pop_in, R.anim.lock_none);
+        overridePendingTransition(0, 0);
     }
 
     private static String btnName(int c) {
