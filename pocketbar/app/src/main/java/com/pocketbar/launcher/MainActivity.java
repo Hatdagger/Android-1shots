@@ -1046,6 +1046,18 @@ public class MainActivity extends Activity {
         }
     };
 
+    /** The home screen as it looks right now, at half size, for under the lock screen's peel. */
+    private Bitmap snapshot() {
+        try {
+            View v = getWindow().getDecorView();
+            if (v.getWidth() == 0) return null;
+            Bitmap b = Bitmap.createBitmap(v.getWidth() / 2, v.getHeight() / 2, Bitmap.Config.RGB_565);
+            Canvas c = new Canvas(b); c.scale(0.5f, 0.5f);
+            v.draw(c);
+            return b;
+        } catch (Throwable t) { return null; }
+    }
+
     private void screenChanged(boolean on) {
         if (on) { poke(); return; }
         // screen went off: have the PSP lock screen ready for when it wakes up
@@ -1055,6 +1067,7 @@ public class MainActivity extends Activity {
         // user swipes); it waits on top so it's the first thing seen on wake, with Swipe or with None
         android.app.KeyguardManager km = (android.app.KeyguardManager) getSystemService(KEYGUARD_SERVICE);
         if (km.isKeyguardSecure()) return;
+        LockActivity.behind = snapshot();
         try { startActivity(new Intent(this, LockActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION)); } catch (Exception ignored) { }
     }
 

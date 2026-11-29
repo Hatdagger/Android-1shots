@@ -32,6 +32,8 @@ import android.view.View;
 public class LockActivity extends Activity {
 
     private static final int PRESSES = 4;
+    /** A picture of the home screen taken as the screen turned off; shown under the peeled corner. */
+    static Bitmap behind;
     private Face face;
     private int theme = 0xFF1C3D8C;
     private Bitmap wall;
@@ -70,7 +72,7 @@ public class LockActivity extends Activity {
         KeyguardManager km = getSystemService(KeyguardManager.class);
         if (!km.isKeyguardLocked()) { finish(); return; }   // screen lock "None": nothing else to get past
         km.requestDismissKeyguard(this, new KeyguardManager.KeyguardDismissCallback() {
-            @Override public void onDismissSucceeded() { finish(); }
+            @Override public void onDismissSucceeded() { finish(); overridePendingTransition(0, 0); }
             @Override public void onDismissCancelled() { unlocking = false; face.resetPeel(); }
             @Override public void onDismissError() { finish(); }
         });
@@ -260,7 +262,12 @@ public class LockActivity extends Activity {
                 if (i == 0) { hole.moveTo(q[0], q[1]); flap.moveTo(rx, ry); } else { hole.lineTo(q[0], q[1]); flap.lineTo(rx, ry); }
             }
             hole.close(); flap.close();
-            p.setColor(Color.BLACK); c.drawPath(hole, p);
+            if (behind != null) {
+                c.save(); c.clipPath(hole);
+                c.drawBitmap(behind, null, new RectF(0, 0, w, h), p);
+                p.setColor(0x22000000); c.drawPath(hole, p);   // a touch of shade under the flap
+                c.restore();
+            } else { p.setColor(Color.BLACK); c.drawPath(hole, p); }
             // the back of the page: white fading into the theme blue, with a soft shadow
             p.setShadowLayer(6 * d, -2 * d, 3 * d, 0x99000000);
             p.setShader(new LinearGradient(mx, my, tip.x, tip.y, 0xFFFFFFFF, 0xFFB8C8DC, Shader.TileMode.CLAMP));
