@@ -122,6 +122,21 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
                 if (p >= 100) updateBar();
             }
         });
+        w.setDownloadListener((url, ua, disposition, mime, length) -> download(url, ua, disposition, mime));
+        // finger long press on a link or picture
+        w.setOnLongClickListener(v -> {
+            WebView.HitTestResult h = w.getHitTestResult();
+            int t = h.getType();
+            if (t == WebView.HitTestResult.SRC_ANCHOR_TYPE) { linkMenu(h.getExtra(), null); return true; }
+            if (t == WebView.HitTestResult.IMAGE_TYPE) { linkMenu(null, h.getExtra()); return true; }
+            if (t == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE) {
+                android.os.Message m = new android.os.Handler(getMainLooper()).obtainMessage();
+                w.requestFocusNodeHref(m);
+                String href = m.getData().getString("url");
+                linkMenu(href, h.getExtra()); return true;
+            }
+            return false;
+        });
         webBox.addView(w, 0, new FrameLayout.LayoutParams(-1, -1));
         return w;
     }
@@ -197,6 +212,13 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
         Toast.makeText(this, "Bookmarked — it's in the Internet list", Toast.LENGTH_SHORT).show();
     }
 
+    private void addBookmark(String u) {
+        String list = prefs.getString("bookmarks", "");
+        String line = u.replace("\t", " ") + "\t" + u;
+        prefs.edit().putString("bookmarks", list.isEmpty() ? line : list + "\n" + line).apply();
+        Toast.makeText(this, "Link bookmarked", Toast.LENGTH_SHORT).show();
+    }
+
     /** True while the system keyboard is on screen: then the buttons belong to it, not the browser. */
     private boolean keyboardUp() {
         try {
@@ -235,9 +257,14 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
                 case KeyEvent.KEYCODE_DPAD_DOWN: snap(0, 1); return true;
                 case KeyEvent.KEYCODE_DPAD_LEFT: snap(-1, 0); return true;
                 case KeyEvent.KEYCODE_DPAD_RIGHT: snap(1, 0); return true;
-                case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_DPAD_CENTER: click(); return true;
+                case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_DPAD_CENTER:
+                    if (e.getRepeatCount() == 0) { aHeld = true; cursor.postDelayed(aHold, 550); }
+                    return true;
             }
         } else if (e.getAction() == KeyEvent.ACTION_UP) {
+            if ((code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_DPAD_CENTER) && aHeld) {
+                aHeld = false; cursor.removeCallbacks(aHold); click(); return true;
+            }
             switch (code) {
                 case KeyEvent.KEYCODE_BUTTON_Y: case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BACK:
                 case KeyEvent.KEYCODE_BUTTON_L1: case KeyEvent.KEYCODE_BUTTON_R1: case KeyEvent.KEYCODE_BUTTON_SELECT:
@@ -358,6 +385,114 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
     }
 
     /** A taps the page where the cursor is, like a finger. */
+    private boolean aHeld;
+    /** Holding A over a link or picture opens the long-press menu instead of clicking. */
+    private final Runnable aHold = () -> { aHeld = false; pointerMenu(); };
+
+    private void pointerMenu() {
+        float scale = web.getScale();
+        float x = cursor.x / scale, y = cursor.y / scale;
+        String js = "(function(){var e=document.elementFromPoint(" + x + "," + y + ");if(!e)return '';"
+                + "var a=e.closest('a[href]'),i=e.closest('img')||(e.querySelector&&e.querySelector('img'));"
+                + "return JSON.stringify({a:a?a.href:'',i:i&&i.src?i.src:''});})()";
+        web.evaluateJavascript(js, r -> {
+            String href = null, img = null;
+            try {
+                Object v = new org.json.JSONTokener(r).nextValue();
+                if (v instanceof String && !((String) v).isEmpty()) {
+                    org.json.JSONObject o = new org.json.JSONObject((String) v);
+                    href = o.optString("a", ""); img = o.optString("i", "");
+                    if (href.isEmpty()) href = null;
+                    if (img.isEmpty()) img = null;
+                }
+            } catch (Exception ignored) { }
+            if (href == null && img == null) { pageMenu(); return; }
+            linkMenu(href, img);
+        });
+    }
+
+    /** Long press on nothing special: page actions. */
+    private void pageMenu() {
+        java.util.List<String> n = new java.util.ArrayList<>(); java.util.List<Runnable> a = new java.util.ArrayList<>();
+        n.add("Bookmark this page"); a.add(this::bookmark);
+        n.add("Copy page address"); a.add(() -> copy(url()));
+        n.add("Reload"); a.add(web::reload);
+        showActions(web.getTitle() != null ? web.getTitle() : "This page", n, a);
+    }
+
+    private void linkMenu(String href, String img) {
+        java.util.List<String> n = new java.util.ArrayList<>(); java.util.List<Runnable> a = new java.util.ArrayList<>();
+        if (href != null) {
+            n.add("Open link"); a.add(() -> web.loadUrl(href));
+            n.add("Open in new tab"); a.add(() -> openInNewTab(href));
+            n.add("Download link"); a.add(() -> download(href, s(web), null, null));
+            n.add("Copy link address"); a.add(() -> copy(href));
+            if (!isPrivate()) { n.add("Bookmark link"); a.add(() -> addBookmark(href)); }
+        }
+        if (img != null) {
+            n.add("Open image"); a.add(() -> web.loadUrl(img));
+            n.add("Save image"); a.add(() -> download(img, s(web), null, null));
+            n.add("Copy image address"); a.add(() -> copy(img));
+        }
+        showActions(href != null ? href : img, n, a);
+    }
+
+    private static String s(WebView w) { return w.getSettings().getUserAgentString(); }
+
+    private void showActions(String title, java.util.List<String> names, java.util.List<Runnable> acts) {
+        Sounds.ok();
+        menu.showList(title, names, null, 0, i -> { menu.closeList(); acts.get(i).run(); });
+    }
+
+    private void copy(String t) {
+        android.content.ClipboardManager cm = getSystemService(android.content.ClipboardManager.class);
+        cm.setPrimaryClip(android.content.ClipData.newPlainText("link", t));
+        Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show();
+    }
+
+    private void openInNewTab(String u) {
+        int t = -1;
+        for (int i = 1; i <= 3; i++) { int k = (cur + i) % 3; if (tabs[k] == null) { t = k; break; } }
+        if (t < 0) t = (cur + 1) % 3;                      // all three in use: reuse the next one
+        if (tabs[t] == null) tabs[t] = newTab();
+        tabs[t].loadUrl(u);
+        showTab(t);
+        Toast.makeText(this, TAB_NAMES[t] + " tab", Toast.LENGTH_SHORT).show();
+    }
+
+    /** Saves a file into Download/ with Android's downloader (progress in the notification shade). */
+    private void download(String u, String ua, String disposition, String mime) {
+        if (u == null) return;
+        if (!u.startsWith("http://") && !u.startsWith("https://")) {
+            Toast.makeText(this, "This site's download can't be saved here", Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (android.os.Build.VERSION.SDK_INT < 29 && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, 7);
+            Toast.makeText(this, "Allow storage, then try again", Toast.LENGTH_LONG).show();
+            return;
+        }
+        try {
+            String name = android.webkit.URLUtil.guessFileName(u, disposition, mime);
+            android.app.DownloadManager.Request r = new android.app.DownloadManager.Request(android.net.Uri.parse(u));
+            if (mime != null) r.setMimeType(mime);
+            String ck = android.webkit.CookieManager.getInstance().getCookie(u);
+            if (ck != null) r.addRequestHeader("Cookie", ck);
+            if (ua != null) r.addRequestHeader("User-Agent", ua);
+            String ref = web.getUrl();
+            if (ref != null && ref.startsWith("http")) r.addRequestHeader("Referer", ref);
+            r.setTitle(name);
+            r.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+            r.setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, name);
+            getSystemService(android.app.DownloadManager.class).enqueue(r);
+            Sounds.ok();
+            Toast.makeText(this, "Downloading " + name + " to Download", Toast.LENGTH_LONG).show();
+        } catch (Exception ex) {
+            Toast.makeText(this, "Couldn't download: " + ex.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void click() {
         long t = android.os.SystemClock.uptimeMillis();
         MotionEvent down = MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, cursor.x, cursor.y, 0);

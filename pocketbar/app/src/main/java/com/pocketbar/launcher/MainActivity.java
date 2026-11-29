@@ -321,36 +321,177 @@ public class MainActivity extends Activity {
         return null;
     }
 
+    // A Games list holds app keys ("pkg/cls") and folders ("@Name"); a folder's games live in pref "gf_Name".
+    private List<String> list(String pref) {
+        String s = prefs.getString(pref, "");
+        return s.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(s.split("\n")));
+    }
+    private void saveList(String pref, List<String> g) { prefs.edit().putString(pref, String.join("\n", g)).apply(); xmb.refresh(); }
+    private static String folderPref(String name) { return "gf_" + name; }
+    private List<String> folderNames() {
+        List<String> f = new ArrayList<>();
+        for (String k : games()) if (k.startsWith("@")) f.add(k.substring(1));
+        return f;
+    }
+
+    /** Resolves a saved key to an installed app, following renamed start screens. Fixes the key in place. */
+    private App resolve(List<String> g, int gi, boolean[] fixed) {
+        String k0 = g.get(gi);
+        App a = app(k0);
+        if (a != null) return a;
+        String pkg = k0.contains("/") ? k0.substring(0, k0.indexOf('/')) : k0;
+        for (App x : apps) if (x.pkg.equals(pkg)) { a = x; break; }
+        if (a == null) return null;               // not installed right now (or mid-update): kept, just hidden
+        String nk = a.pkg + "/" + a.cls;
+        if (g.contains(nk)) return null;
+        g.set(gi, nk); fixed[0] = true;
+        return a;
+    }
+
     private List<Item> gameItems() {
         List<Item> out = new ArrayList<>();
         out.add(new Item("File Manager").sub("Two-pane file browser: copy, move, zip").glyph(XmbView.G_FOLDER)
                 .a(() -> startSafe(new Intent(this, FilesActivity.class))));
         List<String> g = games();
-        boolean fixed = false;
+        boolean[] fixed = {false};
         for (int gi = 0; gi < g.size(); gi++) {
-            String k0 = g.get(gi);
-            App a = app(k0);
-            if (a == null) {
-                // an update can rename the app's start screen: keep the game by matching its package
-                String pkg = k0.contains("/") ? k0.substring(0, k0.indexOf('/')) : k0;
-                for (App x : apps) if (x.pkg.equals(pkg)) { a = x; break; }
-                if (a == null) continue;          // not installed right now (or mid-update): kept, just hidden
-                String nk = a.pkg + "/" + a.cls;
-                if (g.contains(nk)) continue;
-                g.set(gi, nk); fixed = true;
+            String k = g.get(gi);
+            if (k.startsWith("@")) {
+                final String name = k.substring(1);
+                out.add(new Item(name).glyph(XmbView.G_FOLDER)
+                        .sub(() -> { int n = list(folderPref(name)).size(); return n == 1 ? "1 game" : n + " games"; })
+                        .a(() -> openFolder(name)).opts(() -> menu(
+                        "Open", (Runnable) () -> openFolder(name),
+                        "Rename", (Runnable) () -> renameFolder(name),
+                        "Move up", (Runnable) () -> moveGame(k, -1),
+                        "Move down", (Runnable) () -> moveGame(k, 1),
+                        "Delete folder (games stay)", (Runnable) () -> deleteFolder(name))));
+                continue;
             }
+            App a = resolve(g, gi, fixed);
+            if (a == null) continue;
             final App app = a; final String key = a.pkg + "/" + a.cls;
             out.add(new Item(app.label).icon(app.icon).a(() -> launch(app)).opts(() -> menu(
                     "Start", (Runnable) () -> launch(app),
+                    "Move to folder", (Runnable) () -> pickFolder(key, "games"),
                     "Move up", (Runnable) () -> moveGame(key, -1),
                     "Move down", (Runnable) () -> moveGame(key, 1),
                     "Remove from Games", (Runnable) () -> { List<String> n = games(); n.remove(key); saveGames(n); },
                     "App info", (Runnable) () -> appInfo(app))));
         }
-        if (fixed) prefs.edit().putString("games", String.join("\n", g)).apply();
-        out.add(new Item("Add a game").sub("Pick any app or emulator to show here").glyph(XmbView.G_ADD).a(this::pickGame));
+        if (fixed[0]) prefs.edit().putString("games", String.join("\n", g)).apply();
+        out.add(new Item("Add a game").sub("Pick any app or emulator to show here").glyph(XmbView.G_ADD).a(() -> pickGame(null)));
+        out.add(new Item("New folder").sub("Group games together").glyph(XmbView.G_ADD).a(() -> newFolder(null)));
         out.add(new Item("All apps").sub(apps.size() + " apps").glyph(XmbView.G_FOLDER).a(this::allApps));
         return out;
+    }
+
+    private List<Item> folderItems(String name) {
+        String pref = folderPref(name);
+        List<Item> out = new ArrayList<>();
+        List<String> g = list(pref);
+        boolean[] fixed = {false};
+        for (int gi = 0; gi < g.size(); gi++) {
+            App a = resolve(g, gi, fixed);
+            if (a == null) continue;
+            final App app = a; final String key = a.pkg + "/" + a.cls;
+            out.add(new Item(app.label).icon(app.icon).a(() -> launch(app)).opts(() -> menu(
+                    "Start", (Runnable) () -> launch(app),
+                    "Move up", (Runnable) () -> moveIn(pref, key, -1),
+                    "Move down", (Runnable) () -> moveIn(pref, key, 1),
+                    "Move to another folder", (Runnable) () -> pickFolder(key, pref),
+                    "Take out of folder", (Runnable) () -> takeOut(key, pref),
+                    "Remove from Games", (Runnable) () -> { List<String> n = list(pref); n.remove(key); saveList(pref, n); },
+                    "App info", (Runnable) () -> appInfo(app))));
+        }
+        if (fixed[0]) prefs.edit().putString(pref, String.join("\n", g)).apply();
+        out.add(new Item("Add a game").sub("Put another game in " + name).glyph(XmbView.G_ADD).a(() -> pickGame(name)));
+        return out;
+    }
+
+    private void openFolder(String name) {
+        Level l = new Level(name, folderItems(name));
+        l.rebuild = () -> folderItems(name);
+        xmb.push(l);
+    }
+
+    /** Every game already on the Games bar or in a folder. */
+    private List<String> allGameKeys() {
+        List<String> all = new ArrayList<>();
+        for (String k : games()) if (k.startsWith("@")) all.addAll(list(folderPref(k.substring(1)))); else all.add(k);
+        return all;
+    }
+
+    private void newFolder(String moveKey) { newFolder(moveKey, "games"); }
+    private void newFolder(String moveKey, String fromPref) {
+        osk.open("Folder name", "", false, new OskView.Listener() {
+            @Override public void onDone(String t) {
+                String n = t.trim().replace("\n", " ");
+                if (n.isEmpty()) return;
+                if (folderNames().contains(n)) { toast("There's already a folder called " + n); return; }
+                List<String> g = games(); g.add("@" + n); saveGames(g);
+                if (moveKey != null) moveToFolder(moveKey, fromPref, n);
+                toast("Made folder " + n);
+            }
+            @Override public void onCancel() { }
+        });
+    }
+
+    private void pickFolder(String key, String fromPref) {
+        List<String> names = new ArrayList<>(); List<Runnable> acts = new ArrayList<>();
+        for (String f : folderNames()) {
+            if (folderPref(f).equals(fromPref)) continue;
+            names.add(f); acts.add(() -> moveToFolder(key, fromPref, f));
+        }
+        names.add("New folder…"); acts.add(() -> newFolder(key, fromPref));
+        xmb.openMenu(names, acts);
+    }
+
+    private void moveToFolder(String key, String fromPref, String folder) {
+        List<String> from = fromPref.equals("games") ? games() : list(fromPref);
+        from.remove(key); saveList(fromPref, from);
+        List<String> to = list(folderPref(folder));
+        if (!to.contains(key)) to.add(key);
+        saveList(folderPref(folder), to);
+        toast("Moved to " + folder);
+    }
+
+    private void takeOut(String key, String pref) {
+        List<String> f = list(pref); f.remove(key); saveList(pref, f);
+        List<String> g = games(); if (!g.contains(key)) g.add(key); saveGames(g);
+    }
+
+    private void renameFolder(String name) {
+        osk.open("Rename folder", name, false, new OskView.Listener() {
+            @Override public void onDone(String t) {
+                String n = t.trim().replace("\n", " ");
+                if (n.isEmpty() || n.equals(name)) return;
+                if (folderNames().contains(n)) { toast("There's already a folder called " + n); return; }
+                List<String> g = games(); int i = g.indexOf("@" + name);
+                if (i >= 0) g.set(i, "@" + n);
+                prefs.edit().putString(folderPref(n), prefs.getString(folderPref(name), "")).remove(folderPref(name)).apply();
+                saveGames(g);
+            }
+            @Override public void onCancel() { }
+        });
+    }
+
+    private void deleteFolder(String name) {
+        List<String> g = games(); int i = g.indexOf("@" + name);
+        if (i < 0) return;
+        g.remove(i);
+        List<String> inside = list(folderPref(name));
+        for (String k : inside) if (!g.contains(k)) g.add(i++, k);
+        prefs.edit().remove(folderPref(name)).apply();
+        saveGames(g);
+        toast("Folder removed, its games are back on the list");
+    }
+
+    private void moveIn(String pref, String key, int d) {
+        List<String> g = list(pref); int i = g.indexOf(key), j = i + d;
+        if (i < 0 || j < 0 || j >= g.size()) return;
+        Collections.swap(g, i, j); saveList(pref, g);
+        xmb.level().sel = j; xmb.invalidate();
     }
 
     private void moveGame(String key, int d) {
@@ -360,15 +501,16 @@ public class MainActivity extends Activity {
         xmb.level().sel = j; xmb.invalidate();
     }
 
-    private void pickGame() {
+    private void pickGame(String folder) {
         List<Item> l = new ArrayList<>();
-        List<String> have = games();
+        List<String> have = allGameKeys();
+        String pref = folder == null ? "games" : folderPref(folder);
         for (App a : apps) {
             String key = a.pkg + "/" + a.cls;
             if (have.contains(key) || a.pkg.equals(getPackageName())) continue;
-            l.add(new Item(a.label).icon(a.icon).sub("A: add to Games").a(() -> {
-                List<String> g = games(); g.add(key); saveGames(g);
-                toast(a.label + " added to Games");
+            l.add(new Item(a.label).icon(a.icon).sub(folder == null ? "A: add to Games" : "A: add to " + folder).a(() -> {
+                List<String> g = list(pref); g.add(key); saveList(pref, g);
+                toast(a.label + " added to " + (folder == null ? "Games" : folder));
                 xmb.back();
             }));
         }
@@ -382,7 +524,7 @@ public class MainActivity extends Activity {
             String key = a.pkg + "/" + a.cls;
             l.add(new Item(a.label).icon(a.icon).a(() -> launch(a)).opts(() -> menu(
                     "Start", (Runnable) () -> launch(a),
-                    "Add to Games", (Runnable) () -> { List<String> g = games(); if (!g.contains(key)) { g.add(key); saveGames(g); toast("Added to Games"); } },
+                    "Add to Games", (Runnable) () -> { List<String> g = games(); if (!allGameKeys().contains(key)) { g.add(key); saveGames(g); toast("Added to Games"); } },
                     "App info", (Runnable) () -> appInfo(a),
                     "Uninstall", (Runnable) () -> startSafe(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + a.pkg))))));
         }
