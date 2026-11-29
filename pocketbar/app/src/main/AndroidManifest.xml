@@ -78,6 +78,11 @@
             android:name=".Updater$InstallResult"
             android:exported="false" />
         <activity
+            android:name=".FilesActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation" />
+        <activity
             android:name=".LockActivity"
             android:exported="false"
             android:excludeFromRecents="true"

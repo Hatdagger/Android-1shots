@@ -323,6 +323,8 @@ public class MainActivity extends Activity {
 
     private List<Item> gameItems() {
         List<Item> out = new ArrayList<>();
+        out.add(new Item("File Manager").sub("Two-pane file browser: copy, move, zip").glyph(XmbView.G_FOLDER)
+                .a(() -> startSafe(new Intent(this, FilesActivity.class))));
         List<String> g = games();
         boolean fixed = false;
         for (int gi = 0; gi < g.size(); gi++) {
