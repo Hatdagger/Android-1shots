@@ -191,6 +191,7 @@ public class OskView extends View {
     /** Returns true if the key was used. Call for every key down while open. */
     public boolean key(int code, KeyEvent e) {
         if (!isOpen()) return false;
+        if (showHelp) { showHelp = false; invalidate(); return true; }
         switch (code) {
             case KeyEvent.KEYCODE_DPAD_UP: row = (row + 3) % 4; break;
             case KeyEvent.KEYCODE_DPAD_DOWN: row = (row + 1) % 4; break;
@@ -242,103 +243,215 @@ public class OskView extends View {
     // ---- touch ------------------------------------------------------------------------
 
     private final RectF[] keyRects = new RectF[12];
-    private final RectF[] btnRects = new RectF[6];
-    private static final String[] BTN = {"Space", "Delete", "◀", "▶", "Aa/123", "Enter"};
+    private final RectF[] btnRects = new RectF[8];
+    // top two rows of the PSP keyboard: Mode, Enter, Cancel / ◀, Space, ▶, Delete, ?
+    private static final int B_MODE = 0, B_ENTER = 1, B_CANCEL = 2, B_LEFT = 3, B_SPACE = 4, B_RIGHT = 5, B_DEL = 6, B_HELP = 7;
+    private boolean showHelp;
 
     @Override public boolean onTouchEvent(MotionEvent e) {
         if (e.getAction() != MotionEvent.ACTION_UP) return true;
+        if (showHelp) { showHelp = false; invalidate(); return true; }
         for (int i = 0; i < 12; i++) if (keyRects[i] != null && keyRects[i].contains(e.getX(), e.getY())) {
             row = i / 3; col = i % 3; press(row, col); invalidate(); return true;
         }
-        for (int i = 0; i < 6; i++) if (btnRects[i] != null && btnRects[i].contains(e.getX(), e.getY())) {
-            int[] codes = {KeyEvent.KEYCODE_BUTTON_Y, KeyEvent.KEYCODE_BUTTON_X, KeyEvent.KEYCODE_BUTTON_L1,
-                    KeyEvent.KEYCODE_BUTTON_R1, -1, KeyEvent.KEYCODE_BUTTON_START};
-            if (codes[i] == -1) { commitPending(); mode = (mode + 1) % 3; invalidate(); }
-            else key(codes[i], null);
-            return true;
+        for (int i = 0; i < 8; i++) if (btnRects[i] != null && btnRects[i].contains(e.getX(), e.getY())) {
+            switch (i) {
+                case B_MODE: commitPending(); mode = t9 ? (mode == LOWER ? UPPER : LOWER) : (mode + 1) % 3; break;
+                case B_ENTER: key(KeyEvent.KEYCODE_BUTTON_START, null); break;
+                case B_CANCEL: key(KeyEvent.KEYCODE_BUTTON_B, null); break;
+                case B_LEFT: key(KeyEvent.KEYCODE_BUTTON_L1, null); break;
+                case B_SPACE: key(KeyEvent.KEYCODE_BUTTON_Y, null); break;
+                case B_RIGHT: key(KeyEvent.KEYCODE_BUTTON_R1, null); break;
+                case B_DEL: key(KeyEvent.KEYCODE_BUTTON_X, null); break;
+                case B_HELP: showHelp = true; break;
+            }
+            invalidate(); return true;
         }
         return true;
     }
 
-    // ---- drawing ------------------------------------------------------------------------
+    // ---- drawing: the PSP's light-blue keyboard --------------------------------------------
+
+    private final android.graphics.Path stripe = new android.graphics.Path();
+
+    /** Shiny pale key with the label in the bottom-right corner, like the PSP. */
+    private void drawKey(Canvas c, RectF k, String label, boolean on, int base, String badge) {
+        float r = 4 * dp;
+        p.setShader(new android.graphics.LinearGradient(0, k.top, 0, k.bottom,
+                on ? 0xFFFFFFFF : lighten(base, 0.55f), on ? 0xFFFFF4B0 : base, android.graphics.Shader.TileMode.CLAMP));
+        c.drawRoundRect(k, r, r, p); p.setShader(null);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth((on ? 2.5f : 1) * dp);
+        p.setColor(on ? 0xFFF0A020 : 0x60FFFFFF); c.drawRoundRect(k, r, r, p); p.setStyle(Paint.Style.FILL);
+        tp.setColor(0xFF1E5BB8); tp.setFakeBoldText(true);
+        tp.setTextSize(Math.min(k.height() * 0.42f, k.width() / Math.max(3.2f, label.length() * 0.62f)));
+        tp.setTextAlign(Paint.Align.RIGHT);
+        c.drawText(label, k.right - 7 * dp, k.bottom - k.height() * 0.2f, tp);
+        tp.setFakeBoldText(false);
+        if (badge != null) {
+            tp.setTextSize(k.height() * 0.26f); tp.setTextAlign(Paint.Align.LEFT); tp.setColor(0xFF4A6E9E);
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1 * dp); p.setColor(0xFF4A6E9E);
+            float bw = tp.measureText(badge) + 6 * dp;
+            c.drawRect(k.left + 5 * dp, k.top + 4 * dp, k.left + 5 * dp + bw, k.top + 4 * dp + k.height() * 0.3f, p);
+            p.setStyle(Paint.Style.FILL);
+            c.drawText(badge, k.left + 8 * dp, k.top + 4 * dp + k.height() * 0.24f, tp);
+        }
+        tp.setTextAlign(Paint.Align.LEFT);
+    }
+
+    private static int lighten(int c, float f) {
+        return Color.rgb((int) (Color.red(c) + (255 - Color.red(c)) * f), (int) (Color.green(c) + (255 - Color.green(c)) * f), (int) (Color.blue(c) + (255 - Color.blue(c)) * f));
+    }
 
     @Override protected void onDraw(Canvas c) {
         int w = getWidth(), h = getHeight();
-        c.drawColor(0xB0000000);
         if (pendKey >= 0 && System.currentTimeMillis() - pendTime >= TAP_TIMEOUT) pendKey = -1;
 
-        // text line
-        float lx = w * 0.08f, ly = h * 0.08f, lw = w * 0.84f, lh = h * 0.1f;
-        tp.setTextSize(h * 0.03f); tp.setAlpha(200);
-        c.drawText(prompt, lx, ly - h * 0.015f, tp);
-        p.setColor(0xFFF4F4F4);
-        c.drawRoundRect(new RectF(lx, ly, lx + lw, ly + lh), 6 * dp, 6 * dp, p);
+        // sky-blue background with faint diagonal stripes
+        p.setShader(new android.graphics.LinearGradient(0, 0, 0, h, 0xFFA9D3F2, 0xFF7FB6E2, android.graphics.Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, w, h, p); p.setShader(null);
+        p.setColor(0x14FFFFFF); p.setStrokeWidth(3 * dp); p.setStyle(Paint.Style.STROKE);
+        for (float x = -h; x < w; x += 9 * dp) c.drawLine(x, h, x + h, 0, p);
+        p.setStyle(Paint.Style.FILL);
+
+        float pad = h * 0.05f, gap = h * 0.018f;
+        float leftW = Math.min(w * 0.5f, h * 1.05f);
+        float kw = (leftW - gap * 2) / 3f;
+        float topH = h * 0.12f, arrowH = h * 0.11f, keyH = (h - pad * 2 - topH - arrowH - gap * 6) / 4f;
+        float x0 = pad, y = pad;
+
+        // row 1: mode / Enter / Cancel
+        String modeName = mode == LOWER ? "abc" : mode == UPPER ? "ABC" : "123";
+        float tw = (leftW - gap * 2) / 3f;
+        btnRects[B_MODE] = new RectF(x0, y, x0 + tw, y + topH);
+        btnRects[B_ENTER] = new RectF(x0 + tw + gap, y, x0 + tw * 2 + gap, y + topH);
+        btnRects[B_CANCEL] = new RectF(x0 + (tw + gap) * 2, y, x0 + tw * 3 + gap * 2, y + topH);
+        drawKey(c, btnRects[B_MODE], (t9 ? "T9 " : "") + modeName, false, 0xFF7EC3EE, "SELECT");
+        drawKey(c, btnRects[B_ENTER], "Enter", false, 0xFFC4D92A, "START");
+        drawKey(c, btnRects[B_CANCEL], "Cancel", false, 0xFFC4D92A, "○");
+        y += topH + gap;
+
+        // row 2: ◀  Space  ▶  Delete  ?
+        float aw = (leftW - gap * 4) / 5f;
+        String[] al = {"◀", "␣", "▶", "⇤", "?"}; String[] ab = {"L", "△", "R", "□", null};
+        int[] ids = {B_LEFT, B_SPACE, B_RIGHT, B_DEL, B_HELP};
+        for (int i = 0; i < 5; i++) {
+            RectF r = new RectF(x0 + i * (aw + gap), y, x0 + i * (aw + gap) + aw, y + arrowH);
+            btnRects[ids[i]] = r;
+            drawKey(c, r, al[i], false, 0xFF6FB8EC, ab[i]);
+        }
+        y += arrowH + gap;
+
+        // keypad
+        for (int r = 0; r < 4; r++) for (int col2 = 0; col2 < 3; col2++) {
+            RectF k = new RectF(x0 + col2 * (kw + gap), y + r * (keyH + gap), x0 + col2 * (kw + gap) + kw, y + r * (keyH + gap) + keyH);
+            keyRects[r * 3 + col2] = k;
+            String label = mode == NUMBERS ? NUM[r][col2] : applyCase(KEYS[r][col2]);
+            if (mode != NUMBERS && r < 3 && !(r == 0 && col2 == 0)) label = label.toUpperCase();   // PSP shows "ABC2"
+            drawKey(c, k, label, r == row && col2 == col, 0xFFDCE8F4, null);
+        }
+
+        // right side: text box
+        float rx = x0 + leftW + gap * 2, rw = w - rx - pad, ry = pad, rh = h * 0.42f;
+        RectF box = new RectF(rx, ry, rx + rw, ry + rh);
+        p.setColor(0xFFF6F8FA); c.drawRect(box, p);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.5f * dp); p.setColor(0xFFFFFFFF); c.drawRect(box, p); p.setStyle(Paint.Style.FILL);
         String shown = password ? mask() : buf.toString();
-        tp.setColor(0xFF111111); tp.setAlpha(255); tp.setTextSize(lh * 0.5f);
-        String before = shown.substring(0, Math.min(cursor, shown.length()));
-        float scroll = Math.max(0, tp.measureText(before) - (lw - 30 * dp));
-        c.save(); c.clipRect(lx, ly, lx + lw, ly + lh);
-        float tx = lx + 12 * dp - scroll, ty = ly + lh * 0.68f;
-        // highlight the letter still being picked, or the T9 word
+        tp.setTextSize(Math.min(h * 0.06f, rw / 16f)); tp.setColor(0xFF3A4250);
+        // wrap the text into lines that fit the box, tracking where the cursor lands
+        float lineH = tp.getTextSize() * 1.35f, tx = rx + 10 * dp, maxW = rw - 26 * dp;
         int hs = -1, he = -1;
         if (pendKey >= 0 && cursor > 0) { hs = cursor - 1; he = cursor; }
         if (t9Seq.length() > 0) { hs = t9Start; he = t9Start + t9Len; }
-        if (hs >= 0 && he <= shown.length()) {
-            float x1 = tx + tp.measureText(shown, 0, hs), x2 = tx + tp.measureText(shown, 0, he);
-            p.setColor(0xFF9EC9FF); c.drawRect(x1, ly + lh * 0.18f, x2, ly + lh * 0.82f, p);
+        java.util.List<int[]> lines = new java.util.ArrayList<>();
+        int st = 0;
+        while (st < shown.length()) {
+            int n = Math.max(1, tp.breakText(shown, st, shown.length(), true, maxW, null));
+            lines.add(new int[]{st, st + n}); st += n;
         }
-        c.drawText(shown, tx, ty, tp);
-        float cx = tx + tp.measureText(before);
-        p.setColor(0xFF1C3D8C); c.drawRect(cx, ly + lh * 0.15f, cx + 2 * dp, ly + lh * 0.85f, p);
+        if (lines.isEmpty() || (cursor == shown.length() && tp.measureText(shown, lines.get(lines.size() - 1)[0], shown.length()) > maxW - 4 * dp))
+            lines.add(new int[]{shown.length(), shown.length()});
+        int curLine = lines.size() - 1;
+        for (int i = 0; i < lines.size(); i++) if (cursor >= lines.get(i)[0] && cursor <= lines.get(i)[1]) { curLine = i; break; }
+        int maxLines = Math.max(1, (int) ((rh - 16 * dp) / lineH));
+        int first = Math.max(0, curLine - maxLines + 1);
+        c.save(); c.clipRect(box);
+        for (int i = first; i < lines.size() && i < first + maxLines; i++) {
+            int a = lines.get(i)[0], b = lines.get(i)[1];
+            float ly = ry + 10 * dp + (i - first + 1) * lineH - lineH * 0.25f;
+            if (hs >= 0 && he > a && hs < b) {
+                float x1 = tx + tp.measureText(shown, a, Math.max(a, hs)), x2 = tx + tp.measureText(shown, a, Math.min(b, he));
+                p.setColor(0xFFFFE070); c.drawRect(x1, ly - tp.getTextSize(), x2, ly + tp.getTextSize() * 0.25f, p);
+            }
+            c.drawText(shown, a, b, tx, ly, tp);
+            if (i == curLine) {
+                float cx = tx + tp.measureText(shown, a, Math.min(cursor, b));
+                // the PSP's little ◁ cursor
+                android.graphics.Path tri = new android.graphics.Path();
+                float ts = tp.getTextSize() * 0.4f, cy = ly - tp.getTextSize() * 0.35f;
+                tri.moveTo(cx + 2 * dp, cy); tri.lineTo(cx + 2 * dp + ts, cy - ts * 0.8f); tri.lineTo(cx + 2 * dp + ts, cy + ts * 0.8f); tri.close();
+                p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.4f * dp); p.setColor(0xFF6A7A90); c.drawPath(tri, p); p.setStyle(Paint.Style.FILL);
+            }
+        }
         c.restore();
-        tp.setColor(Color.WHITE);
 
-        // mode badge
-        tp.setTextSize(h * 0.03f); tp.setTextAlign(Paint.Align.RIGHT);
-        String badge = (t9 ? "T9  " : "") + (mode == LOWER ? "abc" : mode == UPPER ? "ABC" : "123");
-        c.drawText(badge, lx + lw, ly - h * 0.015f, tp);
+        // candidates: the letters on the current key, or T9 word choices
+        float cy0 = ry + rh + gap, ch = h * 0.3f;
+        String cand = null;
+        if (t9Seq.length() > 0 && t9Cands.size() > 0) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < t9Cands.size(); i++) sb.append(i == t9Choice % t9Cands.size() ? "[" + applyCase(t9Cands.get(i)) + "]" : applyCase(t9Cands.get(i))).append("   ");
+            cand = sb.toString();
+        } else if (mode != NUMBERS) {
+            String set = applyCase(KEYS[row][col]); StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < set.length(); i++) {
+                String ch1 = String.valueOf(set.charAt(i));
+                sb.append(pendKey == row * 3 + col && i == pendIdx ? "[" + ch1 + "]" : ch1).append("  ");
+            }
+            cand = sb.toString();
+        }
+        if (cand != null) {
+            RectF cb = new RectF(rx + 6 * dp, cy0, rx + rw - 6 * dp, cy0 + ch);
+            p.setColor(0xFF52B4DE); c.drawRect(cb, p);
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * dp); p.setColor(0xFFF4F8FB); c.drawRect(cb, p); p.setStyle(Paint.Style.FILL);
+            tp.setColor(Color.WHITE); tp.setTextSize(Math.min(h * 0.05f, rw / 18f)); tp.setFakeBoldText(true);
+            float ly = cb.top + tp.getTextSize() * 1.5f; int s0 = 0;
+            while (s0 < cand.length() && ly < cb.bottom) {
+                int n = Math.max(1, tp.breakText(cand, s0, cand.length(), true, cb.width() - 24 * dp, null));
+                c.drawText(cand, s0, s0 + n, cb.left + 12 * dp, ly, tp); s0 += n; ly += tp.getTextSize() * 1.4f;
+            }
+            tp.setFakeBoldText(false);
+        }
+
+        // label bottom-right, like "Address" on the PSP
+        tp.setTextSize(h * 0.05f); tp.setColor(0xCCFFFFFF); tp.setTextAlign(Paint.Align.RIGHT);
+        c.drawText(prompt, rx + rw, h - pad - h * 0.02f, tp);
+        p.setColor(0xCCFFFFFF); c.drawRect(rx, h - pad, rx + rw, h - pad + 1.5f * dp, p);
         tp.setTextAlign(Paint.Align.LEFT);
 
-        // keypad
-        float kw = h * 0.2f, kh = h * 0.13f, gap = h * 0.015f;
-        float gx = (w - (kw * 3 + gap * 2)) / 2f, gy = h * 0.26f;
-        for (int r = 0; r < 4; r++) for (int col2 = 0; col2 < 3; col2++) {
-            RectF k = new RectF(gx + col2 * (kw + gap), gy + r * (kh + gap), gx + col2 * (kw + gap) + kw, gy + r * (kh + gap) + kh);
-            keyRects[r * 3 + col2] = k;
-            boolean on = r == row && col2 == col;
-            p.setColor(on ? 0xFFFFFFFF : 0x40FFFFFF);
-            c.drawRoundRect(k, 8 * dp, 8 * dp, p);
-            tp.setColor(on ? 0xFF111111 : Color.WHITE);
-            String label = mode == NUMBERS ? NUM[r][col2] : applyCase(KEYS[r][col2]);
-            tp.setTextSize(kh * (label.length() > 5 ? 0.3f : 0.4f));
-            tp.setTextAlign(Paint.Align.CENTER);
-            c.drawText(label, k.centerX(), k.centerY() + kh * 0.14f, tp);
-            tp.setTextAlign(Paint.Align.LEFT);
-        }
-        tp.setColor(Color.WHITE);
-
-        // button help + touch buttons
-        float by = gy + 4 * (kh + gap) + gap, bw = (w * 0.84f - gap * 5) / 6f, bh = h * 0.08f;
-        String[] hint = {"Y", "X", "L1", "R1", "Select", "Start"};
-        for (int i = 0; i < 6; i++) {
-            RectF b = new RectF(lx + i * (bw + gap), by, lx + i * (bw + gap) + bw, by + bh);
-            btnRects[i] = b;
-            p.setColor(0x30FFFFFF); c.drawRoundRect(b, 6 * dp, 6 * dp, p);
-            tp.setTextSize(bh * 0.34f); tp.setTextAlign(Paint.Align.CENTER);
-            c.drawText(hint[i] + "  " + BTN[i], b.centerX(), b.centerY() + bh * 0.12f, tp);
-        }
-        tp.setTextAlign(Paint.Align.LEFT);
-        tp.setTextSize(h * 0.026f); tp.setAlpha(170);
-        c.drawText("A press   B cancel   hold Select: T9" + (t9 ? "   R1: next word" : ""), lx, h - h * 0.025f, tp);
-        tp.setAlpha(255);
+        if (showHelp) drawHelp(c, w, h);
 
         if (toast != null && System.currentTimeMillis() < toastUntil) {
-            tp.setTextSize(h * 0.05f); tp.setTextAlign(Paint.Align.CENTER);
-            p.setColor(0xE0000000);
-            float tw = tp.measureText(toast);
-            c.drawRoundRect(new RectF(w / 2f - tw / 2 - 30 * dp, h * 0.45f, w / 2f + tw / 2 + 30 * dp, h * 0.57f), 10 * dp, 10 * dp, p);
+            tp.setTextSize(h * 0.05f); tp.setTextAlign(Paint.Align.CENTER); tp.setColor(Color.WHITE);
+            p.setColor(0xE0203050);
+            float tw2 = tp.measureText(toast);
+            c.drawRoundRect(new RectF(w / 2f - tw2 / 2 - 30 * dp, h * 0.45f, w / 2f + tw2 / 2 + 30 * dp, h * 0.57f), 10 * dp, 10 * dp, p);
             c.drawText(toast, w / 2f, h * 0.53f, tp);
             tp.setTextAlign(Paint.Align.LEFT);
+        }
+    }
+
+    private void drawHelp(Canvas c, int w, int h) {
+        p.setColor(0xF0E8F2FA); RectF r = new RectF(w * 0.12f, h * 0.1f, w * 0.88f, h * 0.9f);
+        c.drawRoundRect(r, 12 * dp, 12 * dp, p);
+        String[][] rows = {{"D-pad", "Pick a key"}, {"✕ (A)", "Type (again for the next letter)"}, {"R", "Lock the letter in / move right"},
+                {"L", "Move left"}, {"□ (X)", "Delete"}, {"△ (Y)", "Space"}, {"START", "Enter"}, {"○ (B)", "Cancel"},
+                {"SELECT", "abc / ABC / 123"}, {"Hold SELECT", "T9 word guessing on / off"}};
+        float y = r.top + h * 0.09f, step = (r.height() - h * 0.12f) / rows.length, mid = r.left + r.width() * 0.36f;
+        tp.setTextSize(Math.min(step * 0.55f, h * 0.045f));
+        for (String[] row2 : rows) {
+            tp.setColor(0xFF1E5BB8); tp.setTextAlign(Paint.Align.RIGHT); c.drawText(row2[0], mid, y, tp);
+            tp.setColor(0xFF2B2F36); tp.setTextAlign(Paint.Align.LEFT); c.drawText(":  " + row2[1], mid + 8 * dp, y, tp);
+            y += step;
         }
     }
 

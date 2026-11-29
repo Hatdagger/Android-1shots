@@ -14,7 +14,7 @@ public class PrivateBrowserActivity extends BrowserActivity {
 
     private static boolean dirSet;
 
-    @Override protected boolean isPrivate() { return true; }
+    @Override public boolean isPrivate() { return true; }
 
     @Override protected void onCreate(Bundle b) {
         if (!dirSet) {

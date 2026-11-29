@@ -24,10 +24,10 @@ import android.widget.Toast;
 /**
  * Simple browser with three colored tabs (red, yellow, blue) and an ad blocker.
  * Left stick moves the mouse · D-pad jumps to the nearest link that way · A clicks ·
- * Y address bar · B back (closes at the first page) · L1/R1 page back/forward ·
+ * Y (triangle) shows the PSP menu: address, tabs, bookmarks, history, tools, help · B back (closes at the first page) · L1/R1 page back/forward ·
  * hold X (square) + L1/R1 switch tabs · right stick scrolls · Select bookmark · Start reload.
  */
-public class BrowserActivity extends Activity {
+public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
 
     public static final String HOME = "https://www.google.com";
     private static final int[] TAB_COLORS = {0xFFD8343C, 0xFFE8B820, 0xFF2D6FD8};
@@ -45,11 +45,13 @@ public class BrowserActivity extends Activity {
     private SharedPreferences prefs;
     private CursorView cursor;
     private boolean squareHeld;
-    private boolean adBlock;
+    private boolean adBlock, desktop;
+    private PspBrowserMenu menu;
+    private static final int[] TEXT_SIZES = {75, 100, 125, 150};
     private static java.util.HashSet<String> adHosts;
 
     /** PrivateBrowserActivity says yes: nothing gets saved and the bar turns dark. */
-    protected boolean isPrivate() { return false; }
+    @Override public boolean isPrivate() { return false; }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -63,16 +65,20 @@ public class BrowserActivity extends Activity {
         bar.setTextColor(Color.WHITE); bar.setTextSize(15);
         bar.setPadding(24, 14, 24, 14); bar.setSingleLine(true);
         bar.setOnClickListener(v -> openAddress());
+        bar.setVisibility(android.view.View.GONE);
         col.addView(bar, new LinearLayout.LayoutParams(-1, -2));
         strip = new TabStrip(this);
+        strip.setVisibility(android.view.View.GONE);
         col.addView(strip, new LinearLayout.LayoutParams(-1, (int) (30 * getResources().getDisplayMetrics().density)));
         prog = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         prog.setMax(100);
-        col.addView(prog, new LinearLayout.LayoutParams(-1, 6));
+        col.addView(prog, new LinearLayout.LayoutParams(-1, 4));
         webBox = new FrameLayout(this);
         cursor = new CursorView(this);
         col.addView(webBox, new LinearLayout.LayoutParams(-1, 0, 1));
         root.addView(col);
+        menu = new PspBrowserMenu(this, this);
+        root.addView(menu, new FrameLayout.LayoutParams(-1, -1));
         osk = new OskView(this);
         root.addView(osk, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         setContentView(root);
@@ -90,6 +96,7 @@ public class BrowserActivity extends Activity {
         s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
         s.setBuiltInZoomControls(true); s.setDisplayZoomControls(false);
         s.setLoadWithOverviewMode(true); s.setUseWideViewPort(true);
+        s.setTextZoom(prefs.getInt("textZoom", 100));
         if (isPrivate()) {
             s.setCacheMode(WebSettings.LOAD_NO_CACHE); s.setSaveFormData(false);
             s.setGeolocationEnabled(false);
@@ -99,7 +106,7 @@ public class BrowserActivity extends Activity {
                 int t = indexOf(v); if (t >= 0) blocked[t] = 0;
                 if (v == web) updateBar();
             }
-            @Override public void onPageFinished(WebView v, String url) { if (v == web) updateBar(); strip.invalidate(); }
+            @Override public void onPageFinished(WebView v, String url) { if (v == web) updateBar(); strip.invalidate(); menu.invalidate(); remember(v); }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) {
                 if (adBlock && isAd(req.getUrl())) {
                     int t = indexOf(v); if (t >= 0) blocked[t]++;
@@ -129,6 +136,7 @@ public class BrowserActivity extends Activity {
         webBox.addView(cursor, new FrameLayout.LayoutParams(-1, -1));
         bar.setBackgroundColor(isPrivate() ? 0xFF2A2140 : darker(TAB_COLORS[i]));
         updateBar(); strip.invalidate();
+        if (menu != null) menu.peek();
     }
 
     private static int darker(int c) { return Color.rgb(Color.red(c) * 6 / 10, Color.green(c) * 6 / 10, Color.blue(c) * 6 / 10); }
@@ -168,7 +176,7 @@ public class BrowserActivity extends Activity {
     }
 
     private void openAddress() {
-        osk.open("Web address or search", "", false, new OskView.Listener() {
+        osk.open("Address", web.getUrl() != null && !web.getUrl().startsWith("data:") ? web.getUrl() : "", false, new OskView.Listener() {
             @Override public void onDone(String t) { go(t); }
             @Override public void onCancel() { }
         });
@@ -205,10 +213,16 @@ public class BrowserActivity extends Activity {
         }
         if (keyboardUp()) return super.dispatchKeyEvent(e);
         int code = e.getKeyCode();
+        if (menu.busy() && code != KeyEvent.KEYCODE_BUTTON_X) {
+            if (e.getAction() == KeyEvent.ACTION_DOWN && menu.key(code)) return true;
+            if (e.getAction() == KeyEvent.ACTION_UP && (menu.listOpen() || menu.helpOpen() || menu.menuOpen())) {
+                if (code != KeyEvent.KEYCODE_BUTTON_L1 && code != KeyEvent.KEYCODE_BUTTON_R1) return true;
+            }
+        }
         if (code == KeyEvent.KEYCODE_BUTTON_X) { squareHeld = e.getAction() == KeyEvent.ACTION_DOWN; return true; }
         if (e.getAction() == KeyEvent.ACTION_DOWN) {
             switch (code) {
-                case KeyEvent.KEYCODE_BUTTON_Y: openAddress(); return true;
+                case KeyEvent.KEYCODE_BUTTON_Y: menu.toggleMenu(); return true;
                 case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BACK:
                     if (web.canGoBack()) web.goBack(); else finish(); return true;
                 case KeyEvent.KEYCODE_BUTTON_L1:
@@ -312,6 +326,21 @@ public class BrowserActivity extends Activity {
     };
 
     @Override public boolean dispatchGenericMotionEvent(MotionEvent e) {
+        if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK && (menu.listOpen() || menu.helpOpen() || menu.menuOpen()) && !osk.isOpen()) {
+            // the D-pad steers the menu while it's up; sticks keep working on the page
+            int hx = Math.round(e.getAxisValue(MotionEvent.AXIS_HAT_X)), hy = Math.round(e.getAxisValue(MotionEvent.AXIS_HAT_Y));
+            if (hx != hatX || hy != hatY) {
+                if (hx != 0 && hx != hatX) menu.key(hx < 0 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);
+                else if (hy != 0 && hy != hatY) menu.key(hy < 0 ? KeyEvent.KEYCODE_DPAD_UP : KeyEvent.KEYCODE_DPAD_DOWN);
+                hatX = hx; hatY = hy;
+            }
+            if (menu.listOpen() || menu.helpOpen()) return true;
+            hatX = hx; hatY = hy;
+            lx = e.getAxisValue(MotionEvent.AXIS_X); ly = e.getAxisValue(MotionEvent.AXIS_Y);
+            rx = e.getAxisValue(MotionEvent.AXIS_Z); ry = e.getAxisValue(MotionEvent.AXIS_RZ);
+            if (!looping) { looping = true; web.post(loop); }
+            return true;
+        }
         if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK && !osk.isOpen() && !keyboardUp()) {
             lx = e.getAxisValue(MotionEvent.AXIS_X); ly = e.getAxisValue(MotionEvent.AXIS_Y);
             rx = e.getAxisValue(MotionEvent.AXIS_Z); ry = e.getAxisValue(MotionEvent.AXIS_RZ);
@@ -403,6 +432,116 @@ public class BrowserActivity extends Activity {
             p.setStyle(android.graphics.Paint.Style.FILL); p.setColor(Color.WHITE); c.drawPath(arrow, p);
             p.setStyle(android.graphics.Paint.Style.STROKE); p.setStrokeWidth(1.6f * d); p.setColor(Color.BLACK); c.drawPath(arrow, p);
         }
+    }
+
+    // ---- PSP menu --------------------------------------------------------------------------
+
+    @Override public String title() { return web.getTitle(); }
+    @Override public String url() { return web.getUrl() != null ? web.getUrl() : ""; }
+    @Override public int tab() { return cur; }
+    @Override public int[] tabColors() { return TAB_COLORS; }
+    @Override public boolean tabOpen(int i) { return tabs[i] != null; }
+    @Override public void address() { menu.closeMenu(); openAddress(); }
+
+    @Override public void icon(int which) {
+        switch (which) {
+            case PspBrowserMenu.I_TABS: {
+                java.util.List<String> names = new java.util.ArrayList<>(), subs = new java.util.ArrayList<>();
+                for (int i = 0; i < 3; i++) {
+                    names.add(TAB_NAMES[i] + " tab");
+                    subs.add(tabs[i] == null ? "Empty" : tabs[i].getTitle() != null ? tabs[i].getTitle() : tabs[i].getUrl());
+                }
+                menu.showList("Tab list", names, subs, cur, i -> { if (i != cur) showTab(i); });
+                break;
+            }
+            case PspBrowserMenu.I_BACK: if (web.canGoBack()) web.goBack(); break;
+            case PspBrowserMenu.I_FWD: if (web.canGoForward()) web.goForward(); break;
+            case PspBrowserMenu.I_RELOAD: web.reload(); break;
+            case PspBrowserMenu.I_HOME: web.loadUrl(HOME); menu.closeMenu(); break;
+            case PspBrowserMenu.I_BOOKMARKS: showBookmarks(); break;
+            case PspBrowserMenu.I_HISTORY: showHistory(); break;
+            case PspBrowserMenu.I_SEARCH:
+                menu.closeMenu();
+                osk.open("Search", "", false, new OskView.Listener() {
+                    @Override public void onDone(String t) { if (!t.trim().isEmpty()) web.loadUrl("https://www.google.com/search?q=" + android.net.Uri.encode(t.trim())); }
+                    @Override public void onCancel() { }
+                });
+                break;
+            case PspBrowserMenu.I_TEXT: {
+                int z = prefs.getInt("textZoom", 100), k = 0;
+                for (int i = 0; i < TEXT_SIZES.length; i++) if (TEXT_SIZES[i] == z) k = i;
+                z = TEXT_SIZES[(k + 1) % TEXT_SIZES.length];
+                prefs.edit().putInt("textZoom", z).apply();
+                for (WebView w : tabs) if (w != null) w.getSettings().setTextZoom(z);
+                Toast.makeText(this, "Text size " + (z == 75 ? "small" : z == 100 ? "normal" : z == 125 ? "large" : "extra large"), Toast.LENGTH_SHORT).show();
+                break;
+            }
+            case PspBrowserMenu.I_TOOLS: showTools(); break;
+            case PspBrowserMenu.I_HELP: menu.showHelp(); break;
+        }
+    }
+
+    private void remember(WebView v) {
+        if (isPrivate() || v.getUrl() == null || !v.getUrl().startsWith("http")) return;
+        String line = (v.getTitle() != null ? v.getTitle() : v.getUrl()).replace("\t", " ").replace("\n", " ") + "\t" + v.getUrl();
+        java.util.List<String> h = new java.util.ArrayList<>();
+        String old = prefs.getString("history", "");
+        if (!old.isEmpty()) h.addAll(java.util.Arrays.asList(old.split("\n")));
+        if (!h.isEmpty() && h.get(0).endsWith("\t" + v.getUrl())) h.remove(0);
+        h.add(0, line);
+        while (h.size() > 100) h.remove(h.size() - 1);
+        prefs.edit().putString("history", String.join("\n", h)).apply();
+    }
+
+    private void showHistory() {
+        java.util.List<String> names = new java.util.ArrayList<>(), urls = new java.util.ArrayList<>();
+        if (isPrivate()) { menu.showList("History", names, null, 0, i -> { }); Toast.makeText(this, "History is off in private browsing", Toast.LENGTH_SHORT).show(); return; }
+        String h = prefs.getString("history", "");
+        if (!h.isEmpty()) {
+            names.add("Clear history"); urls.add("");
+            for (String l : h.split("\n")) { String[] q = l.split("\t", 2); if (q.length == 2) { names.add(q[0]); urls.add(q[1]); } }
+        }
+        menu.showList("History", names, urls, 1, i -> {
+            if (i == 0) { prefs.edit().remove("history").apply(); Toast.makeText(this, "History cleared", Toast.LENGTH_SHORT).show(); }
+            else { web.loadUrl(urls.get(i)); menu.closeMenu(); }
+        });
+    }
+
+    private void showBookmarks() {
+        java.util.List<String> names = new java.util.ArrayList<>(), urls = new java.util.ArrayList<>();
+        names.add("♥  Add this page"); urls.add("");
+        String bm = prefs.getString("bookmarks", "");
+        if (!bm.isEmpty()) for (String l : bm.split("\n")) { String[] q = l.split("\t", 2); if (q.length == 2) { names.add(q[0]); urls.add(q[1]); } }
+        menu.showList("Bookmarks", names, urls, names.size() > 1 ? 1 : 0, i -> {
+            if (i == 0) bookmark(); else { web.loadUrl(urls.get(i)); menu.closeMenu(); }
+        });
+    }
+
+    private void showTools() {
+        java.util.List<String> names = new java.util.ArrayList<>(), subs = new java.util.ArrayList<>();
+        names.add("Ad blocker"); subs.add(adBlock ? "On" : "Off");
+        names.add("Display mode"); subs.add(desktop ? "Desktop site" : "Mobile site");
+        if (!isPrivate()) { names.add("Open private browsing"); subs.add("Nothing is saved"); }
+        names.add("Delete cookies and cache"); subs.add("Signs you out of sites");
+        menu.showList("Tools", names, subs, 0, i -> {
+            String n = names.get(i);
+            if (n.equals("Ad blocker")) {
+                adBlock = !adBlock; prefs.edit().putBoolean("adblock", adBlock).apply();
+                Toast.makeText(this, "Ad blocker " + (adBlock ? "on" : "off"), Toast.LENGTH_SHORT).show(); web.reload();
+            } else if (n.equals("Display mode")) {
+                desktop = !desktop;
+                for (WebView w : tabs) if (w != null) w.getSettings().setUserAgentString(desktop
+                        ? "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36" : null);
+                web.reload();
+            } else if (n.equals("Open private browsing")) {
+                startActivity(new android.content.Intent(this, PrivateBrowserActivity.class).putExtra("url", url()));
+            } else {
+                android.webkit.CookieManager.getInstance().removeAllCookies(null);
+                android.webkit.WebStorage.getInstance().deleteAllData();
+                for (WebView w : tabs) if (w != null) w.clearCache(true);
+                Toast.makeText(this, "Cookies and cache deleted", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     @Override protected void onDestroy() {
