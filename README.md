@@ -34,3 +34,19 @@ A system keyboard for every app, wearing the AIM for Android phone skins: Brick,
 - **Word list:** SCOWL words ranked with wordfreq data (CC BY-SA 4.0); see `swipekey/app/src/main/assets/words_LICENSE.txt`.
 
 Any push that changes `swipekey/` rebuilds the APK and publishes a new release.
+
+## PocketBar
+
+A PSP-style home screen for the Retroid Pocket 5: a cross media bar with Settings, Photos, Music, Videos, Games and Internet over a drifting wave, with the clock and battery percentage at the top right. It's still a normal Android device underneath.
+
+- **Games:** starts empty; *Add a game* lists your installed apps and emulators to pick from. Triangle (Y) on a game moves or removes it. *All apps* opens everything else.
+- **Music:** built-in player. Browse folders on internal storage or the SD card, play or shuffle a folder, and it keeps playing in the background with the usual media notification. Select pauses, L2/R2 skip. *Settings → Music while gaming* chooses whether it pauses or keeps playing quietly when a game makes sound.
+- **Photos / Videos:** browse folders and view or play files. Left/right flips photos, Y sets one as wallpaper.
+- **Internet:** a simple browser with bookmarks (Select bookmarks a page, Y opens the address bar).
+- **Settings:** Wi-Fi on/off, pick a network and type its password, Bluetooth on/off and paired devices, brightness, volume, battery, storage, wallpaper from your gallery, theme color, update check, and shortcuts into Android's own settings pages.
+- **PSP keyboard** for typing in PocketBar: D-pad picks a key, A presses (again for the next letter), R1 locks the letter in or moves right, L1 moves left, X deletes, Y is space, Start is Enter, B cancels, Select switches abc / ABC / 123, and holding Select turns T9 word guessing on or off.
+- **Updates:** *Settings → Check for updates* downloads the newest PocketBar release and installs it over the old one.
+- **Setup:** install the APK, open PocketBar, then *Settings → Set PocketBar as home screen*.
+- **Code:** `pocketbar/app/src/main/java/com/pocketbar/launcher/` — `XmbView.java` draws the bar, `MainActivity.java` fills the categories, `MusicService.java` plays music, `OskView.java` is the keyboard, `Updater.java` checks the releases.
+
+Any push that changes `pocketbar/` rebuilds the APK and publishes a new release.

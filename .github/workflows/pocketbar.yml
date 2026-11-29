@@ -25,23 +25,8 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      # Optional: a fixed signing key stored as repo secrets keeps updates installable
-      # over older builds. Without it the build uses a throwaway debug key.
-      - name: Restore signing key
-        env:
-          SIGNING_KEY_B64: ${{ secrets.SIGNING_KEY_B64 }}
-        run: |
-          if [ -n "$SIGNING_KEY_B64" ]; then
-            echo "$SIGNING_KEY_B64" | base64 -d > pocketbar/signing.jks
-            echo "Using the fixed signing key, so in-app updates install over older builds."
-          else
-            echo "::warning::No SIGNING_KEY_B64 secret: this build uses a throwaway key and in-app updates will not install over it."
-          fi
-
       - name: Build APK
         working-directory: pocketbar
-        env:
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Rename APK

@@ -18,25 +18,18 @@ android {
     }
 
     signingConfigs {
-        // If the build supplies a fixed key (signing.jks), use it so updates keep installing
-        // over each other. Otherwise fall back to the throwaway debug key.
+        // PocketBar keeps its own fixed key in the repo, so every build installs over the last one
+        // and the in-app updater works. (It only signs this launcher, nothing else.)
         fixed {
-            def ks = rootProject.file('signing.jks')
-            if (ks.exists()) {
-                storeFile ks
-                storePassword System.getenv('SIGNING_PASSWORD') ?: ''
-                keyAlias 'gaterunner'
-                keyPassword System.getenv('SIGNING_PASSWORD') ?: ''
-            }
+            storeFile rootProject.file('pocketbar.keystore')
+            storePassword 'pocketbar'
+            keyAlias 'pocketbar'
+            keyPassword 'pocketbar'
         }
     }
 
     buildTypes {
-        debug {
-            if (rootProject.file('signing.jks').exists()) {
-                signingConfig signingConfigs.fixed
-            }
-        }
+        debug { signingConfig signingConfigs.fixed }
     }
 
     compileOptions {
