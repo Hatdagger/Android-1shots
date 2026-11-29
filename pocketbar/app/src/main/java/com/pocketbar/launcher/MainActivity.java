@@ -642,6 +642,8 @@ public class MainActivity extends Activity {
         out.add(new Item("Storage").glyph(XmbView.G_FOLDER).sub(this::storageText).a(() -> startSafe(new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))));
         out.add(new Item("Wallpaper & theme").glyph(XmbView.G_PHOTOS).sub(() -> prefs.contains("wallpaper") ? "Your picture" : "Wave · " + colorName()).a(this::themeMenu));
         out.add(new Item("PSP keyboard for all apps").glyph(XmbView.G_SETTINGS).sub(this::keyboardText).a(this::keyboardSetup));
+        out.add(new Item("Browser ad blocker").glyph(XmbView.G_INTERNET).sub(() -> prefs.getBoolean("adblock", true) ? "On" : "Off").a(() -> {
+            prefs.edit().putBoolean("adblock", !prefs.getBoolean("adblock", true)).apply(); xmb.invalidate(); }));
         out.add(new Item("Menu sounds").glyph(XmbView.G_MUSIC).sub(() -> Sounds.on ? "On" : "Off").a(() -> {
             Sounds.on = !Sounds.on; prefs.edit().putBoolean("sounds", Sounds.on).apply(); xmb.invalidate(); }));
         out.add(new Item("Music while gaming").glyph(XmbView.G_MUSIC)

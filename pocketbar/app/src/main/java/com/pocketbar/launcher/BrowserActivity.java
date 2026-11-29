@@ -10,6 +10,8 @@ import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -20,60 +22,142 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 /**
- * Simple browser. Touch works as normal; on the buttons:
+ * Simple browser with three colored tabs (red, yellow, blue) and an ad blocker.
  * Left stick moves the mouse · D-pad jumps to the nearest link that way · A clicks ·
  * Y address bar · B back (closes at the first page) · L1/R1 page back/forward ·
- * right stick scrolls · Select bookmark this page · Start reload.
+ * hold X (square) + L1/R1 switch tabs · right stick scrolls · Select bookmark · Start reload.
  */
 public class BrowserActivity extends Activity {
 
     public static final String HOME = "https://www.google.com";
-    private WebView web;
+    private static final int[] TAB_COLORS = {0xFFD8343C, 0xFFE8B820, 0xFF2D6FD8};
+    private static final String[] TAB_NAMES = {"Red", "Yellow", "Blue"};
+
+    private final WebView[] tabs = new WebView[3];
+    private final int[] blocked = new int[3];
+    private int cur;
+    private WebView web;                 // the tab on screen
+    private FrameLayout webBox;
+    private TabStrip strip;
     private TextView bar;
     private ProgressBar prog;
     private OskView osk;
     private SharedPreferences prefs;
     private CursorView cursor;
+    private boolean squareHeld;
+    private boolean adBlock;
+    private static java.util.HashSet<String> adHosts;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         prefs = getSharedPreferences("pocketbar", MODE_PRIVATE);
+        adBlock = prefs.getBoolean("adblock", true);
+        loadAdHosts();
         FrameLayout root = new FrameLayout(this);
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         bar = new TextView(this);
-        bar.setTextColor(Color.WHITE); bar.setBackgroundColor(0xFF1C3D8C); bar.setTextSize(15);
+        bar.setTextColor(Color.WHITE); bar.setTextSize(15);
         bar.setPadding(24, 14, 24, 14); bar.setSingleLine(true);
         bar.setOnClickListener(v -> openAddress());
         col.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+        strip = new TabStrip(this);
+        col.addView(strip, new LinearLayout.LayoutParams(-1, (int) (30 * getResources().getDisplayMetrics().density)));
         prog = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         prog.setMax(100);
         col.addView(prog, new LinearLayout.LayoutParams(-1, 6));
-        web = new WebView(this);
-        WebSettings s = web.getSettings();
-        s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
-        s.setBuiltInZoomControls(true); s.setDisplayZoomControls(false);
-        s.setLoadWithOverviewMode(true); s.setUseWideViewPort(true);
-        web.setWebViewClient(new WebViewClient() {
-            @Override public void onPageStarted(WebView v, String url, Bitmap f) { bar.setText(url); }
-            @Override public void onPageFinished(WebView v, String url) { bar.setText((v.getTitle() != null ? v.getTitle() + "  —  " : "") + url); }
-        });
-        web.setWebChromeClient(new WebChromeClient() {
-            @Override public void onProgressChanged(WebView v, int p) { prog.setProgress(p); prog.setVisibility(p >= 100 ? android.view.View.INVISIBLE : android.view.View.VISIBLE); }
-        });
-        FrameLayout webBox = new FrameLayout(this);
-        webBox.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        webBox = new FrameLayout(this);
         cursor = new CursorView(this);
-        webBox.addView(cursor, new FrameLayout.LayoutParams(-1, -1));
         col.addView(webBox, new LinearLayout.LayoutParams(-1, 0, 1));
         root.addView(col);
         osk = new OskView(this);
         root.addView(osk, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         setContentView(root);
 
+        tabs[0] = newTab();
+        showTab(0);
         String url = getIntent().getStringExtra("url");
         if ("ASK".equals(url)) { web.loadUrl(HOME); openAddress(); }
         else web.loadUrl(url != null ? url : HOME);
+    }
+
+    private WebView newTab() {
+        WebView w = new WebView(this);
+        WebSettings s = w.getSettings();
+        s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
+        s.setBuiltInZoomControls(true); s.setDisplayZoomControls(false);
+        s.setLoadWithOverviewMode(true); s.setUseWideViewPort(true);
+        w.setWebViewClient(new WebViewClient() {
+            @Override public void onPageStarted(WebView v, String url, Bitmap f) {
+                int t = indexOf(v); if (t >= 0) blocked[t] = 0;
+                if (v == web) updateBar();
+            }
+            @Override public void onPageFinished(WebView v, String url) { if (v == web) updateBar(); strip.invalidate(); }
+            @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) {
+                if (adBlock && isAd(req.getUrl())) {
+                    int t = indexOf(v); if (t >= 0) blocked[t]++;
+                    return new WebResourceResponse("text/plain", "utf-8", new java.io.ByteArrayInputStream(new byte[0]));
+                }
+                return null;
+            }
+        });
+        w.setWebChromeClient(new WebChromeClient() {
+            @Override public void onProgressChanged(WebView v, int p) {
+                if (v != web) return;
+                prog.setProgress(p); prog.setVisibility(p >= 100 ? android.view.View.INVISIBLE : android.view.View.VISIBLE);
+                if (p >= 100) updateBar();
+            }
+        });
+        webBox.addView(w, 0, new FrameLayout.LayoutParams(-1, -1));
+        return w;
+    }
+
+    private int indexOf(WebView v) { for (int i = 0; i < 3; i++) if (tabs[i] == v) return i; return -1; }
+
+    private void showTab(int i) {
+        if (tabs[i] == null) { tabs[i] = newTab(); tabs[i].loadUrl(HOME); }
+        cur = i; web = tabs[i];
+        for (WebView w : tabs) if (w != null) w.setVisibility(w == web ? android.view.View.VISIBLE : android.view.View.GONE);
+        if (cursor.getParent() != null) webBox.removeView(cursor);
+        webBox.addView(cursor, new FrameLayout.LayoutParams(-1, -1));
+        bar.setBackgroundColor(darker(TAB_COLORS[i]));
+        updateBar(); strip.invalidate();
+    }
+
+    private static int darker(int c) { return Color.rgb(Color.red(c) * 6 / 10, Color.green(c) * 6 / 10, Color.blue(c) * 6 / 10); }
+
+    private void updateBar() {
+        String url = web.getUrl() != null ? web.getUrl() : "";
+        String title = web.getTitle();
+        String ads = adBlock && blocked[cur] > 0 ? "   ·   " + blocked[cur] + " ads blocked" : "";
+        bar.setText((title != null && !title.isEmpty() && !title.equals(url) ? title + "  —  " : "") + url + ads);
+    }
+
+    private void switchTab(int d) { showTab((cur + d + 3) % 3); Sounds.tick(); }
+
+    // ---- ad blocker ------------------------------------------------------------------
+
+    private void loadAdHosts() {
+        if (adHosts != null) return;
+        java.util.HashSet<String> h = new java.util.HashSet<>();
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(getAssets().open("adhosts.txt")))) {
+            String l;
+            while ((l = r.readLine()) != null) { l = l.trim(); if (!l.isEmpty() && !l.startsWith("#")) h.add(l); }
+        } catch (Exception ignored) { }
+        adHosts = h;
+    }
+
+    /** Blocks a request when its host, or any parent domain of it, is on the list. */
+    private static boolean isAd(android.net.Uri u) {
+        String host = u.getHost();
+        if (host == null || adHosts == null) return false;
+        host = host.toLowerCase(java.util.Locale.ROOT);
+        while (true) {
+            if (adHosts.contains(host)) return true;
+            int dot = host.indexOf('.');
+            if (dot < 0 || host.indexOf('.', dot + 1) < 0) return false;
+            host = host.substring(dot + 1);
+        }
     }
 
     private void openAddress() {
@@ -97,19 +181,32 @@ public class BrowserActivity extends Activity {
         Toast.makeText(this, "Bookmarked — it's in the Internet list", Toast.LENGTH_SHORT).show();
     }
 
+    /** True while the system keyboard is on screen: then the buttons belong to it, not the browser. */
+    private boolean keyboardUp() {
+        try {
+            android.view.WindowInsets in = getWindow().getDecorView().getRootWindowInsets();
+            return in != null && in.isVisible(android.view.WindowInsets.Type.ime());
+        } catch (Throwable t) { return false; }
+    }
+
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         if (osk.isOpen()) {
             if (e.getAction() == KeyEvent.ACTION_DOWN) return osk.key(e.getKeyCode(), e);
             if (e.getAction() == KeyEvent.ACTION_UP) return osk.keyUp(e.getKeyCode());
             return true;
         }
+        if (keyboardUp()) return super.dispatchKeyEvent(e);
+        int code = e.getKeyCode();
+        if (code == KeyEvent.KEYCODE_BUTTON_X) { squareHeld = e.getAction() == KeyEvent.ACTION_DOWN; return true; }
         if (e.getAction() == KeyEvent.ACTION_DOWN) {
-            switch (e.getKeyCode()) {
+            switch (code) {
                 case KeyEvent.KEYCODE_BUTTON_Y: openAddress(); return true;
                 case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BACK:
                     if (web.canGoBack()) web.goBack(); else finish(); return true;
-                case KeyEvent.KEYCODE_BUTTON_L1: if (web.canGoBack()) web.goBack(); return true;
-                case KeyEvent.KEYCODE_BUTTON_R1: if (web.canGoForward()) web.goForward(); return true;
+                case KeyEvent.KEYCODE_BUTTON_L1:
+                    if (squareHeld) switchTab(-1); else if (web.canGoBack()) web.goBack(); return true;
+                case KeyEvent.KEYCODE_BUTTON_R1:
+                    if (squareHeld) switchTab(1); else if (web.canGoForward()) web.goForward(); return true;
                 case KeyEvent.KEYCODE_BUTTON_SELECT: bookmark(); return true;
                 case KeyEvent.KEYCODE_BUTTON_START: web.reload(); return true;
                 case KeyEvent.KEYCODE_DPAD_UP: snap(0, -1); return true;
@@ -119,7 +216,7 @@ public class BrowserActivity extends Activity {
                 case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_DPAD_CENTER: click(); return true;
             }
         } else if (e.getAction() == KeyEvent.ACTION_UP) {
-            switch (e.getKeyCode()) {
+            switch (code) {
                 case KeyEvent.KEYCODE_BUTTON_Y: case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BACK:
                 case KeyEvent.KEYCODE_BUTTON_L1: case KeyEvent.KEYCODE_BUTTON_R1: case KeyEvent.KEYCODE_BUTTON_SELECT:
                 case KeyEvent.KEYCODE_BUTTON_START: case KeyEvent.KEYCODE_DPAD_UP: case KeyEvent.KEYCODE_DPAD_DOWN:
@@ -129,6 +226,51 @@ public class BrowserActivity extends Activity {
             }
         }
         return super.dispatchKeyEvent(e);
+    }
+
+    /** Red, yellow, blue: the current tab is stretched wide and shows its page title. */
+    class TabStrip extends android.view.View {
+        private final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private float anim = 0;
+        TabStrip(android.content.Context c) { super(c); }
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            if (e.getAction() == MotionEvent.ACTION_UP) {
+                float w = getWidth(), small = w * 0.12f, big = w - small * 2;
+                float x = e.getX(); int i;
+                float[] starts = new float[3]; float pos = 0;
+                for (int k = 0; k < 3; k++) { starts[k] = pos; pos += k == cur ? big : small; }
+                i = x < starts[1] ? 0 : x < starts[2] ? 1 : 2;
+                if (i != cur) { showTab(i); Sounds.tick(); }
+            }
+            return true;
+        }
+        @Override protected void onDraw(android.graphics.Canvas c) {
+            float w = getWidth(), h = getHeight(), d = getResources().getDisplayMetrics().density;
+            anim += (cur - anim) * 0.3f;
+            if (Math.abs(cur - anim) > 0.01f) postInvalidateOnAnimation(); else anim = cur;
+            float small = w * 0.12f, big = w - small * 2, x = 0;
+            c.drawColor(0xFF101010);
+            for (int k = 0; k < 3; k++) {
+                float closeness = Math.max(0, 1 - Math.abs(k - anim));       // 1 for the current tab
+                float tw = small + (big - small) * closeness;
+                // keep the three widths adding up to the full strip
+                if (k == 2) tw = w - x;
+                p.setColor(TAB_COLORS[k]);
+                p.setAlpha(closeness > 0.5f ? 255 : 150);
+                float inset = 2 * d, top = closeness > 0.5f ? 0 : h * 0.2f;
+                c.drawRoundRect(new android.graphics.RectF(x + inset, top + inset, x + tw - inset, h), 6 * d, 6 * d, p);
+                p.setColor(k == 1 ? 0xFF222222 : Color.WHITE); p.setAlpha(255);
+                p.setTextSize(h * 0.48f);
+                String label = TAB_NAMES[k];
+                if (k == cur && tabs[k] != null && tabs[k].getTitle() != null) label = tabs[k].getTitle();
+                if (tabs[k] == null && k != cur) label = "+";
+                CharSequence fit = android.text.TextUtils.ellipsize(label, new android.text.TextPaint(p), tw - 16 * d, android.text.TextUtils.TruncateAt.END);
+                p.setTextAlign(android.graphics.Paint.Align.CENTER);
+                c.drawText(fit.toString(), x + tw / 2, h * 0.68f + top / 2, p);
+                x += tw;
+            }
+            if (cur != Math.round(anim)) postInvalidateOnAnimation();
+        }
     }
 
     // ---- mouse cursor ------------------------------------------------------------------
@@ -162,7 +304,7 @@ public class BrowserActivity extends Activity {
     };
 
     @Override public boolean dispatchGenericMotionEvent(MotionEvent e) {
-        if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK && !osk.isOpen()) {
+        if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK && !osk.isOpen() && !keyboardUp()) {
             lx = e.getAxisValue(MotionEvent.AXIS_X); ly = e.getAxisValue(MotionEvent.AXIS_Y);
             rx = e.getAxisValue(MotionEvent.AXIS_Z); ry = e.getAxisValue(MotionEvent.AXIS_RZ);
             // a D-pad that reports as hat axes
@@ -255,5 +397,5 @@ public class BrowserActivity extends Activity {
         }
     }
 
-    @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { for (WebView w : tabs) if (w != null) w.destroy(); super.onDestroy(); }
 }
