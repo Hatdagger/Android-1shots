@@ -275,21 +275,29 @@ public class OskView extends View {
     private final android.graphics.Path stripe = new android.graphics.Path();
 
     /** Shiny pale key with the label in the bottom-right corner, like the PSP. */
-    private void drawKey(Canvas c, RectF k, String label, boolean on, int base, String badge) {
+    private void drawKey(Canvas c, RectF k0, String label, boolean on, int base, String badge) {
         float r = 4 * dp;
-        p.setShader(new android.graphics.LinearGradient(0, k.top, 0, k.bottom,
-                on ? 0xFFFFFFFF : lighten(base, 0.55f), on ? 0xFFFFF4B0 : base, android.graphics.Shader.TileMode.CLAMP));
+        RectF k = new RectF(k0);
+        if (on) {
+            // the key you're on: grows a little, glows, and turns deep blue like the PSP's cursor key
+            k.inset(-3 * dp, -3 * dp);
+            p.setColor(0x55FFFFFF); c.drawRoundRect(new RectF(k.left - 4 * dp, k.top - 4 * dp, k.right + 4 * dp, k.bottom + 4 * dp), r * 2, r * 2, p);
+            p.setShader(new android.graphics.LinearGradient(0, k.top, 0, k.bottom, 0xFF4F8FE6, 0xFF1C4FA8, android.graphics.Shader.TileMode.CLAMP));
+        } else {
+            p.setShader(new android.graphics.LinearGradient(0, k.top, 0, k.bottom, lighten(base, 0.45f), base, android.graphics.Shader.TileMode.CLAMP));
+        }
         c.drawRoundRect(k, r, r, p); p.setShader(null);
-        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth((on ? 2.5f : 1) * dp);
-        p.setColor(on ? 0xFFF0A020 : 0x60FFFFFF); c.drawRoundRect(k, r, r, p); p.setStyle(Paint.Style.FILL);
-        tp.setColor(0xFF1E5BB8); tp.setFakeBoldText(true);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth((on ? 3 : 1) * dp);
+        p.setColor(on ? 0xFFFFFFFF : 0x50FFFFFF); c.drawRoundRect(k, r, r, p); p.setStyle(Paint.Style.FILL);
+        tp.setColor(on ? Color.WHITE : 0xFF1E5BB8); tp.setFakeBoldText(true);
         tp.setTextSize(Math.min(k.height() * 0.42f, k.width() / Math.max(3.2f, label.length() * 0.62f)));
         tp.setTextAlign(Paint.Align.RIGHT);
         c.drawText(label, k.right - 7 * dp, k.bottom - k.height() * 0.2f, tp);
         tp.setFakeBoldText(false);
         if (badge != null) {
-            tp.setTextSize(k.height() * 0.26f); tp.setTextAlign(Paint.Align.LEFT); tp.setColor(0xFF4A6E9E);
-            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1 * dp); p.setColor(0xFF4A6E9E);
+            int bc = on ? 0xFFDDE8FF : 0xFF4A6E9E;
+            tp.setTextSize(k.height() * 0.26f); tp.setTextAlign(Paint.Align.LEFT); tp.setColor(bc);
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1 * dp); p.setColor(bc);
             float bw = tp.measureText(badge) + 6 * dp;
             c.drawRect(k.left + 5 * dp, k.top + 4 * dp, k.left + 5 * dp + bw, k.top + 4 * dp + k.height() * 0.3f, p);
             p.setStyle(Paint.Style.FILL);
@@ -326,8 +334,8 @@ public class OskView extends View {
         btnRects[B_ENTER] = new RectF(x0 + tw + gap, y, x0 + tw * 2 + gap, y + topH);
         btnRects[B_CANCEL] = new RectF(x0 + (tw + gap) * 2, y, x0 + tw * 3 + gap * 2, y + topH);
         drawKey(c, btnRects[B_MODE], (t9 ? "T9 " : "") + modeName, false, 0xFF7EC3EE, "SELECT");
-        drawKey(c, btnRects[B_ENTER], "Enter", false, 0xFFC4D92A, "START");
-        drawKey(c, btnRects[B_CANCEL], "Cancel", false, 0xFFC4D92A, "○");
+        drawKey(c, btnRects[B_ENTER], "Enter", false, 0xFFB6CC4A, "START");
+        drawKey(c, btnRects[B_CANCEL], "Cancel", false, 0xFFB6CC4A, "○");
         y += topH + gap;
 
         // row 2: ◀  Space  ▶  Delete  ?
@@ -342,13 +350,16 @@ public class OskView extends View {
         y += arrowH + gap;
 
         // keypad
+        RectF selKey = null; String selLabel = null;
         for (int r = 0; r < 4; r++) for (int col2 = 0; col2 < 3; col2++) {
             RectF k = new RectF(x0 + col2 * (kw + gap), y + r * (keyH + gap), x0 + col2 * (kw + gap) + kw, y + r * (keyH + gap) + keyH);
             keyRects[r * 3 + col2] = k;
             String label = mode == NUMBERS ? NUM[r][col2] : applyCase(KEYS[r][col2]);
             if (mode != NUMBERS && r < 3 && !(r == 0 && col2 == 0)) label = label.toUpperCase();   // PSP shows "ABC2"
-            drawKey(c, k, label, r == row && col2 == col, 0xFFDCE8F4, null);
+            if (r == row && col2 == col) { selKey = k; selLabel = label; continue; }
+            drawKey(c, k, label, false, 0xFFC9DAEC, null);
         }
+        if (selKey != null) drawKey(c, selKey, selLabel, true, 0, null);
 
         // right side: text box
         float rx = x0 + leftW + gap * 2, rw = w - rx - pad, ry = pad, rh = h * 0.42f;
