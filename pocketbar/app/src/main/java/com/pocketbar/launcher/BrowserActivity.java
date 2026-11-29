@@ -48,6 +48,9 @@ public class BrowserActivity extends Activity {
     private boolean adBlock;
     private static java.util.HashSet<String> adHosts;
 
+    /** PrivateBrowserActivity says yes: nothing gets saved and the bar turns dark. */
+    protected boolean isPrivate() { return false; }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         prefs = getSharedPreferences("pocketbar", MODE_PRIVATE);
@@ -87,6 +90,10 @@ public class BrowserActivity extends Activity {
         s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
         s.setBuiltInZoomControls(true); s.setDisplayZoomControls(false);
         s.setLoadWithOverviewMode(true); s.setUseWideViewPort(true);
+        if (isPrivate()) {
+            s.setCacheMode(WebSettings.LOAD_NO_CACHE); s.setSaveFormData(false);
+            s.setGeolocationEnabled(false);
+        }
         w.setWebViewClient(new WebViewClient() {
             @Override public void onPageStarted(WebView v, String url, Bitmap f) {
                 int t = indexOf(v); if (t >= 0) blocked[t] = 0;
@@ -120,7 +127,7 @@ public class BrowserActivity extends Activity {
         for (WebView w : tabs) if (w != null) w.setVisibility(w == web ? android.view.View.VISIBLE : android.view.View.GONE);
         if (cursor.getParent() != null) webBox.removeView(cursor);
         webBox.addView(cursor, new FrameLayout.LayoutParams(-1, -1));
-        bar.setBackgroundColor(darker(TAB_COLORS[i]));
+        bar.setBackgroundColor(isPrivate() ? 0xFF2A2140 : darker(TAB_COLORS[i]));
         updateBar(); strip.invalidate();
     }
 
@@ -130,7 +137,7 @@ public class BrowserActivity extends Activity {
         String url = web.getUrl() != null ? web.getUrl() : "";
         String title = web.getTitle();
         String ads = adBlock && blocked[cur] > 0 ? "   ·   " + blocked[cur] + " ads blocked" : "";
-        bar.setText((title != null && !title.isEmpty() && !title.equals(url) ? title + "  —  " : "") + url + ads);
+        bar.setText((isPrivate() ? "🕶 Private  ·  " : "") + (title != null && !title.isEmpty() && !title.equals(url) ? title + "  —  " : "") + url + ads);
     }
 
     private void switchTab(int d) { showTab((cur + d + 3) % 3); Sounds.tick(); }
@@ -175,6 +182,7 @@ public class BrowserActivity extends Activity {
     }
 
     private void bookmark() {
+        if (isPrivate()) { Toast.makeText(this, "Bookmarks are off in private browsing", Toast.LENGTH_SHORT).show(); return; }
         String list = prefs.getString("bookmarks", "");
         String line = (web.getTitle() != null ? web.getTitle() : web.getUrl()).replace("\t", " ") + "\t" + web.getUrl();
         prefs.edit().putString("bookmarks", list.isEmpty() ? line : list + "\n" + line).apply();
@@ -397,5 +405,8 @@ public class BrowserActivity extends Activity {
         }
     }
 
-    @Override protected void onDestroy() { for (WebView w : tabs) if (w != null) w.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() {
+        for (WebView w : tabs) if (w != null) { if (isPrivate()) { w.clearCache(true); w.clearHistory(); w.clearFormData(); } w.destroy(); }
+        super.onDestroy();
+    }
 }

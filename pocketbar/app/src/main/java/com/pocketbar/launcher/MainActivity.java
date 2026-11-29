@@ -624,7 +624,10 @@ public class MainActivity extends Activity {
 
     private List<Item> internetItems() {
         List<Item> out = new ArrayList<>();
-        out.add(new Item("Web browser").sub("Opens the home page").glyph(XmbView.G_INTERNET).a(() -> browser(null)));
+        out.add(new Item("Web browser").sub("Opens the home page").glyph(XmbView.G_INTERNET).a(() -> browser(null)).opts(() -> menu(
+                "Open", (Runnable) () -> browser(null),
+                "Open private browsing", (Runnable) () -> privateBrowser(null))));
+        out.add(new Item("Private browsing").sub("Nothing is kept: no history, cookies or logins").glyph(XmbView.G_INTERNET).a(() -> privateBrowser(null)));
         out.add(new Item("Enter address").sub("Type a web address or a search").glyph(XmbView.G_INTERNET).a(() -> browser("ASK")));
         String bm = prefs.getString("bookmarks", "");
         if (!bm.isEmpty()) for (String line : bm.split("\n")) {
@@ -632,6 +635,7 @@ public class MainActivity extends Activity {
             if (p.length < 2) continue;
             out.add(new Item(p[0]).sub(p[1]).glyph(XmbView.G_INTERNET).a(() -> browser(p[1])).opts(() -> menu(
                     "Open", (Runnable) () -> browser(p[1]),
+                    "Open in private browsing", (Runnable) () -> privateBrowser(p[1]),
                     "Delete bookmark", (Runnable) () -> {
                         List<String> lines = new ArrayList<>(Arrays.asList(prefs.getString("bookmarks", "").split("\n")));
                         lines.remove(line);
@@ -639,6 +643,12 @@ public class MainActivity extends Activity {
                     })));
         }
         return out;
+    }
+
+    private void privateBrowser(String url) {
+        Intent i = new Intent(this, PrivateBrowserActivity.class);
+        if (url != null) i.putExtra("url", url);
+        startActivity(i);
     }
 
     private void browser(String url) {

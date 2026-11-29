@@ -46,6 +46,14 @@
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- own process and own WebView data folder, so nothing from private browsing mixes with normal browsing -->
+        <activity
+            android:name=".PrivateBrowserActivity"
+            android:exported="false"
+            android:process=":private"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".VideoActivity"
             android:exported="false"
