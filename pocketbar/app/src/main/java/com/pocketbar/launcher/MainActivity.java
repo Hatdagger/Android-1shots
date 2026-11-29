@@ -980,8 +980,8 @@ public class MainActivity extends Activity {
     // ---- Display: dim / sleep while PocketBar is on screen, and the PSP lock screen ------------
 
     private static final int[] TIMES = {-1, 15, 30, 60, 120, 300, 600, 1800, 0};   // seconds; -1 = system, 0 = never
-    private static final String[] PROFILES = {"idle", "music", "charge"};
-    private static final String[] PROFILE_NAMES = {"Normally", "While music is playing", "While charging and playing music"};
+    private static final String[] DISP_PROFILES = {"idle", "music", "charge"};
+    private static final String[] DISP_PROFILE_NAMES = {"Normally", "While music is playing", "While charging and playing music"};
     private long lastInput = android.os.SystemClock.uptimeMillis();
     private boolean dimmed;
 
@@ -998,8 +998,8 @@ public class MainActivity extends Activity {
         return playing ? 1 : 0;
     }
 
-    private int dimAfter(int p) { return prefs.getInt("disp_" + PROFILES[p] + "_dim", -1); }
-    private int sleepAfter(int p) { return prefs.getInt("disp_" + PROFILES[p] + "_sleep", -1); }
+    private int dimAfter(int p) { return prefs.getInt("disp_" + DISP_PROFILES[p] + "_dim", -1); }
+    private int sleepAfter(int p) { return prefs.getInt("disp_" + DISP_PROFILES[p] + "_sleep", -1); }
 
     private boolean isAdmin() {
         return ((android.app.admin.DevicePolicyManager) getSystemService(DEVICE_POLICY_SERVICE)).isAdminActive(new ComponentName(this, AdminReceiver.class));
@@ -1063,10 +1063,10 @@ public class MainActivity extends Activity {
             List<Item> out = new ArrayList<>();
             for (int i = 0; i < 3; i++) {
                 final int pi = i;
-                out.add(new Item(PROFILE_NAMES[i] + ": dim").glyph(XmbView.G_SETTINGS).sub(() -> "Dim after " + timeName(dimAfter(pi), true).toLowerCase())
-                        .a(() -> timePicker(PROFILE_NAMES[pi] + ": dim the screen after", "disp_" + PROFILES[pi] + "_dim", true)));
-                out.add(new Item(PROFILE_NAMES[i] + ": sleep").glyph(XmbView.G_SETTINGS).sub(() -> "Screen off after " + timeName(sleepAfter(pi), false).toLowerCase())
-                        .a(() -> timePicker(PROFILE_NAMES[pi] + ": turn the screen off after", "disp_" + PROFILES[pi] + "_sleep", false)));
+                out.add(new Item(DISP_PROFILE_NAMES[i] + ": dim").glyph(XmbView.G_SETTINGS).sub(() -> "Dim after " + timeName(dimAfter(pi), true).toLowerCase())
+                        .a(() -> timePicker(DISP_PROFILE_NAMES[pi] + ": dim the screen after", "disp_" + DISP_PROFILES[pi] + "_dim", true)));
+                out.add(new Item(DISP_PROFILE_NAMES[i] + ": sleep").glyph(XmbView.G_SETTINGS).sub(() -> "Screen off after " + timeName(sleepAfter(pi), false).toLowerCase())
+                        .a(() -> timePicker(DISP_PROFILE_NAMES[pi] + ": turn the screen off after", "disp_" + DISP_PROFILES[pi] + "_sleep", false)));
             }
             out.add(new Item("PSP lock screen").glyph(XmbView.G_TOGGLE)
                     .sub(() -> prefs.getBoolean("pspLock", true) ? "On: press A to unlock (works with the Swipe screen lock)" : "Off: Android's own lock screen")
