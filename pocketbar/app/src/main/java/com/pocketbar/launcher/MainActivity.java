@@ -114,6 +114,10 @@ public class MainActivity extends Activity {
         f.addAction(WifiManager.WIFI_STATE_CHANGED_ACTION);
         f.addAction(WifiManager.NETWORK_STATE_CHANGED_ACTION);
         f.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
+        f.addAction(Intent.ACTION_SCREEN_OFF);
+        f.addAction(Intent.ACTION_SCREEN_ON);
+        f.addAction(Intent.ACTION_POWER_CONNECTED);
+        f.addAction(Intent.ACTION_POWER_DISCONNECTED);
         registerReceiver(status, f);
         IntentFilter pf = new IntentFilter();
         pf.addAction(Intent.ACTION_PACKAGE_ADDED); pf.addAction(Intent.ACTION_PACKAGE_REMOVED); pf.addAction(Intent.ACTION_PACKAGE_CHANGED);
@@ -134,11 +138,12 @@ public class MainActivity extends Activity {
         if (media.isOpen()) media.close(); else if (!photo.isOpen()) media.open(xmb.themeColor);
     };
 
-    @Override protected void onPause() { resumed = false; media.close(); super.onPause(); }
+    @Override protected void onPause() { resumed = false; ui.removeCallbacks(displayTick); undim(); getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); media.close(); super.onPause(); }
 
     @Override protected void onResume() {
         super.onResume();
         resumed = true;
+        poke();
         hideBars();
         xmb.refresh();
         updateNowPlaying();
@@ -167,7 +172,9 @@ public class MainActivity extends Activity {
 
     private final BroadcastReceiver status = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
-            if (Intent.ACTION_BATTERY_CHANGED.equals(i.getAction())) {
+            String act = i.getAction();
+            if (Intent.ACTION_SCREEN_OFF.equals(act) || Intent.ACTION_SCREEN_ON.equals(act)) { screenChanged(Intent.ACTION_SCREEN_ON.equals(act)); return; }
+            if (Intent.ACTION_BATTERY_CHANGED.equals(act)) {
                 int lvl = i.getIntExtra(BatteryManager.EXTRA_LEVEL, -1), sc = i.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
                 xmb.battery = lvl < 0 ? -1 : lvl * 100 / Math.max(1, sc);
                 int st = i.getIntExtra(BatteryManager.EXTRA_STATUS, 0);
@@ -183,8 +190,14 @@ public class MainActivity extends Activity {
 
     // ---- input -------------------------------------------------------------------------
 
+    @Override public boolean dispatchTouchEvent(MotionEvent e) {
+        if (poke()) return true;            // first touch on a dimmed screen just wakes it up
+        return super.dispatchTouchEvent(e);
+    }
+
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int code = e.getKeyCode();
+        if (e.getAction() == KeyEvent.ACTION_DOWN && poke() && code != KeyEvent.KEYCODE_BUTTON_SELECT) return true;
         if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_MUTE
                 || code == KeyEvent.KEYCODE_POWER) return super.dispatchKeyEvent(e);
         if (osk.isOpen()) {
@@ -245,6 +258,9 @@ public class MainActivity extends Activity {
 
     @Override public boolean dispatchGenericMotionEvent(MotionEvent e) {
         if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) {
+            if (Math.abs(e.getAxisValue(MotionEvent.AXIS_X)) > 0.3f || Math.abs(e.getAxisValue(MotionEvent.AXIS_Y)) > 0.3f
+                    || e.getAxisValue(MotionEvent.AXIS_HAT_X) != 0 || e.getAxisValue(MotionEvent.AXIS_HAT_Y) != 0
+                    || Math.abs(e.getAxisValue(MotionEvent.AXIS_Z)) > 0.3f || Math.abs(e.getAxisValue(MotionEvent.AXIS_RZ)) > 0.3f) poke();
             // the D-pad often arrives as hat axes rather than key presses; the left stick as X/Y
             float hx = e.getAxisValue(MotionEvent.AXIS_HAT_X), hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);
             float x = Math.abs(hx) > 0.5f ? hx : e.getAxisValue(MotionEvent.AXIS_X);
@@ -686,6 +702,7 @@ public class MainActivity extends Activity {
     private List<Item> settingsItems() {
         List<Item> out = new ArrayList<>();
         out.add(new Item("Check for updates").glyph(XmbView.G_ADD).sub("PocketBar 1." + Updater.currentVersion(this)).a(this::checkUpdate));
+        out.add(new Item("Display & lock screen").glyph(XmbView.G_FOLDER).sub("When to dim and sleep the screen, PSP lock screen").a(this::displayMenu));
         out.add(new Item("Brightness").glyph(XmbView.G_SETTINGS).sub(() -> brightness() + "%").a(this::brightnessMenu));
         out.add(new Item("Volume").glyph(XmbView.G_MUSIC).sub(() -> volume() + "%").a(this::volumeMenu));
         out.add(new Item("Battery").glyph(XmbView.G_TOGGLE).sub(() -> xmb.battery < 0 ? "—" : xmb.battery + "%" + (xmb.charging ? " · charging" : ""))
@@ -958,6 +975,131 @@ public class MainActivity extends Activity {
     private int brightness() {
         try { return Math.round(Settings.System.getInt(getContentResolver(), Settings.System.SCREEN_BRIGHTNESS) * 100 / 255f); }
         catch (Exception e) { return 50; }
+    }
+
+    // ---- Display: dim / sleep while PocketBar is on screen, and the PSP lock screen ------------
+
+    private static final int[] TIMES = {-1, 15, 30, 60, 120, 300, 600, 1800, 0};   // seconds; -1 = system, 0 = never
+    private static final String[] PROFILES = {"idle", "music", "charge"};
+    private static final String[] PROFILE_NAMES = {"Normally", "While music is playing", "While charging and playing music"};
+    private long lastInput = android.os.SystemClock.uptimeMillis();
+    private boolean dimmed;
+
+    private static String timeName(int sec, boolean dim) {
+        if (sec == -1) return dim ? "Off" : "System default";
+        if (sec == 0) return dim ? "Off" : "Never";
+        return sec < 60 ? sec + " seconds" : sec / 60 + (sec == 60 ? " minute" : " minutes");
+    }
+
+    private int profile() {
+        MusicService m = MusicService.instance;
+        boolean playing = m != null && m.isPlaying();
+        if (playing && xmb.charging) return 2;
+        return playing ? 1 : 0;
+    }
+
+    private int dimAfter(int p) { return prefs.getInt("disp_" + PROFILES[p] + "_dim", -1); }
+    private int sleepAfter(int p) { return prefs.getInt("disp_" + PROFILES[p] + "_sleep", -1); }
+
+    private boolean isAdmin() {
+        return ((android.app.admin.DevicePolicyManager) getSystemService(DEVICE_POLICY_SERVICE)).isAdminActive(new ComponentName(this, AdminReceiver.class));
+    }
+
+    /** Any button or touch: reset the timer. Returns true if it only woke a dimmed screen. */
+    private boolean poke() {
+        lastInput = android.os.SystemClock.uptimeMillis();
+        boolean was = dimmed;
+        undim();
+        ui.removeCallbacks(displayTick); ui.post(displayTick);
+        return was;
+    }
+
+    private void undim() {
+        if (!dimmed) return;
+        dimmed = false;
+        android.view.WindowManager.LayoutParams lp = getWindow().getAttributes();
+        lp.screenBrightness = android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE; getWindow().setAttributes(lp);
+    }
+
+    private final Runnable displayTick = new Runnable() {
+        @Override public void run() {
+            if (!resumed) return;
+            int p = profile(), dim = dimAfter(p), sleep = sleepAfter(p);
+            android.view.Window win = getWindow();
+            if (dim <= 0 && sleep == -1) {          // all system default: let Android handle it
+                win.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); undim();
+                ui.postDelayed(this, 5000); return;
+            }
+            win.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            if (sleep == -1) sleep = Settings.System.getInt(getContentResolver(), Settings.System.SCREEN_OFF_TIMEOUT, 60000) / 1000;
+            long idle = (android.os.SystemClock.uptimeMillis() - lastInput) / 1000;
+            if (sleep > 0 && idle >= sleep) {
+                if (isAdmin()) { undim(); ((android.app.admin.DevicePolicyManager) getSystemService(DEVICE_POLICY_SERVICE)).lockNow(); }
+                else win.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);   // Android's own timer finishes the job
+            } else if (dim > 0 && idle >= dim && !dimmed) {
+                dimmed = true;
+                android.view.WindowManager.LayoutParams lp = win.getAttributes(); lp.screenBrightness = 0.03f; win.setAttributes(lp);
+            }
+            ui.postDelayed(this, 1000);
+        }
+    };
+
+    private void screenChanged(boolean on) {
+        if (on) { poke(); return; }
+        // screen went off: have the PSP lock screen ready for when it wakes up
+        if (!prefs.getBoolean("pspLock", true)) return;
+        prefs.edit().putInt("lockColor", xmb.themeColor).apply();
+        ui.postDelayed(() -> {
+            android.app.KeyguardManager km = (android.app.KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+            if (km.isKeyguardLocked() && !km.isKeyguardSecure()) {
+                try { startActivity(new Intent(this, LockActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) { }
+            }
+        }, 600);
+    }
+
+    private void displayMenu() {
+        Level l = new Level("Display & lock screen", null);
+        l.rebuild = () -> {
+            List<Item> out = new ArrayList<>();
+            for (int i = 0; i < 3; i++) {
+                final int pi = i;
+                out.add(new Item(PROFILE_NAMES[i] + ": dim").glyph(XmbView.G_SETTINGS).sub(() -> "Dim after " + timeName(dimAfter(pi), true).toLowerCase())
+                        .a(() -> timePicker(PROFILE_NAMES[pi] + ": dim the screen after", "disp_" + PROFILES[pi] + "_dim", true)));
+                out.add(new Item(PROFILE_NAMES[i] + ": sleep").glyph(XmbView.G_SETTINGS).sub(() -> "Screen off after " + timeName(sleepAfter(pi), false).toLowerCase())
+                        .a(() -> timePicker(PROFILE_NAMES[pi] + ": turn the screen off after", "disp_" + PROFILES[pi] + "_sleep", false)));
+            }
+            out.add(new Item("PSP lock screen").glyph(XmbView.G_TOGGLE)
+                    .sub(() -> prefs.getBoolean("pspLock", true) ? "On: press A to unlock (works with the Swipe screen lock)" : "Off: Android's own lock screen")
+                    .a(() -> prefs.edit().putBoolean("pspLock", !prefs.getBoolean("pspLock", true)).apply()));
+            out.add(new Item("Let PocketBar turn the screen off").glyph(XmbView.G_TOGGLE)
+                    .sub(() -> isAdmin() ? "Allowed" : "Needed for sleep times shorter than Android's, and B on the lock screen")
+                    .a(() -> {
+                        if (isAdmin()) { toast("Already allowed. To undo: Android settings → Security → Device admin apps"); return; }
+                        startSafe(new Intent(android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)
+                                .putExtra(android.app.admin.DevicePolicyManager.EXTRA_DEVICE_ADMIN, new ComponentName(this, AdminReceiver.class))
+                                .putExtra(android.app.admin.DevicePolicyManager.EXTRA_ADD_EXPLANATION, "PocketBar only uses this to turn the screen off."));
+                    }));
+            out.add(new Item("Android screen lock").glyph(XmbView.G_SETTINGS).sub("The PSP lock screen needs this set to Swipe or None")
+                    .a(() -> startSafe(new Intent("android.app.action.SET_NEW_PASSWORD"))));
+            return out;
+        };
+        l.items = l.rebuild.get();
+        xmb.push(l);
+    }
+
+    private void timePicker(String title, String key, boolean dim) {
+        Level l = new Level(title, null);
+        l.rebuild = () -> {
+            List<Item> out = new ArrayList<>();
+            for (int t : TIMES) {
+                if (dim && t == 0) continue;           // "Off" covers it
+                out.add(new Item(timeName(t, dim)).glyph(XmbView.G_TOGGLE).sub(() -> prefs.getInt(key, -1) == t ? "In use" : null)
+                        .a(() -> { prefs.edit().putInt(key, t).apply(); poke(); xmb.back(); }));
+            }
+            return out;
+        };
+        l.items = l.rebuild.get();
+        xmb.push(l);
     }
 
     private void brightnessMenu() {
