@@ -237,6 +237,7 @@ public class MainActivity extends Activity {
     };
 
     private void stickStep(int d) {
+        if (media.isOpen()) { if (d == 3 || d == 4) media.key(d == 3 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT); return; }
         if (osk.isOpen()) { osk.key(d == 1 ? KeyEvent.KEYCODE_DPAD_UP : d == 2 ? KeyEvent.KEYCODE_DPAD_DOWN : d == 3 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT, null); return; }
         if (photo.isOpen()) { photo.key(d == 3 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT); return; }
         if (d == 1) xmb.up(); else if (d == 2) xmb.down(); else if (d == 3) xmb.left(); else xmb.right();
@@ -636,7 +637,7 @@ public class MainActivity extends Activity {
                             "Next song", (Runnable) m::next,
                             "Previous song", (Runnable) m::prev,
                             m.shuffle ? "Shuffle: on" : "Shuffle: off", (Runnable) () -> m.setShuffle(!m.shuffle),
-                            m.repeat ? "Repeat: on" : "Repeat: off", (Runnable) () -> m.repeat = !m.repeat,
+                            m.repeatName(), (Runnable) m::cycleRepeat,
                             "Stop", (Runnable) m::stopAll);
                 }));
         out.addAll(storageRoots(AUDIO, (files, i) -> playMusic(files, i, false)));

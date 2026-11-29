@@ -41,7 +41,17 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
     private final List<File> queue = new ArrayList<>();
     private List<File> original = new ArrayList<>();
     private int index;
-    public boolean shuffle, repeat = true;
+    public boolean shuffle, repeat = true, repeatOne;
+
+    /** Repeat all → repeat one → off → repeat all. */
+    public void cycleRepeat() {
+        if (repeat && !repeatOne) repeatOne = true;
+        else if (repeatOne) { repeatOne = false; repeat = false; }
+        else repeat = true;
+        changed();
+    }
+
+    public String repeatName() { return repeatOne ? "Repeat one" : repeat ? "Repeat all" : "Repeat off"; }
     /** When true the music ducks instead of pausing when a game takes the sound. */
     public static boolean keepPlayingOverGames;
 
@@ -122,7 +132,8 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
     }
 
     private void onSongDone() {
-        if (index < queue.size() - 1) { index++; playCurrent(); }
+        if (repeatOne && !queue.isEmpty()) { playCurrent(); }
+        else if (index < queue.size() - 1) { index++; playCurrent(); }
         else if (repeat && !queue.isEmpty()) { index = 0; playCurrent(); }
         else { release(); changed(); }
     }
