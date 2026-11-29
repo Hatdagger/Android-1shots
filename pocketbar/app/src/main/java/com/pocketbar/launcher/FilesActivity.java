@@ -108,6 +108,8 @@ public class FilesActivity extends Activity {
     private List<String> menuItems; private List<Runnable> menuActions; private String menuTitle; private int menuSel;
     // busy overlay
     private volatile String busy; private volatile boolean cancel;
+    // progress: current file and the whole job, in bytes (allTotal 0 = no bars)
+    private volatile long fileDone, fileTotal, allDone, allTotal, startMs;
     private String toast; private long toastUntil;
     private boolean ltDown, rtDown;
 
@@ -257,7 +259,7 @@ public class FilesActivity extends Activity {
             if (e.rdir) { enterRemote(p, e.rpath, null); return; }
             // fetch it into the cache, then open it like a local file
             File dl = new File(new File(getCacheDir(), "ftp"), e.name);
-            run("Downloading", () -> { dl.getParentFile().mkdirs(); download(client(p), e.rpath, false, dl); }, () -> openFile(dl, false));
+            run("Downloading", () -> { allTotal = e.rsize; dl.getParentFile().mkdirs(); download(client(p), e.rpath, false, dl, e.rsize); }, () -> openFile(dl, false));
             return;
         }
         if (e.f.isDirectory()) { enter(p, e.f, null); return; }
@@ -495,12 +497,13 @@ public class FilesActivity extends Activity {
             File dest = to.dir;
             for (Entry e : t) if (dest.getAbsolutePath().startsWith(e.f.getAbsolutePath() + "/") || dest.equals(e.f)) { say("Can't put a folder inside itself"); return; }
             run(move ? "Moving" : "Copying", () -> {
+                step("Counting…"); long tot = 0; for (Entry e : t) tot += localSize(e.f); allTotal = tot;
                 for (Entry e : t) {
                     if (cancel) break;
                     File f = e.f;
                     if (move && f.getParentFile() != null && f.getParentFile().equals(dest)) continue;
                     File out = freeName(dest, f.getName());
-                    if (move && f.renameTo(out)) { step(f.getName()); continue; }   // same drive: instant
+                    if (move && f.renameTo(out)) { startFile(f.getName(), 0); allDone += localSize(out); continue; }   // same drive: instant
                     copyTree(f, out);
                     if (move && !cancel) deleteTree(f);
                 }
@@ -509,6 +512,7 @@ public class FilesActivity extends Activity {
             final String rdir = to.rpath;
             run(move ? "Moving" : "Uploading", () -> {
                 FTPClient c = client(to);
+                step("Counting…"); long tot = 0; for (Entry e : t) tot += localSize(e.f); allTotal = tot;
                 for (Entry e : t) {
                     if (cancel) break;
                     upload(c, e.f, rdir);
@@ -519,9 +523,10 @@ public class FilesActivity extends Activity {
             File dest = to.dir;
             run(move ? "Moving" : "Downloading", () -> {
                 FTPClient c = client(from);
+                step("Counting…"); long tot = 0; for (Entry e : t) tot += remoteSize(c, e.rpath, e.rdir, e.rsize); allTotal = tot;
                 for (Entry e : t) {
                     if (cancel) break;
-                    download(c, e.rpath, e.rdir, freeName(dest, e.name));
+                    download(c, e.rpath, e.rdir, freeName(dest, e.name), e.rsize);
                     if (move && !cancel) rdelete(c, e.rpath, e.rdir);
                 }
             }, null);
@@ -536,6 +541,7 @@ public class FilesActivity extends Activity {
             if (!text.toLowerCase(Locale.ROOT).endsWith(".zip")) text += ".zip";
             File out = freeName(dir, text);
             run("Zipping", () -> {
+                long tot = 0; for (File f : t) tot += localSize(f); allTotal = tot;
                 try (ZipOutputStream z = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(out)))) {
                     for (File f : t) addToZip(z, f, f.getName());
                 }
@@ -547,20 +553,23 @@ public class FilesActivity extends Activity {
     private void unzip(List<File> t) {
         File dest = panes[1 - focus].local() ? panes[1 - focus].dir : t.get(0).getParentFile();
         run("Unzipping", () -> {
+            long tot = 0; for (File zf : t) tot += zf.length(); allTotal = tot;
             for (File zf : t) {
                 if (cancel) break;
                 File out = freeName(dest, zf.getName().replaceFirst("(?i)\\.zip$", ""));
                 out.mkdirs();
                 String root = out.getCanonicalPath() + File.separator;
-                try (ZipInputStream z = new ZipInputStream(new BufferedInputStream(new FileInputStream(zf)))) {
+                try (ZipInputStream z = new ZipInputStream(new BufferedInputStream(new FilterInputStream(new FileInputStream(zf)) {
+                    @Override public int read(byte[] b, int off, int len) throws IOException { int n = super.read(b, off, len); if (n > 0) allDone += n; return n; }
+                }))) {
                     ZipEntry e;
                     while ((e = z.getNextEntry()) != null && !cancel) {
                         File f = new File(out, e.getName());
                         if (!f.getCanonicalPath().startsWith(root)) continue;   // ignore entries that try to escape the folder
-                        step(e.getName());
+                        startFile(e.getName(), e.getSize());
                         if (e.isDirectory()) { f.mkdirs(); continue; }
                         f.getParentFile().mkdirs();
-                        try (OutputStream o = new FileOutputStream(f)) { pipe(z, o); }
+                        try (OutputStream o = new FileOutputStream(f)) { pipe(z, o, false); }
                     }
                 }
             }
@@ -573,6 +582,7 @@ public class FilesActivity extends Activity {
 
     private void run(String what, Job job, Runnable after) {
         cancel = false; busy = what + "…"; screen.invalidate();
+        fileDone = fileTotal = allDone = allTotal = 0; startMs = android.os.SystemClock.uptimeMillis();
         bg.execute(() -> {
             String err = null;
             try { job.go(); } catch (Exception e) { err = e.getMessage() != null ? e.getMessage() : e.toString(); }
@@ -588,6 +598,28 @@ public class FilesActivity extends Activity {
     }
 
     private void step(String name) { String b = busy; if (b == null) return; busy = b.split("\n")[0] + "\n" + name; ui.post(screen::invalidate); }
+
+    /** A new file starts: its name on the box and the top bar back to zero. */
+    private void startFile(String name, long size) { fileDone = 0; fileTotal = Math.max(0, size); step(name); }
+
+    private void counted(long n) { fileDone += n; allDone += n; }
+
+    private static long localSize(File f) {
+        if (!f.isDirectory()) return f.length();
+        long t = 0; File[] kids = f.listFiles();
+        if (kids != null) for (File k : kids) t += localSize(k);
+        return t;
+    }
+
+    private long remoteSize(FTPClient c, String path, boolean dir, long size) throws IOException {
+        if (!dir) return Math.max(0, size);
+        long t = 0; FTPFile[] kids = c.listFiles(path);
+        if (kids != null) for (FTPFile k : kids) {
+            if (cancel || k == null || k.getName().equals(".") || k.getName().equals("..")) continue;
+            t += remoteSize(c, join(path, k.getName()), k.isDirectory(), k.getSize());
+        }
+        return t;
+    }
 
     private static File freeName(File dir, String name) {
         File f = new File(dir, name);
@@ -605,8 +637,8 @@ public class FilesActivity extends Activity {
             File[] kids = from.listFiles();
             if (kids != null) for (File k : kids) copyTree(k, new File(to, k.getName()));
         } else {
-            step(from.getName());
-            try (InputStream i = new FileInputStream(from); OutputStream o = new FileOutputStream(to)) { pipe(i, o); }
+            startFile(from.getName(), from.length());
+            try (InputStream i = new FileInputStream(from); OutputStream o = new FileOutputStream(to)) { pipe(i, o, true); }
             to.setLastModified(from.lastModified());
         }
     }
@@ -624,30 +656,35 @@ public class FilesActivity extends Activity {
             File[] kids = f.listFiles();
             if (kids != null) for (File k : kids) upload(c, k, r);
         } else {
-            step(f.getName());
+            startFile(f.getName(), f.length());
             try (InputStream i = new BufferedInputStream(new FileInputStream(f))) {
                 InputStream w = new FilterInputStream(i) {
-                    @Override public int read(byte[] b, int off, int len) throws IOException { if (cancel) throw new IOException("stopped"); return super.read(b, off, len); }
+                    @Override public int read(byte[] b, int off, int len) throws IOException {
+                        if (cancel) throw new IOException("stopped");
+                        int n = super.read(b, off, len); if (n > 0) counted(n); return n;
+                    }
                 };
                 if (!c.storeFile(r, w)) throw new IOException(c.getReplyString().trim());
             }
         }
     }
 
-    private void download(FTPClient c, String rpath, boolean dir, File local) throws Exception {
+    private void download(FTPClient c, String rpath, boolean dir, File local) throws Exception { download(c, rpath, dir, local, -1); }
+
+    private void download(FTPClient c, String rpath, boolean dir, File local, long size) throws Exception {
         if (cancel) return;
         if (dir) {
             if (!local.mkdirs() && !local.isDirectory()) throw new Exception("can't write " + local.getName());
             FTPFile[] kids = c.listFiles(rpath);
             if (kids != null) for (FTPFile k : kids) {
                 if (k == null || k.getName().equals(".") || k.getName().equals("..")) continue;
-                download(c, join(rpath, k.getName()), k.isDirectory(), new File(local, k.getName()));
+                download(c, join(rpath, k.getName()), k.isDirectory(), new File(local, k.getName()), k.getSize());
             }
         } else {
-            step(local.getName());
+            startFile(local.getName(), size);
             try (OutputStream o = new BufferedOutputStream(new FileOutputStream(local))) {
                 OutputStream w = new FilterOutputStream(o) {
-                    @Override public void write(byte[] b, int off, int len) throws IOException { if (cancel) throw new IOException("stopped"); out.write(b, off, len); }
+                    @Override public void write(byte[] b, int off, int len) throws IOException { if (cancel) throw new IOException("stopped"); out.write(b, off, len); counted(len); }
                 };
                 if (!c.retrieveFile(rpath, w)) { w.flush(); throw new IOException(c.getReplyString().trim()); }
                 w.flush();
@@ -674,16 +711,20 @@ public class FilesActivity extends Activity {
             File[] kids = f.listFiles();
             if (kids != null) for (File k : kids) addToZip(z, k, path + "/" + k.getName());
         } else {
-            step(f.getName());
+            startFile(f.getName(), f.length());
             z.putNextEntry(new ZipEntry(path));
-            try (InputStream i = new FileInputStream(f)) { pipe(i, z); }
+            try (InputStream i = new FileInputStream(f)) { pipe(i, z, true); }
             z.closeEntry();
         }
     }
 
-    private void pipe(InputStream i, OutputStream o) throws Exception {
+    private void pipe(InputStream i, OutputStream o, boolean countAll) throws Exception {
         byte[] b = new byte[1 << 16]; int n;
-        while ((n = i.read(b)) > 0) { if (cancel) throw new Exception("stopped"); o.write(b, 0, n); }
+        while ((n = i.read(b)) > 0) {
+            if (cancel) throw new Exception("stopped");
+            o.write(b, 0, n);
+            if (countAll) counted(n); else fileDone += n;
+        }
     }
 
     private void say(String s) { toast = s; toastUntil = System.currentTimeMillis() + 3000; screen.invalidate(); }
@@ -946,13 +987,53 @@ public class FilesActivity extends Activity {
         private void drawBox(Canvas c, int w, int h, String text) {
             p.setColor(0x99000000); c.drawRect(0, 0, w, h, p);
             String[] lines = text.split("\n");
-            float mw = Math.min(w * 0.6f, 460 * d), lh = rowH * 0.8f, mh = lh * (lines.length + 1);
+            boolean bars = allTotal > 0;
+            float mw = Math.min(w * 0.7f, 520 * d), lh = rowH * 0.8f, barBlock = lh * 1.6f;
+            float mh = lh * (lines.length + 1) + (bars ? barBlock * 2 : 0);
             RectF r = new RectF(w / 2f - mw / 2, h / 2f - mh / 2, w / 2f + mw / 2, h / 2f + mh / 2);
             p.setColor(0xF0202838); c.drawRoundRect(r, 10 * d, 10 * d, p);
             p.setColor(Color.WHITE); p.setTextSize(rowH * 0.5f); p.setTextAlign(Paint.Align.CENTER);
-            for (int i = 0; i < lines.length; i++) c.drawText(ellipsizeStart(lines[i], mw - 30 * d), w / 2f, r.top + lh * (1.1f + i), p);
-            postInvalidateDelayed(200);
+            // title and file name on top, the "B stop" hint at the very bottom
+            int last = lines.length - 1;
+            for (int i = 0; i < lines.length; i++) {
+                float y = r.top + lh * (1.1f + i) + (i == last && bars ? barBlock * 2 : 0);
+                p.setAlpha(i == last ? 170 : 255);
+                c.drawText(ellipsizeStart(lines[i], mw - 30 * d), w / 2f, y, p);
+            }
+            p.setAlpha(255);
+            if (bars) {
+                long fd = fileDone, ft = fileTotal, ad = Math.min(allDone, allTotal), at = allTotal;
+                float bx = r.left + 20 * d, bw = mw - 40 * d;
+                float y1 = r.top + lh * (lines.length - 1 + 0.6f);
+                drawBar(c, bx, y1, bw, ft > 0 ? Math.min(1f, fd / (float) ft) : 0f,
+                        "This file", ft > 0 ? bytes(fd) + " of " + bytes(ft) : bytes(fd));
+                long el = android.os.SystemClock.uptimeMillis() - startMs;
+                String time = clock(el);
+                if (ad > 0 && el > 1500) {
+                    long left = (long) (el * (double) (at - ad) / ad);
+                    time += " · about " + clock(left) + " left · " + bytes(ad * 1000 / Math.max(1, el)) + "/s";
+                }
+                drawBar(c, bx, y1 + barBlock, bw, ad / (float) at, "Total", bytes(ad) + " of " + bytes(at) + " · " + time);
+            }
+            postInvalidateDelayed(150);
         }
+
+        private void drawBar(Canvas c, float x, float y, float bw, float frac, String label, String info) {
+            float bh = 10 * d;
+            p.setTextSize(rowH * 0.4f); p.setColor(0xFFBBBBBB);
+            p.setTextAlign(Paint.Align.LEFT); c.drawText(label + "  " + Math.round(frac * 100) + "%", x, y, p);
+            p.setTextAlign(Paint.Align.RIGHT); c.drawText(info, x + bw, y, p);
+            float top = y + 6 * d;
+            p.setColor(0x44FFFFFF); c.drawRoundRect(new RectF(x, top, x + bw, top + bh), bh / 2, bh / 2, p);
+            if (frac > 0) {
+                p.setShader(new LinearGradient(x, 0, x + bw, 0, 0xFF6FB8FF, 0xFF7CF0A0, Shader.TileMode.CLAMP));
+                c.drawRoundRect(new RectF(x, top, x + Math.max(bh, bw * frac), top + bh), bh / 2, bh / 2, p);
+                p.setShader(null);
+            }
+            p.setTextAlign(Paint.Align.CENTER);
+        }
+
+        private String clock(long ms) { long s = ms / 1000; return s >= 3600 ? (s / 3600) + ":" + String.format(Locale.US, "%02d:%02d", s / 60 % 60, s % 60) : (s / 60) + ":" + String.format(Locale.US, "%02d", s % 60); }
 
         private String ellipsizeStart(String s, float max) {
             if (p.measureText(s) <= max) return s;
