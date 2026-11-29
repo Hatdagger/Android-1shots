@@ -109,7 +109,6 @@ public class FilesActivity extends Activity {
     // busy overlay
     private volatile String busy; private volatile boolean cancel;
     private String toast; private long toastUntil;
-    private int hatX, hatY;
     private boolean ltDown, rtDown;
 
     @Override protected void onCreate(Bundle b) {
@@ -746,7 +745,9 @@ public class FilesActivity extends Activity {
                 Entry en = p.items.get(p.cursor);
                 if (!en.real()) break;
                 if (!p.marked.remove(en.name)) p.marked.add(en.name);
-                Sounds.tick(); screen.invalidate(); break;
+                Sounds.tick();
+                if (p.cursor < p.items.size() - 1) p.cursor++;   // step down so Y can be tapped through a run of files
+                screen.invalidate(); break;
             }
             case KeyEvent.KEYCODE_BUTTON_X: {   // show this folder on the other side too, like UnleashX's "same path"
                 Pane o = panes[1 - focus];
@@ -760,22 +761,37 @@ public class FilesActivity extends Activity {
         }
     }
 
-    @Override public boolean onGenericMotionEvent(MotionEvent e) {
+    // D-pad (often sent as hat axes) and left stick, with repeat while held; also feeds the keyboard
+    private int stickDir = 0;
+    private final Runnable stickRepeat = new Runnable() {
+        @Override public void run() { if (stickDir == 0) return; stickStep(stickDir); ui.postDelayed(this, 120); }
+    };
+
+    private void stickStep(int d) {
+        int code = d == 1 ? KeyEvent.KEYCODE_DPAD_UP : d == 2 ? KeyEvent.KEYCODE_DPAD_DOWN : d == 3 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT;
+        if (osk.isOpen()) osk.key(code, null); else key(code);
+    }
+
+    @Override public boolean dispatchGenericMotionEvent(MotionEvent e) {
         if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) != InputDevice.SOURCE_JOYSTICK || e.getAction() != MotionEvent.ACTION_MOVE)
-            return super.onGenericMotionEvent(e);
-        if (osk.isOpen()) return super.onGenericMotionEvent(e);
-        // D-pad as hat axes, triggers as analog axes
-        int hx = Math.round(e.getAxisValue(MotionEvent.AXIS_HAT_X)), hy = Math.round(e.getAxisValue(MotionEvent.AXIS_HAT_Y));
-        if (hy != hatY && hy != 0) key(hy < 0 ? KeyEvent.KEYCODE_DPAD_UP : KeyEvent.KEYCODE_DPAD_DOWN);
-        if (hx != hatX && hx != 0) key(hx < 0 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);
-        hatX = hx; hatY = hy;
+            return super.dispatchGenericMotionEvent(e);
+        float hx = e.getAxisValue(MotionEvent.AXIS_HAT_X), hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);
+        float x = Math.abs(hx) > 0.5f ? hx : e.getAxisValue(MotionEvent.AXIS_X);
+        float y = Math.abs(hy) > 0.5f ? hy : e.getAxisValue(MotionEvent.AXIS_Y);
+        int d = 0;
+        if (Math.abs(x) > 0.6f || Math.abs(y) > 0.6f) d = Math.abs(y) > Math.abs(x) ? (y < 0 ? 1 : 2) : (x < 0 ? 3 : 4);
+        if (d != stickDir) {
+            stickDir = d; ui.removeCallbacks(stickRepeat);
+            if (d != 0) { stickStep(d); ui.postDelayed(stickRepeat, 350); }
+        }
+        // triggers as analog axes pick a side (not while typing)
         boolean lt = Math.max(e.getAxisValue(MotionEvent.AXIS_LTRIGGER), e.getAxisValue(MotionEvent.AXIS_BRAKE)) > 0.5f;
         boolean rt = Math.max(e.getAxisValue(MotionEvent.AXIS_RTRIGGER), e.getAxisValue(MotionEvent.AXIS_GAS)) > 0.5f;
-        if (lt && !ltDown) setFocus(0);
-        if (rt && !rtDown) setFocus(1);
+        if (!osk.isOpen() && menuItems == null && busy == null) {
+            if (lt && !ltDown) setFocus(0);
+            if (rt && !rtDown) setFocus(1);
+        }
         ltDown = lt; rtDown = rt;
-        float sy = e.getAxisValue(MotionEvent.AXIS_Y);
-        if (Math.abs(sy) > 0.6f) moveCursor(sy < 0 ? -1 : 1);
         return true;
     }
 
