@@ -154,6 +154,8 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
     }
 
     public boolean isPlaying() { try { return mp != null && mp.isPlaying(); } catch (IllegalStateException e) { return false; } }
+    public int position() { try { return mp != null ? mp.getCurrentPosition() : 0; } catch (IllegalStateException e) { return 0; } }
+    public int duration() { try { return mp != null ? mp.getDuration() : 0; } catch (IllegalStateException e) { return 0; } }
     public boolean hasQueue() { return !queue.isEmpty(); }
 
     public String title() {

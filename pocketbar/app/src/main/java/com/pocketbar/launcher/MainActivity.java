@@ -93,6 +93,8 @@ public class MainActivity extends Activity {
         root.addView(xmb, new FrameLayout.LayoutParams(-1, -1));
         photo = new PhotoView(this);
         root.addView(photo, new FrameLayout.LayoutParams(-1, -1));
+        media = new MediaPanel(this);
+        root.addView(media, new FrameLayout.LayoutParams(-1, -1));
         osk = new OskView(this);
         root.addView(osk, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         setContentView(root);
@@ -122,8 +124,22 @@ public class MainActivity extends Activity {
         hideBars();
     }
 
+    private MediaPanel media;
+    private boolean resumed;
+
+    /** Home pressed while PocketBar is already showing: pop the media controls up, or put them away. */
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (resumed && Intent.ACTION_MAIN.equals(i.getAction()) && !osk.isOpen()) {
+            if (media.isOpen()) media.close(); else { if (photo.isOpen()) return; media.open(xmb.themeColor); }
+        }
+    }
+
+    @Override protected void onPause() { resumed = false; media.close(); super.onPause(); }
+
     @Override protected void onResume() {
         super.onResume();
+        resumed = true;
         hideBars();
         xmb.refresh();
         updateNowPlaying();
@@ -178,6 +194,7 @@ public class MainActivity extends Activity {
             return true;
         }
         if (e.getAction() != KeyEvent.ACTION_DOWN) return true;
+        if (media.isOpen()) { media.key(code); return true; }
         if (photo.isOpen()) { photo.key(code); return true; }
         switch (code) {
             case KeyEvent.KEYCODE_DPAD_UP: xmb.up(); break;
