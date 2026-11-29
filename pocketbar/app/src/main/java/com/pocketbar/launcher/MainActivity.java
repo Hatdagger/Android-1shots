@@ -96,6 +96,8 @@ public class MainActivity extends Activity {
         osk = new OskView(this);
         root.addView(osk, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         setContentView(root);
+        xmb.setFocusableInTouchMode(true);
+        xmb.requestFocus();
 
         applyLook();
         buildCategories();
@@ -214,12 +216,15 @@ public class MainActivity extends Activity {
 
     @Override public boolean dispatchGenericMotionEvent(MotionEvent e) {
         if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) {
-            float x = e.getAxisValue(MotionEvent.AXIS_X), y = e.getAxisValue(MotionEvent.AXIS_Y);
+            // the D-pad often arrives as hat axes rather than key presses; the left stick as X/Y
+            float hx = e.getAxisValue(MotionEvent.AXIS_HAT_X), hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);
+            float x = Math.abs(hx) > 0.5f ? hx : e.getAxisValue(MotionEvent.AXIS_X);
+            float y = Math.abs(hy) > 0.5f ? hy : e.getAxisValue(MotionEvent.AXIS_Y);
             int d = 0;
             if (Math.abs(x) > 0.6f || Math.abs(y) > 0.6f) d = Math.abs(y) > Math.abs(x) ? (y < 0 ? 1 : 2) : (x < 0 ? 3 : 4);
             if (d != stickDir) {
                 stickDir = d; ui.removeCallbacks(stickRepeat);
-                if (d != 0) { stickStep(d); ui.postDelayed(stickRepeat, 380); }
+                if (d != 0) { stickStep(d); ui.postDelayed(stickRepeat, 350); }
             }
             return true;
         }
@@ -571,9 +576,7 @@ public class MainActivity extends Activity {
 
     private List<Item> settingsItems() {
         List<Item> out = new ArrayList<>();
-        out.add(new Item("Wi-Fi").glyph(XmbView.G_INTERNET).sub(this::wifiText).a(this::wifiMenu)
-                .opts(() -> menu(wifi.isWifiEnabled() ? "Turn off" : "Turn on", (Runnable) () -> setWifi(!wifi.isWifiEnabled()))));
-        out.add(new Item("Bluetooth").glyph(XmbView.G_TOGGLE).sub(this::btText).a(this::btMenu));
+        out.add(new Item("Check for updates").glyph(XmbView.G_ADD).sub("PocketBar 1." + Updater.currentVersion(this)).a(this::checkUpdate));
         out.add(new Item("Brightness").glyph(XmbView.G_SETTINGS).sub(() -> brightness() + "%").a(this::brightnessMenu));
         out.add(new Item("Volume").glyph(XmbView.G_MUSIC).sub(() -> volume() + "%").a(this::volumeMenu));
         out.add(new Item("Battery").glyph(XmbView.G_TOGGLE).sub(() -> xmb.battery < 0 ? "—" : xmb.battery + "%" + (xmb.charging ? " · charging" : ""))
@@ -586,10 +589,12 @@ public class MainActivity extends Activity {
                 .sub(() -> MusicService.keepPlayingOverGames ? "Keep playing (quieter) over games" : "Pause when a game makes sound").a(() -> {
                     MusicService.keepPlayingOverGames = !MusicService.keepPlayingOverGames;
                     prefs.edit().putBoolean("musicOverGames", MusicService.keepPlayingOverGames).apply(); xmb.invalidate(); }));
-        out.add(new Item("Check for updates").glyph(XmbView.G_ADD).sub("PocketBar 1." + Updater.currentVersion(this)).a(this::checkUpdate));
         out.add(new Item("Set PocketBar as home screen").glyph(XmbView.G_GAMES).sub("Choose which launcher the Home button opens")
                 .a(() -> startSafe(new Intent(Settings.ACTION_HOME_SETTINGS))));
         out.add(new Item("Android settings").glyph(XmbView.G_SETTINGS).sub("Display, sound, apps and everything else").a(this::androidSettings));
+        out.add(new Item("Bluetooth").glyph(XmbView.G_TOGGLE).sub(this::btText).a(this::btMenu));
+        out.add(new Item("Wi-Fi").glyph(XmbView.G_INTERNET).sub(this::wifiText).a(this::wifiMenu)
+                .opts(() -> menu(wifi.isWifiEnabled() ? "Turn off" : "Turn on", (Runnable) () -> setWifi(!wifi.isWifiEnabled()))));
         return out;
     }
 

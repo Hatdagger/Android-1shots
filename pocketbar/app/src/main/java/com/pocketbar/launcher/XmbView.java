@@ -74,6 +74,8 @@ public class XmbView extends View {
     private List<String> menuLabels;
     private List<Runnable> menuActions;
     private int menuSel;
+    private float menuAnim;                // 0 = hidden, 1 = fully slid in
+    private List<String> shownLabels;      // kept while the panel slides out
 
     // status
     public String nowPlaying;      // shown under the clock when music is on
@@ -167,7 +169,13 @@ public class XmbView extends View {
     public void options() {
         if (menuOpen()) { closeMenu(); return; }
         Item it = selected();
-        if (it != null && it.onOptions != null) it.onOptions.run();
+        if (it == null) return;
+        if (it.onOptions != null) it.onOptions.run();
+        else if (it.onA != null) { // every item gets a menu, even if it's just Open
+            List<String> l = new ArrayList<>(); List<Runnable> a = new ArrayList<>();
+            l.add("Open"); a.add(it.onA); l.add("Close"); a.add(null);
+            openMenu(l, a);
+        }
     }
 
     public void push(Level l) { current().stack.add(l); invalidate(); }
@@ -179,7 +187,8 @@ public class XmbView extends View {
     }
 
     public void openMenu(List<String> labels, List<Runnable> actions) {
-        menuLabels = labels; menuActions = actions; menuSel = 0; invalidate();
+        menuLabels = labels; menuActions = actions; menuSel = 0; shownLabels = labels;
+        Sounds.ok(); invalidate();
     }
 
     public void closeMenu() { menuLabels = null; menuActions = null; invalidate(); }
@@ -264,7 +273,7 @@ public class XmbView extends View {
         // ease positions toward their targets
         catAnim += (cat - catAnim) * 0.25f;
         Level lv = level();
-        itemAnim += (lv.sel - itemAnim) * 0.3f;
+        itemAnim += (lv.sel - itemAnim) * 0.4f;
         boolean animating = Math.abs(cat - catAnim) > 0.002f || Math.abs(lv.sel - itemAnim) > 0.002f;
         if (!animating) { catAnim = cat; itemAnim = lv.sel; }
 
@@ -301,7 +310,6 @@ public class XmbView extends View {
         for (int i = 0; i < lv.items.size(); i++) {
             float y = itemYf(i, itemAnim, step);
             if (y < -step || y > h + step) continue;
-            if (i < lv.sel && y > cy - h * 0.05f) continue; // keep the area under the bar clear
             Item it = lv.items.get(i);
             boolean on = i == lv.sel && !menuOpen();
             float s = h * (on ? 0.075f : 0.055f);
@@ -328,7 +336,10 @@ public class XmbView extends View {
         }
 
         drawStatus(c, w, h);
-        if (menuOpen()) drawMenu(c, w, h);
+        float target = menuOpen() ? 1f : 0f;
+        menuAnim += (target - menuAnim) * 0.35f;
+        if (Math.abs(target - menuAnim) < 0.01f) menuAnim = target; else animating = true;
+        if (menuAnim > 0 && shownLabels != null) drawMenu(c, w, h);
 
         // keep the wave moving; slower when idle to spare the battery
         if (animating) postInvalidateOnAnimation();
@@ -337,9 +348,11 @@ public class XmbView extends View {
 
     private float itemYf(int i, float selF, float step) {
         float selY = getHeight() * 0.48f;
+        float above = catY() - getHeight() * 0.1f;   // first slot above the bar
         float d = i - selF;
         if (d >= 0) return selY + d * step + Math.min(d, 1f) * step * 0.35f;
-        return catY() - getHeight() * 0.1f + (d + 1) * step * 0.8f;
+        if (d > -1) return selY + (above - selY) * -d;  // glide smoothly between the two slots
+        return above + (d + 1) * step * 0.8f;
     }
 
     private String ellipsize(String s, float maxW) {
@@ -433,23 +446,37 @@ public class XmbView extends View {
     }
 
     private void drawMenu(Canvas c, int w, int h) {
-        float mw = w * 0.32f;
-        menuLeft = w - mw;
-        p.setColor(0xD0000000);
+        float mw = w * 0.34f;
+        float e = 1 - (1 - menuAnim) * (1 - menuAnim);          // ease out
+        menuLeft = w - mw * e;
+        List<String> labels = shownLabels;
+        // dim what's behind, then the panel in the current theme color
+        p.setColor(Color.argb((int) (90 * e), 0, 0, 0));
+        c.drawRect(0, 0, w, h, p);
+        p.setShader(new LinearGradient(menuLeft, 0, w, 0, (themeColor & 0x00FFFFFF) | 0xF0000000,
+                (darken(themeColor, 0.45f) & 0x00FFFFFF) | 0xF0000000, Shader.TileMode.CLAMP));
         c.drawRect(menuLeft, 0, w, h, p);
-        p.setColor(0x40FFFFFF);
-        c.drawRect(menuLeft, 0, menuLeft + 1.5f * dp, h, p);
-        float rowH = h * 0.075f;
-        menuTop = h * 0.5f - rowH * menuLabels.size() / 2f;
-        for (int i = 0; i < menuLabels.size(); i++) {
+        p.setShader(null);
+        p.setColor(0x66FFFFFF);
+        c.drawRect(menuLeft, 0, menuLeft + 2 * dp, h, p);
+        float rowH = h * 0.08f;
+        menuTop = h * 0.5f - rowH * labels.size() / 2f;
+        for (int i = 0; i < labels.size(); i++) {
             float y = menuTop + i * rowH;
-            if (i == menuSel) {
-                p.setColor(0x33FFFFFF);
-                c.drawRect(menuLeft, y, w, y + rowH, p);
+            boolean on = i == menuSel && menuOpen();
+            if (on) {
+                p.setColor(0x38FFFFFF);
+                c.drawRect(menuLeft + 2 * dp, y, w, y + rowH, p);
+                p.setColor(Color.WHITE);
+                c.drawRect(menuLeft + 2 * dp, y, menuLeft + 6 * dp, y + rowH, p);
+                text.setShadowLayer(8 * dp, 0, 0, 0xAAFFFFFF);
             }
-            text.setTextSize(h * 0.034f); text.setAlpha(i == menuSel ? 255 : 170);
-            c.drawText(ellipsize(menuLabels.get(i), mw - h * 0.08f), menuLeft + h * 0.05f, y + rowH * 0.64f, text);
+            text.setTextSize(h * 0.036f); text.setAlpha(on ? 255 : 185);
+            c.drawText(ellipsize(labels.get(i), mw - h * 0.09f), menuLeft + h * 0.06f, y + rowH * 0.64f, text);
+            text.clearShadowLayer();
         }
+        text.setTextSize(h * 0.025f); text.setAlpha(150);
+        c.drawText("A select   B / △ close", menuLeft + h * 0.06f, h - h * 0.04f, text);
         text.setAlpha(255);
     }
 
