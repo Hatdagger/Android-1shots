@@ -1068,8 +1068,9 @@ public class MainActivity extends Activity {
                         .a(() -> timePicker(DISP_PROFILE_NAMES[pi] + ": turn the screen off after", "disp_" + DISP_PROFILES[pi] + "_sleep", false)));
             }
             out.add(new Item("PSP lock screen").glyph(XmbView.G_TOGGLE)
-                    .sub(() -> prefs.getBoolean("pspLock", true) ? "On: press A to unlock (works with the Swipe screen lock)" : "Off: Android's own lock screen")
+                    .sub(() -> prefs.getBoolean("pspLock", true) ? "On: peel the corner, or press one face button 4 times" : "Off: Android's own lock screen")
                     .a(() -> prefs.edit().putBoolean("pspLock", !prefs.getBoolean("pspLock", true)).apply()));
+            out.add(new Item("Lock screen wallpaper").glyph(XmbView.G_PHOTOS).sub(this::lockWallName).a(this::lockWallMenu));
             out.add(new Item("Let PocketBar turn the screen off").glyph(XmbView.G_TOGGLE)
                     .sub(() -> isAdmin() ? "Allowed" : "Needed for sleep times shorter than Android's, and B on the lock screen")
                     .a(() -> {
@@ -1191,6 +1192,41 @@ public class MainActivity extends Activity {
         xmb.push(l);
     }
 
+    private boolean pickForLock = false;
+
+    private String lockWallName() {
+        String w = prefs.getString("lockWall", "wave");
+        return "own".equals(w) ? "Its own picture" : "home".equals(w) ? "Same as the home screen" : "Wave";
+    }
+
+    private void lockWallMenu() {
+        Level l = new Level("Lock screen wallpaper", null);
+        l.rebuild = () -> {
+            List<Item> out = new ArrayList<>();
+            out.add(new Item("Wave").glyph(XmbView.G_TOGGLE).sub("The default, in your theme color")
+                    .a(() -> { prefs.edit().putString("lockWall", "wave").apply(); toast("Lock screen: wave"); xmb.back(); }));
+            out.add(new Item("Same as the home screen").glyph(XmbView.G_PHOTOS).sub(() -> prefs.contains("wallpaper") ? "Use your home wallpaper" : "No home wallpaper set yet: shows the wave")
+                    .a(() -> { prefs.edit().putString("lockWall", "home").apply(); toast("Lock screen: home wallpaper"); xmb.back(); }));
+            out.add(new Item("Choose from gallery").glyph(XmbView.G_PHOTOS).sub("A picture just for the lock screen")
+                    .a(() -> { pickForLock = true; pickWallpaper(); }));
+            return out;
+        };
+        l.items = l.rebuild.get();
+        xmb.push(l);
+    }
+
+    private void setLockWallpaper(File f) {
+        bg.execute(() -> {
+            int target = Math.max(getResources().getDisplayMetrics().widthPixels, getResources().getDisplayMetrics().heightPixels);
+            Bitmap b = decodeSampled(f, target / 2);
+            if (b == null) { ui.post(() -> toast("Couldn't use that picture")); return; }
+            try (FileOutputStream out = new FileOutputStream(new File(getFilesDir(), "lockwall.jpg"))) {
+                b.compress(Bitmap.CompressFormat.JPEG, 92, out);
+            } catch (Exception e) { return; }
+            ui.post(() -> { pickForLock = false; prefs.edit().putString("lockWall", "own").apply(); xmb.refresh(); toast("Lock screen wallpaper set"); });
+        });
+    }
+
     private void pickWallpaper() {
         Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
         try { startActivityForResult(Intent.createChooser(i, "Choose a wallpaper"), REQ_WALLPAPER); }
@@ -1199,6 +1235,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
         if (req == REQ_DELETE) { if (res == RESULT_OK) afterDelete(); else pendingDelete = null; return; }
+        if (req == REQ_WALLPAPER && (res != RESULT_OK || data == null)) pickForLock = false;
         if (req == REQ_WALLPAPER && res == RESULT_OK && data != null && data.getData() != null) {
             Uri u = data.getData();
             bg.execute(() -> {
@@ -1208,7 +1245,8 @@ public class MainActivity extends Activity {
                         byte[] b = new byte[65536]; int n;
                         while ((n = in.read(b)) > 0) out.write(b, 0, n);
                     }
-                    ui.post(() -> setWallpaper(tmp));
+                    final boolean lock = pickForLock;
+                    ui.post(() -> { if (lock) setLockWallpaper(tmp); else setWallpaper(tmp); });
                 } catch (Exception e) { ui.post(() -> toast("Couldn't open that picture")); }
             });
         }

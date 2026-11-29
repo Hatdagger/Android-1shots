@@ -7,7 +7,13 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.animation.ValueAnimator;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
@@ -19,19 +25,29 @@ import android.view.MotionEvent;
 import android.view.View;
 
 /**
- * PSP-style wake screen shown over Android's swipe lock: clock, date, battery and
- * "Press ✕ to continue". A unlocks (no swipe needed), B turns the screen back off.
- * Only works with the Swipe (or None) screen lock: a PIN, pattern or password still asks for itself.
+ * PSP/Vita-style wake screen shown over Android's Swipe lock (or with None): wallpaper, clock, date, battery,
+ * a peeled corner to drag away, or press the same face button 4 times. L1/R1 skip songs, Select pauses,
+ * and a small now-playing line shows while music is loaded. A PIN, pattern or password still asks for itself.
  */
 public class LockActivity extends Activity {
 
-    private View face;
+    private static final int PRESSES = 4;
+    private Face face;
     private int theme = 0xFF1C3D8C;
+    private Bitmap wall;
+    private int lastBtn = -1, count = 0;
+    private long lastPress = 0;
+    private boolean unlocking = false;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         setShowWhenLocked(true);
-        theme = getSharedPreferences("pocketbar", MODE_PRIVATE).getInt("lockColor", theme);
+        android.content.SharedPreferences prefs = getSharedPreferences("pocketbar", MODE_PRIVATE);
+        theme = prefs.getInt("lockColor", theme);
+        String w = prefs.getString("lockWall", "wave");
+        java.io.File f = "own".equals(w) ? new java.io.File(getFilesDir(), "lockwall.jpg")
+                : "home".equals(w) ? new java.io.File(getFilesDir(), "wallpaper.jpg") : null;
+        if (f != null && f.exists()) wall = BitmapFactory.decodeFile(f.getAbsolutePath());
         face = new Face(this);
         setContentView(face);
         face.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
@@ -40,57 +56,141 @@ public class LockActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         KeyguardManager km = getSystemService(KeyguardManager.class);
-        // a real PIN/pattern lock must not be covered; with Swipe or None we stay until A is pressed
+        // a real PIN/pattern lock must not be covered; with Swipe or None we stay until unlocked
         if (km.isKeyguardSecure()) finish();
+        unlocking = false; count = 0; lastBtn = -1;
+        face.resetPeel();
         face.invalidate();
     }
 
     private void unlock() {
+        if (unlocking) return;
+        unlocking = true;
         Sounds.ok();
         KeyguardManager km = getSystemService(KeyguardManager.class);
         if (!km.isKeyguardLocked()) { finish(); return; }   // screen lock "None": nothing else to get past
         km.requestDismissKeyguard(this, new KeyguardManager.KeyguardDismissCallback() {
             @Override public void onDismissSucceeded() { finish(); }
-            @Override public void onDismissCancelled() { }
+            @Override public void onDismissCancelled() { unlocking = false; face.resetPeel(); }
             @Override public void onDismissError() { finish(); }
         });
     }
 
-    private void sleep() {
-        DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
-        if (dpm.isAdminActive(new ComponentName(this, AdminReceiver.class))) dpm.lockNow();
+    private static String btnName(int c) {
+        switch (c) {
+            case KeyEvent.KEYCODE_BUTTON_A: return "A";
+            case KeyEvent.KEYCODE_BUTTON_B: return "B";
+            case KeyEvent.KEYCODE_BUTTON_X: return "X";
+            default: return "Y";
+        }
     }
 
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int c = e.getKeyCode();
         if (c == KeyEvent.KEYCODE_VOLUME_UP || c == KeyEvent.KEYCODE_VOLUME_DOWN || c == KeyEvent.KEYCODE_POWER) return super.dispatchKeyEvent(e);
-        if (e.getAction() != KeyEvent.ACTION_DOWN) return true;
-        if (c == KeyEvent.KEYCODE_BUTTON_A || c == KeyEvent.KEYCODE_DPAD_CENTER || c == KeyEvent.KEYCODE_ENTER || c == KeyEvent.KEYCODE_BUTTON_START) unlock();
-        else if (c == KeyEvent.KEYCODE_BUTTON_B || c == KeyEvent.KEYCODE_BACK) sleep();
+        if (e.getAction() != KeyEvent.ACTION_DOWN || e.getRepeatCount() > 0) return true;
+        MusicService m = MusicService.instance;
+        boolean music = m != null && m.hasQueue();
+        switch (c) {
+            case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_BUTTON_B:
+            case KeyEvent.KEYCODE_BUTTON_X: case KeyEvent.KEYCODE_BUTTON_Y: {
+                long now = android.os.SystemClock.uptimeMillis();
+                if (c != lastBtn || now - lastPress > 2500) { lastBtn = c; count = 0; }
+                lastPress = now;
+                count++;
+                Sounds.tick();
+                if (count >= PRESSES) unlock();
+                face.invalidate();
+                break;
+            }
+            case KeyEvent.KEYCODE_BUTTON_L1: case KeyEvent.KEYCODE_MEDIA_PREVIOUS: if (music) m.prev(); break;
+            case KeyEvent.KEYCODE_BUTTON_R1: case KeyEvent.KEYCODE_MEDIA_NEXT: if (music) m.next(); break;
+            case KeyEvent.KEYCODE_BUTTON_SELECT: case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: if (music) m.toggle(); break;
+        }
+        face.invalidate();
         return true;
     }
 
-    @Override public boolean onTouchEvent(MotionEvent e) { if (e.getAction() == MotionEvent.ACTION_UP) unlock(); return true; }
-
     class Face extends View {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final float d = getResources().getDisplayMetrics().density;
+        private final float rest = 64 * d;            // size of the peeled corner at rest
+        private final PointF tip = new PointF();      // where the corner of the page is pulled to
+        private boolean dragging = false, placed = false;
+        private ValueAnimator anim;
+
         Face(Context c) { super(c); }
+
+        void resetPeel() { if (getWidth() > 0) { tip.set(getWidth() - rest, rest); placed = true; } else placed = false; invalidate(); }
+
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            int w = getWidth();
+            float x = e.getX(), y = e.getY();
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    // only the folded corner can be grabbed
+                    if (unlocking || x < w - rest * 2f || y > rest * 2f) return true;
+                    if (anim != null) anim.cancel();
+                    dragging = true;
+                    tip.set(Math.min(x, w - rest * 0.5f), Math.max(y, rest * 0.5f));
+                    invalidate();
+                    return true;
+                case MotionEvent.ACTION_MOVE:
+                    if (!dragging) return true;
+                    tip.set(Math.min(x, w - 1), Math.max(y, 1));
+                    invalidate();
+                    return true;
+                case MotionEvent.ACTION_UP: case MotionEvent.ACTION_CANCEL:
+                    if (!dragging) return true;
+                    dragging = false;
+                    float dist = (float) Math.hypot(w - tip.x, tip.y);
+                    if (dist > Math.max(w, getHeight()) * 0.45f) animateTo(-w * 1.2f, getHeight() * 2.2f, true);
+                    else animateTo(w - rest, rest, false);
+                    return true;
+            }
+            return true;
+        }
+
+        private void animateTo(float tx, float ty, boolean thenUnlock) {
+            final float sx = tip.x, sy = tip.y;
+            anim = ValueAnimator.ofFloat(0, 1).setDuration(thenUnlock ? 320 : 220);
+            anim.addUpdateListener(a -> { float t = (float) a.getAnimatedValue(); tip.set(sx + (tx - sx) * t, sy + (ty - sy) * t); invalidate(); });
+            if (thenUnlock) anim.addListener(new android.animation.AnimatorListenerAdapter() {
+                @Override public void onAnimationEnd(android.animation.Animator a) { unlock(); }
+            });
+            anim.start();
+        }
+
+        @Override protected void onSizeChanged(int w, int h, int ow, int oh) { if (!placed || !dragging) resetPeel(); }
+
         @Override protected void onDraw(Canvas c) {
             int w = getWidth(), h = getHeight();
-            float d = getResources().getDisplayMetrics().density;
-            int dark = Color.rgb(Color.red(theme) / 3, Color.green(theme) / 3, Color.blue(theme) / 3);
-            p.setShader(new LinearGradient(0, 0, 0, h, theme, dark, Shader.TileMode.CLAMP));
-            c.drawRect(0, 0, w, h, p); p.setShader(null);
-            // a soft wave, like the XMB
-            p.setColor(0x22FFFFFF);
-            android.graphics.Path wave = new android.graphics.Path();
-            wave.moveTo(0, h * 0.62f);
-            for (int x = 0; x <= w; x += 8) wave.lineTo(x, h * 0.62f + (float) Math.sin(x / (w / 3.0)) * h * 0.05f);
-            wave.lineTo(w, h); wave.lineTo(0, h); wave.close(); c.drawPath(wave, p);
+            if (!placed) resetPeel();
+            drawPage(c, w, h);
+            drawPeel(c, w, h);
+            postInvalidateDelayed(dragging || (anim != null && anim.isRunning()) ? 16 : 500);
+        }
+
+        private void drawPage(Canvas c, int w, int h) {
+            if (wall != null) {
+                float s = Math.max(w / (float) wall.getWidth(), h / (float) wall.getHeight());
+                float bw = wall.getWidth() * s, bh = wall.getHeight() * s;
+                c.drawBitmap(wall, null, new RectF((w - bw) / 2, (h - bh) / 2, (w + bw) / 2, (h + bh) / 2), p);
+                p.setColor(0x55000000); c.drawRect(0, 0, w, h, p);
+            } else {
+                int dark = Color.rgb(Color.red(theme) / 3, Color.green(theme) / 3, Color.blue(theme) / 3);
+                p.setShader(new LinearGradient(0, 0, 0, h, theme, dark, Shader.TileMode.CLAMP));
+                c.drawRect(0, 0, w, h, p); p.setShader(null);
+                p.setColor(0x22FFFFFF);
+                Path wave = new Path();
+                wave.moveTo(0, h * 0.62f);
+                for (int x = 0; x <= w; x += 8) wave.lineTo(x, h * 0.62f + (float) Math.sin(x / (w / 3.0)) * h * 0.05f);
+                wave.lineTo(w, h); wave.lineTo(0, h); wave.close(); c.drawPath(wave, p);
+            }
 
             java.util.Date now = new java.util.Date();
             String time = android.text.format.DateFormat.getTimeFormat(getContext()).format(now);
-            String date = new java.text.SimpleDateFormat("EEEE, MMMM d", java.util.Locale.getDefault()).format(now);
+            String date = new java.text.SimpleDateFormat("MMMM d (EEEE)", java.util.Locale.getDefault()).format(now);
             Intent bat = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
             String batt = "";
             if (bat != null) {
@@ -98,19 +198,77 @@ public class LockActivity extends Activity {
                 int st = bat.getIntExtra(BatteryManager.EXTRA_STATUS, 0);
                 batt = lvl + "%" + (st == BatteryManager.BATTERY_STATUS_CHARGING ? "  · charging" : st == BatteryManager.BATTERY_STATUS_FULL ? "  · full" : "");
             }
-            p.setColor(Color.WHITE); p.setTextAlign(Paint.Align.CENTER);
-            p.setTextSize(h * 0.2f); c.drawText(time, w / 2f, h * 0.42f, p);
-            p.setTextSize(h * 0.05f); p.setAlpha(220); c.drawText(date, w / 2f, h * 0.52f, p);
-            p.setTextSize(h * 0.04f); p.setAlpha(200); p.setTextAlign(Paint.Align.RIGHT);
-            c.drawText(batt, w - 24 * d, 36 * d, p);
-            // blinking prompt
-            boolean on = (System.currentTimeMillis() / 700) % 2 == 0;
-            p.setTextAlign(Paint.Align.CENTER); p.setTextSize(h * 0.05f); p.setAlpha(on ? 255 : 120);
-            c.drawText("Press ✕ (A) to continue", w / 2f, h * 0.82f, p);
-            p.setTextSize(h * 0.03f); p.setAlpha(150);
-            c.drawText("○ (B) turns the screen off", w / 2f, h * 0.89f, p);
-            p.setAlpha(255);
-            postInvalidateDelayed(350);
+            p.setColor(Color.WHITE); p.setShadowLayer(4 * d, 0, 1 * d, 0x88000000);
+            p.setTextAlign(Paint.Align.RIGHT); p.setTextSize(h * 0.04f); p.setAlpha(210);
+            c.drawText(batt, w - rest - 16 * d, 32 * d, p);
+            // Vita-style clock, lower left
+            p.setTextAlign(Paint.Align.LEFT); p.setAlpha(230);
+            p.setTextSize(h * 0.055f); c.drawText(date, 40 * d, h * 0.62f, p);
+            p.setAlpha(255); p.setTextSize(h * 0.2f); c.drawText(time, 36 * d, h * 0.62f + h * 0.2f, p);
+
+            // now playing: just the title and a progress bar
+            MusicService m = MusicService.instance;
+            if (m != null && m.hasQueue()) {
+                float top = 28 * d, left = 40 * d, right = w * 0.55f;
+                p.setTextSize(h * 0.04f); p.setAlpha(m.isPlaying() ? 240 : 150);
+                String t = m.title(); if (t == null) t = "";
+                int n = p.breakText(t, true, right - left, null);
+                c.drawText(n < t.length() ? t.substring(0, Math.max(0, n - 1)) + "…" : t, left, top + h * 0.035f, p);
+                p.clearShadowLayer();
+                float by = top + h * 0.06f, bh = 3 * d;
+                p.setColor(0x55FFFFFF); c.drawRoundRect(left, by, right, by + bh, bh, bh, p);
+                int dur = m.duration();
+                if (dur > 0) { p.setColor(Color.WHITE); c.drawRoundRect(left, by, left + (right - left) * Math.min(1f, m.position() / (float) dur), by + bh, bh, bh, p); }
+                p.setShadowLayer(4 * d, 0, 1 * d, 0x88000000);
+            }
+
+            // only once a face button has been pressed: how many more to go
+            if (count > 0 && count < PRESSES && android.os.SystemClock.uptimeMillis() - lastPress < 2500) {
+                p.setColor(Color.WHITE); p.setTextAlign(Paint.Align.CENTER); p.setTextSize(h * 0.045f);
+                int left = PRESSES - count;
+                c.drawText("Press " + btnName(lastBtn) + " " + left + " more time" + (left == 1 ? "" : "s") + " to unlock", w / 2f, h * 0.93f, p);
+                float r = 5 * d, gap = 18 * d, x0 = w / 2f - gap * (PRESSES - 1) / 2f;
+                for (int i = 0; i < PRESSES; i++) { p.setAlpha(i < count ? 255 : 90); c.drawCircle(x0 + i * gap, h * 0.85f, r, p); }
+                p.setAlpha(255);
+            }
+            p.clearShadowLayer();
+        }
+
+        /** Folds the top-right corner of the page over to the point "tip", like peeling a sticker. */
+        private void drawPeel(Canvas c, int w, int h) {
+            float cx = w, cy = 0;
+            float mx = (cx + tip.x) / 2, my = (cy + tip.y) / 2;   // the fold runs through here...
+            float nx = cx - tip.x, ny = cy - tip.y;              // ...at right angles to this
+            float len = (float) Math.hypot(nx, ny);
+            if (len < 1) return;
+            nx /= len; ny /= len;
+            // the part of the page beyond the fold is lifted off
+            float[][] rect = {{0, 0}, {w, 0}, {w, h}, {0, h}};
+            java.util.List<float[]> cut = new java.util.ArrayList<>();
+            for (int i = 0; i < 4; i++) {
+                float[] a = rect[i], b = rect[(i + 1) % 4];
+                float da = (a[0] - mx) * nx + (a[1] - my) * ny, db = (b[0] - mx) * nx + (b[1] - my) * ny;
+                if (da >= 0) cut.add(a);
+                if ((da >= 0) != (db >= 0)) { float t = da / (da - db); cut.add(new float[]{a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t}); }
+            }
+            if (cut.size() < 3) return;
+            Path hole = new Path(), flap = new Path();
+            for (int i = 0; i < cut.size(); i++) {
+                float[] q = cut.get(i);
+                float dd = (q[0] - mx) * nx + (q[1] - my) * ny;
+                float rx = q[0] - 2 * dd * nx, ry = q[1] - 2 * dd * ny;   // mirrored across the fold
+                if (i == 0) { hole.moveTo(q[0], q[1]); flap.moveTo(rx, ry); } else { hole.lineTo(q[0], q[1]); flap.lineTo(rx, ry); }
+            }
+            hole.close(); flap.close();
+            p.setColor(Color.BLACK); c.drawPath(hole, p);
+            // the back of the page: white fading into the theme blue, with a soft shadow
+            p.setShadowLayer(6 * d, -2 * d, 3 * d, 0x99000000);
+            p.setShader(new LinearGradient(mx, my, tip.x, tip.y, 0xFFFFFFFF, 0xFFB8C8DC, Shader.TileMode.CLAMP));
+            c.drawPath(flap, p);
+            p.setShader(null); p.clearShadowLayer();
+            p.setColor(theme); p.setAlpha(200); p.setStrokeWidth(2 * d); p.setStyle(Paint.Style.STROKE);
+            c.drawPath(flap, p);
+            p.setStyle(Paint.Style.FILL); p.setAlpha(255);
         }
     }
 }
