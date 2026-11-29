@@ -228,7 +228,7 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
     }
 
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
-        if (Keys.drop(e)) return true;
+        if (Keys.drop(e, osk != null && osk.isOpen())) return true;
         if (osk.isOpen()) {
             if (e.getAction() == KeyEvent.ACTION_DOWN) return osk.key(e.getKeyCode(), e);
             if (e.getAction() == KeyEvent.ACTION_UP) return osk.keyUp(e.getKeyCode());

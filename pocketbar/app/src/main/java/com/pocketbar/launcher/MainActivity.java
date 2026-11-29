@@ -196,7 +196,7 @@ public class MainActivity extends Activity {
     }
 
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
-        if (Keys.drop(e)) return true;
+        if (Keys.drop(e, osk != null && osk.isOpen())) return true;
         int code = e.getKeyCode();
         if (e.getAction() == KeyEvent.ACTION_DOWN && poke() && code != KeyEvent.KEYCODE_BUTTON_SELECT) return true;
         if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_MUTE

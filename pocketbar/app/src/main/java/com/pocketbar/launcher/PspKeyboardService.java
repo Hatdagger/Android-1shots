@@ -192,7 +192,7 @@ public class PspKeyboardService extends InputMethodService {
     }
 
     @Override public boolean onKeyDown(int code, KeyEvent e) {
-        if (isInputViewShown() && ours(code) && Keys.drop(e)) return true;
+        if (isInputViewShown() && ours(code) && Keys.drop(e, true)) return true;
         if (!isInputViewShown() || !ours(code)) return super.onKeyDown(code, e);
         switch (code) {
             case KeyEvent.KEYCODE_DPAD_UP: row = (row + 3) % 4; break;
