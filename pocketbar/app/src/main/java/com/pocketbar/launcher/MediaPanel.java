@@ -11,8 +11,8 @@ import android.view.MotionEvent;
 import android.view.View;
 
 /**
- * Small media controls that pop up when Home is pressed while PocketBar is already showing.
- * Left/right picks a button, A presses it, Select plays/pauses, L2/R2 skip, B or Home puts it away.
+ * Small media controls that pop up when Select is held on the PocketBar home screen.
+ * Left/right picks a button, A presses it, tap Select plays/pauses, L2/R2 skip, B or holding Select puts it away.
  */
 public class MediaPanel extends View {
 

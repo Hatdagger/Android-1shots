@@ -127,13 +127,12 @@ public class MainActivity extends Activity {
     private MediaPanel media;
     private boolean resumed;
 
-    /** Home pressed while PocketBar is already showing: pop the media controls up, or put them away. */
-    @Override protected void onNewIntent(Intent i) {
-        super.onNewIntent(i);
-        if (resumed && Intent.ACTION_MAIN.equals(i.getAction()) && !osk.isOpen()) {
-            if (media.isOpen()) media.close(); else { if (photo.isOpen()) return; media.open(xmb.themeColor); }
-        }
-    }
+    /** Hold Select: pop the media controls up, or put them away. A quick tap still plays/pauses. */
+    private boolean selectDown, selectLong;
+    private final Runnable selectHold = () -> {
+        selectLong = true;
+        if (media.isOpen()) media.close(); else if (!photo.isOpen()) media.open(xmb.themeColor);
+    };
 
     @Override protected void onPause() { resumed = false; media.close(); super.onPause(); }
 
@@ -191,6 +190,18 @@ public class MainActivity extends Activity {
         if (osk.isOpen()) {
             if (e.getAction() == KeyEvent.ACTION_DOWN) return osk.key(code, e);
             if (e.getAction() == KeyEvent.ACTION_UP) return osk.keyUp(code);
+            return true;
+        }
+        if (code == KeyEvent.KEYCODE_BUTTON_SELECT) {
+            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
+                selectDown = true; selectLong = false; ui.postDelayed(selectHold, 500);
+            } else if (e.getAction() == KeyEvent.ACTION_UP && selectDown) {
+                selectDown = false; ui.removeCallbacks(selectHold);
+                if (!selectLong) {
+                    if (media.isOpen()) media.key(code);
+                    else if (MusicService.instance != null) MusicService.instance.toggle();
+                }
+            }
             return true;
         }
         if (e.getAction() != KeyEvent.ACTION_DOWN) return true;
