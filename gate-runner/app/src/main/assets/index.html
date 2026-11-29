@@ -6,7 +6,7 @@
 <title>Gate Runner</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0e1a2b; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  #wrap { position: relative; height: 100%; max-width: 520px; margin: 0 auto; }
+  #wrap { position: relative; height: 100%; margin: 0 auto; }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; }
   #ui { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8, 16, 30, .62); }
   #ui.hide { display: none; }
@@ -23,7 +23,7 @@
   <div id="ui">
     <div id="card">
       <h1 id="title">Gate Runner</h1>
-      <p id="msg">Drag left and right to steer your squad. Pick the better gate and outnumber the red squads. If the giant popstar shows up, dodge her boots. The path never ends, so see how far you get.</p>
+      <p id="msg">Drag left and right (or use the stick / d-pad) to steer your squad. Pick the better gate and outnumber the red squads. If the giant popstar shows up, dodge her boots. The path never ends, so see how far you get.</p>
       <button id="btn">Play</button>
     </div>
   </div>
@@ -189,7 +189,7 @@
   cv.addEventListener('pointerdown', function (e) { lastX = e.clientX; });
   cv.addEventListener('pointermove', function (e) {
     if (lastX === null || state !== 'play') return;
-    if (!fight) px += (e.clientX - lastX) / (W * 0.36) * 1.15;
+    if (!fight) px += (e.clientX - lastX) / RW * 1.15;
     lastX = e.clientX;
     px = Math.max(-0.8, Math.min(0.8, px));
   });
@@ -198,6 +198,17 @@
   var keys = {};
   window.addEventListener('keydown', function (e) { keys[e.key] = true; });
   window.addEventListener('keyup', function (e) { keys[e.key] = false; });
+  // controller (from the app) and keyboard: stick / d-pad steers, A starts a run
+  var padX = 0, padL = false, padR = false;
+  window.padAxis = function (x) { padX = x; };
+  window.pad = function (n, down) {
+    if (n === 'left') padL = down;
+    else if (n === 'right') padR = down;
+    else if (down && (n === 'a' || n === 'start') && state !== 'play') btn.click();
+  };
+  window.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && state !== 'play') btn.click();
+  });
 
   btn.addEventListener('click', function () {
     if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
@@ -224,6 +235,8 @@
     }
     shake = Math.max(0, shake - dt * 3);
     if (state !== 'play') return;
+    var steer = padX + (padL || keys.ArrowLeft ? -1 : 0) + (padR || keys.ArrowRight ? 1 : 0);
+    if (steer && !fight) px = Math.max(-0.8, Math.min(0.8, px + Math.max(-1, Math.min(1, steer)) * 1.6 * dt));
 
     if (fight) {                       // squads clash: both sides lose soldiers one for one
       fight.t += dt;
@@ -454,7 +467,7 @@
   }
 
   function draw() {
-    HZ = H * 0.27; PY = H * 0.78; RW = W * 0.36;
+    HZ = H * 0.27; PY = H * 0.78; RW = Math.min(W * 0.36, H * 0.3);
     var sky = g.createLinearGradient(0, 0, 0, H);
     sky.addColorStop(0, '#5db4ff'); sky.addColorStop(0.45, '#aee0ff'); sky.addColorStop(1, '#e9f7ff');
     g.fillStyle = sky; g.fillRect(0, 0, W, H);

@@ -26,14 +26,23 @@ button small{display:block;font-weight:500;font-size:13px;opacity:.85}
 button small b{color:var(--gold)}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* wide screens (handhelds, tablets on their side): shop moves to a column on the right */
+@media (orientation:landscape) and (min-aspect-ratio:4/3){
+.app{display:grid;grid-template-columns:minmax(0,1fr) 230px;grid-template-rows:auto 1fr;max-width:none}
+header{grid-column:1/3}
+.stage{grid-column:1;grid-row:2;min-height:0}
+.shop{grid-column:2;grid-row:2;grid-template-columns:1fr;align-content:center;padding:10px 12px}
+}
+.pad-hint{display:none;font-weight:500;font-size:12px;opacity:.75}
+.padmode .pad-hint{display:inline}
 </style></head><body>
 <div class="app">
 <header><h1>Punch Line</h1>
 <div class="hud"><span>KOs <b id="kos">0</b></span><span>Coins <b id="coins">0</b></span></div></header>
 <div class="stage"><canvas id="c" aria-label="Tap the face to punch"></canvas></div>
 <div class="shop">
-<button id="bGlove">Heavier gloves<small id="sGlove"></small></button>
-<button id="bBuddy">Sparring buddy<small id="sBuddy"></small></button>
+<button id="bGlove">Heavier gloves <span class="pad-hint">(L)</span><small id="sGlove"></small></button>
+<button id="bBuddy">Sparring buddy <span class="pad-hint">(R)</span><small id="sBuddy"></small></button>
 </div></div>
 <script>
 {
@@ -160,6 +169,12 @@ const strike=(tx,ty,auto)=>{
 };
 const tap=(x,y)=>{let i=which;if(fists[i].p>=0&&fists[1-i].p<0)i=1-i;which=1-i;
   const fin=(combo+1)%10===0&&performance.now()-lastHit<850;fists[i]={p:0,tx:x,ty:y,big:fin};strike(x,y,false)};
+// controller (from the app): A/B/X/Y punch the face, L buys gloves, R hires a buddy
+const padPunch=()=>{const g=geom();tap(g.cx+(rnd(1)-.5)*g.R*.9,g.cy+(rnd(1.1)-.55)*g.R)};
+window.pad=(n,down)=>{if(!down)return;document.body.classList.add('padmode');
+  if(n==='a'||n==='b'||n==='x'||n==='y'||n==='r2'||n==='l2')padPunch();
+  else if(n==='l1')bG.onclick();else if(n==='r1')bB.onclick()};
+window.addEventListener('keydown',e=>{if(e.repeat)return;if(e.key===' '||e.key==='Enter'){e.preventDefault();padPunch()}});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect();tap(e.clientX-r.left,e.clientY-r.top)});
 
 const costG=()=>Math.round(25*1.6**(S.glove-1)),costB=()=>Math.round(40*1.7**S.buddy);
