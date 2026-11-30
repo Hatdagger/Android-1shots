@@ -301,8 +301,15 @@ public class NowPlaying implements XmbView.Layer {
             c.drawRect(nx - u * 0.05f, ny - u * 2.2f, nx + u * 1.4f, ny - u * 1.6f, p);
         }
 
-        // text on the right
+        // text on the right, on a dark see-through card so it reads over the visualizer
         float tx = w * 0.52f, maxW = w * 0.44f, y = h * 0.3f;
+        float pad = h * 0.04f, bsz = h * 0.085f;
+        RectF panel = new RectF(tx - pad, h * 0.22f, tx + maxW + pad, h * 0.72f + bsz + pad);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0xB0000000); c.drawRoundRect(panel, 16 * dp, 16 * dp, p);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1 * dp); p.setColor(0x33FFFFFF);
+        c.drawRoundRect(panel, 16 * dp, 16 * dp, p);
+        p.setStyle(Paint.Style.FILL);
         tp.setTextAlign(Paint.Align.LEFT);
         tp.setTextSize(h * 0.03f); tp.setColor(0xAAFFFFFF);
         c.drawText(has ? "NOW PLAYING  ·  " + (s.queueIndex() + 1) + " of " + s.queueSize() + (s.isPlaying() ? "" : "  ·  Paused") : "NOTHING PLAYING", tx, y, tp);
@@ -345,9 +352,15 @@ public class NowPlaying implements XmbView.Layer {
         tp.setTextAlign(Paint.Align.CENTER); tp.setTextSize(h * 0.026f); tp.setColor(0x99FFFFFF);
         String hint = "L1/R1 song   □ shuffle   △ repeat   Select play/pause   Up/Down visualizer: " + VIS_NAMES[visMode] + "   B back";
         if (visMode != 3 && !micAllowed) hint = "Visualizers need the microphone permission (nothing is recorded)   ·   B back";
+        float hw = tp.measureText(hint) / 2 + h * 0.03f;   // a dark strip behind the hint line
+        p.setStyle(Paint.Style.FILL); p.setColor(0xB0000000);
+        c.drawRoundRect(new RectF(w / 2f - hw, h * 0.95f - h * 0.045f, w / 2f + hw, h * 0.95f + h * 0.02f), 10 * dp, 10 * dp, p);
         c.drawText(hint, w / 2f, h * 0.95f, tp);
         if (msg != null && System.currentTimeMillis() < msgUntil) {
-            tp.setTextSize(h * 0.035f); tp.setColor(Color.WHITE); c.drawText(msg, w / 2f, h * 0.16f, tp);
+            tp.setTextSize(h * 0.035f);
+            float mw = tp.measureText(msg) / 2 + h * 0.03f;
+            p.setColor(0xB0000000); c.drawRoundRect(new RectF(w / 2f - mw, h * 0.16f - h * 0.05f, w / 2f + mw, h * 0.16f + h * 0.02f), 10 * dp, 10 * dp, p);
+            tp.setColor(Color.WHITE); c.drawText(msg, w / 2f, h * 0.16f, tp);
         }
         tp.setTextAlign(Paint.Align.LEFT);
     }
