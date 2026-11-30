@@ -230,6 +230,7 @@ public class MainActivity extends Activity {
             case KeyEvent.KEYCODE_DPAD_DOWN: xmb.down(); break;
             case KeyEvent.KEYCODE_DPAD_LEFT: xmb.left(); break;
             case KeyEvent.KEYCODE_DPAD_RIGHT: xmb.right(); break;
+            case KeyEvent.KEYCODE_BUTTON_X: xmb.x(); break;
             case KeyEvent.KEYCODE_BUTTON_L1: xmb.move(-5); break;
             case KeyEvent.KEYCODE_BUTTON_R1: xmb.move(5); break;
             case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: xmb.a(); break;
@@ -393,6 +394,7 @@ public class MainActivity extends Activity {
         List<Item> out = new ArrayList<>();
         out.add(new Item("File Manager").sub("Two-pane file browser: copy, move, zip").glyph(XmbView.G_FOLDER)
                 .a(() -> startSafe(new Intent(this, FilesActivity.class))));
+        out.add(new Item("Running apps").sub("A opens · X closes · B backs out").glyph(XmbView.G_GAMES).a(this::runningApps));
         List<String> g = games();
         boolean[] fixed = {false};
         for (int gi = 0; gi < g.size(); gi++) {
@@ -556,6 +558,86 @@ public class MainActivity extends Activity {
             }));
         }
         xmb.push(new Level("Add a game", l));
+    }
+
+    // ---- Running apps --------------------------------------------------------------------------
+    // Android doesn't tell launchers which apps are open, so this uses Usage access: every app opened
+    // since the device started, newest first, minus the ones closed from here (until they're opened again).
+
+    private final Map<String, Long> closedAt = new HashMap<>();
+
+    private boolean hasUsageAccess() {
+        android.app.AppOpsManager ops = (android.app.AppOpsManager) getSystemService(APP_OPS_SERVICE);
+        int m = android.os.Build.VERSION.SDK_INT >= 29
+                ? ops.unsafeCheckOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), getPackageName())
+                : ops.checkOpNoThrow(android.app.AppOpsManager.OPSTR_GET_USAGE_STATS, android.os.Process.myUid(), getPackageName());
+        return m == android.app.AppOpsManager.MODE_ALLOWED;
+    }
+
+    private void runningApps() {
+        if (!hasUsageAccess()) {
+            menu("PocketBar needs Usage access to see which apps are open. Turn it on for PocketBar, then come back.", (Runnable) null,
+                    "Open Usage access", (Runnable) () -> startSafe(new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)),
+                    "Not now", (Runnable) null);
+            return;
+        }
+        Level l = new Level("Running apps", runningItems());
+        l.rebuild = this::runningItems;
+        xmb.push(l);
+    }
+
+    private List<Item> runningItems() {
+        List<Item> out = new ArrayList<>();
+        android.app.usage.UsageStatsManager um = (android.app.usage.UsageStatsManager) getSystemService(USAGE_STATS_SERVICE);
+        long now = System.currentTimeMillis(), boot = now - android.os.SystemClock.elapsedRealtime();
+        Map<String, Long> last = new HashMap<>();
+        try {
+            android.app.usage.UsageEvents ev = um.queryEvents(boot, now);
+            android.app.usage.UsageEvents.Event e = new android.app.usage.UsageEvents.Event();
+            while (ev.hasNextEvent()) {
+                ev.getNextEvent(e);
+                if (e.getEventType() == 1)   // ACTIVITY_RESUMED (MOVE_TO_FOREGROUND before Android 10) last.put(e.getPackageName(), e.getTimeStamp());
+            }
+        } catch (Exception ignored) { }
+        List<String> pkgs = new ArrayList<>(last.keySet());
+        Collections.sort(pkgs, (a, b) -> Long.compare(last.get(b), last.get(a)));
+        String home = getPackageName();
+        for (String pkg : pkgs) {
+            if (pkg.equals(home)) continue;
+            Long c = closedAt.get(pkg);
+            if (c != null && c >= last.get(pkg)) continue;           // closed here and not opened since
+            App a = null;
+            for (App x : apps) if (x.pkg.equals(pkg)) { a = x; break; }
+            if (a == null) continue;                                  // not a launchable app (system UI and the like)
+            final App app = a;
+            out.add(new Item(app.label).icon(app.icon).sub(agoText(now - last.get(pkg)))
+                    .a(() -> launch(app))
+                    .x(() -> closeApp(app))
+                    .opts(() -> menu("Open", (Runnable) () -> launch(app),
+                            "Close", (Runnable) () -> closeApp(app),
+                            "App info (Force stop)", (Runnable) () -> appInfo(app))));
+        }
+        if (out.isEmpty()) out.add(new Item("Nothing else is open").glyph(XmbView.G_GAMES).sub("Apps you open show up here"));
+        return out;
+    }
+
+    private static String agoText(long ms) {
+        long m = ms / 60000;
+        if (m < 1) return "Used just now";
+        if (m < 60) return "Used " + m + " min ago";
+        long h = m / 60;
+        return "Used " + h + (h == 1 ? " hour ago" : " hours ago");
+    }
+
+    private void closeApp(App a) {
+        android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+        try { am.killBackgroundProcesses(a.pkg); } catch (Exception ignored) { }
+        closedAt.put(a.pkg, System.currentTimeMillis());
+        int sel = xmb.level().sel;
+        xmb.refresh();
+        xmb.level().sel = Math.max(0, Math.min(sel, xmb.level().items.size() - 1));
+        xmb.invalidate();
+        toast("Closed " + a.label);
     }
 
     private void allApps() {

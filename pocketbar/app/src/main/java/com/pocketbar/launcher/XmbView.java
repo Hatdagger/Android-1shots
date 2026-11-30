@@ -42,6 +42,8 @@ public class XmbView extends View {
         public Item sub(String s) { this.sub = () -> s; return this; }
         public Item sub(Supplier<String> s) { this.sub = s; return this; }
         public Item a(Runnable r) { this.onA = r; return this; }
+        public Runnable onX;                  // X, where an item has a use for it (e.g. close a running app)
+        public Item x(Runnable r) { this.onX = r; return this; }
         public Item opts(Runnable r) { this.onOptions = r; return this; }
         public Item icon(Bitmap b) { this.icon = b; return this; }
         public Item glyph(int g) { this.glyph = g; return this; }
@@ -155,6 +157,13 @@ public class XmbView extends View {
         }
         Item it = selected();
         if (it != null && it.onA != null) { Sounds.ok(); it.onA.run(); }
+        invalidate();
+    }
+
+    public void x() {
+        if (menuOpen()) return;
+        Item it = selected();
+        if (it != null && it.onX != null) { Sounds.back(); it.onX.run(); }
         invalidate();
     }
 
