@@ -134,9 +134,8 @@ public class FilesActivity extends Activity {
         setContentView(root);
         root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
 
-        List<Entry> drives = drives();
-        panes[0].dir = drives.get(0).f;
-        panes[1].dir = drives.size() > 1 && drives.get(1).kind == K_DRIVE ? drives.get(1).f : null;
+        // both panes start on the drive list (Internal, SD, FTP servers, Share this device)
+        panes[0].dir = null; panes[1].dir = null;
         load(panes[0]); load(panes[1]);
     }
 
@@ -153,6 +152,16 @@ public class FilesActivity extends Activity {
             int cut = p.indexOf("/Android/");
             if (cut > 0) { Entry e = new Entry(K_DRIVE, n++ == 1 ? "SD card" : "Drive " + n); e.f = new File(p.substring(0, cut)); out.add(e); }
         }
+        try { // SD cards the above missed (e.g. not mounted yet when the app dir was made)
+            android.os.storage.StorageManager sm = (android.os.storage.StorageManager) getSystemService(STORAGE_SERVICE);
+            for (android.os.storage.StorageVolume v : sm.getStorageVolumes()) {
+                if (!v.isRemovable() || !"mounted".equals(v.getState())) continue;
+                File f = android.os.Build.VERSION.SDK_INT >= 30 ? v.getDirectory() : (v.getUuid() != null ? new File("/storage/" + v.getUuid()) : null);
+                if (f == null) continue;
+                boolean have = false; for (Entry x : out) if (f.equals(x.f)) have = true;
+                if (!have) { Entry e = new Entry(K_DRIVE, n++ == 1 ? "SD card" : "Drive " + n); e.f = f; out.add(e); }
+            }
+        } catch (Exception ignored) { }
         out.add(new Entry(K_FTPROOT, "FTP servers"));
         out.add(new Entry(K_HOST, "Share this device"));
         return out;

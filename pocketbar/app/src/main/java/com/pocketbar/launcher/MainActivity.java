@@ -123,6 +123,10 @@ public class MainActivity extends Activity {
         pf.addAction(Intent.ACTION_PACKAGE_ADDED); pf.addAction(Intent.ACTION_PACKAGE_REMOVED); pf.addAction(Intent.ACTION_PACKAGE_CHANGED);
         pf.addDataScheme("package");
         registerReceiver(packages, pf);
+        IntentFilter mf = new IntentFilter();
+        mf.addAction(Intent.ACTION_MEDIA_MOUNTED); mf.addAction(Intent.ACTION_MEDIA_UNMOUNTED); mf.addAction(Intent.ACTION_MEDIA_REMOVED);
+        mf.addDataScheme("file");
+        registerReceiver(mounts, mf);
 
         askPermissions();
         hideBars();
@@ -150,7 +154,7 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
-        unregisterReceiver(status); unregisterReceiver(packages);
+        unregisterReceiver(status); unregisterReceiver(packages); unregisterReceiver(mounts);
         super.onDestroy();
     }
 
@@ -295,12 +299,17 @@ public class MainActivity extends Activity {
 
     // ---- categories ----------------------------------------------------------------------
 
+    /** SD card inserted / removed: rebuild Photos, Music and Videos. */
+    private final BroadcastReceiver mounts = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) { ui.postDelayed(() -> xmb.refresh(), 500); }
+    };
+
     private void buildCategories() {
         xmb.cats.clear();
         xmb.cats.add(new XmbView.Category("Settings", XmbView.G_SETTINGS, dynamic("Settings", this::settingsItems)));
-        xmb.cats.add(new XmbView.Category("Photos", XmbView.G_PHOTOS, new Level("Photos", storageRoots(IMAGES, this::openPhoto))));
+        xmb.cats.add(new XmbView.Category("Photos", XmbView.G_PHOTOS, dynamic("Photos", () -> storageRoots(IMAGES, this::openPhoto))));
         xmb.cats.add(new XmbView.Category("Music", XmbView.G_MUSIC, dynamic("Music", this::musicItems)));
-        xmb.cats.add(new XmbView.Category("Videos", XmbView.G_VIDEOS, new Level("Videos", storageRoots(VIDEO, this::openVideo))));
+        xmb.cats.add(new XmbView.Category("Videos", XmbView.G_VIDEOS, dynamic("Videos", () -> storageRoots(VIDEO, this::openVideo))));
         xmb.cats.add(new XmbView.Category("Games", XmbView.G_GAMES, dynamic("Games", this::gameItems)));
         xmb.cats.add(new XmbView.Category("Internet", XmbView.G_INTERNET, dynamic("Internet", this::internetItems)));
     }
@@ -626,6 +635,14 @@ public class MainActivity extends Activity {
             int cut = p.indexOf("/Android/");
             if (cut > 0) out.add(new File(p.substring(0, cut)));
         }
+        try {
+            android.os.storage.StorageManager sm = (android.os.storage.StorageManager) getSystemService(STORAGE_SERVICE);
+            for (android.os.storage.StorageVolume v : sm.getStorageVolumes()) {
+                if (!v.isRemovable() || !"mounted".equals(v.getState())) continue;
+                File f = android.os.Build.VERSION.SDK_INT >= 30 ? v.getDirectory() : (v.getUuid() != null ? new File("/storage/" + v.getUuid()) : null);
+                if (f != null && !out.contains(f)) out.add(f);
+            }
+        } catch (Exception ignored) { }
         File storage = new File("/storage");
         File[] more = storage.listFiles();
         if (more != null) for (File f : more) {
