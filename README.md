@@ -64,7 +64,7 @@ Remaps the back buttons and sets the lighting on the Lenovo Legion G9 controller
 - **Media controls:** hold a back button to turn other buttons into music and volume controls in any app. Hold the music button (L4) for L1 = previous song and R1 = next song. Hold the volume button (L5) for D-pad up/down = volume, A = play/pause and Start = mute. Turn on "G9 Media Controls" in Android's Accessibility settings, then tap *Learn* and press each back button. (On Android 13 and later, a downloaded APK may first need *App info → ⋮ → Allow restricted settings*.)
 - **Lights:** both stick rings or one at a time. Pick Solid, Breathing, Rainbow or Off, then set the colour, brightness and speed. You can also give the Home button the same colour.
 - **How it works:** it sends the same USB commands as Lenovo's app (GameSir's "GCM" commands, read out of the official APK). The changes are saved on the controller itself.
-- **Setup:** attach the tablet to the G9, open G9 Control and allow USB access. The log at the bottom shows every command and reply.
+- **Setup:** put the G9 in Android mode (dark blue light; hold M + Home for 2 seconds to switch modes). In Xbox mode it shows up as a plain Xbox 360 controller and can't be configured. Then attach the tablet to the G9, open G9 Control and allow USB access. The log at the bottom shows every command and reply.
 - **Download:** grab the newest `G9Control` APK from the [Releases](../../releases) page.
 - **Code:** `g9-control/app/src/main/java/com/g9control/app/`. `G9Protocol.java` holds the commands and `G9Usb.java` handles the USB link.
 

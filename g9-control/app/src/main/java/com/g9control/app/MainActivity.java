@@ -125,7 +125,16 @@ public class MainActivity extends Activity {
                 sb.append("\n  ").append(x.getProductName()).append(String.format(" (%04X:%04X)", x.getVendorId(), x.getProductId()));
             if (usb.getDeviceList().isEmpty()) sb.append(" none");
             addLog(sb.toString());
-            setStatus("Controller not found. Attach the tablet to the G9 and tap Connect.", false);
+            boolean xboxMode = false, ds5Mode = false;
+            for (UsbDevice x : usb.getDeviceList().values()) {
+                if (x.getVendorId() == 0x045E) xboxMode = true;
+                if (x.getVendorId() == 0x054C) ds5Mode = true;
+            }
+            if (xboxMode || ds5Mode)
+                setStatus("The G9 is in " + (xboxMode ? "Xbox mode (green light)" : "DS5 mode (white light)")
+                        + ". Settings only work in Android mode: hold M + Home for 2 seconds until the light turns dark blue, then tap Connect.", false);
+            else
+                setStatus("Controller not found. Attach the tablet to the G9, make sure it's in Android mode (dark blue light) and tap Connect.", false);
             return;
         }
         if (usb.hasPermission(d)) { openDevice(d); return; }
