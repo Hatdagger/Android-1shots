@@ -561,6 +561,7 @@ public class FilesActivity extends Activity {
             names.add((p.mode == REMOTE ? "Download" : other.mode == REMOTE ? "Upload" : "Copy") + where); acts.add(() -> transfer(p, other, t, false));
             names.add("Move" + where); acts.add(() -> transfer(p, other, t, true));
         }
+        if (!t.isEmpty()) { names.add("Calculate used space"); acts.add(() -> usedSpace(p, t)); }
         if (!t.isEmpty()) { names.add("Delete"); acts.add(() -> confirmDelete(p, t)); }
         if (p.local() && !t.isEmpty()) {
             boolean allZip = true;
@@ -737,6 +738,55 @@ public class FilesActivity extends Activity {
     private void startFile(String name, long size) { fileDone = 0; fileTotal = Math.max(0, size); step(name); }
 
     private void counted(long n) { fileDone += n; allDone += n; }
+
+    private long[] cnt; // files, folders while calculating
+
+    /** Total size of the highlighted / marked items (folders counted all the way down). Marks are kept. */
+    private void usedSpace(Pane p, List<Entry> t) {
+        cancel = false; busy = "Calculating used space…"; screen.invalidate();
+        cnt = new long[2];
+        bg.execute(() -> {
+            long total = 0; String err = null;
+            try {
+                for (Entry e : t) {
+                    if (cancel) break;
+                    step(e.name);
+                    if (p.mode == REMOTE) total += countRemote(client(p), e.rpath, e.rdir, e.rsize);
+                    else total += countLocal(e.f);
+                }
+            } catch (Exception ex) { err = ex.getMessage() != null ? ex.getMessage() : ex.toString(); }
+            final long tot = total; final String fe = err;
+            ui.post(() -> {
+                busy = null; screen.invalidate();
+                if (cancel) { say("Stopped"); return; }
+                if (fe != null) { say("Failed: " + fe); return; }
+                String what = t.size() == 1 ? t.get(0).name : t.size() + " items";
+                showMenu(what + ": " + bytes(tot) + "  (" + String.format(Locale.US, "%,d", tot) + " bytes)",
+                        Arrays.asList(cnt[0] + " files, " + cnt[1] + " folders", "OK"),
+                        Arrays.<Runnable>asList(() -> { }, () -> { }));
+            });
+        });
+    }
+
+    private long countLocal(File f) {
+        if (cancel) return 0;
+        if (!f.isDirectory()) { cnt[0]++; return f.length(); }
+        cnt[1]++;
+        long t = 0; File[] kids = f.listFiles();
+        if (kids != null) for (File k : kids) t += countLocal(k);
+        return t;
+    }
+
+    private long countRemote(FTPClient c, String path, boolean dir, long size) throws IOException {
+        if (!dir) { cnt[0]++; return Math.max(0, size); }
+        cnt[1]++;
+        long t = 0; FTPFile[] kids = c.listFiles(path);
+        if (kids != null) for (FTPFile k : kids) {
+            if (cancel || k == null || k.getName().equals(".") || k.getName().equals("..")) continue;
+            t += countRemote(c, join(path, k.getName()), k.isDirectory(), k.getSize());
+        }
+        return t;
+    }
 
     private static long localSize(File f) {
         if (!f.isDirectory()) return f.length();
