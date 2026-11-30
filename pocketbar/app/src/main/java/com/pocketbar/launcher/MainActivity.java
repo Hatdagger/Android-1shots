@@ -257,11 +257,27 @@ public class MainActivity extends Activity {
         if (d == 1) xmb.up(); else if (d == 2) xmb.down(); else if (d == 3) xmb.left(); else xmb.right();
     }
 
+    private int volDir;
+    private final Runnable volRepeat = new Runnable() { @Override public void run() { if (volDir != 0) { volStep(); ui.postDelayed(this, 150); } } };
+    private void volStep() {
+        android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+        am.adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC,
+                volDir > 0 ? android.media.AudioManager.ADJUST_RAISE : android.media.AudioManager.ADJUST_LOWER,
+                android.media.AudioManager.FLAG_SHOW_UI);
+    }
+
     @Override public boolean dispatchGenericMotionEvent(MotionEvent e) {
         if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) {
             if (Math.abs(e.getAxisValue(MotionEvent.AXIS_X)) > 0.3f || Math.abs(e.getAxisValue(MotionEvent.AXIS_Y)) > 0.3f
                     || e.getAxisValue(MotionEvent.AXIS_HAT_X) != 0 || e.getAxisValue(MotionEvent.AXIS_HAT_Y) != 0
                     || Math.abs(e.getAxisValue(MotionEvent.AXIS_Z)) > 0.3f || Math.abs(e.getAxisValue(MotionEvent.AXIS_RZ)) > 0.3f) poke();
+            // right stick up/down: volume
+            float ry = e.getAxisValue(MotionEvent.AXIS_RZ);
+            int vd = ry < -0.6f ? 1 : ry > 0.6f ? -1 : 0;
+            if (vd != volDir) {
+                volDir = vd; ui.removeCallbacks(volRepeat);
+                if (vd != 0) { volStep(); ui.postDelayed(volRepeat, 400); }
+            }
             // the D-pad often arrives as hat axes rather than key presses; the left stick as X/Y
             float hx = e.getAxisValue(MotionEvent.AXIS_HAT_X), hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);
             float x = Math.abs(hx) > 0.5f ? hx : e.getAxisValue(MotionEvent.AXIS_X);
@@ -299,6 +315,21 @@ public class MainActivity extends Activity {
         List<String> l = new ArrayList<>(); List<Runnable> a = new ArrayList<>();
         for (int i = 0; i + 1 < labelsAndActions.length; i += 2) { l.add((String) labelsAndActions[i]); a.add((Runnable) labelsAndActions[i + 1]); }
         xmb.openMenu(l, a);
+    }
+
+    /** Opens Android's own cast / wireless display screen (apps can't start mirroring by themselves). */
+    private void castScreen() {
+        String[] screens = {"android.settings.CAST_SETTINGS", "android.settings.WIFI_DISPLAY_SETTINGS", "android.settings.WFD_SETTINGS"};
+        for (String a : screens) {
+            Intent i = new Intent(a).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (i.resolveActivity(getPackageManager()) != null) {
+                try { startActivity(i); return; } catch (Exception ignored) { }
+            }
+        }
+        // no built-in cast screen: offer Google Home, which can mirror to Chromecasts
+        Intent home = getPackageManager().getLaunchIntentForPackage("com.google.android.apps.chromecast.app");
+        if (home != null) { startSafe(home); toast("Tap your TV, then Cast my screen"); return; }
+        toast("This Retroid has no screen mirroring built in. Install Google Home to cast to a Chromecast.");
     }
 
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
@@ -847,6 +878,7 @@ public class MainActivity extends Activity {
     private List<Item> settingsItems() {
         List<Item> out = new ArrayList<>();
         out.add(new Item("Check for updates").glyph(XmbView.G_ADD).sub("PocketBar 1." + Updater.currentVersion(this)).a(this::checkUpdate));
+        out.add(new Item("Screen mirroring").glyph(XmbView.G_SETTINGS).sub("Show the screen on a TV or Chromecast").a(this::castScreen));
         out.add(new Item("Display & lock screen").glyph(XmbView.G_FOLDER).sub("When to dim and sleep the screen, PSP lock screen").a(this::displayMenu));
         out.add(new Item("Brightness").glyph(XmbView.G_SETTINGS).sub(() -> brightness() + "%").a(this::brightnessMenu));
         out.add(new Item("Volume").glyph(XmbView.G_MUSIC).sub(() -> volume() + "%").a(this::volumeMenu));
