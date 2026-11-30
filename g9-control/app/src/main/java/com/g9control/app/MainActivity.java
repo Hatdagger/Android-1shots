@@ -148,7 +148,8 @@ public class MainActivity extends Activity {
         io.execute(() -> {
             boolean ok = link.open(d);
             ui.post(() -> {
-                setStatus(ok ? "Connected: " + d.getProductName() : "Could not open the controller (see log).", ok);
+                setStatus(ok ? "Connected: " + d.getProductName() + (d.getVendorId() == 0x045E ? " (Xbox mode, trying anyway)" : "")
+                        : "Could not open the controller (see log).", ok);
                 if (ok) readAll();
             });
         });

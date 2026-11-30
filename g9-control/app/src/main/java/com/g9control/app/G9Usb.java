@@ -35,7 +35,11 @@ public final class G9Usb {
             if (name.toLowerCase().contains("legion gaming controller g9")) return d;
             if (name.toLowerCase().contains("legion") && name.toLowerCase().contains("controller")) fallback = d;
         }
-        return fallback;
+        if (fallback != null) return fallback;
+        // The older G9 can show up as a plain "Xbox 360 Controller". Try that as a last resort.
+        for (UsbDevice d : m.getDeviceList().values())
+            if (d.getVendorId() == 0x045E && d.getInterfaceCount() > 1) return d;
+        return null;
     }
 
     public boolean isOpen() { return conn != null; }
@@ -45,7 +49,21 @@ public final class G9Usb {
     public synchronized boolean open(UsbDevice d) {
         close();
         device = d;
-        for (int i = d.getInterfaceCount() - 1; i >= 0; i--) {
+        boolean xbox = d.getVendorId() == 0x045E;
+        log.line(String.format("Device %s (%04X:%04X), %d interfaces:", d.getProductName(), d.getVendorId(), d.getProductId(), d.getInterfaceCount()));
+        for (int i = 0; i < d.getInterfaceCount(); i++) {
+            UsbInterface f = d.getInterface(i);
+            StringBuilder eps = new StringBuilder();
+            for (int e = 0; e < f.getEndpointCount(); e++) {
+                UsbEndpoint ep = f.getEndpoint(e);
+                eps.append(String.format(" %s%02X/t%d/%d", ep.getDirection() == UsbConstants.USB_DIR_IN ? "in" : "out",
+                        ep.getAddress(), ep.getType(), ep.getMaxPacketSize()));
+            }
+            log.line(String.format("  #%d class %02X/%02X/%02X%s", i, f.getInterfaceClass(), f.getInterfaceSubclass(), f.getInterfaceProtocol(), eps));
+        }
+        // In Xbox mode interface 0 is the gamepad itself: never take it, or the controller stops working.
+        int lowest = xbox ? 1 : 0;
+        for (int i = d.getInterfaceCount() - 1; i >= lowest; i--) {
             UsbInterface f = d.getInterface(i);
             UsbEndpoint o = null, n = null;
             for (int e = 0; e < f.getEndpointCount(); e++) {
