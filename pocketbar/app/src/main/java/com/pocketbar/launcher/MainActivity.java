@@ -596,7 +596,7 @@ public class MainActivity extends Activity {
             android.app.usage.UsageEvents.Event e = new android.app.usage.UsageEvents.Event();
             while (ev.hasNextEvent()) {
                 ev.getNextEvent(e);
-                if (e.getEventType() == 1)   // ACTIVITY_RESUMED (MOVE_TO_FOREGROUND before Android 10) last.put(e.getPackageName(), e.getTimeStamp());
+                if (e.getEventType() == 1) last.put(e.getPackageName(), e.getTimeStamp());   // ACTIVITY_RESUMED (MOVE_TO_FOREGROUND before Android 10)
             }
         } catch (Exception ignored) { }
         List<String> pkgs = new ArrayList<>(last.keySet());
