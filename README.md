@@ -54,3 +54,16 @@ A PSP-style home screen for the Retroid Pocket 5: a cross media bar with Setting
 - **Code:** `pocketbar/app/src/main/java/com/pocketbar/launcher/` — `XmbView.java` draws the bar, `MainActivity.java` fills the categories, `MusicService.java` plays music, `OskView.java` is the keyboard, `Updater.java` checks the releases.
 
 Any push that changes `pocketbar/` rebuilds the APK and publishes a new release.
+
+## G9 Control
+
+Remaps the back buttons and sets the lighting on the Lenovo Legion G9 controller (and the G9 2026). Works offline, so no Lenovo or GameSir account is needed.
+
+- **Back buttons:** set L4, R4, L5 and R5 to A/B/X/Y, the D-pad, the bumpers and triggers, stick clicks, Select/Start or a stick direction. *Default* puts a button back how it came.
+- **Lights:** both stick rings or one at a time. Pick Solid, Breathing, Rainbow or Off, then set the colour, brightness and speed. You can also give the Home button the same colour.
+- **How it works:** it sends the same USB commands as Lenovo's app (GameSir's "GCM" commands, read out of the official APK). The changes are saved on the controller itself.
+- **Setup:** attach the tablet to the G9, open G9 Control and allow USB access. The log at the bottom shows every command and reply.
+- **Download:** grab the newest `G9Control` APK from the [Releases](../../releases) page.
+- **Code:** `g9-control/app/src/main/java/com/g9control/app/`. `G9Protocol.java` holds the commands and `G9Usb.java` handles the USB link.
+
+Any push that changes `g9-control/` rebuilds the APK and publishes a new release.
