@@ -1059,8 +1059,8 @@ public class FilesActivity extends Activity {
                     p.setColor(0xFF9FE09F); p.setStrokeWidth(3 * d);
                     c.drawLine(ix + is * 0.6f, iy, ix + is * 0.6f, iy + is, p); c.drawLine(ix + is * 0.1f, iy + is / 2, ix + is * 1.1f, iy + is / 2, p);
                 } else if (e.kind == K_HOST) {
-                    boolean on = FtpService.running;
-                    p.setColor(on ? 0xFF7CF0A0 : 0xFF888888);
+                    boolean sharing = FtpService.running;
+                    p.setColor(sharing ? 0xFF7CF0A0 : 0xFF888888);
                     c.drawCircle(ix + is * 0.6f, iy + is * 0.5f, is * 0.18f, p);
                     p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * d);
                     c.drawArc(new RectF(ix + is * 0.1f, iy, ix + is * 1.1f, iy + is), -60, 120, false, p);
