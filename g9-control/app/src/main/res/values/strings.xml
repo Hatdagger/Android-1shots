@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layer_description">Lets G9 Control turn controller buttons into music and volume controls while you hold a back button (for example, hold L4 and press R1 for the next song). It only watches controller buttons and does not read the screen.</string>
+</resources>

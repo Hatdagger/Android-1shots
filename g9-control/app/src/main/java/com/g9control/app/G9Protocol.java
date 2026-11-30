@@ -18,6 +18,7 @@ public final class G9Protocol {
 
     /** What a back button can be set to: shown name and the byte the controller expects. */
     public static final String[] TARGET_NAMES = {
+            "Nothing (off)",
             "A", "B", "X", "Y",
             "D-pad Up", "D-pad Down", "D-pad Left", "D-pad Right",
             "LB", "RB", "LT", "RT",
@@ -29,6 +30,7 @@ public final class G9Protocol {
             "Right stick Up-Left", "Right stick Up-Right", "Right stick Down-Left", "Right stick Down-Right",
     };
     public static final int[] TARGET_CODES = {
+            0x00, // Lenovo's app calls this the "NULL" key: the button does nothing
             0xB4, 0xB5, 0xB7, 0xB8,
             0xB0, 0xB1, 0xB2, 0xB3,
             0xBA, 0xBB, 0xBE, 0xBF,

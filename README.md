@@ -60,6 +60,8 @@ Any push that changes `pocketbar/` rebuilds the APK and publishes a new release.
 Remaps the back buttons and sets the lighting on the Lenovo Legion G9 controller (and the G9 2026). Works offline, so no Lenovo or GameSir account is needed.
 
 - **Back buttons:** set L4, R4, L5 and R5 to A/B/X/Y, the D-pad, the bumpers and triggers, stick clicks, Select/Start or a stick direction. *Default* puts a button back how it came.
+- **Turn a back button off:** choose *Nothing (off)* and tap *Set*.
+- **Media controls:** hold a back button to turn other buttons into music and volume controls in any app. Hold the music button (L4) for L1 = previous song and R1 = next song. Hold the volume button (L5) for D-pad up/down = volume, A = play/pause and Start = mute. Turn on "G9 Media Controls" in Android's Accessibility settings, then tap *Learn* and press each back button. (On Android 13 and later, a downloaded APK may first need *App info → ⋮ → Allow restricted settings*.)
 - **Lights:** both stick rings or one at a time. Pick Solid, Breathing, Rainbow or Off, then set the colour, brightness and speed. You can also give the Home button the same colour.
 - **How it works:** it sends the same USB commands as Lenovo's app (GameSir's "GCM" commands, read out of the official APK). The changes are saved on the controller itself.
 - **Setup:** attach the tablet to the G9, open G9 Control and allow USB access. The log at the bottom shows every command and reply.

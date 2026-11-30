@@ -27,6 +27,11 @@ import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.Spinner;
+import android.widget.Switch;
+import android.provider.Settings;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.InputDevice;
 import android.widget.TextView;
 
 import java.util.concurrent.ExecutorService;
@@ -49,6 +54,9 @@ public class MainActivity extends Activity {
     private Spinner effectSpinner;
     private SeekBar hueBar, satBar, valBar, speedBar;
     private View swatch;
+    private TextView layerStatus, musicKeyLabel, volumeKeyLabel, testerLine;
+    private Switch layerSwitch;
+    private String learnTarget; // which pref key we're learning, or null
 
     // ------------------------------------------------------------------ lifecycle
     @Override
@@ -66,6 +74,18 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, f, Context.RECEIVER_NOT_EXPORTED);
         else registerReceiver(receiver, f);
         connect();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateLayerUi();
+    }
+
+    @Override
+    protected void onPause() {
+        if (learnTarget != null) stopLearn(0);
+        super.onPause();
     }
 
     @Override
@@ -218,6 +238,68 @@ public class MainActivity extends Activity {
         });
     }
 
+    // ------------------------------------------------------------------ media layer
+    private void startLearn(String which) {
+        learnTarget = which;
+        prefs.edit().putBoolean(MediaLayerService.K_LEARNING, true).apply();
+        (which.equals(MediaLayerService.K_MUSIC) ? musicKeyLabel : volumeKeyLabel)
+                .setText("Press the back button now…");
+    }
+
+    private void stopLearn(int code) {
+        SharedPreferences.Editor ed = prefs.edit().putBoolean(MediaLayerService.K_LEARNING, false);
+        if (code != 0 && learnTarget != null) ed.putInt(learnTarget, code);
+        ed.apply();
+        learnTarget = null;
+        updateLayerUi();
+    }
+
+    private String keyName(int code) {
+        return code == 0 ? "not set" : KeyEvent.keyCodeToString(code).replace("KEYCODE_", "");
+    }
+
+    private void updateLayerUi() {
+        if (layerStatus == null) return;
+        boolean on = MediaLayerService.isRunning();
+        layerStatus.setText(on ? "Service is running." : "Service is off. Tap Accessibility settings, find \"G9 Media Controls\" and turn it on.");
+        layerStatus.setTextColor(on ? ACCENT : 0xFFFFB04A);
+        if (learnTarget == null) {
+            musicKeyLabel.setText("Music button: " + keyName(prefs.getInt(MediaLayerService.K_MUSIC, 0)));
+            volumeKeyLabel.setText("Volume button: " + keyName(prefs.getInt(MediaLayerService.K_VOLUME, 0)));
+        }
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent e) {
+        int code = e.getKeyCode();
+        if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0 && testerLine != null) {
+            InputDevice d = e.getDevice();
+            testerLine.setText("Button tester: " + keyName(code) + " (" + code + ")" + (d != null ? "  from " + d.getName() : ""));
+        }
+        if (learnTarget != null && code != KeyEvent.KEYCODE_BACK) {
+            if (e.getAction() == KeyEvent.ACTION_DOWN) {
+                String other = learnTarget.equals(MediaLayerService.K_MUSIC) ? MediaLayerService.K_VOLUME : MediaLayerService.K_MUSIC;
+                if (prefs.getInt(other, 0) == code) {
+                    addLog("That button is already the other layer button. Pick a different one.");
+                } else {
+                    stopLearn(code);
+                    addLog("Learned " + keyName(code) + ".");
+                }
+            }
+            return true;
+        }
+        return super.dispatchKeyEvent(e);
+    }
+
+    @Override
+    public boolean dispatchGenericMotionEvent(MotionEvent e) {
+        if (testerLine != null && (e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) {
+            float hx = e.getAxisValue(MotionEvent.AXIS_HAT_X), hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);
+            if (hx != 0 || hy != 0) testerLine.setText("Button tester: D-pad as hat (" + (int) hx + ", " + (int) hy + ")");
+        }
+        return super.dispatchGenericMotionEvent(e);
+    }
+
     // ------------------------------------------------------------------ UI
     private View buildUi() {
         ScrollView scroll = new ScrollView(this);
@@ -299,6 +381,41 @@ public class MainActivity extends Activity {
         ar.addView(button("Apply colour to Home button", v -> applyHome()));
         lc.addView(ar);
         loadLights();
+
+        // Media controls
+        LinearLayout mc = card(root);
+        mc.addView(heading("Media controls"));
+        mc.addView(text("Hold a back button to turn other buttons into music and volume controls, in any app.\n"
+                + "Hold the music button: L1 = previous song, R1 = next song.\n"
+                + "Hold the volume button: D-pad up/down = volume, A = play/pause, Start = mute.", 13, TEXT));
+        layerStatus = text("", 13, DIM);
+        mc.addView(layerStatus);
+        LinearLayout sr = row();
+        layerSwitch = new Switch(this);
+        layerSwitch.setText("Media controls on");
+        layerSwitch.setTextColor(TEXT);
+        layerSwitch.setChecked(prefs.getBoolean(MediaLayerService.K_ENABLED, true));
+        layerSwitch.setOnCheckedChangeListener((b2, on) -> prefs.edit().putBoolean(MediaLayerService.K_ENABLED, on).apply());
+        sr.addView(layerSwitch, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        sr.addView(button("Accessibility settings", v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))));
+        mc.addView(sr);
+
+        LinearLayout m1 = row();
+        musicKeyLabel = text("", 14, TEXT);
+        m1.addView(musicKeyLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        m1.addView(button("Learn", v -> startLearn(MediaLayerService.K_MUSIC)));
+        mc.addView(m1);
+        LinearLayout m2 = row();
+        volumeKeyLabel = text("", 14, TEXT);
+        m2.addView(volumeKeyLabel, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        m2.addView(button("Learn", v -> startLearn(MediaLayerService.K_VOLUME)));
+        mc.addView(m2);
+        mc.addView(text("Tap Learn, then press the back button you want (L4 for music, L5 for volume). "
+                + "Keep those back buttons on their default setting above so they don't also press another button.", 12, DIM));
+        testerLine = text("Button tester: press any controller button…", 13, ACCENT);
+        testerLine.setTypeface(Typeface.MONOSPACE);
+        mc.addView(testerLine);
+        updateLayerUi();
 
         // Log
         LinearLayout gc = card(root);
