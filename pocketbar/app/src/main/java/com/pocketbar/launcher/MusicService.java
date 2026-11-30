@@ -168,6 +168,10 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
     public int position() { try { return mp != null ? mp.getCurrentPosition() : 0; } catch (IllegalStateException e) { return 0; } }
     public int duration() { try { return mp != null ? mp.getDuration() : 0; } catch (IllegalStateException e) { return 0; } }
     public boolean hasQueue() { return !queue.isEmpty(); }
+    public File current() { return queue.isEmpty() ? null : queue.get(index); }
+    public int queueIndex() { return index; }
+    public int queueSize() { return queue.size(); }
+    public int sessionId() { try { return mp != null ? mp.getAudioSessionId() : 0; } catch (IllegalStateException e) { return 0; } }
 
     public String title() {
         if (queue.isEmpty()) return null;

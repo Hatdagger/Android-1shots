@@ -270,11 +270,21 @@ public class XmbView extends View {
 
     private float menuTop, menuLeft;
 
+    /** A full-screen page drawn by the bar itself, so the waves can sit between its two layers (Now Playing). */
+    public interface Layer { void under(Canvas c, int w, int h); void over(Canvas c, int w, int h); }
+    public Layer fullscreen;
+
     @Override protected void onDraw(Canvas c) {
         int w = getWidth(), h = getHeight();
         float t = (System.currentTimeMillis() - t0) / 1000f;
 
         drawBackground(c, w, h, t);
+        if (fullscreen != null) {
+            fullscreen.over(c, w, h);
+            drawStatus(c, w, h);
+            postInvalidateOnAnimation();
+            return;
+        }
 
         Category cur = current();
         boolean nested = cur.stack.size() > 1;
@@ -392,6 +402,7 @@ public class XmbView extends View {
             c.drawRect(0, 0, w, h, p);
             p.setShader(null);
         }
+        if (fullscreen != null) fullscreen.under(c, w, h);
         if (!waveOn) return;
         // three soft ribbons, drawn as filled bands with thin bright edges
         for (int k = 0; k < 3; k++) {

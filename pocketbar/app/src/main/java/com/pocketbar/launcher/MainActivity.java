@@ -91,6 +91,11 @@ public class MainActivity extends Activity {
         FrameLayout root = new FrameLayout(this);
         xmb = new XmbView(this);
         root.addView(xmb, new FrameLayout.LayoutParams(-1, -1));
+        np = new NowPlaying(this, xmb);
+        np.visMode = prefs.getInt("visualizer", 0);
+        np.micAllowed = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+        np.onVisModeChanged = () -> prefs.edit().putInt("visualizer", np.visMode).apply();
+        np.needsMicPermission = () -> requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_PERMS);
         photo = new PhotoView(this);
         root.addView(photo, new FrameLayout.LayoutParams(-1, -1));
         media = new MediaPanel(this);
@@ -133,16 +138,18 @@ public class MainActivity extends Activity {
     }
 
     private MediaPanel media;
+    private NowPlaying np;
     private boolean resumed;
 
     /** Hold Select: pop the media controls up, or put them away. A quick tap still plays/pauses. */
     private boolean selectDown, selectLong;
     private final Runnable selectHold = () -> {
         selectLong = true;
+        if (np.isOpen()) return;                     // Now Playing already has the controls
         if (media.isOpen()) media.close(); else if (!photo.isOpen()) media.open(xmb.themeColor);
     };
 
-    @Override protected void onPause() { resumed = false; ui.removeCallbacks(displayTick); undim(); getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); media.close(); super.onPause(); }
+    @Override protected void onPause() { resumed = false; ui.removeCallbacks(displayTick); undim(); getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); media.close(); np.pause(); stopHold(); super.onPause(); }
 
     @Override protected void onResume() {
         super.onResume();
@@ -172,7 +179,10 @@ public class MainActivity extends Activity {
         if (!need.isEmpty()) requestPermissions(need.toArray(new String[0]), REQ_PERMS);
     }
 
-    @Override public void onRequestPermissionsResult(int req, String[] p, int[] r) { xmb.refresh(); }
+    @Override public void onRequestPermissionsResult(int req, String[] p, int[] r) {
+        if (np != null) np.micAllowed = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+        xmb.refresh();
+    }
 
     private final BroadcastReceiver status = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
@@ -216,13 +226,22 @@ public class MainActivity extends Activity {
             } else if (e.getAction() == KeyEvent.ACTION_UP && selectDown) {
                 selectDown = false; ui.removeCallbacks(selectHold);
                 if (!selectLong) {
-                    if (media.isOpen()) media.key(code);
+                    if (np.isOpen()) np.key(code);
+                    else if (media.isOpen()) media.key(code);
                     else if (MusicService.instance != null) MusicService.instance.toggle();
                 }
             }
             return true;
         }
+        int dir = code == KeyEvent.KEYCODE_DPAD_UP ? 1 : code == KeyEvent.KEYCODE_DPAD_DOWN ? 2
+                : code == KeyEvent.KEYCODE_DPAD_LEFT ? 3 : code == KeyEvent.KEYCODE_DPAD_RIGHT ? 4 : 0;
+        if (dir != 0) {                              // our own repeat: normal speed first, then faster
+            if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) startHold(dir);
+            else if (e.getAction() == KeyEvent.ACTION_UP && holdDir == dir) stopHold();
+            return true;
+        }
         if (e.getAction() != KeyEvent.ACTION_DOWN) return true;
+        if (np.isOpen()) { np.key(code); return true; }
         if (media.isOpen()) { media.key(code); return true; }
         if (photo.isOpen()) { photo.key(code); return true; }
         switch (code) {
@@ -245,17 +264,30 @@ public class MainActivity extends Activity {
         return true;
     }
 
-    // left stick works like the D-pad, with repeat while held
-    private int stickDir = 0;
-    private final Runnable stickRepeat = new Runnable() {
+    // Holding a direction (D-pad, hat or left stick): one step, a pause, then repeats that speed up the longer it's held.
+    private int stickDir = 0, holdDir = 0, holdSteps;
+    private final Runnable holdRepeat = new Runnable() {
         @Override public void run() {
-            if (stickDir == 0) return;
-            stickStep(stickDir);
-            ui.postDelayed(this, 140);
+            if (holdDir == 0) return;
+            stickStep(holdDir);
+            holdSteps++;
+            // ~6 steps a second at first, easing to ~25 a second after a couple of seconds
+            long delay = holdSteps < 4 ? 160 : holdSteps < 10 ? 110 : holdSteps < 20 ? 70 : 40;
+            ui.postDelayed(this, delay);
         }
     };
 
+    private void startHold(int d) {
+        ui.removeCallbacks(holdRepeat);
+        holdDir = d; holdSteps = 0;
+        stickStep(d);
+        ui.postDelayed(holdRepeat, 380);
+    }
+
+    private void stopHold() { holdDir = 0; ui.removeCallbacks(holdRepeat); }
+
     private void stickStep(int d) {
+        if (np.isOpen()) { np.key(d == 1 ? KeyEvent.KEYCODE_DPAD_UP : d == 2 ? KeyEvent.KEYCODE_DPAD_DOWN : d == 3 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT); return; }
         if (media.isOpen()) { if (d == 3 || d == 4) media.key(d == 3 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT); return; }
         if (osk.isOpen()) { osk.key(d == 1 ? KeyEvent.KEYCODE_DPAD_UP : d == 2 ? KeyEvent.KEYCODE_DPAD_DOWN : d == 3 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT, null); return; }
         if (photo.isOpen()) { photo.key(d == 3 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT); return; }
@@ -290,8 +322,8 @@ public class MainActivity extends Activity {
             int d = 0;
             if (Math.abs(x) > 0.6f || Math.abs(y) > 0.6f) d = Math.abs(y) > Math.abs(x) ? (y < 0 ? 1 : 2) : (x < 0 ? 3 : 4);
             if (d != stickDir) {
-                stickDir = d; ui.removeCallbacks(stickRepeat);
-                if (d != 0) { stickStep(d); ui.postDelayed(stickRepeat, 350); }
+                stickDir = d;
+                if (d != 0) startHold(d); else stopHold();
             }
             return true;
         }
@@ -1053,11 +1085,12 @@ public class MainActivity extends Activity {
             MusicService m = MusicService.instance;
             if (m == null || !m.hasQueue()) return "Nothing playing — pick something below";
             return (m.isPlaying() ? "▶ " : "❚❚ ") + m.title() + (m.shuffle ? "  · shuffle" : "");
-        }).a(() -> { MusicService m = MusicService.instance; if (m != null && m.hasQueue()) m.toggle(); else toast("Pick a folder below to start"); })
+        }).a(() -> { MusicService m = MusicService.instance; if (m != null && m.hasQueue()) np.open(); else toast("Pick a folder below to start"); })
                 .opts(() -> {
                     MusicService m = MusicService.instance;
                     if (m == null || !m.hasQueue()) return;
-                    menu(m.isPlaying() ? "Pause" : "Play", (Runnable) m::toggle,
+                    menu("Open Now Playing", (Runnable) np::open,
+                            m.isPlaying() ? "Pause" : "Play", (Runnable) m::toggle,
                             "Next song", (Runnable) m::next,
                             "Previous song", (Runnable) m::prev,
                             m.shuffle ? "Shuffle: on" : "Shuffle: off", (Runnable) () -> m.setShuffle(!m.shuffle),
