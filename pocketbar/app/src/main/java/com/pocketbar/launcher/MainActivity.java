@@ -1032,7 +1032,7 @@ public class MainActivity extends Activity {
         out.add(new Item("Audio").glyph(XmbView.G_FOLDER).sub("Volume, output, menu sounds, music while gaming").a(() -> subMenu("Audio", this::audioItems)));
         out.add(new Item("Pocket Bar").glyph(XmbView.G_FOLDER).sub("Home screen, PSP keyboard, ad blocker").a(() -> subMenu("Pocket Bar", this::pocketBarItems)));
         out.add(new Item("Android settings").glyph(XmbView.G_SETTINGS).sub("Display, sound, apps and everything else").a(this::androidSettings));
-        out.add(new Item("Network").glyph(XmbView.G_FOLDER).sub("Wi-Fi and Bluetooth").a(() -> subMenu("Network", this::networkItems)));
+        out.add(new Item("Network").glyph(XmbView.G_FOLDER).sub("Wi-Fi and Bluetooth").a(() -> subMenu("Network", this::networkSettingsItems)));
         return out;
     }
 
@@ -1074,7 +1074,7 @@ public class MainActivity extends Activity {
         return out;
     }
 
-    private List<Item> networkItems() {
+    private List<Item> networkSettingsItems() {
         List<Item> out = new ArrayList<>();
         out.add(new Item("Wi-Fi").glyph(XmbView.G_INTERNET).sub(this::wifiText).a(this::wifiMenu)
                 .opts(() -> menu(wifi.isWifiEnabled() ? "Turn off" : "Turn on", (Runnable) () -> setWifi(!wifi.isWifiEnabled()))));
