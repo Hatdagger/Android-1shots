@@ -30,7 +30,10 @@ jobs:
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Rename APK
-        run: cp pocketbar/app/build/outputs/apk/debug/app-debug.apk "PocketBar-1.${{ github.run_number }}.apk"
+        # version = run number + 200, matching app/build.gradle (keeps it above the 1.1xx builds from Pocket-Bar-Launcher)
+        run: |
+          echo "N=$(( ${{ github.run_number }} + 200 ))" >> "$GITHUB_ENV"
+          cp pocketbar/app/build/outputs/apk/debug/app-debug.apk "PocketBar-1.$(( ${{ github.run_number }} + 200 )).apk"
 
       - uses: actions/upload-artifact@v4
         with:
@@ -42,7 +45,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "pocketbar-v1.${{ github.run_number }}" PocketBar-*.apk \
-            --title "PocketBar 1.${{ github.run_number }}" \
+          gh release create "pocketbar-v1.$N" PocketBar-*.apk \
+            --title "PocketBar 1.$N" \
             --notes "Automatic build from commit ${{ github.sha }}." \
             --target "${{ github.sha }}"

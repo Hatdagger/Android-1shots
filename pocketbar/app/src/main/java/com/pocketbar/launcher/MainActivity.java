@@ -307,9 +307,9 @@ public class MainActivity extends Activity {
     private void buildCategories() {
         xmb.cats.clear();
         xmb.cats.add(new XmbView.Category("Settings", XmbView.G_SETTINGS, dynamic("Settings", this::settingsItems)));
-        xmb.cats.add(new XmbView.Category("Photos", XmbView.G_PHOTOS, dynamic("Photos", () -> storageRoots(IMAGES, this::openPhoto))));
+        xmb.cats.add(new XmbView.Category("Photos", XmbView.G_PHOTOS, dynamic("Photos", () -> mediaItems(IMAGES, this::openPhoto))));
         xmb.cats.add(new XmbView.Category("Music", XmbView.G_MUSIC, dynamic("Music", this::musicItems)));
-        xmb.cats.add(new XmbView.Category("Videos", XmbView.G_VIDEOS, dynamic("Videos", () -> storageRoots(VIDEO, this::openVideo))));
+        xmb.cats.add(new XmbView.Category("Videos", XmbView.G_VIDEOS, dynamic("Videos", () -> mediaItems(VIDEO, this::openVideo))));
         xmb.cats.add(new XmbView.Category("Games", XmbView.G_GAMES, dynamic("Games", this::gameItems)));
         xmb.cats.add(new XmbView.Category("Internet", XmbView.G_INTERNET, dynamic("Internet", this::internetItems)));
     }
@@ -608,21 +608,146 @@ public class MainActivity extends Activity {
 
     interface FileOpen { void open(List<File> filesInFolder, int index); }
 
+    /** Just the storage devices: internal storage and any SD card or USB drive. */
     private List<Item> storageRoots(Set<String> exts, FileOpen open) {
         List<Item> out = new ArrayList<>();
-        File sd = Environment.getExternalStorageDirectory();
         Map<String, File> roots = new LinkedHashMap<>();
-        if (exts == IMAGES) { roots.put("Camera", new File(sd, "DCIM")); roots.put("Pictures", new File(sd, "Pictures")); roots.put("Screenshots", new File(sd, "Pictures/Screenshots")); }
-        if (exts == AUDIO) roots.put("Music folder", new File(sd, "Music"));
-        if (exts == VIDEO) { roots.put("Movies", new File(sd, "Movies")); roots.put("Camera", new File(sd, "DCIM")); }
-        roots.put("Downloads", new File(sd, "Download"));
-        roots.put("Internal storage", sd);
+        roots.put("Internal storage", Environment.getExternalStorageDirectory());
         for (File sdcard : removableRoots()) roots.put("SD card (" + sdcard.getName() + ")", sdcard);
         for (Map.Entry<String, File> e : roots.entrySet()) {
             File f = e.getValue();
-            out.add(new Item(e.getKey()).sub(f.getAbsolutePath()).glyph(XmbView.G_FOLDER).a(() -> browse(e.getKey(), f, exts, open)));
+            out.add(new Item(e.getKey()).sub("Browse · Y on anything adds it to a folder").glyph(XmbView.G_FOLDER).a(() -> browse(e.getKey(), f, exts, open)));
         }
         return out;
+    }
+
+    // ---- your own folders in Photos, Music and Videos (like Games folders) ------------------
+    // Pref "mf_<kind>" lists folder names; "mi_<kind>_<name>" lists the paths (files or folders) put in it.
+
+    private static String kind(Set<String> exts) { return exts == IMAGES ? "photos" : exts == AUDIO ? "music" : "videos"; }
+    private static String mfPref(Set<String> exts) { return "mf_" + kind(exts); }
+    private static String miPref(Set<String> exts, String name) { return "mi_" + kind(exts) + "_" + name; }
+
+    private List<Item> mediaItems(Set<String> exts, FileOpen open) {
+        List<Item> out = new ArrayList<>();
+        List<String> names = list(mfPref(exts));
+        for (String name : names) {
+            out.add(new Item(name).glyph(XmbView.G_FOLDER)
+                    .sub(() -> { int n = list(miPref(exts, name)).size(); return n == 1 ? "1 item" : n + " items"; })
+                    .a(() -> openMediaFolder(name, exts, open)).opts(() -> menu(
+                    "Open", (Runnable) () -> openMediaFolder(name, exts, open),
+                    "Rename", (Runnable) () -> renameMediaFolder(name, exts),
+                    "Move up", (Runnable) () -> moveIn(mfPref(exts), name, -1),
+                    "Move down", (Runnable) () -> moveIn(mfPref(exts), name, 1),
+                    "Delete folder (files stay)", (Runnable) () -> deleteMediaFolder(name, exts))));
+        }
+        out.addAll(storageRoots(exts, open));
+        return out;
+    }
+
+    private List<Item> mediaFolderItems(String name, Set<String> exts, FileOpen open) {
+        String pref = miPref(exts, name);
+        List<Item> out = new ArrayList<>();
+        List<String> paths = list(pref);
+        List<File> files = new ArrayList<>();
+        for (String p : paths) { File f = new File(p); if (f.isFile()) files.add(f); }
+        if (exts == AUDIO && !paths.isEmpty()) {
+            out.add(new Item("Play this folder").glyph(XmbView.G_MUSIC).a(() -> playMusic(collectAll(paths, exts), 0, false)));
+            out.add(new Item("Shuffle this folder").glyph(XmbView.G_MUSIC).a(() -> playMusic(collectAll(paths, exts), 0, true)));
+        }
+        for (String p : paths) {
+            File f = new File(p);
+            Item it;
+            if (f.isDirectory()) it = new Item(f.getName()).glyph(XmbView.G_FOLDER).sub(p).a(() -> browse(f.getName(), f, exts, open));
+            else if (f.isFile()) {
+                int idx = files.indexOf(f);
+                it = new Item(exts == IMAGES ? f.getName() : stripExt(f.getName()))
+                        .glyph(exts == AUDIO ? XmbView.G_MUSIC : exts == VIDEO ? XmbView.G_VIDEOS : XmbView.G_PHOTOS)
+                        .sub(sizeText(f.length())).a(() -> open.open(files, idx));
+            } else it = new Item(f.getName()).glyph(XmbView.G_FOLDER).sub("Not found (SD card out?)");
+            it.opts(() -> menu(
+                    "Move up", (Runnable) () -> moveIn(pref, p, -1),
+                    "Move down", (Runnable) () -> moveIn(pref, p, 1),
+                    "Move to another folder", (Runnable) () -> pickMediaFolder(p, exts, name),
+                    "Take out of " + name, (Runnable) () -> { List<String> n = list(pref); n.remove(p); saveList(pref, n); }));
+            out.add(it);
+        }
+        if (paths.isEmpty()) out.add(new Item("Empty").sub("Browse a storage device and press Y on a file or folder to add it here").glyph(XmbView.G_FOLDER));
+        return out;
+    }
+
+    private List<File> collectAll(List<String> paths, Set<String> exts) {
+        List<File> out = new ArrayList<>();
+        for (String p : paths) {
+            File f = new File(p);
+            if (f.isDirectory()) out.addAll(collect(f, exts)); else if (f.isFile()) out.add(f);
+        }
+        return out;
+    }
+
+    private void openMediaFolder(String name, Set<String> exts, FileOpen open) {
+        Level l = new Level(name, mediaFolderItems(name, exts, open));
+        l.rebuild = () -> mediaFolderItems(name, exts, open);
+        xmb.push(l);
+    }
+
+    /** Y → "Add to folder": pick one of your folders or make a new one. fromFolder is set when moving between folders. */
+    private void pickMediaFolder(String path, Set<String> exts, String fromFolder) {
+        List<String> names = new ArrayList<>(); List<Runnable> acts = new ArrayList<>();
+        for (String f : list(mfPref(exts))) {
+            if (f.equals(fromFolder)) continue;
+            names.add(f); acts.add(() -> addToMediaFolder(path, exts, f, fromFolder));
+        }
+        names.add("New folder…"); acts.add(() -> newMediaFolder(path, exts, fromFolder));
+        xmb.openMenu(names, acts);
+    }
+
+    private void addToMediaFolder(String path, Set<String> exts, String folder, String fromFolder) {
+        if (fromFolder != null) { List<String> from = list(miPref(exts, fromFolder)); from.remove(path); saveList(miPref(exts, fromFolder), from); }
+        List<String> to = list(miPref(exts, folder));
+        if (!to.contains(path)) to.add(path);
+        saveList(miPref(exts, folder), to);
+        toast((fromFolder != null ? "Moved to " : "Added to ") + folder);
+    }
+
+    private void newMediaFolder(String path, Set<String> exts, String fromFolder) {
+        osk.open("Folder name", "", false, new OskView.Listener() {
+            @Override public void onDone(String t) {
+                String n = t.trim().replace("\n", " ");
+                if (n.isEmpty()) return;
+                List<String> names = list(mfPref(exts));
+                if (names.contains(n)) { toast("There's already a folder called " + n); return; }
+                names.add(n); saveList(mfPref(exts), names);
+                if (path != null) addToMediaFolder(path, exts, n, fromFolder);
+            }
+            @Override public void onCancel() { }
+        });
+    }
+
+    private void renameMediaFolder(String name, Set<String> exts) {
+        osk.open("Rename folder", name, false, new OskView.Listener() {
+            @Override public void onDone(String t) {
+                String n = t.trim().replace("\n", " ");
+                if (n.isEmpty() || n.equals(name)) return;
+                List<String> names = list(mfPref(exts));
+                if (names.contains(n)) { toast("There's already a folder called " + n); return; }
+                names.set(names.indexOf(name), n);
+                prefs.edit().putString(miPref(exts, n), prefs.getString(miPref(exts, name), "")).remove(miPref(exts, name)).apply();
+                saveList(mfPref(exts), names);
+            }
+            @Override public void onCancel() { }
+        });
+    }
+
+    private void deleteMediaFolder(String name, Set<String> exts) {
+        menu("Delete the folder " + name + "? Your files aren't touched.", (Runnable) null,
+                "Yes, delete it", (Runnable) () -> {
+                    List<String> names = list(mfPref(exts)); names.remove(name);
+                    prefs.edit().remove(miPref(exts, name)).apply();
+                    saveList(mfPref(exts), names);
+                    toast("Folder " + name + " removed");
+                },
+                "No", (Runnable) null);
     }
 
     /** SD cards and USB drives: the storage roots above each app-specific external dir. */
@@ -677,10 +802,15 @@ public class MainActivity extends Activity {
         }
         for (File d : folders) {
             Item it = new Item(d.getName()).glyph(XmbView.G_FOLDER).a(() -> browse(d.getName(), d, exts, open));
+            String dp = d.getAbsolutePath();
             if (exts == AUDIO) it.opts(() -> menu(
                     "Open", (Runnable) () -> browse(d.getName(), d, exts, open),
+                    "Add to folder", (Runnable) () -> pickMediaFolder(dp, exts, null),
                     "Play folder and subfolders", (Runnable) () -> playMusic(collect(d, exts), 0, false),
                     "Shuffle folder and subfolders", (Runnable) () -> playMusic(collect(d, exts), 0, true)));
+            else it.opts(() -> menu(
+                    "Open", (Runnable) () -> browse(d.getName(), d, exts, open),
+                    "Add to folder", (Runnable) () -> pickMediaFolder(dp, exts, null)));
             items.add(it);
         }
         for (int i = 0; i < files.size(); i++) {
@@ -689,10 +819,13 @@ public class MainActivity extends Activity {
             Item it = new Item(exts == IMAGES ? name : stripExt(name)).glyph(exts == AUDIO ? XmbView.G_MUSIC : exts == VIDEO ? XmbView.G_VIDEOS : XmbView.G_PHOTOS)
                     .sub(sizeText(f.length())).a(() -> open.open(files, idx));
             String verb = exts == AUDIO ? "Play" : exts == VIDEO ? "Play" : "View";
+            String fp = f.getAbsolutePath();
             if (exts == IMAGES) it.opts(() -> menu(verb, (Runnable) () -> open.open(files, idx),
+                    "Add to folder", (Runnable) () -> pickMediaFolder(fp, exts, null),
                     "Set as wallpaper", (Runnable) () -> setWallpaper(f),
                     "Delete", (Runnable) () -> confirmDelete(f, title, dir, exts, open)));
             else it.opts(() -> menu(verb, (Runnable) () -> open.open(files, idx),
+                    "Add to folder", (Runnable) () -> pickMediaFolder(fp, exts, null),
                     "Delete", (Runnable) () -> confirmDelete(f, title, dir, exts, open)));
             items.add(it);
         }
@@ -836,7 +969,7 @@ public class MainActivity extends Activity {
         List<Item> out = new ArrayList<>();
         out.add(new Item("Now playing").glyph(XmbView.G_MUSIC).sub(() -> {
             MusicService m = MusicService.instance;
-            if (m == null || !m.hasQueue()) return "Nothing playing — pick a folder below";
+            if (m == null || !m.hasQueue()) return "Nothing playing — pick something below";
             return (m.isPlaying() ? "▶ " : "❚❚ ") + m.title() + (m.shuffle ? "  · shuffle" : "");
         }).a(() -> { MusicService m = MusicService.instance; if (m != null && m.hasQueue()) m.toggle(); else toast("Pick a folder below to start"); })
                 .opts(() -> {
@@ -849,7 +982,7 @@ public class MainActivity extends Activity {
                             m.repeatName(), (Runnable) m::cycleRepeat,
                             "Stop", (Runnable) m::stopAll);
                 }));
-        out.addAll(storageRoots(AUDIO, (files, i) -> playMusic(files, i, false)));
+        out.addAll(mediaItems(AUDIO, (files, i) -> playMusic(files, i, false)));
         return out;
     }
 
@@ -895,30 +1028,110 @@ public class MainActivity extends Activity {
     private List<Item> settingsItems() {
         List<Item> out = new ArrayList<>();
         out.add(new Item("Check for updates").glyph(XmbView.G_ADD).sub("PocketBar 1." + Updater.currentVersion(this)).a(this::checkUpdate));
+        out.add(new Item("Display").glyph(XmbView.G_FOLDER).sub("Screen mirroring, lock screen, brightness, wallpaper").a(() -> subMenu("Display", this::displayItems)));
+        out.add(new Item("Audio").glyph(XmbView.G_FOLDER).sub("Volume, output, menu sounds, music while gaming").a(() -> subMenu("Audio", this::audioItems)));
+        out.add(new Item("Pocket Bar").glyph(XmbView.G_FOLDER).sub("Home screen, PSP keyboard, ad blocker").a(() -> subMenu("Pocket Bar", this::pocketBarItems)));
+        out.add(new Item("Android settings").glyph(XmbView.G_SETTINGS).sub("Display, sound, apps and everything else").a(this::androidSettings));
+        out.add(new Item("Network").glyph(XmbView.G_FOLDER).sub("Wi-Fi and Bluetooth").a(() -> subMenu("Network", this::networkItems)));
+        return out;
+    }
+
+    private void subMenu(String title, java.util.function.Supplier<List<Item>> f) {
+        Level l = new Level(title, f.get());
+        l.rebuild = f;
+        xmb.push(l);
+    }
+
+    private List<Item> displayItems() {
+        List<Item> out = new ArrayList<>();
         out.add(new Item("Screen mirroring").glyph(XmbView.G_SETTINGS).sub("Show the screen on a TV or Chromecast").a(this::castScreen));
-        out.add(new Item("Display & lock screen").glyph(XmbView.G_FOLDER).sub("When to dim and sleep the screen, PSP lock screen").a(this::displayMenu));
+        out.add(new Item("Lock screen settings").glyph(XmbView.G_FOLDER).sub("When to dim and sleep the screen, PSP lock screen").a(this::displayMenu));
         out.add(new Item("Brightness").glyph(XmbView.G_SETTINGS).sub(() -> brightness() + "%").a(this::brightnessMenu));
-        out.add(new Item("Volume").glyph(XmbView.G_MUSIC).sub(() -> volume() + "%").a(this::volumeMenu));
-        out.add(new Item("Battery").glyph(XmbView.G_TOGGLE).sub(() -> xmb.battery < 0 ? "—" : xmb.battery + "%" + (xmb.charging ? " · charging" : ""))
-                .a(() -> startSafe(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY))));
-        out.add(new Item("Storage").glyph(XmbView.G_FOLDER).sub(this::storageText).a(() -> startSafe(new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))));
         out.add(new Item("Wallpaper & theme").glyph(XmbView.G_PHOTOS).sub(() -> prefs.contains("wallpaper") ? "Your picture" : "Wave · " + colorName()).a(this::themeMenu));
-        out.add(new Item("PSP keyboard for all apps").glyph(XmbView.G_SETTINGS).sub(this::keyboardText).a(this::keyboardSetup));
-        out.add(new Item("Browser ad blocker").glyph(XmbView.G_INTERNET).sub(() -> prefs.getBoolean("adblock", true) ? "On" : "Off").a(() -> {
-            prefs.edit().putBoolean("adblock", !prefs.getBoolean("adblock", true)).apply(); xmb.invalidate(); }));
+        return out;
+    }
+
+    private List<Item> audioItems() {
+        List<Item> out = new ArrayList<>();
+        out.add(new Item("Volume").glyph(XmbView.G_MUSIC).sub(() -> volume() + "%").a(this::volumeMenu));
+        out.add(new Item("Output devices").glyph(XmbView.G_MUSIC).sub(this::outputText).a(this::outputMenu));
         out.add(new Item("Menu sounds").glyph(XmbView.G_MUSIC).sub(() -> Sounds.on ? "On" : "Off").a(() -> {
             Sounds.on = !Sounds.on; prefs.edit().putBoolean("sounds", Sounds.on).apply(); xmb.invalidate(); }));
         out.add(new Item("Music while gaming").glyph(XmbView.G_MUSIC)
                 .sub(() -> MusicService.keepPlayingOverGames ? "Keep playing (quieter) over games" : "Pause when a game makes sound").a(() -> {
                     MusicService.keepPlayingOverGames = !MusicService.keepPlayingOverGames;
                     prefs.edit().putBoolean("musicOverGames", MusicService.keepPlayingOverGames).apply(); xmb.invalidate(); }));
+        return out;
+    }
+
+    private List<Item> pocketBarItems() {
+        List<Item> out = new ArrayList<>();
         out.add(new Item("Set PocketBar as home screen").glyph(XmbView.G_GAMES).sub("Choose which launcher the Home button opens")
                 .a(() -> startSafe(new Intent(Settings.ACTION_HOME_SETTINGS))));
-        out.add(new Item("Android settings").glyph(XmbView.G_SETTINGS).sub("Display, sound, apps and everything else").a(this::androidSettings));
-        out.add(new Item("Bluetooth").glyph(XmbView.G_TOGGLE).sub(this::btText).a(this::btMenu));
+        out.add(new Item("PSP keyboard for all apps").glyph(XmbView.G_SETTINGS).sub(this::keyboardText).a(this::keyboardSetup));
+        out.add(new Item("Browser ad blocker").glyph(XmbView.G_INTERNET).sub(() -> prefs.getBoolean("adblock", true) ? "On" : "Off").a(() -> {
+            prefs.edit().putBoolean("adblock", !prefs.getBoolean("adblock", true)).apply(); xmb.invalidate(); }));
+        return out;
+    }
+
+    private List<Item> networkItems() {
+        List<Item> out = new ArrayList<>();
         out.add(new Item("Wi-Fi").glyph(XmbView.G_INTERNET).sub(this::wifiText).a(this::wifiMenu)
                 .opts(() -> menu(wifi.isWifiEnabled() ? "Turn off" : "Turn on", (Runnable) () -> setWifi(!wifi.isWifiEnabled()))));
+        out.add(new Item("Bluetooth").glyph(XmbView.G_TOGGLE).sub(this::btText).a(this::btMenu));
         return out;
+    }
+
+    // Audio output: show what's connected; Android picks the route itself, so switching opens its own output panel.
+
+    private static String outputName(android.media.AudioDeviceInfo d) {
+        switch (d.getType()) {
+            case android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER: return "Speaker";
+            case android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES:
+            case android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET: return "Headphones";
+            case android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP: return "Bluetooth: " + d.getProductName();
+            case android.media.AudioDeviceInfo.TYPE_USB_HEADSET:
+            case android.media.AudioDeviceInfo.TYPE_USB_DEVICE: return "USB: " + d.getProductName();
+            case android.media.AudioDeviceInfo.TYPE_HDMI: return "HDMI (TV)";
+            default: return null;
+        }
+    }
+
+    private List<String> outputs() {
+        android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+        List<String> out = new ArrayList<>();
+        for (android.media.AudioDeviceInfo d : am.getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS)) {
+            String n = outputName(d);
+            if (n != null && !out.contains(n)) out.add(n);
+        }
+        return out;
+    }
+
+    private String outputText() {
+        List<String> o = outputs();
+        if (o.isEmpty()) return "Speaker";
+        // Android sends sound to the newest thing plugged in or connected, so list those first
+        Collections.reverse(o);
+        return String.join(" · ", o);
+    }
+
+    private void outputMenu() {
+        List<Item> l = new ArrayList<>();
+        for (String n : outputs()) l.add(new Item(n).glyph(XmbView.G_MUSIC).sub("Connected"));
+        l.add(new Item("Switch output").glyph(XmbView.G_SETTINGS).sub("Opens Android's output picker").a(this::outputPicker));
+        l.add(new Item("Connect Bluetooth headphones or speaker").glyph(XmbView.G_TOGGLE).a(this::btMenu));
+        l.add(new Item("Android sound settings").glyph(XmbView.G_SETTINGS).a(() -> startSafe(new Intent(Settings.ACTION_SOUND_SETTINGS))));
+        xmb.push(new Level("Output devices", l));
+    }
+
+    private void outputPicker() {
+        String[] actions = {"com.android.settings.panel.action.MEDIA_OUTPUT", "com.android.systemui.action.LAUNCH_MEDIA_OUTPUT_DIALOG"};
+        for (String a : actions) {
+            Intent i = new Intent(a).putExtra("com.android.settings.panel.extra.PACKAGE_NAME", getPackageName())
+                    .putExtra("package_name", getPackageName()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (i.resolveActivity(getPackageManager()) != null) { try { startActivity(i); return; } catch (Exception ignored) { } }
+        }
+        startSafe(new Intent(Settings.ACTION_SOUND_SETTINGS));
     }
 
     private void androidSettings() {
