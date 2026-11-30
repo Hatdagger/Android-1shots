@@ -66,6 +66,7 @@ public class FilesActivity extends Activity {
     /** A saved FTP server. */
     static class Srv {
         String name, host, user, pass; int port = 21;
+        boolean nearby;   // another PocketBar found on the network, not saved in the list
         JSONObject json() throws Exception { return new JSONObject().put("name", name).put("host", host).put("port", port).put("user", user).put("pass", pass); }
         static Srv of(JSONObject o) { Srv s = new Srv(); s.name = o.optString("name"); s.host = o.optString("host"); s.port = o.optInt("port", 21); s.user = o.optString("user"); s.pass = o.optString("pass"); return s; }
     }
@@ -82,7 +83,7 @@ public class FilesActivity extends Activity {
         boolean local() { return mode == LOCAL && dir != null; }
     }
 
-    static final int K_FILE = 0, K_UP = 1, K_DRIVE = 2, K_FTPROOT = 3, K_SERVER = 4, K_ADDSERVER = 5;
+    static final int K_FILE = 0, K_UP = 1, K_DRIVE = 2, K_FTPROOT = 3, K_SERVER = 4, K_ADDSERVER = 5, K_HOST = 6, K_NEARBY = 7;
 
     static class Entry {
         final int kind; final String name;
@@ -112,6 +113,12 @@ public class FilesActivity extends Activity {
     private volatile long fileDone, fileTotal, allDone, allTotal, startMs;
     private String toast; private long toastUntil;
     private boolean ltDown, rtDown;
+    // other PocketBars sharing files on this network (found by name, address filled in when resolved)
+    private final List<Srv> nearby = new ArrayList<>();
+    private android.net.nsd.NsdManager nsd;
+    private android.net.nsd.NsdManager.DiscoveryListener discovery;
+    private final List<android.net.nsd.NsdServiceInfo> toResolve = new ArrayList<>();
+    private boolean resolving;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -147,6 +154,7 @@ public class FilesActivity extends Activity {
             if (cut > 0) { Entry e = new Entry(K_DRIVE, n++ == 1 ? "SD card" : "Drive " + n); e.f = new File(p.substring(0, cut)); out.add(e); }
         }
         out.add(new Entry(K_FTPROOT, "FTP servers"));
+        out.add(new Entry(K_HOST, "Share this device"));
         return out;
     }
 
@@ -160,6 +168,7 @@ public class FilesActivity extends Activity {
         p.items.clear();
         if (p.mode == SERVERS) {
             p.items.add(new Entry(K_UP, ".."));
+            for (Srv s : nearby) { Entry e = new Entry(K_NEARBY, s.name); e.srv = s; p.items.add(e); }
             for (Srv s : servers()) { Entry e = new Entry(K_SERVER, s.name); e.srv = s; p.items.add(e); }
             p.items.add(new Entry(K_ADDSERVER, "Add a server…"));
         } else if (p.dir == null) {
@@ -252,6 +261,8 @@ public class FilesActivity extends Activity {
             case K_FTPROOT: Sounds.ok(); enterServers(p, null); return;
             case K_ADDSERVER: editServer(null); return;
             case K_SERVER: Sounds.ok(); connect(p, e.srv); return;
+            case K_NEARBY: connectNearby(p, e.srv); return;
+            case K_HOST: toggleHost(); return;
             case K_DRIVE: Sounds.ok(); enter(p, e.f, null); return;
         }
         Sounds.ok();
@@ -359,7 +370,12 @@ public class FilesActivity extends Activity {
             catch (Exception e) { err = e.getMessage() != null ? e.getMessage() : e.toString(); }
             final String st = start, fe = err;
             ui.post(() -> {
-                if (fe != null) { p.loading = false; say("FTP: " + fe); disconnect(p); p.mode = SERVERS; load(p); return; }
+                if (fe != null) {
+                    p.loading = false; disconnect(p); p.mode = SERVERS; load(p);
+                    if (s.nearby && fe.contains("password")) { forgetCode(s.name); say("Wrong code for " + s.name); }
+                    else say("FTP: " + fe);
+                    return;
+                }
                 enterRemote(p, st, null);
             });
         });
@@ -396,12 +412,121 @@ public class FilesActivity extends Activity {
     private static String join(String dir, String name) { return dir.endsWith("/") ? dir + name : dir + "/" + name; }
     private static String parent(String path) { int i = path.lastIndexOf('/'); return i <= 0 ? "/" : path.substring(0, i); }
 
+    // ---- sharing this device / other PocketBars nearby --------------------------------------
+
+    private void toggleHost() {
+        Sounds.ok();
+        boolean on = FtpService.toggle(this);
+        if (on) {
+            String ip = FtpService.ip();
+            say(ip != null ? "Sharing on " + ip + "  ·  code " + FtpService.code(this) : "Sharing on, but no Wi-Fi yet");
+        } else say("Sharing off");
+        ui.postDelayed(() -> { if (FtpService.error != null) { say(FtpService.error); FtpService.error = null; } for (Pane q : panes) if (q.mode == LOCAL && q.dir == null) load(q); }, 600);
+        for (Pane q : panes) if (q.mode == LOCAL && q.dir == null) load(q);
+    }
+
+    private JSONObject codes() { try { return new JSONObject(prefs.getString("ftpNearbyCodes", "{}")); } catch (Exception e) { return new JSONObject(); } }
+    private void forgetCode(String name) { JSONObject o = codes(); o.remove(name); prefs.edit().putString("ftpNearbyCodes", o.toString()).apply(); }
+
+    /** Connect to another PocketBar: ask its code the first time, then remember it. */
+    private void connectNearby(Pane p, Srv s) {
+        if (s.host == null) { say("Still looking up " + s.name + "…"); return; }
+        Sounds.ok();
+        s.user = "pocketbar";
+        String saved = codes().optString(s.name, "");
+        if (!saved.isEmpty()) { s.pass = saved; connect(p, s); return; }
+        ask("Code shown on " + s.name, "", false, code -> {
+            if (code.isEmpty()) return;
+            s.pass = code;
+            try { JSONObject o = codes(); o.put(s.name, code); prefs.edit().putString("ftpNearbyCodes", o.toString()).apply(); } catch (Exception ignored) { }
+            connect(p, s);
+        });
+    }
+
+    private void startDiscovery() {
+        if (discovery != null) return;
+        nsd = (android.net.nsd.NsdManager) getSystemService(NSD_SERVICE);
+        discovery = new android.net.nsd.NsdManager.DiscoveryListener() {
+            @Override public void onDiscoveryStarted(String t) { }
+            @Override public void onDiscoveryStopped(String t) { }
+            @Override public void onStartDiscoveryFailed(String t, int c) { }
+            @Override public void onStopDiscoveryFailed(String t, int c) { }
+            @Override public void onServiceFound(android.net.nsd.NsdServiceInfo info) {
+                ui.post(() -> {
+                    String n = info.getServiceName();
+                    if (n.equals(FtpService.nsdName)) return;   // that's us
+                    for (Srv s : nearby) if (s.name.equals(n)) return;
+                    Srv s = new Srv(); s.name = n; s.nearby = true; s.port = FtpService.PORT;
+                    nearby.add(s);
+                    toResolve.add(info); resolveNext();
+                    refreshServers();
+                });
+            }
+            @Override public void onServiceLost(android.net.nsd.NsdServiceInfo info) {
+                ui.post(() -> {
+                    for (int i = 0; i < nearby.size(); i++) if (nearby.get(i).name.equals(info.getServiceName())) { nearby.remove(i); break; }
+                    refreshServers();
+                });
+            }
+        };
+        try { nsd.discoverServices(FtpService.NSD_TYPE, android.net.nsd.NsdManager.PROTOCOL_DNS_SD, discovery); }
+        catch (Exception e) { discovery = null; }
+    }
+
+    private void stopDiscovery() {
+        if (discovery != null) { try { nsd.stopServiceDiscovery(discovery); } catch (Exception ignored) { } discovery = null; }
+        nearby.clear(); toResolve.clear(); resolving = false;
+    }
+
+    /** Android resolves one service at a time, so queue them. */
+    private void resolveNext() {
+        if (resolving || toResolve.isEmpty() || nsd == null) return;
+        resolving = true;
+        android.net.nsd.NsdServiceInfo info = toResolve.remove(0);
+        try {
+            nsd.resolveService(info, new android.net.nsd.NsdManager.ResolveListener() {
+                @Override public void onResolveFailed(android.net.nsd.NsdServiceInfo i, int err) { ui.post(() -> { resolving = false; resolveNext(); }); }
+                @Override public void onServiceResolved(android.net.nsd.NsdServiceInfo i) {
+                    ui.post(() -> {
+                        resolving = false;
+                        for (Srv s : nearby) if (s.name.equals(i.getServiceName()) && i.getHost() != null) { s.host = i.getHost().getHostAddress(); s.port = i.getPort(); }
+                        refreshServers(); resolveNext();
+                    });
+                }
+            });
+        } catch (Exception e) { resolving = false; }
+    }
+
+    private void refreshServers() { for (Pane q : panes) if (q.mode == SERVERS) { Entry e = q.items.isEmpty() ? null : q.items.get(q.cursor); load(q); settle(q, e != null ? e.name : null); } }
+
     // ---- the Start menu ------------------------------------------------------------------------
 
     private void openMenu() {
         Pane p = panes[focus], other = panes[1 - focus];
         if (p.loading) return;
         List<String> names = new ArrayList<>(); List<Runnable> acts = new ArrayList<>();
+        Entry cur = p.items.isEmpty() ? null : p.items.get(p.cursor);
+        if (cur != null && cur.kind == K_HOST) {
+            names.add(FtpService.running ? "Stop sharing" : "Start sharing"); acts.add(this::toggleHost);
+            names.add("New code"); acts.add(() -> {
+                String c = FtpService.newCode(this);
+                FtpService.restart(this);
+                say("New code: " + c); load(p);
+            });
+            names.add("Name on the network"); acts.add(() -> ask("Name other devices see", FtpService.deviceName(this), false, nm -> {
+                prefs.edit().putString("ftpHostName", nm).apply();
+                FtpService.restart(this);
+                say("Name set");
+            }));
+            showMenu("Share this device", names, acts);
+            return;
+        }
+        if (p.mode == SERVERS && cur != null && cur.kind == K_NEARBY) {
+            names.add("Connect"); acts.add(() -> connectNearby(p, cur.srv));
+            names.add("Forget code"); acts.add(() -> { forgetCode(cur.srv.name); say("Code forgotten"); });
+            showMenu(cur.srv.name, names, acts);
+            return;
+        }
         if (p.mode == SERVERS) {
             Entry e = p.items.isEmpty() ? null : p.items.get(p.cursor);
             if (e != null && e.kind == K_SERVER) {
@@ -837,7 +962,8 @@ public class FilesActivity extends Activity {
         return true;
     }
 
-    @Override protected void onResume() { super.onResume(); for (Pane p : panes) if (p.mode != REMOTE) load(p); }
+    @Override protected void onResume() { super.onResume(); startDiscovery(); for (Pane p : panes) if (p.mode != REMOTE) load(p); }
+    @Override protected void onPause() { stopDiscovery(); super.onPause(); }
     @Override protected void onDestroy() {
         cancel = true;
         for (Pane p : panes) disconnect(p);
@@ -908,7 +1034,7 @@ public class FilesActivity extends Activity {
             float ip = 10 * d;
             // path header
             p.setTextAlign(Paint.Align.LEFT); p.setTextSize(rowH * 0.48f); p.setColor(on ? 0xFFFFE070 : 0xFFAAAAAA);
-            String path = pn.mode == SERVERS ? "FTP servers" : pn.mode == REMOTE ? "ftp://" + pn.srv.name + pn.rpath : pn.dir == null ? "Drives" : pretty(pn.dir);
+            String path = pn.mode == SERVERS ? "FTP servers & nearby PocketBars" : pn.mode == REMOTE ? "ftp://" + pn.srv.name + pn.rpath : pn.dir == null ? "Drives" : pretty(pn.dir);
             c.drawText(ellipsizeStart(path, pw - ip * 2), x + ip, y + rowH * 0.7f, p);
             p.setColor(0x44FFFFFF); c.drawRect(x + ip, y + rowH, x + pw - ip, y + rowH + 1 * d, p);
 
@@ -932,8 +1058,16 @@ public class FilesActivity extends Activity {
                 if (e.kind == K_ADDSERVER) {
                     p.setColor(0xFF9FE09F); p.setStrokeWidth(3 * d);
                     c.drawLine(ix + is * 0.6f, iy, ix + is * 0.6f, iy + is, p); c.drawLine(ix + is * 0.1f, iy + is / 2, ix + is * 1.1f, iy + is / 2, p);
-                } else if (e.kind == K_FTPROOT || e.kind == K_SERVER) {
-                    p.setColor(0xFF9FE09F);
+                } else if (e.kind == K_HOST) {
+                    boolean on = FtpService.running;
+                    p.setColor(on ? 0xFF7CF0A0 : 0xFF888888);
+                    c.drawCircle(ix + is * 0.6f, iy + is * 0.5f, is * 0.18f, p);
+                    p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2 * d);
+                    c.drawArc(new RectF(ix + is * 0.1f, iy, ix + is * 1.1f, iy + is), -60, 120, false, p);
+                    c.drawArc(new RectF(ix + is * 0.1f, iy, ix + is * 1.1f, iy + is), 120, 120, false, p);
+                    p.setStyle(Paint.Style.FILL);
+                } else if (e.kind == K_FTPROOT || e.kind == K_SERVER || e.kind == K_NEARBY) {
+                    p.setColor(e.kind == K_NEARBY ? 0xFF9FD0FF : 0xFF9FE09F);
                     c.drawRoundRect(new RectF(ix, iy, ix + is * 1.25f, iy + is * 0.42f), 2 * d, 2 * d, p);
                     c.drawRoundRect(new RectF(ix, iy + is * 0.55f, ix + is * 1.25f, iy + is), 2 * d, 2 * d, p);
                 } else if (e.isDir()) {
@@ -947,7 +1081,9 @@ public class FilesActivity extends Activity {
                 // name + size
                 p.setTextSize(rowH * 0.5f);
                 p.setColor(mark ? 0xFFFFD040 : Color.WHITE);
-                String size = e.kind == K_DRIVE ? free(e.f) + " free" : e.kind == K_SERVER ? e.srv.host : !e.real() ? ""
+                String size = e.kind == K_DRIVE ? free(e.f) + " free" : e.kind == K_SERVER ? e.srv.host
+                        : e.kind == K_NEARBY ? (e.srv.host == null ? "looking…" : "PocketBar")
+                        : e.kind == K_HOST ? (FtpService.running ? "ON · code " + FtpService.code(FilesActivity.this) : "OFF") : !e.real() ? ""
                         : e.isDir() ? "<DIR>" : bytes(e.f != null ? e.f.length() : e.rsize);
                 p.setTextAlign(Paint.Align.RIGHT); p.setAlpha(mark ? 255 : 190);
                 float sw = p.measureText(size);
@@ -965,7 +1101,7 @@ public class FilesActivity extends Activity {
             String marks = pn.marked.isEmpty() ? "" : " · " + pn.marked.size() + " marked";
             String foot = pn.mode == SERVERS ? "A connect    START edit / delete"
                     : pn.mode == REMOTE ? (pn.loading ? "Loading…" : files + " items" + marks + "   ·   " + pn.srv.host)
-                    : pn.dir == null ? (pn.items.size() - 1) + " drives" : files + " items" + marks + "   ·   " + free(pn.dir) + " free";
+                    : pn.dir == null ? (FtpService.running ? "Sharing at " + FtpService.ip() + ":" + FtpService.PORT + (FtpService.clients > 0 ? " · " + FtpService.clients + " connected" : "") : "A on Share this device lets other PocketBars in") : files + " items" + marks + "   ·   " + free(pn.dir) + " free";
             p.setTextSize(rowH * 0.42f); p.setColor(0xFFBBBBBB); p.setTextAlign(Paint.Align.LEFT);
             c.drawText(foot, x + ip, y + ph - rowH * 0.35f, p);
         }
