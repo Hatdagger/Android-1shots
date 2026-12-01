@@ -227,8 +227,11 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
         } catch (Throwable t) { return false; }
     }
 
+    @Override protected void onPause() { LockCombo.reset(); super.onPause(); }
+
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         if (Keys.drop(e, osk != null && osk.isOpen())) return true;
+        LockCombo.feed(this, e);
         if (osk.isOpen()) {
             if (e.getAction() == KeyEvent.ACTION_DOWN) return osk.key(e.getKeyCode(), e);
             if (e.getAction() == KeyEvent.ACTION_UP) return osk.keyUp(e.getKeyCode());

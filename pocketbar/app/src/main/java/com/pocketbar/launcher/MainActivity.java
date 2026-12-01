@@ -145,11 +145,12 @@ public class MainActivity extends Activity {
     private boolean selectDown, selectLong;
     private final Runnable selectHold = () -> {
         selectLong = true;
+        if (LockCombo.chording()) return;           // part of L2+R2+Select+Start, not a hold
         if (np.isOpen()) return;                     // Now Playing already has the controls
         if (media.isOpen()) media.close(); else if (!photo.isOpen()) media.open(xmb.themeColor);
     };
 
-    @Override protected void onPause() { resumed = false; ui.removeCallbacks(displayTick); undim(); getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); media.close(); np.pause(); stopHold(); super.onPause(); }
+    @Override protected void onPause() { LockCombo.reset(); resumed = false; ui.removeCallbacks(displayTick); undim(); getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); media.close(); np.pause(); stopHold(); super.onPause(); }
 
     @Override protected void onResume() {
         super.onResume();
@@ -212,7 +213,9 @@ public class MainActivity extends Activity {
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         if (Keys.drop(e, osk != null && osk.isOpen())) return true;
         int code = e.getKeyCode();
-        if (e.getAction() == KeyEvent.ACTION_DOWN && poke() && code != KeyEvent.KEYCODE_BUTTON_SELECT) return true;
+        LockCombo.feed(this, e);                     // L2 + R2 + Select + Start: lock the device
+        boolean chord = e.getAction() == KeyEvent.ACTION_UP && LockCombo.wasChord(code);
+        if (e.getAction() == KeyEvent.ACTION_DOWN && poke() && code != KeyEvent.KEYCODE_BUTTON_SELECT) { LockCombo.skip(code); return true; }
         if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN || code == KeyEvent.KEYCODE_VOLUME_MUTE
                 || code == KeyEvent.KEYCODE_POWER) return super.dispatchKeyEvent(e);
         if (osk.isOpen()) {
@@ -225,13 +228,18 @@ public class MainActivity extends Activity {
                 selectDown = true; selectLong = false; ui.postDelayed(selectHold, 500);
             } else if (e.getAction() == KeyEvent.ACTION_UP && selectDown) {
                 selectDown = false; ui.removeCallbacks(selectHold);
-                if (!selectLong) {
+                if (!selectLong && !chord) {
                     if (np.isOpen()) np.key(code);
                     else if (media.isOpen()) media.key(code);
                     else if (MusicService.instance != null) MusicService.instance.toggle();
                 }
             }
             return true;
+        }
+        if (code == KeyEvent.KEYCODE_BUTTON_L2 || code == KeyEvent.KEYCODE_BUTTON_R2 || code == KeyEvent.KEYCODE_BUTTON_START) {
+            // these act when let go, and only if pressed on their own (not as part of the lock combo)
+            if (e.getAction() != KeyEvent.ACTION_UP || chord) return true;
+            e = KeyEvent.changeAction(e, KeyEvent.ACTION_DOWN);
         }
         int dir = code == KeyEvent.KEYCODE_DPAD_UP ? 1 : code == KeyEvent.KEYCODE_DPAD_DOWN ? 2
                 : code == KeyEvent.KEYCODE_DPAD_LEFT ? 3 : code == KeyEvent.KEYCODE_DPAD_RIGHT ? 4 : 0;
@@ -1608,7 +1616,7 @@ public class MainActivity extends Activity {
                     .a(() -> prefs.edit().putBoolean("pspLock", !prefs.getBoolean("pspLock", true)).apply()));
             out.add(new Item("Lock screen wallpaper").glyph(XmbView.G_PHOTOS).sub(this::lockWallName).a(this::lockWallMenu));
             out.add(new Item("Let PocketBar turn the screen off").glyph(XmbView.G_TOGGLE)
-                    .sub(() -> isAdmin() ? "Allowed" : "Needed for sleep times shorter than Android's, and B on the lock screen")
+                    .sub(() -> isAdmin() ? "Allowed" : "Needed for sleep times shorter than Android's, and for L2+R2+Select+Start to lock")
                     .a(() -> {
                         if (isAdmin()) { toast("Already allowed. To undo: Android settings → Security → Device admin apps"); return; }
                         startSafe(new Intent(android.app.admin.DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)

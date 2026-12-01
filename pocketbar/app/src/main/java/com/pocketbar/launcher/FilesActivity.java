@@ -926,6 +926,7 @@ public class FilesActivity extends Activity {
 
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         if (Keys.drop(e, osk != null && osk.isOpen())) return true;
+        LockCombo.feed(this, e);
         int c = e.getKeyCode();
         if (osk.isOpen()) {
             if (e.getAction() == KeyEvent.ACTION_DOWN) return osk.key(c, e);
@@ -1022,7 +1023,7 @@ public class FilesActivity extends Activity {
     }
 
     @Override protected void onResume() { super.onResume(); startDiscovery(); for (Pane p : panes) if (p.mode != REMOTE) load(p); }
-    @Override protected void onPause() { stopDiscovery(); super.onPause(); }
+    @Override protected void onPause() { LockCombo.reset(); stopDiscovery(); super.onPause(); }
     @Override protected void onDestroy() {
         cancel = true;
         for (Pane p : panes) disconnect(p);
