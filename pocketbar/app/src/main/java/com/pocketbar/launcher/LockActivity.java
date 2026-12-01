@@ -26,8 +26,10 @@ import android.view.View;
 
 /**
  * PSP/Vita-style wake screen shown over Android's Swipe lock (or with None): wallpaper, clock, date, battery,
- * a peeled corner to drag away, or press the same face button 4 times. L1/R1 skip songs, Select pauses,
- * and a small now-playing line shows while music is loaded. A PIN, pattern or password still asks for itself.
+ * a peeled corner to drag away, or press the same face button 4 times. A small now-playing line shows while
+ * music is loaded. Select pauses with one press; once paused the music controls are locked too, and Select
+ * has to be pressed 4 times to resume. L1/R1/L2/R2 skip songs only while music is playing (unlocked), and a
+ * shoulder or trigger that woke the screen turns it straight back off. A PIN, pattern or password still asks for itself.
  */
 public class LockActivity extends Activity {
 
@@ -43,6 +45,9 @@ public class LockActivity extends Activity {
     private int lastBtn = -1, count = 0;
     private long lastPress = 0;
     private boolean unlocking = false;
+    /** Buttons whose press we saw; a release with no press seen means that press woke the screen. */
+    private final java.util.HashSet<Integer> held = new java.util.HashSet<>();
+    private long resumedAt = 0;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -64,6 +69,7 @@ public class LockActivity extends Activity {
         // a real PIN/pattern lock must not be covered; with Swipe or None we stay until unlocked
         if (km.isKeyguardSecure()) finish();
         unlocking = false; count = 0; lastBtn = -1;
+        held.clear(); resumedAt = android.os.SystemClock.uptimeMillis();
         face.resetPeel();
         face.invalidate();
     }
@@ -98,17 +104,39 @@ public class LockActivity extends Activity {
             case KeyEvent.KEYCODE_BUTTON_A: return "A";
             case KeyEvent.KEYCODE_BUTTON_B: return "B";
             case KeyEvent.KEYCODE_BUTTON_X: return "X";
+            case KeyEvent.KEYCODE_BUTTON_SELECT: return "Select";
             default: return "Y";
         }
     }
 
+    private static boolean shoulder(int c) {
+        return c == KeyEvent.KEYCODE_BUTTON_L1 || c == KeyEvent.KEYCODE_BUTTON_R1
+                || c == KeyEvent.KEYCODE_BUTTON_L2 || c == KeyEvent.KEYCODE_BUTTON_R2;
+    }
+
+    /** Turns the screen straight back off (needs PocketBar's "turn the screen off" permission). */
+    private void sleepAgain() {
+        try {
+            DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
+            if (dpm.isAdminActive(new ComponentName(this, AdminReceiver.class))) dpm.lockNow();
+        } catch (Exception ignored) { }
+    }
+
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
-        if (Keys.drop(e)) return true;
         int c = e.getKeyCode();
+        if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) held.add(c);
+        if (e.getAction() == KeyEvent.ACTION_UP) {
+            // Android doesn't hand us the press that wakes the screen, only its release: if a shoulder or
+            // trigger woke it, put it right back to sleep. They never wake the device.
+            boolean seen = held.remove(c);
+            if (!seen && shoulder(c) && android.os.SystemClock.uptimeMillis() - resumedAt < 3000) sleepAgain();
+        }
+        if (Keys.drop(e)) return true;
         if (c == KeyEvent.KEYCODE_VOLUME_UP || c == KeyEvent.KEYCODE_VOLUME_DOWN || c == KeyEvent.KEYCODE_POWER) return super.dispatchKeyEvent(e);
         if (e.getAction() != KeyEvent.ACTION_DOWN || e.getRepeatCount() > 0) return true;
         MusicService m = MusicService.instance;
         boolean music = m != null && m.hasQueue();
+        boolean playing = music && m.isPlaying();   // music controls are unlocked only while a song plays
         switch (c) {
             case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_BUTTON_B:
             case KeyEvent.KEYCODE_BUTTON_X: case KeyEvent.KEYCODE_BUTTON_Y: {
@@ -121,9 +149,23 @@ public class LockActivity extends Activity {
                 face.invalidate();
                 break;
             }
-            case KeyEvent.KEYCODE_BUTTON_L1: case KeyEvent.KEYCODE_MEDIA_PREVIOUS: if (music) m.prev(); break;
-            case KeyEvent.KEYCODE_BUTTON_R1: case KeyEvent.KEYCODE_MEDIA_NEXT: if (music) m.next(); break;
-            case KeyEvent.KEYCODE_BUTTON_SELECT: case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: if (music) m.toggle(); break;
+            case KeyEvent.KEYCODE_BUTTON_L1: case KeyEvent.KEYCODE_BUTTON_L2: if (playing) m.prev(); break;
+            case KeyEvent.KEYCODE_BUTTON_R1: case KeyEvent.KEYCODE_BUTTON_R2: if (playing) m.next(); break;
+            case KeyEvent.KEYCODE_BUTTON_SELECT: {
+                if (!music) break;
+                if (playing) { m.pause(); count = 0; lastBtn = -1; Sounds.tick(); break; }   // one press pauses and locks
+                // paused: Select 4 times in a row resumes, like unlocking
+                long now = android.os.SystemClock.uptimeMillis();
+                if (c != lastBtn || now - lastPress > 2500) { lastBtn = c; count = 0; }
+                lastPress = now;
+                count++;
+                if (count >= PRESSES) { m.resume(); count = 0; lastBtn = -1; Sounds.ok(); } else Sounds.tick();
+                break;
+            }
+            // a headset's or Bluetooth remote's own media buttons keep working as before
+            case KeyEvent.KEYCODE_MEDIA_PREVIOUS: if (music) m.prev(); break;
+            case KeyEvent.KEYCODE_MEDIA_NEXT: if (music) m.next(); break;
+            case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: if (music) m.toggle(); break;
         }
         face.invalidate();
         return true;
@@ -244,7 +286,8 @@ public class LockActivity extends Activity {
             if (count > 0 && count < PRESSES && android.os.SystemClock.uptimeMillis() - lastPress < 2500) {
                 p.setColor(Color.WHITE); p.setTextAlign(Paint.Align.CENTER); p.setTextSize(h * 0.045f);
                 int left = PRESSES - count;
-                c.drawText("Press " + btnName(lastBtn) + " " + left + " more time" + (left == 1 ? "" : "s") + " to unlock", w / 2f, h * 0.93f, p);
+                c.drawText("Press " + btnName(lastBtn) + " " + left + " more time" + (left == 1 ? "" : "s")
+                        + (lastBtn == KeyEvent.KEYCODE_BUTTON_SELECT ? " to resume music" : " to unlock"), w / 2f, h * 0.93f, p);
                 float r = 5 * d, gap = 18 * d, x0 = w / 2f - gap * (PRESSES - 1) / 2f;
                 for (int i = 0; i < PRESSES; i++) { p.setAlpha(i < count ? 255 : 90); c.drawCircle(x0 + i * gap, h * 0.85f, r, p); }
                 p.setAlpha(255);
