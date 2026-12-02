@@ -107,11 +107,36 @@ public class OskView extends View {
     public boolean isOpen() { return getVisibility() == VISIBLE; }
 
     public void open(String prompt, String initial, boolean password, Listener l) {
+        if (getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT) {
+            systemKeyboard(prompt, initial, password, l); return;   // portrait: the user's own keyboard
+        }
         this.prompt = prompt; this.password = password; this.listener = l;
         buf.setLength(0); if (initial != null) buf.append(initial);
         cursor = buf.length(); pendKey = -1; t9Seq.setLength(0);
         row = 1; col = 1;
         setVisibility(VISIBLE); bringToFront(); invalidate();
+    }
+
+    /** Portrait: a plain text box that brings up the user's default Android keyboard. */
+    private void systemKeyboard(String prompt, String initial, boolean password, Listener l) {
+        final android.widget.EditText et = new android.widget.EditText(getContext());
+        et.setSingleLine(true);
+        et.setInputType(android.text.InputType.TYPE_CLASS_TEXT
+                | (password ? android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD : 0));
+        if (initial != null) { et.setText(initial); et.setSelection(initial.length()); }
+        final boolean[] done = {false};
+        final android.app.AlertDialog d = new android.app.AlertDialog.Builder(getContext())
+                .setTitle(prompt).setView(et)
+                .setPositiveButton("OK", (x, w) -> { done[0] = true; l.onDone(et.getText().toString()); })
+                .setNegativeButton("Cancel", null)
+                .setOnDismissListener(x -> { if (!done[0]) l.onCancel(); })
+                .create();
+        et.setOnEditorActionListener((v, a, e) -> {
+            done[0] = true; l.onDone(et.getText().toString()); d.dismiss(); return true; });
+        if (d.getWindow() != null) d.getWindow().setSoftInputMode(
+                android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        d.show();
+        et.requestFocus();
     }
 
     private void close() { setVisibility(GONE); }

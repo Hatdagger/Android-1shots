@@ -1282,13 +1282,37 @@ public class MainActivity extends Activity {
         return out;
     }
 
+    /** Portrait: hand web links to the user's preferred browser instead of the built-in one. */
+    private boolean systemBrowser(String url) {
+        if (!xmb.portrait()) return false;
+        try {
+            Intent i;
+            if (url != null && !url.isEmpty()) {
+                i = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url.contains("://") ? url : "https://" + url));
+            } else {
+                i = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER);
+                android.content.pm.ResolveInfo r = getPackageManager().resolveActivity(
+                        new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://")), 0);
+                if (r != null && r.activityInfo != null && !"android".equals(r.activityInfo.packageName)) {
+                    Intent l = getPackageManager().getLaunchIntentForPackage(r.activityInfo.packageName);
+                    if (l != null) i = l;
+                }
+            }
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+            return true;
+        } catch (Exception e) { return false; }   // no browser installed: fall back to the built-in one
+    }
+
     private void privateBrowser(String url) {
+        if (systemBrowser(url)) return;
         Intent i = new Intent(this, PrivateBrowserActivity.class);
         if (url != null) i.putExtra("url", url);
         startActivity(i);
     }
 
     private void browser(String url) {
+        if (systemBrowser(url)) return;
         Intent i = new Intent(this, BrowserActivity.class);
         if (url != null) i.putExtra("url", url);
         startActivity(i);
