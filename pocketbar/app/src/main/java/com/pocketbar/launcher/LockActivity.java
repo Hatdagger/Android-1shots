@@ -185,7 +185,12 @@ public class LockActivity extends Activity {
 
         Face(Context c) { super(c); }
 
-        void resetPeel() { if (getWidth() > 0) { tip.set(getWidth() - rest, rest); placed = true; } else placed = false; invalidate(); }
+        /** Portrait peels from the bottom-right corner, landscape from the top-right. */
+        private boolean bottom() { return getHeight() > getWidth(); }
+        private float cy() { return bottom() ? getHeight() : 0; }
+        private float restY() { return bottom() ? getHeight() - rest : rest; }
+
+        void resetPeel() { if (getWidth() > 0) { tip.set(getWidth() - rest, restY()); placed = true; } else placed = false; invalidate(); }
 
         @Override public boolean onTouchEvent(MotionEvent e) {
             int w = getWidth();
@@ -193,23 +198,23 @@ public class LockActivity extends Activity {
             switch (e.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
                     // only the folded corner can be grabbed
-                    if (unlocking || x < w - rest * 2f || y > rest * 2f) return true;
+                    if (unlocking || x < w - rest * 2f || (bottom() ? y < getHeight() - rest * 2f : y > rest * 2f)) return true;
                     if (anim != null) anim.cancel();
                     dragging = true;
-                    tip.set(Math.min(x, w - rest * 0.5f), Math.max(y, rest * 0.5f));
+                    tip.set(Math.min(x, w - rest * 0.5f), bottom() ? Math.min(y, getHeight() - rest * 0.5f) : Math.max(y, rest * 0.5f));
                     invalidate();
                     return true;
                 case MotionEvent.ACTION_MOVE:
                     if (!dragging) return true;
-                    tip.set(Math.min(x, w - 1), Math.max(y, 1));
+                    tip.set(Math.min(x, w - 1), bottom() ? Math.min(y, getHeight() - 1) : Math.max(y, 1));
                     invalidate();
                     return true;
                 case MotionEvent.ACTION_UP: case MotionEvent.ACTION_CANCEL:
                     if (!dragging) return true;
                     dragging = false;
-                    float dist = (float) Math.hypot(w - tip.x, tip.y);
-                    if (dist > Math.max(w, getHeight()) * 0.45f) animateTo(-w * 1.2f, getHeight() * 2.2f, true);
-                    else animateTo(w - rest, rest, false);
+                    float dist = (float) Math.hypot(w - tip.x, tip.y - cy());
+                    if (dist > Math.max(w, getHeight()) * 0.45f) animateTo(-w * 1.2f, bottom() ? -getHeight() * 1.2f : getHeight() * 2.2f, true);
+                    else animateTo(w - rest, restY(), false);
                     return true;
             }
             return true;
@@ -302,7 +307,7 @@ public class LockActivity extends Activity {
 
         /** Folds the top-right corner of the page over to the point "tip", like peeling a sticker. */
         private void drawPeel(Canvas c, int w, int h) {
-            float cx = w, cy = 0;
+            float cx = w, cy = cy();
             float mx = (cx + tip.x) / 2, my = (cy + tip.y) / 2;   // the fold runs through here...
             float nx = cx - tip.x, ny = cy - tip.y;              // ...at right angles to this
             float len = (float) Math.hypot(nx, ny);
