@@ -54,6 +54,12 @@ public final class Updater {
                         if (a.optString("name").endsWith(".apk") && n > best) { best = n; url = a.getString("browser_download_url"); }
                     }
                 }
+                // GitHub's release list can lag behind, so also ask for the next versions by name
+                int probe = Math.max(best, mine);
+                for (int miss = 0, n = probe + 1; miss < 3 && n < probe + 40; n++) {
+                    String apk = apkFor(n);
+                    if (apk != null) { best = n; url = apk; miss = 0; } else miss++;
+                }
                 final int b = best; final String u = url;
                 ui.post(() -> {
                     if (b > mine && u != null) r.onResult("Version 1." + b + " is available (you have 1." + mine + ")", () -> install(c, u));
@@ -65,9 +71,24 @@ public final class Updater {
         }).start();
     }
 
+    private static final String TAG_API = "https://api.github.com/repos/Hatdagger/android-1shots/releases/tags/" + PREFIX;
+
+    /** The APK download link for build 1.n, or null if there's no such release. */
+    private static String apkFor(int n) {
+        try {
+            JSONArray assets = new JSONObject(get(TAG_API + n)).getJSONArray("assets");
+            for (int k = 0; k < assets.length(); k++) {
+                JSONObject a = assets.getJSONObject(k);
+                if (a.optString("name").endsWith(".apk")) return a.getString("browser_download_url");
+            }
+        } catch (Exception ignored) { }
+        return null;
+    }
+
     private static String get(String u) throws Exception {
         HttpURLConnection h = (HttpURLConnection) new URL(u).openConnection();
         h.setRequestProperty("Accept", "application/vnd.github+json");
+        h.setUseCaches(false);
         h.setConnectTimeout(15000); h.setReadTimeout(20000);
         try (InputStream in = h.getInputStream()) {
             java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
