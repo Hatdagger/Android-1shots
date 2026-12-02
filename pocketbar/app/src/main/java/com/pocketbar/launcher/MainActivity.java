@@ -124,7 +124,10 @@ public class MainActivity extends Activity {
         xmb.home = homeItems();
         xmb.onHomeLongPress = () -> menu(
                 "Add an app", (Runnable) () -> pickForHome("home"),
-                "New folder", (Runnable) this::newHomeFolder);
+                "New folder", (Runnable) this::newHomeFolder,
+                "Screen: " + ORIENT_NAMES[prefs.getInt("orient", 0)], (Runnable) () -> {
+                    prefs.edit().putInt("orient", (prefs.getInt("orient", 0) + 1) % ORIENT_NAMES.length).apply(); applyOrientation(); },
+                "PocketBar settings", (Runnable) () -> xmb.showPanel(0));
         loadApps();
 
         MusicService.onChange = () -> ui.post(this::updateNowPlaying);

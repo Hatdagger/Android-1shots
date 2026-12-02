@@ -99,7 +99,7 @@
             android:taskAffinity=".lock"
             android:launchMode="singleInstance"
             android:showWhenLocked="true"
-            android:screenOrientation="sensorLandscape" />
+            android:configChanges="orientation|screenSize|screenLayout" />
 
         <receiver
             android:name=".AdminReceiver"

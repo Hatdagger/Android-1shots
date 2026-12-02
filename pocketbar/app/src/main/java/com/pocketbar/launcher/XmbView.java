@@ -136,6 +136,12 @@ public class XmbView extends View {
         while (c.stack.size() > 1) c.stack.remove(c.stack.size() - 1);
         push(l); panelOpen = true; invalidate();
     }
+    /** Show a category's own top list in the portrait panel (e.g. PocketBar's Settings). */
+    public void showPanel(int catIdx) {
+        closeMenu(); cat = catIdx; Category c = cats.get(catIdx);
+        while (c.stack.size() > 1) c.stack.remove(c.stack.size() - 1);
+        c.top().scroll = 0; panelOpen = true; invalidate();
+    }
     public void closePanel() {
         Category c = current();
         while (c.stack.size() > 1) c.stack.remove(c.stack.size() - 1);

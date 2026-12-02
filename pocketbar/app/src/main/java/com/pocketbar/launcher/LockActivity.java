@@ -53,6 +53,10 @@ public class LockActivity extends Activity {
         super.onCreate(b);
         setShowWhenLocked(true);
         android.content.SharedPreferences prefs = getSharedPreferences("pocketbar", MODE_PRIVATE);
+        int o = prefs.getInt("orient", 0);   // match the launcher: landscape, auto-rotate or portrait
+        setRequestedOrientation(o == 0 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                : o == 1 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+                : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
         theme = prefs.getInt("lockColor", theme);
         String w = prefs.getString("lockWall", "wave");
         java.io.File f = "own".equals(w) ? new java.io.File(getFilesDir(), "lockwall.jpg")
@@ -232,6 +236,7 @@ public class LockActivity extends Activity {
         }
 
         private void drawPage(Canvas c, int w, int h) {
+            float u = Math.min(w, h);          // text sizes follow the short side, so portrait matches landscape
             if (wall != null) {
                 float s = Math.max(w / (float) wall.getWidth(), h / (float) wall.getHeight());
                 float bw = wall.getWidth() * s, bh = wall.getHeight() * s;
@@ -259,23 +264,23 @@ public class LockActivity extends Activity {
                 batt = lvl + "%" + (st == BatteryManager.BATTERY_STATUS_CHARGING ? "  · charging" : st == BatteryManager.BATTERY_STATUS_FULL ? "  · full" : "");
             }
             p.setColor(Color.WHITE); p.setShadowLayer(4 * d, 0, 1 * d, 0x88000000);
-            p.setTextAlign(Paint.Align.RIGHT); p.setTextSize(h * 0.04f); p.setAlpha(210);
+            p.setTextAlign(Paint.Align.RIGHT); p.setTextSize(u * 0.04f); p.setAlpha(210);
             c.drawText(batt, w - rest - 16 * d, 32 * d, p);
             // Vita-style clock, lower left
             p.setTextAlign(Paint.Align.LEFT); p.setAlpha(230);
-            p.setTextSize(h * 0.055f); c.drawText(date, 40 * d, h * 0.62f, p);
-            p.setAlpha(255); p.setTextSize(h * 0.2f); c.drawText(time, 36 * d, h * 0.62f + h * 0.2f, p);
+            p.setTextSize(u * 0.055f); c.drawText(date, 40 * d, h * 0.62f, p);
+            p.setAlpha(255); p.setTextSize(u * 0.2f); c.drawText(time, 36 * d, h * 0.62f + u * 0.2f, p);
 
             // now playing: just the title and a progress bar
             MusicService m = MusicService.instance;
             if (m != null && m.hasQueue()) {
-                float top = 28 * d, left = 40 * d, right = w * 0.55f;
-                p.setTextSize(h * 0.04f); p.setAlpha(m.isPlaying() ? 240 : 150);
+                float top = 28 * d, left = 40 * d, right = h > w ? w - 40 * d : w * 0.55f;
+                p.setTextSize(u * 0.04f); p.setAlpha(m.isPlaying() ? 240 : 150);
                 String t = m.title(); if (t == null) t = "";
                 int n = p.breakText(t, true, right - left, null);
-                c.drawText(n < t.length() ? t.substring(0, Math.max(0, n - 1)) + "…" : t, left, top + h * 0.035f, p);
+                c.drawText(n < t.length() ? t.substring(0, Math.max(0, n - 1)) + "…" : t, left, top + u * 0.035f, p);
                 p.clearShadowLayer();
-                float by = top + h * 0.06f, bh = 3 * d;
+                float by = top + u * 0.06f, bh = 3 * d;
                 p.setColor(0x55FFFFFF); c.drawRoundRect(left, by, right, by + bh, bh, bh, p);
                 int dur = m.duration();
                 if (dur > 0) { p.setColor(Color.WHITE); c.drawRoundRect(left, by, left + (right - left) * Math.min(1f, m.position() / (float) dur), by + bh, bh, bh, p); }
@@ -284,7 +289,7 @@ public class LockActivity extends Activity {
 
             // only once a face button has been pressed: how many more to go
             if (count > 0 && count < PRESSES && android.os.SystemClock.uptimeMillis() - lastPress < 2500) {
-                p.setColor(Color.WHITE); p.setTextAlign(Paint.Align.CENTER); p.setTextSize(h * 0.045f);
+                p.setColor(Color.WHITE); p.setTextAlign(Paint.Align.CENTER); p.setTextSize(u * 0.045f);
                 int left = PRESSES - count;
                 c.drawText("Press " + btnName(lastBtn) + " " + left + " more time" + (left == 1 ? "" : "s")
                         + (lastBtn == KeyEvent.KEYCODE_BUTTON_SELECT ? " to resume music" : " to unlock"), w / 2f, h * 0.93f, p);
