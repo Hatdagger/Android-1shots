@@ -119,6 +119,12 @@ public class MainActivity extends Activity {
             }
         };
         applyOrientation();
+        xmb.onSwipeDown = this::swipeDown;
+        xmb.homeSource = this::homeItems;
+        xmb.home = homeItems();
+        xmb.onHomeLongPress = () -> menu(
+                "Add an app", (Runnable) () -> pickForHome("home"),
+                "New folder", (Runnable) this::newHomeFolder);
         loadApps();
 
         MusicService.onChange = () -> ui.post(this::updateNowPlaying);
@@ -176,7 +182,117 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    @Override public void onWindowFocusChanged(boolean has) { if (has) hideBars(); }
+    @Override public void onWindowFocusChanged(boolean has) { if (has) { barsShown = false; hideBars(); } }
+
+    // ---- swipe down: Android's bars, then quick settings --------------------------------------
+
+    private boolean barsShown;
+    private final Runnable rehide = () -> { barsShown = false; hideBars(); };
+
+    private void swipeDown() {
+        if (!barsShown) {
+            barsShown = true;
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+            ui.removeCallbacks(rehide); ui.postDelayed(rehide, 5000);   // tuck them away again after a bit
+        } else {
+            ui.removeCallbacks(rehide);
+            try {
+                Object sb = getSystemService("statusbar");
+                Class.forName("android.app.StatusBarManager").getMethod("expandSettingsPanel").invoke(sb);
+            } catch (Exception e) { toast("Swipe down from the top-right corner for quick settings"); }
+            ui.postDelayed(rehide, 5000);
+        }
+    }
+
+    // ---- portrait home screen shortcuts -----------------------------------------------------
+    // "home" holds app keys and "@Folder"; a folder's apps live in "hf_Folder".
+
+    private List<Item> homeItems() {
+        List<Item> out = new ArrayList<>();
+        for (String k : list("home")) {
+            if (k.startsWith("@")) {
+                String name = k.substring(1);
+                out.add(new Item(name).glyph(XmbView.G_FOLDER).a(() -> openHomeFolder(name)).opts(() -> menu(
+                        "Open", (Runnable) () -> openHomeFolder(name),
+                        "Add an app to it", (Runnable) () -> pickForHome("hf_" + name),
+                        "Move earlier", (Runnable) () -> moveIn("home", k, -1),
+                        "Move later", (Runnable) () -> moveIn("home", k, 1),
+                        "Delete folder", (Runnable) () -> { List<String> h = list("home"); h.remove(k); saveList("home", h);
+                            prefs.edit().remove("hf_" + name).apply(); })));
+                continue;
+            }
+            App a = appByKey(k);
+            if (a == null) continue;
+            out.add(new Item(a.label).icon(a.icon).a(() -> launch(a)).opts(() -> menu(
+                    "Start", (Runnable) () -> launch(a),
+                    "Move earlier", (Runnable) () -> moveIn("home", k, -1),
+                    "Move later", (Runnable) () -> moveIn("home", k, 1),
+                    "Remove from home screen", (Runnable) () -> { List<String> h = list("home"); h.remove(k); saveList("home", h); },
+                    "App info", (Runnable) () -> appInfo(a))));
+        }
+        return out;
+    }
+
+    private App appByKey(String k) {
+        App a = app(k);
+        if (a != null) return a;
+        String pkg = k.contains("/") ? k.substring(0, k.indexOf('/')) : k;
+        for (App x : apps) if (x.pkg.equals(pkg)) return x;
+        return null;
+    }
+
+    private void openHomeFolder(String name) {
+        Level l = new Level(name, null);
+        l.grid = true;
+        l.rebuild = () -> {
+            List<Item> out = new ArrayList<>();
+            String pref = "hf_" + name;
+            for (String k : list(pref)) {
+                App a = appByKey(k);
+                if (a == null) continue;
+                out.add(new Item(a.label).icon(a.icon).a(() -> launch(a)).opts(() -> menu(
+                        "Start", (Runnable) () -> launch(a),
+                        "Remove from folder", (Runnable) () -> { List<String> g = list(pref); g.remove(k); saveList(pref, g); },
+                        "App info", (Runnable) () -> appInfo(a))));
+            }
+            out.add(new Item("Add an app").glyph(XmbView.G_ADD).a(() -> pickForHome(pref)));
+            return out;
+        };
+        l.items = l.rebuild.get();
+        xmb.openPanel(4, l);
+    }
+
+    /** Pick an app to put on the home screen (pref "home") or into a home folder ("hf_Name"). */
+    private void pickForHome(String pref) {
+        List<Item> l = new ArrayList<>();
+        for (App a : apps) {
+            if (a.pkg.equals(getPackageName())) continue;
+            String key = a.pkg + "/" + a.cls;
+            l.add(new Item(a.label).icon(a.icon).a(() -> {
+                List<String> g = list(pref);
+                if (!g.contains(key)) { g.add(key); saveList(pref, g); }
+                toast("Added " + a.label);
+                if (pref.equals("home")) xmb.closePanel(); else xmb.back();
+            }));
+        }
+        Level lv = new Level(pref.equals("home") ? "Add to home screen" : "Add to " + pref.substring(3), l);
+        lv.grid = true;
+        if (pref.equals("home")) xmb.openPanel(4, lv); else xmb.push(lv);
+    }
+
+    private void newHomeFolder() {
+        osk.open("Folder name", "", false, new OskView.Listener() {
+            @Override public void onDone(String t) {
+                String n = t.trim().replace("\n", " ");
+                if (n.isEmpty()) return;
+                List<String> h = list("home");
+                if (h.contains("@" + n)) { toast("There's already a folder called " + n); return; }
+                h.add("@" + n); saveList("home", h);
+            }
+            @Override public void onCancel() { }
+        });
+    }
 
     private void hideBars() {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
