@@ -190,7 +190,7 @@ public class MainActivity extends Activity {
     // ---- swipe down: Android's bars, then quick settings --------------------------------------
 
     private boolean barsShown;
-    private final Runnable rehide = () -> { barsShown = false; hideBars(); };
+    private final Runnable rehide = () -> { if (keepBars()) return; barsShown = false; hideBars(); };
 
     private void swipeDown() {
         if (!barsShown) {
@@ -297,7 +297,24 @@ public class MainActivity extends Activity {
         });
     }
 
+    /** Portrait keeps Android's bars on screen unless turned off in settings. */
+    private boolean keepBars() {
+        return prefs.getBoolean("portraitBars", true)
+                && getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT;
+    }
+
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        barsShown = false; hideBars();
+    }
+
     private void hideBars() {
+        if (keepBars()) {
+            barsShown = true;
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+            return;
+        }
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
     }
@@ -1302,6 +1319,9 @@ public class MainActivity extends Activity {
         out.add(new Item("Lock screen settings").glyph(XmbView.G_FOLDER).sub("When to dim and sleep the screen, PSP lock screen").a(this::displayMenu));
         out.add(new Item("Screen orientation").glyph(XmbView.G_TOGGLE).sub(() -> ORIENT_NAMES[prefs.getInt("orient", 0)])
                 .a(() -> { prefs.edit().putInt("orient", (prefs.getInt("orient", 0) + 1) % ORIENT_NAMES.length).apply(); applyOrientation(); xmb.invalidate(); }));
+        out.add(new Item("Android bars in portrait").glyph(XmbView.G_TOGGLE)
+                .sub(() -> prefs.getBoolean("portraitBars", true) ? "Always shown" : "Hidden (swipe down to show)")
+                .a(() -> { prefs.edit().putBoolean("portraitBars", !prefs.getBoolean("portraitBars", true)).apply(); barsShown = false; hideBars(); xmb.invalidate(); }));
         out.add(new Item("Brightness").glyph(XmbView.G_SETTINGS).sub(() -> brightness() + "%").a(this::brightnessMenu));
         out.add(new Item("Wallpaper & theme").glyph(XmbView.G_PHOTOS).sub(() -> prefs.contains("wallpaper") ? "Your picture" : "Wave · " + colorName()).a(this::themeMenu));
         return out;
