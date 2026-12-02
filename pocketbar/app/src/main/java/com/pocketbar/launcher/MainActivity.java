@@ -109,6 +109,16 @@ public class MainActivity extends Activity {
         applyLook();
         buildCategories();
         xmb.cat = 4; // open on Games
+        xmb.tabs = new XmbView.TabHandler() {   // portrait: the bottom tab bar
+            @Override public boolean isPanel(int i) { return i >= 1 && i <= 4; }
+            @Override public void open(int i) {
+                if (i == 0) startSafe(new Intent(Settings.ACTION_SETTINGS));   // Settings: Android's own
+                else if (i == 4) allApps();                                    // Games: the app drawer
+                else if (i == 5) browser(null);                                // Internet: straight to the browser
+                // Photos / Music / Videos: their top list is already storage devices + saved folders
+            }
+        };
+        applyOrientation();
         loadApps();
 
         MusicService.onChange = () -> ui.post(this::updateNowPlaying);
@@ -691,7 +701,9 @@ public class MainActivity extends Activity {
                     "App info", (Runnable) () -> appInfo(a),
                     "Uninstall", (Runnable) () -> startSafe(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + a.pkg))))));
         }
-        xmb.push(new Level("All apps", l));
+        Level al = new Level("All apps", l);
+        al.grid = true;                 // shown as an icon grid in portrait
+        xmb.push(al);
     }
 
     private void launch(App a) {
@@ -1169,9 +1181,24 @@ public class MainActivity extends Activity {
         List<Item> out = new ArrayList<>();
         out.add(new Item("Screen mirroring").glyph(XmbView.G_SETTINGS).sub("Show the screen on a TV or Chromecast").a(this::castScreen));
         out.add(new Item("Lock screen settings").glyph(XmbView.G_FOLDER).sub("When to dim and sleep the screen, PSP lock screen").a(this::displayMenu));
+        out.add(new Item("Screen orientation").glyph(XmbView.G_TOGGLE).sub(() -> ORIENT_NAMES[prefs.getInt("orient", 0)])
+                .a(() -> { prefs.edit().putInt("orient", (prefs.getInt("orient", 0) + 1) % ORIENT_NAMES.length).apply(); applyOrientation(); xmb.invalidate(); }));
         out.add(new Item("Brightness").glyph(XmbView.G_SETTINGS).sub(() -> brightness() + "%").a(this::brightnessMenu));
         out.add(new Item("Wallpaper & theme").glyph(XmbView.G_PHOTOS).sub(() -> prefs.contains("wallpaper") ? "Your picture" : "Wave · " + colorName()).a(this::themeMenu));
         return out;
+    }
+
+    private static final String[] ORIENT_NAMES = {
+            "Landscape only (PSP bar)",
+            "Auto-rotate: portrait uses the phone layout",
+            "Portrait always (phone layout)"};
+
+    private void applyOrientation() {
+        int o = prefs.getInt("orient", 0);
+        xmb.portraitAllowed = o != 0;
+        setRequestedOrientation(o == 0 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                : o == 1 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+                : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
     }
 
     private List<Item> audioItems() {

@@ -13,7 +13,11 @@ import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.text.TextUtils;
 import android.view.MotionEvent;
+import android.view.HapticFeedbackConstants;
+import android.view.VelocityTracker;
 import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.OverScroller;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -55,6 +59,8 @@ public class XmbView extends View {
         public List<Item> items;
         public int sel;
         public Supplier<List<Item>> rebuild;
+        public boolean grid;                  // portrait: show as an icon grid (All apps)
+        public float scroll;                  // portrait: remembered scroll position
         public Level(String title, List<Item> items) { this.title = title; this.items = items; }
     }
 
@@ -103,6 +109,71 @@ public class XmbView extends View {
         text.setColor(Color.WHITE);
         text.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
         setFocusable(true);
+        slop = ViewConfiguration.get(c).getScaledTouchSlop();
+        minFling = ViewConfiguration.get(c).getScaledMinimumFlingVelocity() * 2f;
+        scroller = new OverScroller(c);
+    }
+
+    // ---- portrait (phone-style) mode ----------------------------------------------------------
+
+    /** Portrait tabs: panel tabs (Photos, Music, Videos, Games) show a list; the rest just launch something. */
+    public interface TabHandler { boolean isPanel(int i); void open(int i); }
+    public TabHandler tabs;
+    public boolean portraitAllowed = true;
+    public boolean panelOpen;
+    private boolean wasPortrait;
+
+    public boolean portrait() { return portraitAllowed && getHeight() > getWidth(); }
+
+    /** Open (or launch) a bottom tab. */
+    public void tab(int i) {
+        if (i < 0 || i >= cats.size()) return;
+        closeMenu();
+        cat = i; Sounds.ok();
+        Category c = cats.get(i);
+        while (c.stack.size() > 1) c.stack.remove(c.stack.size() - 1);
+        if (tabs != null && tabs.isPanel(i)) { panelOpen = true; c.top().scroll = 0; tabs.open(i); }
+        else { panelOpen = false; if (tabs != null) tabs.open(i); }
+        invalidate();
+    }
+
+    @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
+        super.onSizeChanged(w, h, ow, oh);
+        boolean p = portrait();
+        if (p != wasPortrait) {   // switching layouts: start every category from its top list
+            for (Category c : cats) while (c.stack.size() > 1) c.stack.remove(c.stack.size() - 1);
+            panelOpen = false; menuLabels = null; menuActions = null; wasPortrait = p;
+        }
+    }
+
+    private float u() { return Math.min(getWidth(), getHeight()); }
+    private float tabH() { return 72 * dp; }
+    private float listTop() { return u() * 0.12f + 52 * dp; }
+    private float listBottom() { return getHeight() - tabH(); }
+    private int cols() { return Math.max(3, (int) (getWidth() / (96 * dp))); }
+    private float rowH() { return level().grid ? 104 * dp : 64 * dp; }
+    private float contentH() {
+        Level l = level(); int n = l.items.size();
+        return l.grid ? (float) Math.ceil(n / (double) cols()) * rowH() : n * rowH();
+    }
+    private float maxScroll() { return Math.max(0, contentH() - (listBottom() - listTop())); }
+
+    private void ensureVisible() {
+        Level l = level(); float r = rowH();
+        int row = l.grid ? l.sel / cols() : l.sel;
+        float top = row * r, view = listBottom() - listTop();
+        if (top < l.scroll) l.scroll = top;
+        else if (top + r > l.scroll + view) l.scroll = top + r - view;
+        l.scroll = Math.max(0, Math.min(maxScroll(), l.scroll));
+    }
+
+    /** Index of the item under a touch point inside the panel, or -1. */
+    private int itemAt(float x, float y) {
+        if (y < listTop() || y > listBottom()) return -1;
+        Level l = level(); float r = rowH();
+        int row = (int) ((y - listTop() + l.scroll) / r);
+        int i = l.grid ? row * cols() + (int) (x / (getWidth() / (float) cols())) : row;
+        return i >= 0 && i < l.items.size() ? i : -1;
     }
 
     // ---- navigation ----------------------------------------------------------------------
@@ -121,6 +192,7 @@ public class XmbView extends View {
 
     public void left() {
         if (menuOpen()) { closeMenu(); return; }
+        if (portrait()) { portraitSide(-1); return; }
         if (current().stack.size() > 1) { back(); return; }
         if (cat > 0) { cat--; Sounds.tick(); }
         invalidate();
@@ -128,13 +200,24 @@ public class XmbView extends View {
 
     public void right() {
         if (menuOpen()) return;
+        if (portrait()) { portraitSide(1); return; }
         if (current().stack.size() > 1) return;
         if (cat < cats.size() - 1) { cat++; Sounds.tick(); }
         invalidate();
     }
 
-    public void up() { move(-1); }
-    public void down() { move(1); }
+    public void up() { move(portrait() && panelOpen && level().grid && !menuOpen() ? -cols() : -1); }
+    public void down() { move(portrait() && panelOpen && level().grid && !menuOpen() ? cols() : 1); }
+
+    /** Portrait left/right: walk an icon grid, otherwise move along the tab bar. */
+    private void portraitSide(int d) {
+        if (panelOpen && level().grid) { move(d); return; }
+        int n = Math.max(0, Math.min(cats.size() - 1, cat + d));
+        if (n == cat) return;
+        Sounds.tick();
+        if (panelOpen && tabs != null && tabs.isPanel(n)) tab(n);   // list tabs follow along
+        else { cat = n; panelOpen = false; invalidate(); }         // launch tabs wait for A
+    }
 
     public void move(int d) {
         if (menuOpen()) {
@@ -144,6 +227,7 @@ public class XmbView extends View {
             int n = Math.max(0, Math.min(l.items.size() - 1, l.sel + d));
             if (n != l.sel) Sounds.tick();
             l.sel = n;
+            if (portrait()) ensureVisible();
         }
         invalidate();
     }
@@ -155,6 +239,7 @@ public class XmbView extends View {
             if (r != null) r.run();
             return;
         }
+        if (portrait() && !panelOpen) { tab(cat); return; }
         Item it = selected();
         if (it != null && it.onA != null) { Sounds.ok(); it.onA.run(); }
         invalidate();
@@ -172,11 +257,13 @@ public class XmbView extends View {
         if (menuOpen()) { closeMenu(); return true; }
         Category c = current();
         if (c.stack.size() > 1) { c.stack.remove(c.stack.size() - 1); Sounds.back(); invalidate(); return true; }
+        if (portrait() && panelOpen) { panelOpen = false; Sounds.back(); invalidate(); return true; }
         return false;
     }
 
     public void options() {
         if (menuOpen()) { closeMenu(); return; }
+        if (portrait() && !panelOpen) return;
         Item it = selected();
         if (it == null) return;
         if (it.onOptions != null) it.onOptions.run();
@@ -187,7 +274,7 @@ public class XmbView extends View {
         }
     }
 
-    public void push(Level l) { current().stack.add(l); invalidate(); }
+    public void push(Level l) { l.scroll = 0; current().stack.add(l); invalidate(); }
 
     /** Re-run the current list's rebuild (if any), keeping the selection where possible. */
     public void refresh() {
@@ -203,55 +290,191 @@ public class XmbView extends View {
     public void closeMenu() { menuLabels = null; menuActions = null; invalidate(); }
 
     // ---- touch ---------------------------------------------------------------------------
+    //
+    // Landscape: drag up/down scrolls the list smoothly (with fling), swipe sideways changes
+    // category (or backs out of a folder), one tap opens an item, long press = options.
+    // Portrait: a normal scrolling list/grid above a bottom tab bar.
 
-    private float downX, downY; private long downT; private boolean moved;
-    private final Runnable longPress = () -> { moved = true; options(); };
+    private final float slop, minFling;
+    private final OverScroller scroller;
+    private VelocityTracker vt;
+    private float downX, downY, lastY, dragAcc; private boolean moved, horizontal, longFired;
+    private int pressIdx = -1;
+    private final Runnable longPress = () -> {
+        longFired = true;
+        performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+        if (portrait()) {
+            if (pressIdx >= 0) { level().sel = pressIdx; options(); }
+        } else {
+            int i = landscapeItemAt(downY);
+            if (i >= 0) level().sel = i;
+            options();
+        }
+    };
+
+    // landscape fling: keeps stepping items with a decaying speed
+    private float flingV, flingAcc; private long flingT;
+    private final Runnable flingStep = new Runnable() {
+        @Override public void run() {
+            long now = System.currentTimeMillis();
+            float dt = Math.min(0.05f, (now - flingT) / 1000f); flingT = now;
+            flingAcc += flingV * dt;
+            flingV *= (float) Math.pow(0.04, dt);          // strong friction: ~1s glide
+            while (flingAcc >= 1) { flingAcc -= 1; stepQuiet(1); }
+            while (flingAcc <= -1) { flingAcc += 1; stepQuiet(-1); }
+            if (Math.abs(flingV) > 2f) postOnAnimation(this);
+        }
+    };
+    private void stopFling() { removeCallbacks(flingStep); flingV = 0; flingAcc = 0; }
+    /** Moves the selection without a tick for every row (a fling would sound like a rattle). */
+    private void stepQuiet(int d) {
+        Level l = level(); int n = Math.max(0, Math.min(l.items.size() - 1, l.sel + d));
+        if (n == l.sel) { flingV = 0; return; }
+        l.sel = n; invalidate();
+    }
+
+    private int landscapeItemAt(float y) {
+        Level l = level(); float step = getHeight() * 0.11f;
+        int best = -1; float bd = step * 0.55f;
+        for (int i = 0; i < l.items.size(); i++) {
+            float d = Math.abs(y - itemY(i, l.sel));
+            if (d < bd) { bd = d; best = i; }
+        }
+        return best;
+    }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
+        if (vt == null) vt = VelocityTracker.obtain();
+        vt.addMovement(e);
+        boolean r = portrait() ? portraitTouch(e) : landscapeTouch(e);
+        int act = e.getActionMasked();
+        if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) { vt.recycle(); vt = null; }
+        return r;
+    }
+
+    private boolean landscapeTouch(MotionEvent e) {
         float step = getHeight() * 0.11f;
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
-                downX = e.getX(); downY = e.getY(); downT = System.currentTimeMillis(); moved = false;
-                postDelayed(longPress, 600);
+                stopFling();
+                downX = e.getX(); downY = lastY = e.getY(); dragAcc = 0; moved = horizontal = longFired = false;
+                if (!menuOpen()) postDelayed(longPress, ViewConfiguration.getLongPressTimeout());
                 return true;
             case MotionEvent.ACTION_MOVE: {
-                float dy = e.getY() - downY;
-                if (Math.abs(e.getX() - downX) > 24 * dp || Math.abs(dy) > 24 * dp) removeCallbacks(longPress);
-                if (Math.abs(dy) > step && Math.abs(dy) > Math.abs(e.getX() - downX)) {
-                    move(dy < 0 ? 1 : -1); downY = e.getY(); moved = true;
+                float dx = e.getX() - downX, dy = e.getY() - downY;
+                if (!moved && (Math.abs(dx) > slop || Math.abs(dy) > slop)) {
+                    moved = true; horizontal = Math.abs(dx) > Math.abs(dy); removeCallbacks(longPress);
+                }
+                if (moved && !horizontal && !longFired) {
+                    // follow the finger: one item per ~half a row of travel
+                    dragAcc += lastY - e.getY(); lastY = e.getY();
+                    float unit = step * 0.55f;
+                    while (dragAcc > unit) { dragAcc -= unit; move(1); }
+                    while (dragAcc < -unit) { dragAcc += unit; move(-1); }
                 }
                 return true;
             }
+            case MotionEvent.ACTION_CANCEL: removeCallbacks(longPress); return true;
             case MotionEvent.ACTION_UP: {
                 removeCallbacks(longPress);
-                if (moved) return true;
+                if (longFired) return true;
                 float dx = e.getX() - downX;
-                if (Math.abs(dx) > 60 * dp) { if (dx < 0) right(); else left(); return true; }
+                if (moved && horizontal) {
+                    if (Math.abs(dx) > 40 * dp) { if (dx < 0) right(); else left(); }
+                    return true;
+                }
+                if (moved) {
+                    vt.computeCurrentVelocity(1000);
+                    float vy = -vt.getYVelocity();
+                    if (Math.abs(vy) > minFling && !menuOpen()) {
+                        flingV = vy / (step * 0.55f); flingAcc = 0; flingT = System.currentTimeMillis();
+                        postOnAnimation(flingStep);
+                    }
+                    return true;
+                }
                 if (menuOpen()) {
-                    float my = menuTop;
-                    int i = (int) ((e.getY() - my) / (getHeight() * 0.075f));
+                    int i = (int) Math.floor((e.getY() - menuTop) / menuRowH);
                     if (e.getX() > menuLeft && i >= 0 && i < menuLabels.size()) { menuSel = i; a(); }
                     else closeMenu();
                     return true;
                 }
-                // tap on a category icon
-                if (Math.abs(e.getY() - catY()) < getHeight() * 0.08f && current().stack.size() == 1) {
+                // tap the breadcrumb (top-left) to go back out of a folder
+                if (current().stack.size() > 1 && e.getY() < getHeight() * 0.13f && e.getX() < getWidth() * 0.65f) { back(); return true; }
+                // tap a category icon
+                if (Math.abs(e.getY() - catY()) < getHeight() * 0.1f && current().stack.size() == 1) {
                     int i = cat + Math.round((e.getX() - catX()) / catGap());
                     if (i >= 0 && i < cats.size() && i != cat) { cat = i; Sounds.tick(); invalidate(); return true; }
                 }
-                // tap on an item
-                Level l = level();
-                for (int i = 0; i < l.items.size(); i++) {
-                    float y = itemY(i, l.sel);
-                    if (Math.abs(e.getY() - y) < step * 0.45f && e.getX() > catX() - catGap() * 0.5f) {
-                        if (i == l.sel) a(); else { l.sel = i; Sounds.tick(); invalidate(); }
-                        return true;
-                    }
+                // one tap opens an item
+                if (e.getX() > catX() - catGap() * 0.5f) {
+                    int i = landscapeItemAt(e.getY());
+                    if (i >= 0) { level().sel = i; itemAnim = i; a(); }
                 }
                 return true;
             }
         }
-        return super.onTouchEvent(e);
+        return true;
+    }
+
+    private boolean portraitTouch(MotionEvent e) {
+        float tabTop = getHeight() - tabH();
+        switch (e.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                scroller.forceFinished(true);
+                downX = e.getX(); downY = lastY = e.getY(); moved = longFired = false;
+                pressIdx = panelOpen && !menuOpen() ? itemAt(e.getX(), e.getY()) : -1;
+                if (pressIdx >= 0) postDelayed(longPress, ViewConfiguration.getLongPressTimeout());
+                return true;
+            case MotionEvent.ACTION_MOVE: {
+                if (!moved && (Math.abs(e.getX() - downX) > slop || Math.abs(e.getY() - downY) > slop)) {
+                    moved = true; removeCallbacks(longPress); pressIdx = -1;
+                }
+                if (moved && panelOpen && !menuOpen() && downY < tabTop && downY > listTop()) {
+                    Level l = level();
+                    l.scroll = Math.max(0, Math.min(maxScroll(), l.scroll + lastY - e.getY()));
+                    invalidate();
+                }
+                lastY = e.getY();
+                return true;
+            }
+            case MotionEvent.ACTION_CANCEL: removeCallbacks(longPress); pressIdx = -1; invalidate(); return true;
+            case MotionEvent.ACTION_UP: {
+                removeCallbacks(longPress);
+                int pressed = pressIdx; pressIdx = -1;
+                if (longFired) { invalidate(); return true; }
+                if (moved) {
+                    float dx = e.getX() - downX, dy = e.getY() - downY;
+                    if (panelOpen && Math.abs(dx) > 80 * dp && Math.abs(dx) > Math.abs(dy) * 1.5f && dx > 0) { back(); return true; } // swipe right = back
+                    if (panelOpen && downY > listTop() && downY < tabTop) {
+                        vt.computeCurrentVelocity(1000);
+                        Level l = level();
+                        scroller.fling(0, (int) l.scroll, 0, (int) -vt.getYVelocity(), 0, 0, 0, (int) maxScroll());
+                        invalidate();
+                    }
+                    return true;
+                }
+                if (menuOpen()) {
+                    int i = (int) Math.floor((e.getY() - menuTop) / menuRowH);
+                    if (e.getX() > menuLeft && i >= 0 && i < menuLabels.size()) { menuSel = i; a(); }
+                    else closeMenu();
+                    return true;
+                }
+                if (e.getY() >= tabTop) {                       // tab bar
+                    int i = (int) (e.getX() / (getWidth() / (float) cats.size()));
+                    if (i == cat && panelOpen) { Category cc = current(); while (cc.stack.size() > 1) cc.stack.remove(cc.stack.size() - 1); panelOpen = false; Sounds.back(); invalidate(); }
+                    else tab(i);
+                    return true;
+                }
+                if (!panelOpen) return true;
+                if (e.getY() < listTop()) {                      // header: back arrow
+                    if (e.getX() < getWidth() * 0.5f) back();
+                    return true;
+                }
+                if (pressed >= 0) { level().sel = pressed; a(); }
+                return true;
+            }
+        }
+        return true;
     }
 
     // ---- layout helpers ---------------------------------------------------------------------
@@ -285,6 +508,8 @@ public class XmbView extends View {
             postInvalidateOnAnimation();
             return;
         }
+
+        if (portrait()) { drawPortrait(c, w, h); return; }
 
         Category cur = current();
         boolean nested = cur.stack.size() > 1;
@@ -365,6 +590,136 @@ public class XmbView extends View {
         else if (waveOn) postInvalidateDelayed(33);
     }
 
+    // ---- portrait drawing ---------------------------------------------------------------------
+
+    private final SimpleDateFormat bigClock = new SimpleDateFormat("h:mm", Locale.getDefault());
+    private final SimpleDateFormat bigDate = new SimpleDateFormat("EEEE, MMMM d", Locale.getDefault());
+
+    private void drawPortrait(Canvas c, int w, int h) {
+        boolean animating = false;
+        if (panelOpen) {
+            Level lv = level();
+            if (scroller.computeScrollOffset()) { lv.scroll = scroller.getCurrY(); animating = true; }
+            lv.scroll = Math.max(0, Math.min(maxScroll(), lv.scroll));
+            drawPanel(c, w, h, lv);
+        } else {
+            // home: big clock in the upper third, like a phone home screen
+            text.setTextAlign(Paint.Align.CENTER);
+            text.setTextSize(w * 0.2f); text.setAlpha(245);
+            text.setShadowLayer(12 * dp, 0, 0, 0x66000000);
+            c.drawText(bigClock.format(new Date()), w / 2f, h * 0.28f, text);
+            text.setTextSize(w * 0.05f); text.setAlpha(220);
+            c.drawText(bigDate.format(new Date()), w / 2f, h * 0.28f + w * 0.09f, text);
+            if (nowPlaying != null) {
+                text.setTextSize(w * 0.04f); text.setAlpha(200);
+                c.drawText(ellipsize("♪ " + nowPlaying, w * 0.8f), w / 2f, h * 0.28f + w * 0.17f, text);
+            }
+            text.clearShadowLayer();
+            text.setTextAlign(Paint.Align.LEFT);
+        }
+        drawTabBar(c, w, h);
+        drawStatus(c, w, h);
+        float target = menuOpen() ? 1f : 0f;
+        menuAnim += (target - menuAnim) * 0.35f;
+        if (Math.abs(target - menuAnim) < 0.01f) menuAnim = target; else animating = true;
+        if (menuAnim > 0 && shownLabels != null) drawMenu(c, w, h);
+        if (animating) postInvalidateOnAnimation();
+        else if (waveOn) postInvalidateDelayed(33);
+        else postInvalidateDelayed(1000);     // keep the clock fresh
+    }
+
+    private void drawPanel(Canvas c, int w, int h, Level lv) {
+        Category cur = current();
+        float top = listTop(), bottom = listBottom(), hdrTop = u() * 0.12f;
+        // translucent sheet behind the list so text stays readable over the waves
+        p.setColor(0x66000000);
+        c.drawRect(0, hdrTop, w, bottom, p);
+        // header: back arrow + title
+        boolean nested = cur.stack.size() > 1;
+        float hy = hdrTop + 26 * dp;
+        float tx = 16 * dp;
+        p.setColor(Color.WHITE); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f * dp); p.setStrokeCap(Paint.Cap.ROUND);
+        c.drawLine(tx + 10 * dp, hy - 8 * dp, tx + 2 * dp, hy, p);
+        c.drawLine(tx + 2 * dp, hy, tx + 10 * dp, hy + 8 * dp, p);
+        p.setStyle(Paint.Style.FILL);
+        text.setTextSize(19 * dp); text.setAlpha(255);
+        String title = nested ? cur.name + "  ›  " + lv.title : cur.name;
+        c.drawText(ellipsize(title, w - 60 * dp), tx + 22 * dp, hy + 7 * dp, text);
+        p.setColor(0x33FFFFFF);
+        c.drawRect(0, top - 1 * dp, w, top, p);
+
+        c.save();
+        c.clipRect(0, top, w, bottom);
+        float r = rowH();
+        if (lv.items.isEmpty()) {
+            text.setTextSize(15 * dp); text.setAlpha(170);
+            c.drawText("(empty)", 20 * dp, top + 40 * dp, text);
+        }
+        if (lv.grid) {
+            int cols = cols(); float cw = w / (float) cols;
+            for (int i = 0; i < lv.items.size(); i++) {
+                float y = top + (i / cols) * r - lv.scroll;
+                if (y + r < top || y > bottom) continue;
+                float x = (i % cols) * cw;
+                Item it = lv.items.get(i);
+                boolean on = (i == lv.sel && !menuOpen()) || i == pressIdx;
+                if (on) { p.setColor(i == pressIdx ? 0x44FFFFFF : 0x2EFFFFFF); c.drawRoundRect(new RectF(x + 4 * dp, y + 4 * dp, x + cw - 4 * dp, y + r - 4 * dp), 12 * dp, 12 * dp, p); }
+                float s = 26 * dp, ix = x + cw / 2, iy = y + 12 * dp + s;
+                if (it.icon != null) { p.setAlpha(255); c.drawBitmap(it.icon, null, fit(it.icon, new RectF(ix - s, iy - s, ix + s, iy + s)), p); }
+                else drawGlyph(c, it.glyph >= 0 ? it.glyph : cur.glyph, ix, iy, s * 1.4f, 255);
+                text.setTextAlign(Paint.Align.CENTER); text.setTextSize(12 * dp); text.setAlpha(235);
+                c.drawText(ellipsize(it.title, cw - 8 * dp), ix, y + r - 14 * dp, text);
+                text.setTextAlign(Paint.Align.LEFT);
+            }
+        } else {
+            for (int i = 0; i < lv.items.size(); i++) {
+                float y = top + i * r - lv.scroll;
+                if (y + r < top || y > bottom) continue;
+                Item it = lv.items.get(i);
+                boolean on = (i == lv.sel && !menuOpen()) || i == pressIdx;
+                if (on) { p.setColor(i == pressIdx ? 0x44FFFFFF : 0x2EFFFFFF); c.drawRect(0, y, w, y + r, p); p.setColor(Color.WHITE); c.drawRect(0, y, 4 * dp, y + r, p); }
+                float s = 20 * dp, ix = 20 * dp + s, iy = y + r / 2;
+                if (it.icon != null) { p.setAlpha(255); c.drawBitmap(it.icon, null, fit(it.icon, new RectF(ix - s, iy - s, ix + s, iy + s)), p); }
+                else drawGlyph(c, it.glyph >= 0 ? it.glyph : cur.glyph, ix, iy, s * 1.3f, 255);
+                float tx2 = ix + s + 16 * dp, maxW = w - tx2 - 16 * dp;
+                String sub = it.sub != null ? it.sub.get() : null;
+                text.setTextSize(16 * dp); text.setAlpha(255);
+                c.drawText(ellipsize(it.title, maxW), tx2, iy + (sub == null ? 6 * dp : -3 * dp), text);
+                if (sub != null) { text.setTextSize(12.5f * dp); text.setAlpha(180); c.drawText(ellipsize(sub, maxW), tx2, iy + 16 * dp, text); }
+                p.setColor(0x1AFFFFFF); c.drawRect(tx2, y + r - 1, w, y + r, p);
+            }
+        }
+        c.restore();
+        // thin scroll indicator
+        float ms = maxScroll();
+        if (ms > 0) {
+            float view = bottom - top, bar = Math.max(30 * dp, view * view / contentH());
+            float by = top + (view - bar) * (lv.scroll / ms);
+            p.setColor(0x66FFFFFF); c.drawRoundRect(new RectF(w - 5 * dp, by, w - 2 * dp, by + bar), 2 * dp, 2 * dp, p);
+        }
+        text.setAlpha(255);
+    }
+
+    private void drawTabBar(Canvas c, int w, int h) {
+        float top = h - tabH();
+        p.setShader(new LinearGradient(0, top, 0, h, (darken(themeColor, 0.6f) & 0x00FFFFFF) | 0xE6000000,
+                (darken(themeColor, 0.25f) & 0x00FFFFFF) | 0xF2000000, Shader.TileMode.CLAMP));
+        c.drawRect(0, top, w, h, p);
+        p.setShader(null);
+        p.setColor(0x55FFFFFF); c.drawRect(0, top, w, top + 1 * dp, p);
+        float tw = w / (float) cats.size();
+        for (int i = 0; i < cats.size(); i++) {
+            float x = tw * i + tw / 2;
+            boolean on = i == cat;
+            if (on) { p.setColor(0x30FFFFFF); c.drawRoundRect(new RectF(tw * i + 4 * dp, top + 6 * dp, tw * (i + 1) - 4 * dp, h - 6 * dp), 14 * dp, 14 * dp, p); }
+            drawGlyph(c, cats.get(i).glyph, x, top + 28 * dp, 28 * dp, on ? 255 : 170);
+            text.setTextAlign(Paint.Align.CENTER); text.setTextSize(11.5f * dp); text.setAlpha(on ? 255 : 170);
+            c.drawText(ellipsize(cats.get(i).name, tw - 4 * dp), x, top + 60 * dp, text);
+            text.setTextAlign(Paint.Align.LEFT);
+        }
+        text.setAlpha(255);
+    }
+
     private float itemYf(int i, float selF, float step) {
         float selY = getHeight() * 0.48f;
         float above = catY() - getHeight() * 0.1f;   // first slot above the bar
@@ -431,7 +786,8 @@ public class XmbView extends View {
         return Color.rgb((int) (Color.red(col) * f), (int) (Color.green(col) * f), (int) (Color.blue(col) * f));
     }
 
-    private void drawStatus(Canvas c, int w, int h) {
+    private void drawStatus(Canvas c, int w, int h0) {
+        float h = u();   // sizes follow the short side, so portrait isn't giant
         text.setTextSize(h * 0.032f); text.setAlpha(240);
         text.setTextAlign(Paint.Align.RIGHT);
         float right = w - w * 0.025f, y = h * 0.065f;
@@ -465,22 +821,26 @@ public class XmbView extends View {
         text.setAlpha(255);
     }
 
-    private void drawMenu(Canvas c, int w, int h) {
-        float mw = w * 0.34f;
+    private float menuRowH = 1;
+
+    private void drawMenu(Canvas c, int w, int h0) {
+        float h = u(); int fullH = getHeight();
+        float mw = w * (portrait() ? 0.72f : 0.34f);
         float e = 1 - (1 - menuAnim) * (1 - menuAnim);          // ease out
         menuLeft = w - mw * e;
         List<String> labels = shownLabels;
         // dim what's behind, then the panel in the current theme color
         p.setColor(Color.argb((int) (90 * e), 0, 0, 0));
-        c.drawRect(0, 0, w, h, p);
+        c.drawRect(0, 0, w, fullH, p);
         p.setShader(new LinearGradient(menuLeft, 0, w, 0, (themeColor & 0x00FFFFFF) | 0xF0000000,
                 (darken(themeColor, 0.45f) & 0x00FFFFFF) | 0xF0000000, Shader.TileMode.CLAMP));
-        c.drawRect(menuLeft, 0, w, h, p);
+        c.drawRect(menuLeft, 0, w, fullH, p);
         p.setShader(null);
         p.setColor(0x66FFFFFF);
-        c.drawRect(menuLeft, 0, menuLeft + 2 * dp, h, p);
-        float rowH = h * 0.08f;
-        menuTop = h * 0.5f - rowH * labels.size() / 2f;
+        c.drawRect(menuLeft, 0, menuLeft + 2 * dp, fullH, p);
+        float rowH = Math.max(h * 0.08f, 48 * dp);   // big enough to hit with a thumb
+        menuRowH = rowH;
+        menuTop = fullH * 0.5f - rowH * labels.size() / 2f;
         for (int i = 0; i < labels.size(); i++) {
             float y = menuTop + i * rowH;
             boolean on = i == menuSel && menuOpen();
@@ -496,7 +856,7 @@ public class XmbView extends View {
             text.clearShadowLayer();
         }
         text.setTextSize(h * 0.025f); text.setAlpha(150);
-        c.drawText("A select   B / △ close", menuLeft + h * 0.06f, h - h * 0.04f, text);
+        c.drawText(portrait() ? "Tap to pick · tap outside to close" : "A select   B / △ close", menuLeft + h * 0.06f, fullH - h * 0.04f, text);
         text.setAlpha(255);
     }
 
