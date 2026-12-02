@@ -147,9 +147,13 @@ public class XmbView extends View {
     }
 
     private float u() { return Math.min(getWidth(), getHeight()); }
+    /** Room taken by Android's status bar (top) and nav buttons (bottom), so nothing hides under them. */
+    private float insTop() { android.view.WindowInsets i = getRootWindowInsets(); return i == null ? 0 : i.getSystemWindowInsetTop(); }
+    private float insBottom() { android.view.WindowInsets i = getRootWindowInsets(); return i == null ? 0 : i.getSystemWindowInsetBottom(); }
+    private float tabTop() { return getHeight() - insBottom() - tabH(); }
     private float tabH() { return 72 * dp; }
-    private float listTop() { return u() * 0.12f + 52 * dp; }
-    private float listBottom() { return getHeight() - tabH(); }
+    private float listTop() { return insTop() + u() * 0.12f + 52 * dp; }
+    private float listBottom() { return tabTop(); }
     private int cols() { return Math.max(3, (int) (getWidth() / (96 * dp))); }
     private float rowH() { return level().grid ? 104 * dp : 64 * dp; }
     private float contentH() {
@@ -417,7 +421,7 @@ public class XmbView extends View {
     }
 
     private boolean portraitTouch(MotionEvent e) {
-        float tabTop = getHeight() - tabH();
+        float tabTop = tabTop();
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 scroller.forceFinished(true);
@@ -459,13 +463,14 @@ public class XmbView extends View {
                     else closeMenu();
                     return true;
                 }
+                if (e.getY() >= tabTop + tabH()) return true;   // under Android's buttons
                 if (e.getY() >= tabTop) {                       // tab bar
                     int i = (int) (e.getX() / (getWidth() / (float) cats.size()));
                     if (i == cat && panelOpen) { Category cc = current(); while (cc.stack.size() > 1) cc.stack.remove(cc.stack.size() - 1); panelOpen = false; Sounds.back(); invalidate(); }
                     else tab(i);
                     return true;
                 }
-                if (!panelOpen) return true;
+                if (!panelOpen) { musicTap(e.getX(), e.getY()); return true; }
                 if (e.getY() < listTop()) {                      // header: back arrow
                     if (e.getX() < getWidth() * 0.5f) back();
                     return true;
@@ -604,18 +609,20 @@ public class XmbView extends View {
             drawPanel(c, w, h, lv);
         } else {
             // home: big clock in the upper third, like a phone home screen
+            float cy0 = insTop() + h * 0.26f;
             text.setTextAlign(Paint.Align.CENTER);
             text.setTextSize(w * 0.2f); text.setAlpha(245);
             text.setShadowLayer(12 * dp, 0, 0, 0x66000000);
-            c.drawText(bigClock.format(new Date()), w / 2f, h * 0.28f, text);
+            c.drawText(bigClock.format(new Date()), w / 2f, cy0, text);
             text.setTextSize(w * 0.05f); text.setAlpha(220);
-            c.drawText(bigDate.format(new Date()), w / 2f, h * 0.28f + w * 0.09f, text);
+            c.drawText(bigDate.format(new Date()), w / 2f, cy0 + w * 0.09f, text);
             if (nowPlaying != null) {
                 text.setTextSize(w * 0.04f); text.setAlpha(200);
-                c.drawText(ellipsize("♪ " + nowPlaying, w * 0.8f), w / 2f, h * 0.28f + w * 0.17f, text);
+                c.drawText(ellipsize("♪ " + nowPlaying, w * 0.8f), w / 2f, cy0 + w * 0.17f, text);
             }
             text.clearShadowLayer();
             text.setTextAlign(Paint.Align.LEFT);
+            drawMusicControls(c, w, cy0 + w * 0.3f);
         }
         drawTabBar(c, w, h);
         drawStatus(c, w, h);
@@ -630,7 +637,7 @@ public class XmbView extends View {
 
     private void drawPanel(Canvas c, int w, int h, Level lv) {
         Category cur = current();
-        float top = listTop(), bottom = listBottom(), hdrTop = u() * 0.12f;
+        float top = listTop(), bottom = listBottom(), hdrTop = insTop() + u() * 0.12f;
         // translucent sheet behind the list so text stays readable over the waves
         p.setColor(0x66000000);
         c.drawRect(0, hdrTop, w, bottom, p);
@@ -700,8 +707,44 @@ public class XmbView extends View {
         text.setAlpha(255);
     }
 
+    // ---- portrait music controls (previous / play-pause / next) ---------------------------
+
+    private float ctrlY = -1;
+    private static MusicService music() { MusicService m = MusicService.instance; return m != null && m.hasQueue() ? m : null; }
+
+    private void drawMusicControls(Canvas c, int w, float y) {
+        MusicService m = music();
+        if (m == null) { ctrlY = -1; return; }
+        ctrlY = y;
+        float gap = 96 * dp, cx = w / 2f;
+        for (int k = -1; k <= 1; k++) {
+            float x = cx + k * gap, r = k == 0 ? 36 * dp : 28 * dp;
+            p.setColor(k == 0 ? 0x40FFFFFF : 0x26FFFFFF); c.drawCircle(x, y, r, p);
+            p.setColor(0x80FFFFFF); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.5f * dp); c.drawCircle(x, y, r, p);
+            p.setStyle(Paint.Style.FILL); p.setColor(Color.WHITE);
+            float s = r * 0.42f;
+            if (k == 0) {
+                if (m.isPlaying()) { c.drawRect(x - s * 0.8f, y - s, x - s * 0.25f, y + s, p); c.drawRect(x + s * 0.25f, y - s, x + s * 0.8f, y + s, p); }
+                else { path.reset(); path.moveTo(x - s * 0.6f, y - s); path.lineTo(x + s, y); path.lineTo(x - s * 0.6f, y + s); path.close(); c.drawPath(path, p); }
+            } else {
+                float d = k;   // -1 = previous (points left), 1 = next (points right)
+                path.reset(); path.moveTo(x - d * s * 0.7f, y - s); path.lineTo(x + d * s * 0.5f, y); path.lineTo(x - d * s * 0.7f, y + s); path.close(); c.drawPath(path, p);
+                c.drawRect(Math.min(x + d * s * 0.5f, x + d * s * 0.8f), y - s, Math.max(x + d * s * 0.5f, x + d * s * 0.8f), y + s, p);
+            }
+        }
+    }
+
+    private void musicTap(float x, float y) {
+        MusicService m = music();
+        if (m == null || ctrlY < 0 || Math.abs(y - ctrlY) > 44 * dp) return;
+        float k = (x - getWidth() / 2f) / (96 * dp);
+        if (Math.abs(k) < 0.5f) m.toggle(); else if (k <= -0.5f && k > -1.5f) m.prev(); else if (k >= 0.5f && k < 1.5f) m.next(); else return;
+        performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+        Sounds.ok(); invalidate();
+    }
+
     private void drawTabBar(Canvas c, int w, int h) {
-        float top = h - tabH();
+        float top = tabTop();
         p.setShader(new LinearGradient(0, top, 0, h, (darken(themeColor, 0.6f) & 0x00FFFFFF) | 0xE6000000,
                 (darken(themeColor, 0.25f) & 0x00FFFFFF) | 0xF2000000, Shader.TileMode.CLAMP));
         c.drawRect(0, top, w, h, p);
@@ -790,7 +833,7 @@ public class XmbView extends View {
         float h = u();   // sizes follow the short side, so portrait isn't giant
         text.setTextSize(h * 0.032f); text.setAlpha(240);
         text.setTextAlign(Paint.Align.RIGHT);
-        float right = w - w * 0.025f, y = h * 0.065f;
+        float right = w - w * 0.025f, y = h * 0.065f + (portrait() ? insTop() : 0);
 
         // battery: outline, fill and percentage
         float bh = h * 0.03f, bw = bh * 2f;
