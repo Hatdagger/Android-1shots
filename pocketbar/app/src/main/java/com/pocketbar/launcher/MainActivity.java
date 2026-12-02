@@ -361,7 +361,7 @@ public class MainActivity extends Activity {
         xmb.cats.add(new XmbView.Category("Photos", XmbView.G_PHOTOS, dynamic("Photos", () -> mediaItems(IMAGES, this::openPhoto))));
         xmb.cats.add(new XmbView.Category("Music", XmbView.G_MUSIC, dynamic("Music", this::musicItems)));
         xmb.cats.add(new XmbView.Category("Videos", XmbView.G_VIDEOS, dynamic("Videos", () -> mediaItems(VIDEO, this::openVideo))));
-        xmb.cats.add(new XmbView.Category("Games", XmbView.G_GAMES, dynamic("Games", this::gameItems)));
+        xmb.cats.add(new XmbView.Category("Apps", XmbView.G_GAMES, dynamic("Apps", this::gameItems)));
         xmb.cats.add(new XmbView.Category("Internet", XmbView.G_INTERNET, dynamic("Internet", this::internetItems)));
     }
 
