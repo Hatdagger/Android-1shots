@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A photo frame with a sun and two mountains, centred in the 108dp adaptive-icon canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- white frame -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M34,36 h40 a4,4 0 0 1 4,4 v28 a4,4 0 0 1 -4,4 h-40 a4,4 0 0 1 -4,-4 v-28 a4,4 0 0 1 4,-4 z" />
+    <!-- sky -->
+    <path android:fillColor="#FF90CAF9"
+        android:pathData="M36,40 h36 v28 h-36 z" />
+    <!-- sun -->
+    <path android:fillColor="#FFFFD54F"
+        android:pathData="M62,48 m-4,0 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0" />
+    <!-- mountains -->
+    <path android:fillColor="#FF2E7D32"
+        android:pathData="M36,68 L48,52 L58,64 L63,58 L72,68 z" />
+</vector>

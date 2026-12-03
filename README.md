@@ -85,3 +85,20 @@ A home screen with only three big buttons: AIM, a built-in photo browser, and th
 - **Code:** `duo-home/app/src/main/java/com/duohome/app/`. `HomeActivity.java` is the home screen, `GalleryActivity.java` the photo grid, `ViewerActivity.java` and `ZoomImageView.java` the full-screen viewer, `Updater.java` checks the releases.
 
 Any push that changes `duo-home/` rebuilds the APK and publishes a new release.
+
+## Snap Gallery
+
+A quick, simple gallery for photos and videos, made for the Lenovo Tab One (Android 14). No Google Play Services, no internet permission.
+
+- **Albums:** the first screen shows every folder (Camera, Screenshots, Downloads…) as a tile with its newest picture, plus *All* at the start.
+- **Grid:** tap an album for its photos and videos, newest first. Videos show their length. Drag the scroll handle on the right to jump through big albums.
+- **Viewer:** tap a picture to see it full screen. Swipe for the next one, pinch or double-tap to zoom, tap to hide the buttons. Videos have a big ▶ button and play right in the app. *Share* sends it to another app.
+- **Deleting photos:** press and hold a picture to start selecting (or tap *Select*), tap more, then *Delete*. *All* selects everything in that album. *Delete* in the viewer removes just that one.
+- **Deleting albums:** press and hold an album on the first screen, tap any others, then *Delete*. Everything inside goes to Trash.
+- **Trash:** deleted things go to Android's own Trash for 30 days. *Trash* (top right) shows them with the days left; select and *Restore* or *Delete* for good, or *Empty Trash*.
+- **Quick delete (optional):** Android shows its own "Allow?" box on every delete. *⋮ → Quick delete* opens the *Media management* switch; with it on, Snap Gallery asks once itself and Android stays quiet.
+- **Setup:** install the APK, open Snap Gallery and allow photos and videos. If you picked *Select photos* instead of *Allow all*, a blue bar at the top lets you allow all.
+- **Download:** grab the newest `SnapGallery` APK from the [Releases](../../releases) page. Needs Android 11 or newer.
+- **Code:** `snap-gallery/app/src/main/java/com/snapgallery/app/` — `AlbumsActivity.java` is the album screen, `GridActivity.java` the photo grid (also Trash), `ViewerActivity.java` and `ZoomImageView.java` the full-screen viewer, `VideoActivity.java` plays videos, `Thumbs.java` loads the thumbnails, `Ui.java` does the delete / trash requests.
+
+Any push that changes `snap-gallery/` rebuilds the APK and publishes a new release.
