@@ -158,15 +158,16 @@ function layout(){
 }
 function drawCell(r,c){
   var td=cells[r][c], v=grid[r][c], cls=td.getAttribute('data-b');
-  if(v==1)cls+=' f'; td.className=cls; td.innerHTML=v==2?'&times;':'';
+  if(v==1)cls+=' f'; setCls(td,cls); var h=v==2?'\u00d7':''; if(td.textContent!=h)td.textContent=h;
 }
 function sameClue(a,b){ if(a.length!=b.length)return false; for(var i=0;i<a.length;i++)if(a[i]!=b[i])return false; return true; }
+function setCls(el,v){ if(el.className!=v)el.className=v; }
 function clueState(){
   var r,c,ok=true,d;
   for(r=0;r<N;r++){ d=sameClue(lineClue(grid[r]),rowCl[r]); if(!d)ok=false;
-    rowTd[r].className='rc'+(d?' done':'')+(r==hlR?' hl':''); }
+    setCls(rowTd[r],'rc'+(d?' done':'')+(r==hlR?' hl':'')); }
   for(c=0;c<N;c++){ d=sameClue(lineClue(colOf(grid,c)),colCl[c]); if(!d)ok=false;
-    colTd[c].className='cc'+(d?' done':'')+(c==hlC?' hl':''); }
+    setCls(colTd[c],'cc'+(d?' done':'')+(c==hlC?' hl':'')); }
   return ok;
 }
 function refreshAll(){ var r,c; for(r=0;r<N;r++)for(c=0;c<N;c++)drawCell(r,c); clueState(); }
@@ -181,9 +182,10 @@ function setHl(r,c){ hlR=r; hlC=c; clueState(); }
 function beginDrag(r,c){
   if(won)return; var s=grid[r][c];
   drag={sr:r,sc:c,axis:null,snap:copyGrid(grid),from:s,to:(s==0?mode:0)};
-  applyDrag(r,c); setHl(r,c);
+  applyDrag(r,c);
 }
 function applyDrag(r,c){
+  if(drag.lr===r&&drag.lc===c)return; drag.lr=r; drag.lc=c;
   var d=drag,r0,r1,c0,c1,i,j,old;
   if(d.axis===null && (r!=d.sr||c!=d.sc)) d.axis=(Math.abs(c-d.sc)>=Math.abs(r-d.sr))?'row':'col';
   if(d.axis=='row'){r=d.sr;} else if(d.axis=='col'){c=d.sc;}
@@ -205,6 +207,7 @@ function endDrag(){
 }
 var board=$('board');
 board.addEventListener('touchstart',function(e){
+  lastTouch=new Date().getTime();
   var t=e.touches[0], p=cellAt(t.clientX,t.clientY);
   if(e.touches.length>1){ return; }
   if(p){ e.preventDefault(); beginDrag(p[0],p[1]); }
@@ -213,18 +216,19 @@ board.addEventListener('touchmove',function(e){
   e.preventDefault(); if(!drag)return; var t=e.touches[0], p=cellAt(t.clientX,t.clientY);
   if(p)applyDrag(p[0],p[1]);
 },false);
-board.addEventListener('touchend',function(e){ e.preventDefault(); endDrag(); },false);
+board.addEventListener('touchend',function(e){ lastTouch=new Date().getTime(); e.preventDefault(); endDrag(); },false);
 board.addEventListener('touchcancel',function(){ endDrag(); },false);
-var mouseDown=false;
-board.addEventListener('mousedown',function(e){ var p=cellAt(e.clientX,e.clientY); if(p){mouseDown=true;beginDrag(p[0],p[1]);} e.preventDefault(); },false);
-document.addEventListener('mousemove',function(e){ if(!mouseDown||!drag)return; var p=cellAt(e.clientX,e.clientY); if(p)applyDrag(p[0],p[1]); },false);
-document.addEventListener('mouseup',function(){ if(mouseDown){mouseDown=false;endDrag();} },false);
+var mouseDown=false, lastTouch=0;
+function fromTouch(){ return new Date().getTime()-lastTouch<1500; }
+board.addEventListener('mousedown',function(e){ e.preventDefault(); if(fromTouch())return; var p=cellAt(e.clientX,e.clientY); if(p){mouseDown=true;beginDrag(p[0],p[1]);} e.preventDefault(); },false);
+document.addEventListener('mousemove',function(e){ if(fromTouch()||!mouseDown||!drag)return; var p=cellAt(e.clientX,e.clientY); if(p)applyDrag(p[0],p[1]); },false);
+document.addEventListener('mouseup',function(){ if(!fromTouch()&&mouseDown){mouseDown=false;endDrag();} },false);
 document.addEventListener('touchmove',function(e){ e.preventDefault(); },false);
 
 /* ---------- buttons ---------- */
 function tap(id,fn){ var el=$(id), fired=false;
-  el.addEventListener('touchend',function(e){ e.preventDefault(); fired=true; fn(); },false);
-  el.addEventListener('click',function(){ if(fired){fired=false;return;} fn(); },false); }
+  el.addEventListener('touchend',function(e){ e.preventDefault(); lastTouch=new Date().getTime(); fired=true; fn(); },false);
+  el.addEventListener('click',function(){ if(fired||fromTouch()){fired=false;return;} fn(); },false); }
 function setMode(m){ mode=m; var b=$('mode'); b.className=m==2?'x':''; b.innerHTML=m==2?'&times; Mark X':'&#9632; Fill'; }
 tap('mode',function(){ setMode(mode==1?2:1); });
 tap('undo',function(){ if(won||!undoStack.length)return; grid=undoStack.pop(); refreshAll(); save(); });
