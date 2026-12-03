@@ -21,6 +21,7 @@ import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
@@ -33,7 +34,7 @@ import java.text.DateFormat;
 import java.util.Date;
 
 /**
- * The home screen. It does two things: opens AIM and opens the photo browser.
+ * The home screen. It does three things: opens AIM, opens the photo browser and opens the camera.
  * Holding the clock opens a small menu (Android settings, change home app, updates).
  */
 public class HomeActivity extends Activity {
@@ -44,6 +45,7 @@ public class HomeActivity extends Activity {
     private static final int BG = 0xFF101828;
     private static final int AIM_YELLOW = 0xFFFFC629;
     private static final int PHOTO_BLUE = 0xFF2E90FA;
+    private static final int CAMERA_GREEN = 0xFF12B76A;
 
     private TextView clock, date, battery, hint;
     private ImageView aimIcon;
@@ -88,7 +90,7 @@ public class HomeActivity extends Activity {
         top.addView(battery);
         root.addView(top);
 
-        // the two buttons
+        // the three buttons
         LinearLayout tiles = new LinearLayout(this);
         tiles.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
 
@@ -101,15 +103,19 @@ public class HomeActivity extends Activity {
         View photos = tile("Photos", PHOTO_BLUE, 0xFFFFFFFF, photoIcon);
         photos.setOnClickListener(v -> startActivity(new Intent(this, GalleryActivity.class)));
 
-        LinearLayout.LayoutParams a = wide
-                ? new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1)
-                : new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1);
-        LinearLayout.LayoutParams p = wide
-                ? new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1)
-                : new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1);
-        if (wide) p.leftMargin = dp(14); else p.topMargin = dp(14);
-        tiles.addView(aim, a);
-        tiles.addView(photos, p);
+        ImageView cameraIcon = new ImageView(this);
+        cameraIcon.setImageDrawable(new CameraIcon());
+        View camera = tile("Camera", CAMERA_GREEN, 0xFFFFFFFF, cameraIcon);
+        camera.setOnClickListener(v -> openCamera());
+
+        View[] all = {aim, photos, camera};
+        for (int n = 0; n < all.length; n++) {
+            LinearLayout.LayoutParams lp = wide
+                    ? new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1)
+                    : new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1);
+            if (n > 0) { if (wide) lp.leftMargin = dp(12); else lp.topMargin = dp(12); }
+            tiles.addView(all[n], lp);
+        }
 
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1);
         tp.topMargin = dp(wide ? 8 : 16);
@@ -179,6 +185,12 @@ public class HomeActivity extends Activity {
         } catch (Exception e) {
             Toast.makeText(this, "Couldn't open AIM", Toast.LENGTH_LONG).show();
         }
+    }
+
+    /** Opens the device's own camera app. Pictures taken there show up in Photos. */
+    private void openCamera() {
+        Intent i = new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (!open(i)) Toast.makeText(this, "No camera app found on this device", Toast.LENGTH_LONG).show();
     }
 
     // ---------------------------------------------------------------- hidden menu
@@ -259,8 +271,10 @@ public class HomeActivity extends Activity {
 
     /** One big rounded button with a picture and a label. Works with touch, a trackball or a D-pad. */
     private View tile(String label, int color, int textColor, ImageView icon) {
+        // side by side: picture above the name. Stacked three-high: picture beside the name, so it fits small screens.
+        boolean wide = getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         LinearLayout t = new LinearLayout(this);
-        t.setOrientation(LinearLayout.VERTICAL);
+        t.setOrientation(wide ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         t.setGravity(Gravity.CENTER);
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(color);
@@ -269,11 +283,11 @@ public class HomeActivity extends Activity {
         t.setClickable(true);
         t.setFocusable(true);
 
-        int size = dp(88);
+        int size = dp(72);
         t.addView(icon, new LinearLayout.LayoutParams(size, size));
         TextView name = text(30, textColor, true);
         name.setText(label);
-        name.setPadding(0, dp(8), 0, 0);
+        if (wide) name.setPadding(0, dp(8), 0, 0); else name.setPadding(dp(16), 0, 0, 0);
         name.setGravity(Gravity.CENTER);
         t.addView(name);
 
@@ -302,6 +316,24 @@ public class HomeActivity extends Activity {
             hills.lineTo(w * 0.94f, h * 0.84f);
             hills.close();
             c.drawPath(hills, p);
+        }
+        @Override public void setAlpha(int a) { p.setAlpha(a); }
+        @Override public void setColorFilter(ColorFilter f) { p.setColorFilter(f); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    /** A simple camera: a body with a bump on top and a lens. */
+    private static final class CameraIcon extends Drawable {
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        @Override public void draw(Canvas c) {
+            float w = getBounds().width(), h = getBounds().height();
+            p.setColor(0xFFFFFFFF);
+            c.drawRoundRect(w * 0.08f, h * 0.30f, w * 0.92f, h * 0.82f, w * 0.10f, w * 0.10f, p);
+            c.drawRoundRect(w * 0.34f, h * 0.18f, w * 0.66f, h * 0.40f, w * 0.05f, w * 0.05f, p);
+            p.setColor(CAMERA_GREEN);
+            c.drawCircle(w * 0.50f, h * 0.56f, w * 0.17f, p);
+            p.setColor(0xFFFFFFFF);
+            c.drawCircle(w * 0.50f, h * 0.56f, w * 0.09f, p);
         }
         @Override public void setAlpha(int a) { p.setAlpha(a); }
         @Override public void setColorFilter(ColorFilter f) { p.setColorFilter(f); }
