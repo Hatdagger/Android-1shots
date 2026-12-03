@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId 'com.pocketbar.launcher'
-        minSdk 26
+        minSdk 16   // Android 4.1 (Jelly Bean) and up: also runs on a first-gen Nexus 7
         targetSdk 28  // older target on purpose: lets the launcher switch Wi-Fi and Bluetooth itself
         versionCode buildNumber
         versionName "1.${buildNumber}"
@@ -44,5 +44,7 @@ android {
 }
 
 dependencies {
-    implementation 'commons-net:commons-net:3.11.1'   // FTP in the File Manager
+    // FTP in the File Manager. 3.6 is the last version that runs on Android 4.x
+    // (newer ones use java.time, which old Android doesn't have).
+    implementation 'commons-net:commons-net:3.6'
 }

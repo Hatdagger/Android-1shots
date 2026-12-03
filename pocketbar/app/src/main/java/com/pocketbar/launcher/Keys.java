@@ -1,12 +1,12 @@
 package com.pocketbar.launcher;
 
-import android.util.SparseLongArray;
+import android.util.LongSparseArray;
 import android.view.KeyEvent;
 
 /** Stops held buttons from acting like many quick presses. The D-pad is left alone so lists can still scroll when held. */
 final class Keys {
     private Keys() { }
-    private static final SparseLongArray lastUp = new SparseLongArray();
+    private static final LongSparseArray<Long> lastUp = new LongSparseArray<>();
 
     static boolean isButton(int c) {
         switch (c) {
@@ -34,7 +34,7 @@ final class Keys {
         if (e.getAction() == KeyEvent.ACTION_UP) { lastUp.put(c, now); return false; }
         if (e.getAction() != KeyEvent.ACTION_DOWN) return false;
         if (e.getRepeatCount() > 0) return true;
-        long up = lastUp.get(c, -1);
+        long up = lastUp.get(c, -1L);
         return up >= 0 && now - up < 60;
     }
 }

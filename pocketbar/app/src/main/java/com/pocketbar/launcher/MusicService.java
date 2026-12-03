@@ -1,7 +1,6 @@
 package com.pocketbar.launcher;
 
 import android.app.Notification;
-import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
@@ -61,17 +60,17 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
         super.onCreate();
         instance = this;
         am = (AudioManager) getSystemService(AUDIO_SERVICE);
-        session = new MediaSession(this, "PocketBar");
-        session.setCallback(new MediaSession.Callback() {
-            @Override public void onPlay() { resume(); }
-            @Override public void onPause() { pause(); }
-            @Override public void onSkipToNext() { next(); }
-            @Override public void onSkipToPrevious() { prev(); }
-            @Override public void onStop() { stopAll(); }
-        });
-        session.setActive(true);
-        NotificationManager nm = getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(CH, "Music", NotificationManager.IMPORTANCE_LOW));
+        if (Compat.SDK >= 21) {   // lock-screen / headset media controls (Android 5.0+)
+            session = new MediaSession(this, "PocketBar");
+            session.setCallback(new MediaSession.Callback() {
+                @Override public void onPlay() { resume(); }
+                @Override public void onPause() { pause(); }
+                @Override public void onSkipToNext() { next(); }
+                @Override public void onSkipToPrevious() { prev(); }
+                @Override public void onStop() { stopAll(); }
+            });
+            session.setActive(true);
+        }
     }
 
     @Override public int onStartCommand(Intent i, int flags, int id) {
@@ -114,8 +113,9 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
         release();
         File f = queue.get(index);
         mp = new MediaPlayer();
-        mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+        if (Compat.SDK >= 21) mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
+        else mp.setAudioStreamType(AudioManager.STREAM_MUSIC);
         mp.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
         try {
             mp.setDataSource(f.getAbsolutePath());
@@ -124,7 +124,7 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
             mp.setOnErrorListener((m, w, x) -> { onSongDone(); return true; });
             mp.prepareAsync();
         } catch (Exception e) { onSongDone(); return; }
-        session.setMetadata(new MediaMetadata.Builder()
+        if (session != null) session.setMetadata(new MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, title())
                 .putString(MediaMetadata.METADATA_KEY_ALBUM, f.getParentFile() != null ? f.getParentFile().getName() : "")
                 .build());
@@ -186,7 +186,11 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
 
     // ---- audio focus: pause when a game or video takes the sound -----------------------
 
+    @SuppressWarnings("deprecation")
     private boolean requestFocus() {
+        if (Compat.SDK < 26)
+            return am.requestAudioFocus(this, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+                    || keepPlayingOverGames;
         focusReq = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
                 .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build())
                 .setWillPauseWhenDucked(false)
@@ -194,7 +198,11 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
         return am.requestAudioFocus(focusReq) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED || keepPlayingOverGames;
     }
 
-    private void abandonFocus() { if (focusReq != null) am.abandonAudioFocusRequest(focusReq); }
+    @SuppressWarnings("deprecation")
+    private void abandonFocus() {
+        if (Compat.SDK < 26) am.abandonAudioFocus(this);
+        else if (focusReq != null) am.abandonAudioFocusRequest(focusReq);
+    }
 
     private boolean pausedByFocus;
 
@@ -215,28 +223,41 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
 
     private void changed() {
         boolean playing = isPlaying();
-        session.setPlaybackState(new PlaybackState.Builder()
+        if (session != null) session.setPlaybackState(new PlaybackState.Builder()
                 .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
                         | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_STOP)
                 .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED,
                         mp != null ? safePos() : 0, 1f).build());
         if (!queue.isEmpty()) {
-            Notification n = new Notification.Builder(this, CH)
+            Notification.Builder nb = Compat.notification(this, CH, "Music")
                     .setSmallIcon(android.R.drawable.ic_media_play)
                     .setContentTitle(title())
                     .setContentText(playing ? "Playing" : "Paused")
                     .setContentIntent(PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE))
-                    .addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this, android.R.drawable.ic_media_previous), "Previous", pi(ACT_PREV)).build())
-                    .addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this, playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play), playing ? "Pause" : "Play", pi(ACT_TOGGLE)).build())
-                    .addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this, android.R.drawable.ic_media_next), "Next", pi(ACT_NEXT)).build())
                     .setDeleteIntent(pi(ACT_STOP))
-                    .setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0, 1, 2))
-                    .setOngoing(playing)
-                    .build();
+                    .setOngoing(playing);
+            int pp = playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play;
+            if (Compat.SDK >= 23) {
+                nb.addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this, android.R.drawable.ic_media_previous), "Previous", pi(ACT_PREV)).build())
+                  .addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this, pp), playing ? "Pause" : "Play", pi(ACT_TOGGLE)).build())
+                  .addAction(new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this, android.R.drawable.ic_media_next), "Next", pi(ACT_NEXT)).build());
+            } else {
+                oldActions(nb, pp, playing);
+            }
+            if (session != null)
+                nb.setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0, 1, 2));
+            Notification n = nb.build();
             if (playing) startForeground(1, n);
-            else { stopForeground(false); getSystemService(NotificationManager.class).notify(1, n); }
+            else { stopForeground(false); ((NotificationManager) getSystemService(android.content.Context.NOTIFICATION_SERVICE)).notify(1, n); }
         }
         if (onChange != null) onChange.run();
+    }
+
+    @SuppressWarnings("deprecation")
+    private void oldActions(Notification.Builder nb, int pp, boolean playing) {   // Android 4.1 – 5.1
+        nb.addAction(android.R.drawable.ic_media_previous, "Previous", pi(ACT_PREV))
+          .addAction(pp, playing ? "Pause" : "Play", pi(ACT_TOGGLE))
+          .addAction(android.R.drawable.ic_media_next, "Next", pi(ACT_NEXT));
     }
 
     private long safePos() { try { return mp.getCurrentPosition(); } catch (IllegalStateException e) { return 0; } }
@@ -246,7 +267,7 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
     }
 
     @Override public void onDestroy() {
-        release(); abandonFocus(); session.release();
+        release(); abandonFocus(); if (session != null) session.release();
         if (instance == this) instance = null;
         if (onChange != null) onChange.run();
         super.onDestroy();

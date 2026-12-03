@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.function.Supplier;
 
 /**
  * The cross media bar: categories run left to right, the selected category's items run
@@ -92,6 +91,8 @@ public class XmbView extends View {
     public Bitmap wallpaper;
     public int themeColor = 0xFF1C3D8C;
     public boolean waveOn = true;
+    /** Lighter wave for slower devices: about half the frames and a coarser line. */
+    public boolean waveLite = false;
 
     // animation
     private float catAnim, itemAnim; // eased positions
@@ -174,8 +175,8 @@ public class XmbView extends View {
 
     private float u() { return Math.min(getWidth(), getHeight()); }
     /** Room taken by Android's status bar (top) and nav buttons (bottom), so nothing hides under them. */
-    private float insTop() { android.view.WindowInsets i = getRootWindowInsets(); return i == null ? 0 : i.getStableInsetTop(); }
-    private float insBottom() { android.view.WindowInsets i = getRootWindowInsets(); return i == null ? 0 : i.getStableInsetBottom(); }
+    private float insTop() { if (Compat.SDK < 23) return 0; android.view.WindowInsets i = getRootWindowInsets(); return i == null ? 0 : i.getStableInsetTop(); }
+    private float insBottom() { if (Compat.SDK < 23) return 0; android.view.WindowInsets i = getRootWindowInsets(); return i == null ? 0 : i.getStableInsetBottom(); }
     private float tabTop() { return getHeight() - insBottom() - tabH(); }
     private float tabH() { return 72 * dp; }
     private float listTop() { return insTop() + u() * 0.12f + 52 * dp; }
@@ -649,7 +650,7 @@ public class XmbView extends View {
 
         // keep the wave moving; slower when idle to spare the battery
         if (animating) postInvalidateOnAnimation();
-        else if (waveOn) postInvalidateDelayed(33);
+        else if (waveOn) postInvalidateDelayed(waveLite ? 66 : 33);
     }
 
     // ---- portrait drawing ---------------------------------------------------------------------
@@ -689,7 +690,7 @@ public class XmbView extends View {
         if (Math.abs(target - menuAnim) < 0.01f) menuAnim = target; else animating = true;
         if (menuAnim > 0 && shownLabels != null) drawMenu(c, w, h);
         if (animating) postInvalidateOnAnimation();
-        else if (waveOn) postInvalidateDelayed(33);
+        else if (waveOn) postInvalidateDelayed(waveLite ? 66 : 33);
         else postInvalidateDelayed(1000);     // keep the clock fresh
     }
 
@@ -893,7 +894,8 @@ public class XmbView extends View {
             float amp = h * (0.05f + k * 0.015f);
             float speed = 0.25f + k * 0.12f;
             path.reset();
-            for (int x = 0; x <= w; x += 8) {
+            int step = waveLite ? 24 : 8;
+            for (int x = 0; x <= w + step; x += step) {
                 float y = base + (float) (Math.sin(x / (w * 0.18) + t * speed + k * 1.7) * amp
                         + Math.sin(x / (w * 0.07) - t * speed * 0.6) * amp * 0.25);
                 if (x == 0) path.moveTo(x, y); else path.lineTo(x, y);

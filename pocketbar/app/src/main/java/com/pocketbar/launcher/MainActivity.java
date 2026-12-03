@@ -93,9 +93,9 @@ public class MainActivity extends Activity {
         root.addView(xmb, new FrameLayout.LayoutParams(-1, -1));
         np = new NowPlaying(this, xmb);
         np.visMode = prefs.getInt("visualizer", 0);
-        np.micAllowed = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+        np.micAllowed = Compat.granted(this, Manifest.permission.RECORD_AUDIO);
         np.onVisModeChanged = () -> prefs.edit().putInt("visualizer", np.visMode).apply();
-        np.needsMicPermission = () -> requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, REQ_PERMS);
+        np.needsMicPermission = () -> Compat.request(this, new String[]{Manifest.permission.RECORD_AUDIO}, REQ_PERMS);
         photo = new PhotoView(this);
         root.addView(photo, new FrameLayout.LayoutParams(-1, -1));
         media = new MediaPanel(this);
@@ -309,6 +309,7 @@ public class MainActivity extends Activity {
     }
 
     private void hideBars() {
+        if (Compat.SDK < 19) { barsShown = keepBars(); Compat.hideBars(getWindow().getDecorView()); return; }
         if (keepBars()) {
             barsShown = true;
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
@@ -322,12 +323,12 @@ public class MainActivity extends Activity {
     private void askPermissions() {
         List<String> need = new ArrayList<>();
         for (String p : new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.ACCESS_FINE_LOCATION})
-            if (checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) need.add(p);
-        if (!need.isEmpty()) requestPermissions(need.toArray(new String[0]), REQ_PERMS);
+            if (!Compat.granted(this, p)) need.add(p);
+        if (!need.isEmpty()) Compat.request(this, need.toArray(new String[0]), REQ_PERMS);
     }
 
     @Override public void onRequestPermissionsResult(int req, String[] p, int[] r) {
-        if (np != null) np.micAllowed = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+        if (np != null) np.micAllowed = Compat.granted(this, Manifest.permission.RECORD_AUDIO);
         xmb.refresh();
     }
 
@@ -498,10 +499,12 @@ public class MainActivity extends Activity {
         xmb.cats.add(new XmbView.Category("Music", XmbView.G_MUSIC, dynamic("Music", this::musicItems)));
         xmb.cats.add(new XmbView.Category("Videos", XmbView.G_VIDEOS, dynamic("Videos", () -> mediaItems(VIDEO, this::openVideo))));
         xmb.cats.add(new XmbView.Category("Apps", XmbView.G_GAMES, dynamic("Apps", this::gameItems)));
-        xmb.cats.add(new XmbView.Category("Internet", XmbView.G_INTERNET, dynamic("Internet", this::internetItems)));
+        // The built-in browser needs Android 5.0+; older devices (e.g. Nexus 7 on 4.1) just don't get the tab.
+        if (Compat.hasBrowser())
+            xmb.cats.add(new XmbView.Category("Internet", XmbView.G_INTERNET, dynamic("Internet", this::internetItems)));
     }
 
-    private Level dynamic(String title, java.util.function.Supplier<List<Item>> f) {
+    private Level dynamic(String title, Supplier<List<Item>> f) {
         Level l = new Level(title, f.get());
         l.rebuild = f;
         return l;
@@ -532,7 +535,7 @@ public class MainActivity extends Activity {
 
     private void startSafe(Intent i) {
         try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
-        catch (Exception e) { toast("Your Retroid doesn't have that screen"); }
+        catch (Exception e) { toast("This device doesn't have that screen"); }
     }
 
     // ---- Games ---------------------------------------------------------------------------
@@ -542,7 +545,7 @@ public class MainActivity extends Activity {
         return s.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(s.split("\n")));
     }
 
-    private void saveGames(List<String> g) { prefs.edit().putString("games", String.join("\n", g)).apply(); xmb.refresh(); }
+    private void saveGames(List<String> g) { prefs.edit().putString("games", Compat.join("\n", g)).apply(); xmb.refresh(); }
 
     private App app(String key) {
         for (App a : apps) if ((a.pkg + "/" + a.cls).equals(key)) return a;
@@ -554,7 +557,7 @@ public class MainActivity extends Activity {
         String s = prefs.getString(pref, "");
         return s.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(s.split("\n")));
     }
-    private void saveList(String pref, List<String> g) { prefs.edit().putString(pref, String.join("\n", g)).apply(); xmb.refresh(); }
+    private void saveList(String pref, List<String> g) { prefs.edit().putString(pref, Compat.join("\n", g)).apply(); xmb.refresh(); }
     private static String folderPref(String name) { return "gf_" + name; }
     private List<String> folderNames() {
         List<String> f = new ArrayList<>();
@@ -580,7 +583,8 @@ public class MainActivity extends Activity {
         List<Item> out = new ArrayList<>();
         out.add(new Item("File Manager").sub("Two-pane file browser: copy, move, zip").glyph(XmbView.G_FOLDER)
                 .a(() -> startSafe(new Intent(this, FilesActivity.class))));
-        out.add(new Item("Running apps").sub("A opens · X closes · B backs out").glyph(XmbView.G_GAMES).a(this::runningApps));
+        if (Compat.hasRecents())   // needs Usage access, which only exists from Android 5.0
+            out.add(new Item("Running apps").sub("A opens · X closes · B backs out").glyph(XmbView.G_GAMES).a(this::runningApps));
         List<String> g = games();
         boolean[] fixed = {false};
         for (int gi = 0; gi < g.size(); gi++) {
@@ -608,7 +612,7 @@ public class MainActivity extends Activity {
                     "Remove from Games", (Runnable) () -> { List<String> n = games(); n.remove(key); saveGames(n); },
                     "App info", (Runnable) () -> appInfo(app))));
         }
-        if (fixed[0]) prefs.edit().putString("games", String.join("\n", g)).apply();
+        if (fixed[0]) prefs.edit().putString("games", Compat.join("\n", g)).apply();
         out.add(new Item("Add a game").sub("Pick any app or emulator to show here").glyph(XmbView.G_ADD).a(() -> pickGame(null)));
         out.add(new Item("New folder").sub("Group games together").glyph(XmbView.G_ADD).a(() -> newFolder(null)));
         out.add(new Item("All apps").sub(apps.size() + " apps").glyph(XmbView.G_FOLDER).a(this::allApps));
@@ -633,7 +637,7 @@ public class MainActivity extends Activity {
                     "Remove from Games", (Runnable) () -> { List<String> n = list(pref); n.remove(key); saveList(pref, n); },
                     "App info", (Runnable) () -> appInfo(app))));
         }
-        if (fixed[0]) prefs.edit().putString(pref, String.join("\n", g)).apply();
+        if (fixed[0]) prefs.edit().putString(pref, Compat.join("\n", g)).apply();
         out.add(new Item("Add a game").sub("Put another game in " + name).glyph(XmbView.G_ADD).a(() -> pickGame(name)));
         return out;
     }
@@ -786,7 +790,7 @@ public class MainActivity extends Activity {
             }
         } catch (Exception ignored) { }
         List<String> pkgs = new ArrayList<>(last.keySet());
-        Collections.sort(pkgs, (a, b) -> Long.compare(last.get(b), last.get(a)));
+        Collections.sort(pkgs, (a, b) -> last.get(b).compareTo(last.get(a)));
         String home = getPackageName();
         for (String pkg : pkgs) {
             if (pkg.equals(home)) continue;
@@ -1023,14 +1027,14 @@ public class MainActivity extends Activity {
     /** SD cards and USB drives: the storage roots above each app-specific external dir. */
     private List<File> removableRoots() {
         List<File> out = new ArrayList<>();
-        File[] dirs = getExternalFilesDirs(null);
+        File[] dirs = Compat.externalFilesDirs(this);
         for (int i = 1; i < dirs.length; i++) {
             if (dirs[i] == null) continue;
             String p = dirs[i].getAbsolutePath();
             int cut = p.indexOf("/Android/");
             if (cut > 0) out.add(new File(p.substring(0, cut)));
         }
-        try {
+        if (Compat.SDK >= 24) try {
             android.os.storage.StorageManager sm = (android.os.storage.StorageManager) getSystemService(STORAGE_SERVICE);
             for (android.os.storage.StorageVolume v : sm.getStorageVolumes()) {
                 if (!v.isRemovable() || !"mounted".equals(v.getState())) continue;
@@ -1052,7 +1056,7 @@ public class MainActivity extends Activity {
     }
 
     private void browse(String title, File dir, Set<String> exts, FileOpen open) {
-        if (checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+        if (!Compat.granted(this, Manifest.permission.READ_EXTERNAL_STORAGE)) {
             askPermissions(); toast("Allow storage access to browse your files"); return;
         }
         File[] list = dir.listFiles();
@@ -1276,7 +1280,7 @@ public class MainActivity extends Activity {
                     "Delete bookmark", (Runnable) () -> {
                         List<String> lines = new ArrayList<>(Arrays.asList(prefs.getString("bookmarks", "").split("\n")));
                         lines.remove(line);
-                        prefs.edit().putString("bookmarks", String.join("\n", lines)).apply(); xmb.refresh();
+                        prefs.edit().putString("bookmarks", Compat.join("\n", lines)).apply(); xmb.refresh();
                     })));
         }
         return out;
@@ -1284,7 +1288,7 @@ public class MainActivity extends Activity {
 
     /** Portrait: hand web links to the user's preferred browser instead of the built-in one. */
     private boolean systemBrowser(String url) {
-        if (!xmb.portrait()) return false;
+        if (!xmb.portrait() && Compat.hasBrowser()) return false;
         try {
             Intent i;
             if (url != null && !url.isEmpty()) {
@@ -1305,7 +1309,7 @@ public class MainActivity extends Activity {
     }
 
     private void privateBrowser(String url) {
-        if (systemBrowser(url)) return;
+        if (systemBrowser(url) || !Compat.hasBrowser()) return;
         Intent i = new Intent(this, PrivateBrowserActivity.class);
         if (url != null) i.putExtra("url", url);
         startActivity(i);
@@ -1313,6 +1317,7 @@ public class MainActivity extends Activity {
 
     private void browser(String url) {
         if (systemBrowser(url)) return;
+        if (!Compat.hasBrowser()) { toast("No web browser on this device"); return; }
         Intent i = new Intent(this, BrowserActivity.class);
         if (url != null) i.putExtra("url", url);
         startActivity(i);
@@ -1331,7 +1336,7 @@ public class MainActivity extends Activity {
         return out;
     }
 
-    private void subMenu(String title, java.util.function.Supplier<List<Item>> f) {
+    private void subMenu(String title, Supplier<List<Item>> f) {
         Level l = new Level(title, f.get());
         l.rebuild = f;
         xmb.push(l);
@@ -1360,7 +1365,7 @@ public class MainActivity extends Activity {
         int o = prefs.getInt("orient", 0);
         xmb.portraitAllowed = o != 0;
         setRequestedOrientation(o == 0 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-                : o == 1 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+                : o == 1 ? Compat.fullUserOrientation()
                 : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
     }
 
@@ -1382,7 +1387,7 @@ public class MainActivity extends Activity {
         out.add(new Item("Set PocketBar as home screen").glyph(XmbView.G_GAMES).sub("Choose which launcher the Home button opens")
                 .a(() -> startSafe(new Intent(Settings.ACTION_HOME_SETTINGS))));
         out.add(new Item("PSP keyboard for all apps").glyph(XmbView.G_SETTINGS).sub(this::keyboardText).a(this::keyboardSetup));
-        out.add(new Item("Browser ad blocker").glyph(XmbView.G_INTERNET).sub(() -> prefs.getBoolean("adblock", true) ? "On" : "Off").a(() -> {
+        if (Compat.hasBrowser()) out.add(new Item("Browser ad blocker").glyph(XmbView.G_INTERNET).sub(() -> prefs.getBoolean("adblock", true) ? "On" : "Off").a(() -> {
             prefs.edit().putBoolean("adblock", !prefs.getBoolean("adblock", true)).apply(); xmb.invalidate(); }));
         return out;
     }
@@ -1413,6 +1418,12 @@ public class MainActivity extends Activity {
     private List<String> outputs() {
         android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
         List<String> out = new ArrayList<>();
+        if (Compat.SDK < 23) {   // Android 5 and older can't list devices; ask the simple questions instead
+            out.add("Speaker");
+            if (am.isWiredHeadsetOn()) out.add("Headphones");
+            if (am.isBluetoothA2dpOn()) out.add("Bluetooth");
+            return out;
+        }
         for (android.media.AudioDeviceInfo d : am.getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS)) {
             String n = outputName(d);
             if (n != null && !out.contains(n)) out.add(n);
@@ -1425,7 +1436,7 @@ public class MainActivity extends Activity {
         if (o.isEmpty()) return "Speaker";
         // Android sends sound to the newest thing plugged in or connected, so list those first
         Collections.reverse(o);
-        return String.join(" · ", o);
+        return Compat.join(" · ", o);
     }
 
     private void outputMenu() {
@@ -1526,8 +1537,8 @@ public class MainActivity extends Activity {
     };
 
     private void scanWifi() {
-        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQ_PERMS);
+        if (!Compat.granted(this, Manifest.permission.ACCESS_FINE_LOCATION)) {
+            Compat.request(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQ_PERMS);
             toast("Android needs location permission to list Wi-Fi networks");
             return;
         }
@@ -1837,7 +1848,7 @@ public class MainActivity extends Activity {
     }
 
     private void brightnessMenu() {
-        if (!Settings.System.canWrite(this)) {
+        if (Compat.SDK >= 23 && !Settings.System.canWrite(this)) {
             toast("Allow PocketBar to change system settings, then come back");
             startSafe(new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:" + getPackageName())));
             return;
@@ -1879,7 +1890,7 @@ public class MainActivity extends Activity {
     private String storageText() {
         try {
             StatFs s = new StatFs(Environment.getExternalStorageDirectory().getAbsolutePath());
-            return sizeText(s.getAvailableBytes()) + " free of " + sizeText(s.getTotalBytes());
+            return sizeText(Compat.freeBytes(s)) + " free of " + sizeText(Compat.totalBytes(s));
         } catch (Exception e) { return "—"; }
     }
 
@@ -1897,6 +1908,7 @@ public class MainActivity extends Activity {
         int ci = prefs.getInt("color", 0);
         xmb.themeColor = ci == 0 ? MONTHS[java.util.Calendar.getInstance().get(java.util.Calendar.MONTH)] : COLORS[ci];
         xmb.waveOn = prefs.getBoolean("wave", true);
+        xmb.waveLite = prefs.getBoolean("waveLite", Compat.SDK < 21);   // older, slower devices start on the lighter wave
         xmb.wallpaper = null;
         if (prefs.contains("wallpaper")) {
             File f = new File(getFilesDir(), "wallpaper.jpg");
@@ -1913,8 +1925,14 @@ public class MainActivity extends Activity {
             out.add(new Item("Browse my photos").glyph(XmbView.G_FOLDER).sub("Then press triangle (Y) on a photo: Set as wallpaper").a(() -> { xmb.back(); xmb.back(); xmb.cat = 1; xmb.invalidate(); }));
             if (prefs.contains("wallpaper")) out.add(new Item("Remove wallpaper").glyph(XmbView.G_TOGGLE).sub("Go back to the wave").a(() -> {
                 prefs.edit().remove("wallpaper").apply(); new File(getFilesDir(), "wallpaper.jpg").delete(); applyLook(); xmb.refresh(); }));
-            out.add(new Item("Wave").glyph(XmbView.G_TOGGLE).sub(() -> prefs.getBoolean("wave", true) ? "On" : "Off").a(() -> {
-                prefs.edit().putBoolean("wave", !prefs.getBoolean("wave", true)).apply(); applyLook(); }));
+            // On → Lite (fewer frames, for slower devices) → Off → On
+            out.add(new Item("Wave").glyph(XmbView.G_TOGGLE).sub(() -> !prefs.getBoolean("wave", true) ? "Off"
+                    : prefs.getBoolean("waveLite", Compat.SDK < 21) ? "Lite (smoother on slower devices)" : "On").a(() -> {
+                boolean on = prefs.getBoolean("wave", true), lite = prefs.getBoolean("waveLite", Compat.SDK < 21);
+                if (on && !lite) prefs.edit().putBoolean("waveLite", true).apply();
+                else if (on) prefs.edit().putBoolean("wave", false).apply();
+                else prefs.edit().putBoolean("wave", true).putBoolean("waveLite", false).apply();
+                applyLook(); }));
             for (int i = 0; i < COLOR_NAMES.length; i++) {
                 final int ci = i;
                 out.add(new Item("Color: " + COLOR_NAMES[i]).glyph(XmbView.G_SETTINGS).sub(() -> prefs.getInt("color", 0) == ci ? "In use" : null)

@@ -129,8 +129,8 @@ public class OskView extends View {
                 .setTitle(prompt).setView(et)
                 .setPositiveButton("OK", (x, w) -> { done[0] = true; l.onDone(et.getText().toString()); })
                 .setNegativeButton("Cancel", null)
-                .setOnDismissListener(x -> { if (!done[0]) l.onCancel(); })
                 .create();
+        d.setOnDismissListener(x -> { if (!done[0]) l.onCancel(); });   // on the dialog itself: works back to Android 4.1
         et.setOnEditorActionListener((v, a, e) -> {
             done[0] = true; l.onDone(et.getText().toString()); d.dismiss(); return true; });
         if (d.getWindow() != null) d.getWindow().setSoftInputMode(

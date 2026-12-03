@@ -1,7 +1,6 @@
 package com.pocketbar.launcher;
 
 import android.app.Notification;
-import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
@@ -49,13 +48,13 @@ public class FtpService extends Service {
         Intent i = new Intent(c, FtpService.class);
         if (running) { c.stopService(i); running = false; return false; }
         error = null;
-        c.startForegroundService(i);
+        Compat.startForeground(c, i);
         running = true;
         return true;
     }
 
     /** Picks up a new code or name while sharing. */
-    static void restart(Context c) { if (running) c.startForegroundService(new Intent(c, FtpService.class).setAction("restart")); }
+    static void restart(Context c) { if (running) Compat.startForeground(c, new Intent(c, FtpService.class).setAction("restart")); }
 
     /** The 4-digit code other devices type to get in. Made once, kept. */
     static String code(Context c) {
@@ -74,15 +73,14 @@ public class FtpService extends Service {
     static String deviceName(Context c) {
         String n = c.getSharedPreferences("pocketbar", MODE_PRIVATE).getString("ftpHostName", null);
         if (n != null && !n.isEmpty()) return n;
-        try { n = android.provider.Settings.Global.getString(c.getContentResolver(), "device_name"); } catch (Exception ignored) { }
-        return n != null && !n.isEmpty() ? n : Build.MODEL;
+        return Compat.deviceName(c);
     }
 
     /** The drives shared at the top folder. */
     static Map<String, File> roots(Context c) {
         Map<String, File> m = new LinkedHashMap<>();
         m.put("Internal storage", android.os.Environment.getExternalStorageDirectory());
-        File[] dirs = c.getExternalFilesDirs(null);
+        File[] dirs = Compat.externalFilesDirs(c);
         int n = 1;
         for (int i = 1; i < dirs.length; i++) {
             if (dirs[i] == null) continue;
@@ -112,12 +110,10 @@ public class FtpService extends Service {
 
     @Override public void onCreate() {
         super.onCreate();
-        NotificationManager nm = getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel(CH, "File sharing", NotificationManager.IMPORTANCE_LOW));
         startForeground(7, note());
         running = true;
         try {
-            server = new FtpServer(roots(this), PORT, code(this), n -> { clients = n; getSystemService(NotificationManager.class).notify(7, note()); });
+            server = new FtpServer(roots(this), PORT, code(this), n -> { clients = n; ((NotificationManager) getSystemService(android.content.Context.NOTIFICATION_SERVICE)).notify(7, note()); });
             server.start();
         } catch (Exception e) {
             error = "Couldn't start sharing: " + e.getMessage();
@@ -150,7 +146,7 @@ public class FtpService extends Service {
     private Notification note() {
         String ip = ip();
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, FilesActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE);
-        return new Notification.Builder(this, CH)
+        return Compat.notification(this, CH, "File sharing")
                 .setSmallIcon(android.R.drawable.stat_sys_upload)
                 .setContentTitle("Sharing files" + (clients > 0 ? " · " + clients + " connected" : ""))
                 .setContentText((ip != null ? "ftp://" + ip + ":" + PORT : "No Wi-Fi") + "   code " + code(this))
@@ -163,10 +159,10 @@ public class FtpService extends Service {
         if (i != null && "restart".equals(i.getAction()) && server != null) {
             server.stop();
             try { if (nsd != null && reg != null) nsd.unregisterService(reg); } catch (Exception ignored) { }
-            try { server = new FtpServer(roots(this), PORT, code(this), n -> { clients = n; getSystemService(NotificationManager.class).notify(7, note()); }); server.start(); }
+            try { server = new FtpServer(roots(this), PORT, code(this), n -> { clients = n; ((NotificationManager) getSystemService(android.content.Context.NOTIFICATION_SERVICE)).notify(7, note()); }); server.start(); }
             catch (Exception e) { error = "Couldn't restart sharing: " + e.getMessage(); running = false; stopSelf(); return START_NOT_STICKY; }
             advertise();
-            getSystemService(NotificationManager.class).notify(7, note());
+            ((NotificationManager) getSystemService(android.content.Context.NOTIFICATION_SERVICE)).notify(7, note());
         }
         return START_NOT_STICKY;
     }

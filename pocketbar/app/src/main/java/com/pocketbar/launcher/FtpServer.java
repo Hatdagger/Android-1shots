@@ -16,7 +16,6 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -88,8 +87,8 @@ class FtpServer {
 
         Session(Socket s) throws IOException {
             ctl = s; s.setSoTimeout(10 * 60 * 1000);
-            in = new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.UTF_8));
-            out = new OutputStreamWriter(s.getOutputStream(), StandardCharsets.UTF_8);
+            in = new BufferedReader(new InputStreamReader(s.getInputStream(), "UTF-8"));
+            out = new OutputStreamWriter(s.getOutputStream(), "UTF-8");
         }
 
         void reply(String r) throws IOException { out.write(r + "\r\n"); out.flush(); }
@@ -210,7 +209,7 @@ class FtpServer {
                 if (kids != null) for (File k : kids) rows.add(new String[]{k.getName(), k.isDirectory() ? "d" : "-", String.valueOf(k.isDirectory() ? 0 : k.length()), String.valueOf(k.lastModified())});
             }
             Socket d = data(); if (d == null) return;
-            try (Writer w = new OutputStreamWriter(d.getOutputStream(), StandardCharsets.UTF_8)) {
+            try (Writer w = new OutputStreamWriter(d.getOutputStream(), "UTF-8")) {
                 SimpleDateFormat recent = new SimpleDateFormat("MMM dd HH:mm", Locale.US), old = new SimpleDateFormat("MMM dd  yyyy", Locale.US);
                 SimpleDateFormat mlsd = new SimpleDateFormat("yyyyMMddHHmmss", Locale.US); mlsd.setTimeZone(TimeZone.getTimeZone("UTC"));
                 long now = System.currentTimeMillis();

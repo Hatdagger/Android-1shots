@@ -49,7 +49,6 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.function.Consumer;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
@@ -132,7 +131,7 @@ public class FilesActivity extends Activity {
         osk = new OskView(this);
         root.addView(osk, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
         setContentView(root);
-        root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        Compat.hideBars(root);
 
         // both panes start on the drive list (Internal, SD, FTP servers, Share this device)
         panes[0].dir = null; panes[1].dir = null;
@@ -144,7 +143,7 @@ public class FilesActivity extends Activity {
     private List<Entry> drives() {
         List<Entry> out = new ArrayList<>();
         Entry in = new Entry(K_DRIVE, "Internal storage"); in.f = android.os.Environment.getExternalStorageDirectory(); out.add(in);
-        File[] dirs = getExternalFilesDirs(null);
+        File[] dirs = Compat.externalFilesDirs(this);
         int n = 1;
         for (int i = 1; i < dirs.length; i++) {
             if (dirs[i] == null) continue;
@@ -152,7 +151,7 @@ public class FilesActivity extends Activity {
             int cut = p.indexOf("/Android/");
             if (cut > 0) { Entry e = new Entry(K_DRIVE, n++ == 1 ? "SD card" : "Drive " + n); e.f = new File(p.substring(0, cut)); out.add(e); }
         }
-        try { // SD cards the above missed (e.g. not mounted yet when the app dir was made)
+        if (Compat.SDK >= 24) try { // SD cards the above missed (e.g. not mounted yet when the app dir was made)
             android.os.storage.StorageManager sm = (android.os.storage.StorageManager) getSystemService(STORAGE_SERVICE);
             for (android.os.storage.StorageVolume v : sm.getStorageVolumes()) {
                 if (!v.isRemovable() || !"mounted".equals(v.getState())) continue;
@@ -1251,7 +1250,7 @@ public class FilesActivity extends Activity {
     }
 
     private static String free(File f) {
-        try { return bytes(new StatFs(f.getAbsolutePath()).getAvailableBytes()); } catch (Exception e) { return "?"; }
+        try { return bytes(Compat.freeBytes(new StatFs(f.getAbsolutePath()))); } catch (Exception e) { return "?"; }
     }
 
     static String bytes(long b) {

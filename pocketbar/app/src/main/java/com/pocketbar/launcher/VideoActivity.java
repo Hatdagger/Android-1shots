@@ -36,7 +36,7 @@ public class VideoActivity extends Activity {
         root.addView(label, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START));
         root.setOnClickListener(x -> toggle());
         setContentView(root);
-        root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        Compat.hideBars(root);
         v.setOnCompletionListener(m -> { if (index < files.size() - 1) { index++; load(); } else finish(); });
         v.setOnErrorListener((m, w, x) -> { show("Can't play this video"); return true; });
         load();

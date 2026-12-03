@@ -51,11 +51,12 @@ public class LockActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        setShowWhenLocked(true);
+        if (Compat.SDK >= 27) setShowWhenLocked(true);
+        else getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED);
         android.content.SharedPreferences prefs = getSharedPreferences("pocketbar", MODE_PRIVATE);
         int o = prefs.getInt("orient", 0);   // match the launcher: landscape, auto-rotate or portrait
         setRequestedOrientation(o == 0 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-                : o == 1 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+                : o == 1 ? Compat.fullUserOrientation()
                 : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
         theme = prefs.getInt("lockColor", theme);
         String w = prefs.getString("lockWall", "wave");
@@ -64,12 +65,12 @@ public class LockActivity extends Activity {
         if (f != null && f.exists()) wall = BitmapFactory.decodeFile(f.getAbsolutePath());
         face = new Face(this);
         setContentView(face);
-        face.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+        Compat.hideBars(face);
     }
 
     @Override protected void onResume() {
         super.onResume();
-        KeyguardManager km = getSystemService(KeyguardManager.class);
+        KeyguardManager km = ((KeyguardManager) getSystemService(android.content.Context.KEYGUARD_SERVICE));
         // a real PIN/pattern lock must not be covered; with Swipe or None we stay until unlocked
         if (km.isKeyguardSecure()) finish();
         unlocking = false; count = 0; lastBtn = -1;
@@ -82,8 +83,13 @@ public class LockActivity extends Activity {
         if (unlocking) return;
         unlocking = true;
         Sounds.ok();
-        KeyguardManager km = getSystemService(KeyguardManager.class);
+        KeyguardManager km = ((KeyguardManager) getSystemService(android.content.Context.KEYGUARD_SERVICE));
         if (!km.isKeyguardLocked()) { close(); return; }   // screen lock "None": nothing else to get past
+        if (Compat.SDK < 26) {   // older Android: ask the window to take the swipe lock away, then leave
+            getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
+            face.postDelayed(this::close, 150);
+            return;
+        }
         km.requestDismissKeyguard(this, new KeyguardManager.KeyguardDismissCallback() {
             @Override public void onDismissSucceeded() { close(); }
             @Override public void onDismissCancelled() { unlocking = false; face.resetPeel(); }
@@ -121,7 +127,7 @@ public class LockActivity extends Activity {
     /** Turns the screen straight back off (needs PocketBar's "turn the screen off" permission). */
     private void sleepAgain() {
         try {
-            DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
+            DevicePolicyManager dpm = ((DevicePolicyManager) getSystemService(android.content.Context.DEVICE_POLICY_SERVICE));
             if (dpm.isAdminActive(new ComponentName(this, AdminReceiver.class))) dpm.lockNow();
         } catch (Exception ignored) { }
     }
@@ -286,9 +292,9 @@ public class LockActivity extends Activity {
                 c.drawText(n < t.length() ? t.substring(0, Math.max(0, n - 1)) + "…" : t, left, top + u * 0.035f, p);
                 p.clearShadowLayer();
                 float by = top + u * 0.06f, bh = 3 * d;
-                p.setColor(0x55FFFFFF); c.drawRoundRect(left, by, right, by + bh, bh, bh, p);
+                p.setColor(0x55FFFFFF); c.drawRoundRect(new android.graphics.RectF(left, by, right, by + bh), bh, bh, p);
                 int dur = m.duration();
-                if (dur > 0) { p.setColor(Color.WHITE); c.drawRoundRect(left, by, left + (right - left) * Math.min(1f, m.position() / (float) dur), by + bh, bh, bh, p); }
+                if (dur > 0) { p.setColor(Color.WHITE); c.drawRoundRect(new android.graphics.RectF(left, by, left + (right - left) * Math.min(1f, m.position() / (float) dur), by + bh), bh, bh, p); }
                 p.setShadowLayer(4 * d, 0, 1 * d, 0x88000000);
             }
 

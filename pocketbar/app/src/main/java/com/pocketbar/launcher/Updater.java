@@ -30,12 +30,19 @@ public final class Updater {
     public interface Result { void onResult(String message, Runnable install); }
 
     public static int currentVersion(Context c) {
-        try { return (int) c.getPackageManager().getPackageInfo(c.getPackageName(), 0).getLongVersionCode(); }
+        try {
+            android.content.pm.PackageInfo p = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
+            return Compat.SDK >= 28 ? (int) p.getLongVersionCode() : oldVersionCode(p);
+        }
         catch (Exception e) { return 0; }
     }
 
+    @SuppressWarnings("deprecation")
+    private static int oldVersionCode(android.content.pm.PackageInfo p) { return p.versionCode; }
+
     /** Looks for a newer build. `install` is non-null only when there is one. */
     public static void check(Context c, Result r) {
+        OldTls.install(c);
         Handler ui = new Handler(Looper.getMainLooper());
         int mine = currentVersion(c);
         new Thread(() -> {
@@ -101,6 +108,7 @@ public final class Updater {
     private static void install(Context c, String url) {
         Toast.makeText(c, "Downloading update…", Toast.LENGTH_SHORT).show();
         Handler ui = new Handler(Looper.getMainLooper());
+        if (Compat.SDK < 21) { installOld(c, url, ui); return; }
         new Thread(() -> {
             try {
                 PackageInstaller pi = c.getPackageManager().getPackageInstaller();
@@ -125,6 +133,35 @@ public final class Updater {
         }).start();
     }
 
+    /**
+     * Android 4.x has no in-app installer: download the APK to the app's folder on storage
+     * (where the system installer can read it) and hand it to Android's install screen.
+     */
+    private static void installOld(Context c, String url, Handler ui) {
+        OldTls.install(c);
+        new Thread(() -> {
+            try {
+                java.io.File dir = c.getExternalFilesDir(null);
+                if (dir == null) throw new Exception("storage isn't available");
+                java.io.File apk = new java.io.File(dir, "PocketBar-update.apk");
+                HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+                h.setInstanceFollowRedirects(true);
+                h.setConnectTimeout(15000); h.setReadTimeout(30000);
+                try (InputStream in = h.getInputStream(); OutputStream out = new java.io.FileOutputStream(apk)) {
+                    byte[] buf = new byte[65536]; int n;
+                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                }
+                Intent i = new Intent(Intent.ACTION_VIEW)
+                        .setDataAndType(android.net.Uri.fromFile(apk), "application/vnd.android.package-archive")
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ui.post(() -> c.startActivity(i));
+            } catch (Exception e) {
+                ui.post(() -> Toast.makeText(c, "Update failed: " + e.getMessage()
+                        + ". You can install the new APK over USB instead.", Toast.LENGTH_LONG).show());
+            }
+        }).start();
+    }
+
     /** Android asks the person to confirm the install; this shows that screen and reports errors. */
     public static class InstallResult extends BroadcastReceiver {
         @Override public void onReceive(Context c, Intent i) {
@@ -141,5 +178,7 @@ public final class Updater {
         }
     }
 
-    public static boolean canInstall(Activity a) { return a.getPackageManager().canRequestPackageInstalls(); }
+    public static boolean canInstall(Activity a) {
+        return Compat.SDK < 26 || a.getPackageManager().canRequestPackageInstalls();   // before 8.0 Android asks during the install
+    }
 }

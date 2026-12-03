@@ -50,7 +50,7 @@ final class LockCombo {
 
     private static void lock(Activity a) {
         try {
-            DevicePolicyManager dpm = a.getSystemService(DevicePolicyManager.class);
+            DevicePolicyManager dpm = ((DevicePolicyManager) a.getSystemService(android.content.Context.DEVICE_POLICY_SERVICE));
             if (dpm.isAdminActive(new ComponentName(a, AdminReceiver.class))) {
                 Sounds.ok();
                 dpm.lockNow();
