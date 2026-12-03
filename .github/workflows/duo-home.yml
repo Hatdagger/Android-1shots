@@ -1,0 +1,48 @@
+name: Build Duo Home APK
+
+on:
+  push:
+    paths:
+      - 'duo-home/**'
+      - '.github/workflows/duo-home.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        working-directory: duo-home
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Rename APK
+        run: cp duo-home/app/build/outputs/apk/debug/app-debug.apk "DuoHome-1.${{ github.run_number }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DuoHome-apk
+          path: DuoHome-*.apk
+
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "duohome-v1.${{ github.run_number }}" DuoHome-*.apk \
+            --title "Duo Home 1.${{ github.run_number }}" \
+            --notes "Automatic build from commit ${{ github.sha }}." \
+            --target "${{ github.sha }}"
