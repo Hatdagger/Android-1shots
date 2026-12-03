@@ -75,7 +75,7 @@ Any push that changes `g9-control/` rebuilds the APK and publishes a new release
 A home screen with only three big buttons: AIM, a built-in photo browser, and the camera. The clock, date and battery sit at the top.
 
 - **AIM:** opens AIM for Android (or AIM Lite if that's the one installed) and shows its icon on the button.
-- **Photos:** every photo on the device in a grid, newest first. Tap the title to pick an album. Tap a photo to see it full screen: swipe for the next one, pinch or double-tap to zoom, tap to hide the buttons. Viewing only, nothing can be deleted.
+- **Photos:** every photo on the device in a grid, newest first. Tap the title to pick an album. Tap a photo to see it full screen: swipe for the next one, pinch or double-tap to zoom, tap to hide the buttons. *Delete* (bottom right) removes the photo from the device after asking first.
 - **Camera:** opens the device's own camera app. Pictures taken there show up in Photos.
 - **Hidden menu:** press and hold the clock for Android settings, changing the home screen app, and *Check for updates*.
 - **Light:** no Google Play Services, works from Android 5 up, made with the small Android 9 phones in mind.
