@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Touch Picross</title>
+<style id="base">
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#1d2228;color:#e8e8e8;
+ font-family:"Roboto","Droid Sans",sans-serif;-webkit-user-select:none;user-select:none;
+ -webkit-tap-highlight-color:rgba(0,0,0,0);-webkit-touch-callout:none}
+#top,#bot{position:absolute;left:0;right:0;padding:6px;text-align:center;white-space:nowrap}
+#top{top:0;height:44px}
+#bot{bottom:0;height:64px}
+#board{position:absolute;left:0;right:0;top:56px;bottom:76px;text-align:center}
+button{font-size:17px;color:#fff;background:#3a4452;border:0;border-radius:6px;margin:2px 3px;
+ padding:0 12px;height:40px;min-width:44px;vertical-align:middle}
+button.on{background:#4f86c6}
+#bot button{height:56px;font-size:19px;min-width:70px}
+#mode{min-width:120px !important}
+#mode.x{background:#b5564c}
+#info{display:inline-block;vertical-align:middle;margin-left:8px;font-size:16px;color:#aab}
+table{border-collapse:collapse;margin:0 auto}
+td{padding:0;text-align:center}
+td.c{background:#f4f1ea;border:1px solid #a8adb3;color:#c0392b;font-weight:bold}
+td.c.f{background:#26344d}
+td.c.bad{background:#e74c3c !important}
+td.rb{border-right:2px solid #222}
+td.bb{border-bottom:2px solid #222}
+td.lb{border-left:2px solid #222}
+td.tb{border-top:2px solid #222}
+td.rc{text-align:right;white-space:nowrap;padding-right:5px;color:#e8e8e8}
+td.cc{vertical-align:bottom;padding-bottom:3px;color:#e8e8e8}
+td.done{color:#5d6670}
+td.hl{background:#33475e}
+#ov{display:none;position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(10,14,18,.82);text-align:center}
+#ovbox{margin-top:30%;font-size:26px}
+#ovbox button{height:56px;font-size:20px;margin-top:18px}
+#msg{position:absolute;left:0;right:0;bottom:80px;text-align:center;font-size:17px;color:#ffd27a;display:none}
+</style>
+<style id="dyn"></style>
+</head>
+<body>
+<div id="top">
+ <button id="s5">5</button><button id="s10">10</button><button id="s15">15</button>
+ <span id="info"><span id="pnum"></span> &nbsp; <span id="clock">0:00</span></span>
+</div>
+<div id="board"></div>
+<div id="msg"></div>
+<div id="bot">
+ <button id="mode">&#9632; Fill</button><button id="undo">Undo</button><button id="check">Check</button><button id="newp">New</button>
+</div>
+<div id="ov"><div id="ovbox"><div>Solved!</div><div id="ovtime" style="font-size:18px;color:#aab;margin-top:8px"></div>
+ <button id="next">Next puzzle</button> <button id="look">Look</button></div></div>
+<script>
+(function(){
+var N=10, seed=1, sol, grid, rowCl, colCl, cells, rowTd, colTd, undoStack=[], mode=1,
+    secs=0, won=false, timer=null, drag=null, hlR=-1, hlC=-1;
+function $(id){return document.getElementById(id);}
+
+/* ---------- random + puzzle generation ---------- */
+function Rng(s){ s=s%2147483647; if(s<=0)s+=2147483646;
+  return function(){ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+function lineClue(a){ var out=[],run=0,i;
+  for(i=0;i<a.length;i++){ if(a[i]==1)run++; else if(run){out.push(run);run=0;} }
+  if(run)out.push(run); return out; }
+function rowOf(g,r){ return g[r].slice(0); }
+function colOf(g,c){ var a=[],r; for(r=0;r<g.length;r++)a.push(g[r][c]); return a; }
+
+// line solver: line values -1 unknown, 0 empty, 1 filled. returns refined line or null
+function solveLine(cl,line){
+  var n=line.length,can1=[],can0=[],cur=[],found=false,i;
+  function rec(ci,pos){
+    var j,st,len,rest,k,ok,nx;
+    if(ci==cl.length){ for(j=pos;j<n;j++) if(line[j]==1) return;
+      for(j=pos;j<n;j++)cur[j]=0; found=true;
+      for(j=0;j<n;j++){ if(cur[j]==1)can1[j]=true; else can0[j]=true; } return; }
+    len=cl[ci]; rest=0; for(k=ci+1;k<cl.length;k++) rest+=cl[k]+1;
+    for(st=pos; st+len+rest<=n; st++){
+      if(st>pos && line[st-1]==1) break;
+      ok=true; for(j=st;j<st+len;j++) if(line[j]==0){ok=false;break;}
+      if(ok && st+len<n && line[st+len]==1) ok=false;
+      if(ok){ for(j=pos;j<st;j++)cur[j]=0; for(j=st;j<st+len;j++)cur[j]=1;
+        nx=st+len; if(nx<n){cur[nx]=0; rec(ci+1,nx+1);} else rec(ci+1,nx); }
+    }
+  }
+  rec(0,0); if(!found) return null;
+  var out=[]; for(i=0;i<n;i++) out.push(can1[i]&&!can0[i]?1:(can0[i]&&!can1[i]?0:line[i]));
+  return out;
+}
+function lineSolvable(rc,cc,n){
+  var g=[],r,c,changed=true,res,line;
+  for(r=0;r<n;r++){g.push([]);for(c=0;c<n;c++)g[r].push(-1);}
+  while(changed){ changed=false;
+    for(r=0;r<n;r++){ res=solveLine(rc[r],g[r]); if(!res)return false;
+      for(c=0;c<n;c++) if(res[c]!=g[r][c]){g[r][c]=res[c];changed=true;} }
+    for(c=0;c<n;c++){ line=colOf(g,c); res=solveLine(cc[c],line); if(!res)return false;
+      for(r=0;r<n;r++) if(res[r]!=g[r][c]){g[r][c]=res[r];changed=true;} }
+  }
+  for(r=0;r<n;r++)for(c=0;c<n;c++) if(g[r][c]<0) return false;
+  return true;
+}
+function makePuzzle(n,sd){
+  var rnd=Rng(sd*31+n), tries, r, c, g, rc, cc, dens, k, cnt, dr, dc, h;
+  for(tries=0;tries<300;tries++){
+    dens=0.5+rnd()*0.15; g=[];
+    for(r=0;r<n;r++){g.push([]);for(c=0;c<n;c++)g[r].push(rnd()<dens?1:0);}
+    if(n>5 && rnd()<0.6){ // smooth into blobby shapes
+      h=[]; for(r=0;r<n;r++){h.push([]);for(c=0;c<n;c++){cnt=0;
+        for(dr=-1;dr<=1;dr++)for(dc=-1;dc<=1;dc++){k=g[r+dr]; if(k&&k[c+dc]==1)cnt++;}
+        h[r].push(cnt>=4?1:0);} } g=h; }
+    rc=[];cc=[]; for(r=0;r<n;r++)rc.push(lineClue(g[r])); for(c=0;c<n;c++)cc.push(lineClue(colOf(g,c)));
+    if(lineSolvable(rc,cc,n)) break;
+  }
+  return {sol:g,rc:rc,cc:cc};
+}
+
+/* ---------- state ---------- */
+function newGrid(){ var g=[],r,c; for(r=0;r<N;r++){g.push([]);for(c=0;c<N;c++)g[r].push(0);} return g; }
+function copyGrid(g){ var o=[],r; for(r=0;r<g.length;r++)o.push(g[r].slice(0)); return o; }
+function save(){ try{ localStorage.setItem('picross1',JSON.stringify({n:N,seed:seed,grid:grid,secs:secs,won:won})); }catch(e){} }
+function load(){ try{ var s=JSON.parse(localStorage.getItem('picross1')); if(s&&s.n&&s.grid) return s; }catch(e){} return null; }
+
+function start(n,sd,saved){
+  N=n; seed=sd; var p=makePuzzle(N,seed); sol=p.sol; rowCl=p.rc; colCl=p.cc;
+  grid=saved?saved.grid:newGrid(); secs=saved?saved.secs:0; won=saved?!!saved.won:false;
+  undoStack=[]; $('ov').style.display='none';
+  $('pnum').innerHTML=N+'&times;'+N+' #'+seed;
+  $('s5').className=N==5?'on':''; $('s10').className=N==10?'on':''; $('s15').className=N==15?'on':'';
+  build(); layout(); refreshAll(); tick(true); save();
+  if(won) showWin();
+}
+
+/* ---------- rendering ---------- */
+function build(){
+  var t=document.createElement('table'),tr,td,r,c,cls;
+  cells=[];rowTd=[];colTd=[];
+  tr=t.insertRow(-1); td=tr.insertCell(-1);
+  for(c=0;c<N;c++){ td=tr.insertCell(-1); td.className='cc';
+    td.innerHTML=(colCl[c].length?colCl[c]:[0]).join('<br>'); colTd.push(td); }
+  for(r=0;r<N;r++){ tr=t.insertRow(-1); td=tr.insertCell(-1); td.className='rc';
+    td.innerHTML=(rowCl[r].length?rowCl[r]:[0]).join('&nbsp; '); rowTd.push(td); cells.push([]);
+    for(c=0;c<N;c++){ td=tr.insertCell(-1); cls='c';
+      if(c%5==4&&c<N-1)cls+=' rb'; if(r%5==4&&r<N-1)cls+=' bb';
+      if(c==0)cls+=' lb'; if(r==0)cls+=' tb'; if(c==N-1)cls+=' rb'; if(r==N-1)cls+=' bb';
+      td.className=cls; td.setAttribute('data-b',cls); td.setAttribute('data-r',r); td.setAttribute('data-c',c);
+      cells[r].push(td); } }
+  var b=$('board'); b.innerHTML=''; b.appendChild(t);
+}
+function layout(){
+  var b=$('board'), W=b.offsetWidth-8, H=b.offsetHeight-8, mr=1, mc=1, i, cs, f;
+  for(i=0;i<N;i++){ mr=Math.max(mr,rowCl[i].length||1); mc=Math.max(mc,colCl[i].length||1); }
+  cs=Math.floor(Math.min(W/(N+0.8*mr+0.4), H/(N+0.62*mc+0.4)));
+  if(cs>64)cs=64; if(cs<12)cs=12; f=Math.max(10,Math.round(cs*0.52));
+  $('dyn').innerHTML='td.c{width:'+cs+'px;height:'+cs+'px;min-width:'+cs+'px;font-size:'+Math.round(cs*0.7)+'px;line-height:'+cs+'px}'+
+    'td.rc,td.cc{font-size:'+f+'px;line-height:'+Math.round(f*1.15)+'px}';
+  var tbl=b.firstChild; tbl.style.marginTop=Math.max(0,Math.floor((b.offsetHeight-tbl.offsetHeight)/2))+'px';
+}
+function drawCell(r,c){
+  var td=cells[r][c], v=grid[r][c], cls=td.getAttribute('data-b');
+  if(v==1)cls+=' f'; td.className=cls; td.innerHTML=v==2?'&times;':'';
+}
+function sameClue(a,b){ if(a.length!=b.length)return false; for(var i=0;i<a.length;i++)if(a[i]!=b[i])return false; return true; }
+function clueState(){
+  var r,c,ok=true,d;
+  for(r=0;r<N;r++){ d=sameClue(lineClue(grid[r]),rowCl[r]); if(!d)ok=false;
+    rowTd[r].className='rc'+(d?' done':'')+(r==hlR?' hl':''); }
+  for(c=0;c<N;c++){ d=sameClue(lineClue(colOf(grid,c)),colCl[c]); if(!d)ok=false;
+    colTd[c].className='cc'+(d?' done':'')+(c==hlC?' hl':''); }
+  return ok;
+}
+function refreshAll(){ var r,c; for(r=0;r<N;r++)for(c=0;c<N;c++)drawCell(r,c); clueState(); }
+
+/* ---------- input ---------- */
+function cellAt(x,y){
+  var el=document.elementFromPoint(x,y);
+  if(!el||!el.getAttribute)return null; var r=el.getAttribute('data-r');
+  if(r===null||r===undefined)return null; return [parseInt(r,10),parseInt(el.getAttribute('data-c'),10)];
+}
+function setHl(r,c){ hlR=r; hlC=c; clueState(); }
+function beginDrag(r,c){
+  if(won)return; var s=grid[r][c];
+  drag={sr:r,sc:c,axis:null,snap:copyGrid(grid),from:s,to:(s==0?mode:0)};
+  applyDrag(r,c); setHl(r,c);
+}
+function applyDrag(r,c){
+  var d=drag,r0,r1,c0,c1,i,j,old;
+  if(d.axis===null && (r!=d.sr||c!=d.sc)) d.axis=(Math.abs(c-d.sc)>=Math.abs(r-d.sr))?'row':'col';
+  if(d.axis=='row'){r=d.sr;} else if(d.axis=='col'){c=d.sc;}
+  r0=Math.min(r,d.sr);r1=Math.max(r,d.sr);c0=Math.min(c,d.sc);c1=Math.max(c,d.sc);
+  for(i=0;i<N;i++)for(j=0;j<N;j++){
+    old=grid[i][j];
+    grid[i][j]=(i>=r0&&i<=r1&&j>=c0&&j<=c1&&d.snap[i][j]==d.from)?d.to:d.snap[i][j];
+    if(grid[i][j]!=old)drawCell(i,j);
+  }
+  hlR=r; hlC=c; clueState();
+}
+function endDrag(){
+  if(!drag)return; var d=drag,i,j,ch=false; drag=null;
+  for(i=0;i<N;i++)for(j=0;j<N;j++)if(grid[i][j]!=d.snap[i][j])ch=true;
+  if(ch){ undoStack.push(d.snap); if(undoStack.length>200)undoStack.shift(); }
+  hlR=-1; hlC=-1;
+  if(clueState()){ won=true; showWin(); }
+  save();
+}
+var board=$('board');
+board.addEventListener('touchstart',function(e){
+  var t=e.touches[0], p=cellAt(t.clientX,t.clientY);
+  if(e.touches.length>1){ return; }
+  if(p){ e.preventDefault(); beginDrag(p[0],p[1]); }
+},false);
+board.addEventListener('touchmove',function(e){
+  e.preventDefault(); if(!drag)return; var t=e.touches[0], p=cellAt(t.clientX,t.clientY);
+  if(p)applyDrag(p[0],p[1]);
+},false);
+board.addEventListener('touchend',function(e){ e.preventDefault(); endDrag(); },false);
+board.addEventListener('touchcancel',function(){ endDrag(); },false);
+var mouseDown=false;
+board.addEventListener('mousedown',function(e){ var p=cellAt(e.clientX,e.clientY); if(p){mouseDown=true;beginDrag(p[0],p[1]);} e.preventDefault(); },false);
+document.addEventListener('mousemove',function(e){ if(!mouseDown||!drag)return; var p=cellAt(e.clientX,e.clientY); if(p)applyDrag(p[0],p[1]); },false);
+document.addEventListener('mouseup',function(){ if(mouseDown){mouseDown=false;endDrag();} },false);
+document.addEventListener('touchmove',function(e){ e.preventDefault(); },false);
+
+/* ---------- buttons ---------- */
+function tap(id,fn){ var el=$(id), fired=false;
+  el.addEventListener('touchend',function(e){ e.preventDefault(); fired=true; fn(); },false);
+  el.addEventListener('click',function(){ if(fired){fired=false;return;} fn(); },false); }
+function setMode(m){ mode=m; var b=$('mode'); b.className=m==2?'x':''; b.innerHTML=m==2?'&times; Mark X':'&#9632; Fill'; }
+tap('mode',function(){ setMode(mode==1?2:1); });
+tap('undo',function(){ if(won||!undoStack.length)return; grid=undoStack.pop(); refreshAll(); save(); });
+tap('newp',function(){ start(N,1+Math.floor(Math.random()*99999)); });
+tap('s5',function(){ start(5,1+Math.floor(Math.random()*99999)); });
+tap('s10',function(){ start(10,1+Math.floor(Math.random()*99999)); });
+tap('s15',function(){ start(15,1+Math.floor(Math.random()*99999)); });
+tap('next',function(){ start(N,1+Math.floor(Math.random()*99999)); });
+tap('look',function(){ $('ov').style.display='none'; });
+tap('check',function(){
+  if(won)return; var r,c,bad=[];
+  for(r=0;r<N;r++)for(c=0;c<N;c++){
+    if((grid[r][c]==1&&sol[r][c]==0)||(grid[r][c]==2&&sol[r][c]==1)){ bad.push(cells[r][c]); } }
+  for(r=0;r<bad.length;r++) bad[r].className+=' bad';
+  flash(bad.length?bad.length+' mistake'+(bad.length>1?'s':'')+' shown in red':'No mistakes so far');
+  setTimeout(function(){ refreshAll(); },1500);
+});
+function flash(t){ var m=$('msg'); m.innerHTML=t; m.style.display='block'; clearTimeout(flash.h); flash.h=setTimeout(function(){m.style.display='none';},1800); }
+
+/* ---------- timer / win ---------- */
+function fmt(s){ var m=Math.floor(s/60), x=s%60; return m+':'+(x<10?'0':'')+x; }
+function tick(reset){
+  if(reset){ clearInterval(timer); timer=setInterval(function(){ if(!won){secs++; $('clock').innerHTML=fmt(secs); if(secs%10==0)save();} },1000); }
+  $('clock').innerHTML=fmt(secs);
+}
+function showWin(){
+  var r,c; for(r=0;r<N;r++)for(c=0;c<N;c++){ if(grid[r][c]==2)grid[r][c]=0; drawCell(r,c); }
+  $('ovtime').innerHTML='Time '+fmt(secs); $('ov').style.display='block'; save();
+}
+window.addEventListener('resize',function(){ setTimeout(layout,150); },false);
+window.addEventListener('orientationchange',function(){ setTimeout(layout,300); },false);
+
+var s=load();
+if(s) start(s.n,s.seed,s); else start(10,1+Math.floor(Math.random()*99999));
+// the app window can still be settling on first load; size the board again
+setTimeout(layout,300); setTimeout(layout,1000);
+})();
+</script>
+</body>
+</html>

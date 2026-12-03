@@ -12,6 +12,21 @@ An endless crowd-runner: steer your squad through math gates (+, ×, −, ÷), o
 
 Any push that changes `gate-runner/` rebuilds the APK and publishes a new release.
 
+## Picross
+
+A picture-logic puzzle (nonogram) made for touch, built for the first-gen Nexus 7 (Android 4.1.2). Fill in the squares so every row and column matches its numbers.
+
+- **Playing:** tap a square to fill it, or drag to paint a line (the drag sticks to one row or column). The big button at the bottom switches between *Fill* and *Mark X*. Starting a drag on a square that is already marked clears that kind of mark.
+- **Puzzles:** 5×5, 10×10 or 15×15, made fresh each time. Every one can be solved by logic alone, without guessing.
+- **Help:** clue numbers turn grey when their row or column is right. *Check* flashes wrong squares in red. *Undo* steps back.
+- **Saving:** the puzzle in progress and the timer are kept when you leave the app.
+- **Light:** no internet permission, works offline, runs from Android 4.1 up.
+- **Download:** grab the newest `Picross` APK from the [Releases](../../releases) page.
+- **Game code:** `picross/app/src/main/assets/index.html` (the whole game is that one page).
+- **Android shell:** `picross/app/src/main/java/com/picross/app/MainActivity.java`.
+
+Any push that changes `picross/` rebuilds the APK and publishes a new release.
+
 ## Punch Line
 
 A tap-to-punch clicker: an endless line of people (plus horses, feet, piñatas and stacks of dishes) slides in at the theme park, grocery store, DMV, library, cemetery, restaurant, coffee shop and trick-or-treat street. Four hits and they're down. No way to lose.
