@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A CD on the left, an arrow, and a handheld on the right, centred in the 108dp adaptive-icon canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- disc -->
+    <path android:fillColor="#FFCFD8DC"
+        android:pathData="M40,54 m-13,0 a13,13 0 1 0 26,0 a13,13 0 1 0 -26,0 M40,54 m-3,0 a3,3 0 1 1 6,0 a3,3 0 1 1 -6,0 z"
+        android:fillType="evenOdd" />
+    <!-- arrow -->
+    <path android:fillColor="#FF4FC3F7"
+        android:pathData="M55,52 h5 v-3 l5,5 l-5,5 v-3 h-5 z" />
+    <!-- handheld body -->
+    <path android:fillColor="#FF37474F"
+        android:pathData="M66,46 h18 a5,5 0 0 1 5,5 v6 a5,5 0 0 1 -5,5 h-18 a5,5 0 0 1 -5,-5 v-6 a5,5 0 0 1 5,-5 z" />
+    <!-- screen -->
+    <path android:fillColor="#FF4FC3F7"
+        android:pathData="M70,49 h10 v10 h-10 z" />
+</vector>

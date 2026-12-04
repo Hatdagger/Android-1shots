@@ -117,3 +117,21 @@ A quick, simple gallery for photos and videos, made for the Lenovo Tab One (Andr
 - **Code:** `snap-gallery/app/src/main/java/com/snapgallery/app/` — `AlbumsActivity.java` is the album screen, `GridActivity.java` the photo grid (also Trash), `ViewerActivity.java` and `ZoomImageView.java` the full-screen viewer, `VideoActivity.java` plays videos, `Thumbs.java` loads the thumbnails, `Ui.java` does the delete / trash requests.
 
 Any push that changes `snap-gallery/` rebuilds the APK and publishes a new release.
+
+## PBP Maker
+
+Turns PS1 games into PSP `EBOOT.PBP` files, right on your phone or tablet, for a PSP with custom firmware (or Adrenaline on a Vita). Nothing is uploaded: no internet permission.
+
+- **Games it reads:** `.cue` + `.bin` (including games split into several `.bin` tracks), a lone `.bin` or `.img`, a 2048-byte `.iso`, and `.m3u` playlists. It looks in the folder you pick and up to 3 folders down.
+- **Multi-disc games:** files named like `(Disc 1)`, `(Disc 2)`, or listed in an `.m3u`, become one EBOOT with all discs (up to 5), like the PSP's own PS1 Classics.
+- **Game ID and title:** read from the disc itself (`SYSTEM.CNF`). The title comes from the file name, with `(USA)` and `(Disc 1)` taken off. Tap a game to change either one.
+- **Icon:** a picture next to the game with the same name (or `cover.png` / `folder.jpg`) is used as the PSP menu icon. Tap a game to pick another picture or none.
+- **Saving:** pick where to save. If that folder has a `PSP` folder in it (your memory stick in a card reader, for example), games go straight into `PSP/GAME/<ID>/EBOOT.PBP`. Otherwise they go into `<ID>/EBOOT.PBP`, and you copy those folders into `PSP/GAME` on the memory stick.
+- **Convert all** does every game in the list. Keep the app open while it works; the screen stays on.
+- **CD music:** games that play music straight from CD audio tracks will be silent on the PSP. The PSP needs that music turned into ATRAC3, which this app doesn't do yet.
+- **2048-byte .iso files** have lost the parts of the disc that hold most videos and streamed voice, so those may not play. Use a `.bin`/`.cue` if you have one.
+- **Download:** grab the newest `PbpMaker` APK from the [Releases](../../releases) page. Works from Android 5 up.
+- **Code:** `pbp-maker/app/src/main/java/com/pbpmaker/` — `core/PbpWriter.java` writes the EBOOT, `core/Disc.java` reads cue sheets and images, `core/GameId.java` finds the game ID, `app/MainActivity.java` is the screen, `app/Games.java` finds and groups games.
+- **Credits:** the EBOOT layout and the POPS loader and boot parts in `assets/` come from popstation, as kept up by [pop-fe](https://github.com/sahlberg/pop-fe) (LGPL 2.1) and [PSXPackager](https://github.com/RupertAvery/PSXPackager). PBP Maker's output was checked to match pop-fe's byte for byte.
+
+Any push that changes `pbp-maker/` rebuilds the APK and publishes a new release.
