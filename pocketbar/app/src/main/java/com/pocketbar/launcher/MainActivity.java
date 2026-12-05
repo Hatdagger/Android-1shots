@@ -131,6 +131,9 @@ public class MainActivity extends Activity {
         loadApps();
 
         MusicService.onChange = () -> ui.post(this::updateNowPlaying);
+        hero = Hero.get(this);
+        hero.onChange = () -> xmb.refresh();
+        if (Compat.granted(this, Manifest.permission.READ_EXTERNAL_STORAGE)) hero.refresh();
 
         IntentFilter f = new IntentFilter();
         f.addAction(Intent.ACTION_BATTERY_CHANGED);
@@ -329,6 +332,7 @@ public class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int req, String[] p, int[] r) {
         if (np != null) np.micAllowed = Compat.granted(this, Manifest.permission.RECORD_AUDIO);
+        if (hero != null && !hero.scanned && Compat.granted(this, Manifest.permission.READ_EXTERNAL_STORAGE)) hero.refresh();
         xmb.refresh();
     }
 
@@ -939,7 +943,13 @@ public class MainActivity extends Activity {
                         .glyph(exts == AUDIO ? XmbView.G_MUSIC : exts == VIDEO ? XmbView.G_VIDEOS : XmbView.G_PHOTOS)
                         .sub(sizeText(f.length())).a(() -> open.open(files, idx));
             } else it = new Item(f.getName()).glyph(XmbView.G_FOLDER).sub("Not found (SD card out?)");
-            it.opts(() -> menu(
+            if (exts == AUDIO) { it.opts(() -> menu(
+                    "Add to playlist", (Runnable) () -> pickPlaylist(f.isDirectory() ? collect(f, exts) : Collections.singletonList(f)),
+                    "Move up", (Runnable) () -> moveIn(pref, p, -1),
+                    "Move down", (Runnable) () -> moveIn(pref, p, 1),
+                    "Move to another folder", (Runnable) () -> pickMediaFolder(p, exts, name),
+                    "Take out of " + name, (Runnable) () -> { List<String> n = list(pref); n.remove(p); saveList(pref, n); })); }
+            else it.opts(() -> menu(
                     "Move up", (Runnable) () -> moveIn(pref, p, -1),
                     "Move down", (Runnable) () -> moveIn(pref, p, 1),
                     "Move to another folder", (Runnable) () -> pickMediaFolder(p, exts, name),
@@ -1080,6 +1090,7 @@ public class MainActivity extends Activity {
             if (exts == AUDIO) it.opts(() -> menu(
                     "Open", (Runnable) () -> browse(d.getName(), d, exts, open),
                     "Add to folder", (Runnable) () -> pickMediaFolder(dp, exts, null),
+                    "Add songs to playlist", (Runnable) () -> pickPlaylist(collect(d, exts)),
                     "Play folder and subfolders", (Runnable) () -> playMusic(collect(d, exts), 0, false),
                     "Shuffle folder and subfolders", (Runnable) () -> playMusic(collect(d, exts), 0, true)));
             else it.opts(() -> menu(
@@ -1097,6 +1108,11 @@ public class MainActivity extends Activity {
             if (exts == IMAGES) it.opts(() -> menu(verb, (Runnable) () -> open.open(files, idx),
                     "Add to folder", (Runnable) () -> pickMediaFolder(fp, exts, null),
                     "Set as wallpaper", (Runnable) () -> setWallpaper(f),
+                    "Delete", (Runnable) () -> confirmDelete(f, title, dir, exts, open)));
+            else if (exts == AUDIO) it.opts(() -> menu(verb, (Runnable) () -> open.open(files, idx),
+                    "Add to playlist", (Runnable) () -> pickPlaylist(Collections.singletonList(f)),
+                    "Songs like this", (Runnable) () -> songsLike(f),
+                    "Add to folder", (Runnable) () -> pickMediaFolder(fp, exts, null),
                     "Delete", (Runnable) () -> confirmDelete(f, title, dir, exts, open)));
             else it.opts(() -> menu(verb, (Runnable) () -> open.open(files, idx),
                     "Add to folder", (Runnable) () -> pickMediaFolder(fp, exts, null),
@@ -1233,6 +1249,8 @@ public class MainActivity extends Activity {
         }, 30);
     }
 
+    private Hero hero;
+
     private void updateNowPlaying() {
         MusicService m = MusicService.instance;
         xmb.nowPlaying = m != null && m.hasQueue() ? (m.isPlaying() ? "" : "Paused · ") + m.title() : null;
@@ -1255,10 +1273,258 @@ public class MainActivity extends Activity {
                             "Previous song", (Runnable) m::prev,
                             m.shuffle ? "Shuffle: on" : "Shuffle: off", (Runnable) () -> m.setShuffle(!m.shuffle),
                             m.repeatName(), (Runnable) m::cycleRepeat,
+                            "Add to playlist", (Runnable) () -> { File c = m.current(); if (c != null) pickPlaylist(Collections.singletonList(c)); },
+                            "Songs like this", (Runnable) () -> { File c = m.current(); if (c != null) songsLike(c); },
                             "Stop", (Runnable) m::stopAll);
                 }));
+        int pls = hero.store.playlists().size();
+        out.add(new Item("Playlists").glyph(XmbView.G_FOLDER)
+                .sub((pls == 0 ? "Your own playlists" : pls == 1 ? "1 playlist" : pls + " playlists") + " · mixes made for you")
+                .a(this::openPlaylists));
         out.addAll(mediaItems(AUDIO, (files, i) -> playMusic(files, i, false)));
         return out;
+    }
+
+    // ---- Playlists (from Local Hero) ------------------------------------------------------------
+    // Your own playlists plus mixes made from what you listen to and how each song sounds.
+
+    private void openPlaylists() {
+        if (!Compat.granted(this, Manifest.permission.READ_EXTERNAL_STORAGE)) { askPermissions(); toast("Allow storage access to find your music"); return; }
+        hero.refresh();   // picks up new songs; the list redraws when it's done
+        subMenu("Playlists", this::playlistItems);
+    }
+
+    private List<Item> playlistItems() {
+        List<Item> out = new ArrayList<>();
+        out.add(new Item("New playlist").glyph(XmbView.G_ADD).sub("Then press Y on any song or folder → Add to playlist")
+                .a(() -> newPlaylist(Collections.emptyList())));
+        List<HeroStore.Playlist> pls = hero.store.playlists();
+        List<Long> order = new ArrayList<>();
+        for (HeroStore.Playlist p : pls) order.add(p.id);
+        for (HeroStore.Playlist p : pls) {
+            out.add(new Item(p.name).glyph(XmbView.G_MUSIC).sub(songsText(p.songs))
+                    .a(() -> openPlaylist(p.id)).opts(() -> menu(
+                    "Play", (Runnable) () -> playSongs(p.songs, 0, false),
+                    "Shuffle", (Runnable) () -> playSongs(p.songs, 0, true),
+                    "Open", (Runnable) () -> openPlaylist(p.id),
+                    "Rename", (Runnable) () -> renamePlaylist(p),
+                    "Move up", (Runnable) () -> movePlaylist(order, p.id, -1),
+                    "Move down", (Runnable) () -> movePlaylist(order, p.id, 1),
+                    "Delete playlist", (Runnable) () -> menu("Delete the playlist " + p.name + "? Your songs aren't touched.", (Runnable) null,
+                            "Yes, delete it", (Runnable) () -> { hero.store.delete(p.id); xmb.refresh(); toast("Playlist " + p.name + " deleted"); },
+                            "No", (Runnable) null))));
+        }
+        if (!hero.scanned) {
+            out.add(new Item("Made for you").glyph(XmbView.G_MUSIC).sub("Looking through your music…"));
+        } else if (hero.tracks.isEmpty()) {
+            out.add(new Item("Made for you").glyph(XmbView.G_MUSIC).sub("No songs found in Android's music library yet"));
+        } else if (hero.mixes() == null) {
+            out.add(new Item("Made for you").glyph(XmbView.G_MUSIC).sub("Making mixes…"));
+        } else if (hero.mixes().isEmpty()) {
+            out.add(new Item("Made for you").glyph(XmbView.G_MUSIC).sub("Mixes show up as PocketBar learns your songs and what you play"));
+        } else {
+            for (com.pocketbar.launcher.hero.Mix m : hero.mixes()) {
+                String key = m.getKey();
+                out.add(new Item(m.getTitle()).glyph(XmbView.G_MUSIC).sub(m.getSubtitle() + " · " + m.getTracks().size() + " songs")
+                        .a(() -> openMix(key)).opts(() -> menu(
+                        "Play", (Runnable) () -> playMix(key, false),
+                        "Shuffle", (Runnable) () -> playMix(key, true),
+                        "Open", (Runnable) () -> openMix(key),
+                        "Save as playlist", (Runnable) () -> saveMix(key),
+                        "Make new mixes", (Runnable) () -> { hero.remakeMixes(); toast("Making fresh mixes…"); })));
+            }
+        }
+        out.add(new Item("Mood sorting").glyph(XmbView.G_TOGGLE).sub(() -> {
+            if (hero.analysing && !hero.analysisPaused) return "Listening to your songs: " + hero.analysisDone + " of " + hero.analysisTotal + " · A pauses";
+            if (hero.analysisPaused) return "Paused · A starts it again (mood mixes need it)";
+            return hero.features.isEmpty() ? "Waiting for songs" : hero.features.size() + " songs sorted by how they sound";
+        }).a(() -> { hero.setAnalysisPaused(!hero.analysisPaused); xmb.invalidate(); }));
+        return out;
+    }
+
+    private String songsText(List<Long> ids) {
+        long ms = 0; for (long id : ids) ms += hero.durationMs(id);
+        String n = ids.size() == 1 ? "1 song" : ids.size() + " songs";
+        return ms > 0 ? n + " · " + timeText(ms) : n;
+    }
+
+    private static String timeText(long ms) {
+        long m = ms / 60_000;
+        return m >= 60 ? (m / 60) + " h " + (m % 60) + " min" : Math.max(1, m) + " min";
+    }
+
+    /** Plays a list of songs; start is the position in ids (missing files are skipped). */
+    private void playSongs(List<Long> ids, int start, boolean shuffle) {
+        List<File> files = hero.files(ids);
+        if (files.isEmpty()) { toast("None of these songs can be found (SD card out?)"); return; }
+        String want = start < ids.size() ? hero.path(ids.get(start)) : null;
+        int at = 0;
+        if (want != null) for (int i = 0; i < files.size(); i++) if (files.get(i).getAbsolutePath().equals(want)) { at = i; break; }
+        playMusic(files, at, shuffle);
+    }
+
+    private void openPlaylist(long id) {
+        Level l = new Level("", null);
+        l.rebuild = () -> {
+            HeroStore.Playlist p = hero.store.playlist(id);
+            if (p == null) return new ArrayList<>();
+            l.title = p.name;
+            return playlistSongItems(p);
+        };
+        l.items = l.rebuild.get();
+        xmb.push(l);
+    }
+
+    private List<Item> playlistSongItems(HeroStore.Playlist p) {
+        List<Item> out = new ArrayList<>();
+        if (p.songs.isEmpty()) {
+            out.add(new Item("Empty").glyph(XmbView.G_MUSIC).sub("Browse your music and press Y on a song or folder → Add to playlist"));
+            return out;
+        }
+        out.add(new Item("Play").glyph(XmbView.G_MUSIC).sub(songsText(p.songs)).a(() -> playSongs(p.songs, 0, false)));
+        out.add(new Item("Shuffle").glyph(XmbView.G_MUSIC).sub("Random order").a(() -> playSongs(p.songs, 0, true)));
+        for (int i = 0; i < p.songs.size(); i++) {
+            final int idx = i; long song = p.songs.get(i);
+            String path = hero.path(song);
+            boolean there = path != null && new File(path).isFile();
+            String mood = hero.moodOf(song);
+            out.add(new Item(hero.label(song)).glyph(XmbView.G_MUSIC)
+                    .sub(!there ? "Not found (SD card out?)" : mood != null ? mood : "")
+                    .a(() -> playSongs(p.songs, idx, false)).opts(() -> menu(
+                    "Play from here", (Runnable) () -> playSongs(p.songs, idx, false),
+                    "Move up", (Runnable) () -> moveSong(p, idx, -1),
+                    "Move down", (Runnable) () -> moveSong(p, idx, 1),
+                    "Add to another playlist", (Runnable) () -> pickPlaylistIds(Collections.singletonList(song), p.id),
+                    "Take out of " + p.name, (Runnable) () -> {
+                        List<Long> n = new ArrayList<>(p.songs); n.remove(idx); hero.store.setSongs(p.id, n); xmb.refresh(); })));
+        }
+        return out;
+    }
+
+    private void moveSong(HeroStore.Playlist p, int i, int d) {
+        int j = i + d;
+        if (j < 0 || j >= p.songs.size()) return;
+        List<Long> n = new ArrayList<>(p.songs);
+        Collections.swap(n, i, j);
+        hero.store.setSongs(p.id, n);
+        xmb.refresh();
+        xmb.level().sel = j + 2;   // + Play and Shuffle at the top
+        xmb.invalidate();
+    }
+
+    private void movePlaylist(List<Long> order, long id, int d) {
+        int i = order.indexOf(id), j = i + d;
+        if (i < 0 || j < 0 || j >= order.size()) return;
+        List<Long> n = new ArrayList<>(order);
+        Collections.swap(n, i, j);
+        hero.store.reorder(n);
+        xmb.refresh();
+        xmb.level().sel = j + 1;   // + New playlist at the top
+        xmb.invalidate();
+    }
+
+    private void openMix(String key) {
+        com.pocketbar.launcher.hero.Mix first = hero.mix(key);
+        if (first == null) { toast("That mix has changed, have a look again"); return; }
+        Level l = new Level(first.getTitle(), null);
+        l.rebuild = () -> mixItems(key);
+        l.items = l.rebuild.get();
+        xmb.push(l);
+    }
+
+    private List<Item> mixItems(String key) {
+        List<Item> out = new ArrayList<>();
+        com.pocketbar.launcher.hero.Mix m = hero.mix(key);
+        if (m == null) { out.add(new Item("This mix is empty now").glyph(XmbView.G_MUSIC)); return out; }
+        List<Long> ids = Hero.ids(m.getTracks());
+        out.add(new Item("Play").glyph(XmbView.G_MUSIC).sub(songsText(ids)).a(() -> playSongs(ids, 0, false)));
+        out.add(new Item("Shuffle").glyph(XmbView.G_MUSIC).sub("Random order").a(() -> playSongs(ids, 0, true)));
+        out.add(new Item("Save as playlist").glyph(XmbView.G_ADD).sub("Keep this mix as one of your playlists").a(() -> saveMix(key)));
+        for (int i = 0; i < ids.size(); i++) {
+            final int idx = i; long song = ids.get(i);
+            String mood = hero.moodOf(song);
+            out.add(new Item(hero.label(song)).glyph(XmbView.G_MUSIC).sub(mood != null ? mood : "")
+                    .a(() -> playSongs(ids, idx, false)).opts(() -> menu(
+                    "Play from here", (Runnable) () -> playSongs(ids, idx, false),
+                    "Add to playlist", (Runnable) () -> pickPlaylistIds(Collections.singletonList(song), -1))));
+        }
+        return out;
+    }
+
+    private void playMix(String key, boolean shuffle) {
+        com.pocketbar.launcher.hero.Mix m = hero.mix(key);
+        if (m != null) playSongs(Hero.ids(m.getTracks()), 0, shuffle);
+    }
+
+    private void saveMix(String key) {
+        com.pocketbar.launcher.hero.Mix m = hero.mix(key);
+        if (m == null) return;
+        List<Long> ids = Hero.ids(m.getTracks());
+        askName("Save mix as playlist", m.getTitle(), n -> { hero.store.createPlaylist(n, ids); xmb.refresh(); toast("Saved " + n); });
+    }
+
+    /** "Songs like this": a quick mix of songs that sound like this one. */
+    private void songsLike(File f) {
+        com.pocketbar.launcher.hero.Mix m = hero.scanned ? hero.soundsLike(f) : null;
+        if (m == null) { toast("This song isn't in Android's music library yet"); return; }
+        List<Long> ids = Hero.ids(m.getTracks());
+        String note = hero.features.isEmpty() ? "Mood sorting hasn't listened to your songs yet" : m.getSubtitle();
+        List<Item> items = new ArrayList<>();
+        items.add(new Item("Play").glyph(XmbView.G_MUSIC).sub(note).a(() -> playSongs(ids, 0, false)));
+        items.add(new Item("Save as playlist").glyph(XmbView.G_ADD).a(() ->
+                askName("Save as playlist", m.getTitle(), n -> { hero.store.createPlaylist(n, ids); xmb.refresh(); toast("Saved " + n); })));
+        for (int i = 0; i < ids.size(); i++) {
+            final int idx = i; long song = ids.get(i);
+            items.add(new Item(hero.label(song)).glyph(XmbView.G_MUSIC).a(() -> playSongs(ids, idx, false))
+                    .opts(() -> menu("Play from here", (Runnable) () -> playSongs(ids, idx, false),
+                            "Add to playlist", (Runnable) () -> pickPlaylistIds(Collections.singletonList(song), -1))));
+        }
+        xmb.push(new Level(m.getTitle(), items));
+    }
+
+    /** Y → "Add to playlist": pick one of your playlists or make a new one. */
+    private void pickPlaylist(List<File> files) {
+        if (files.isEmpty()) { toast("No songs there"); return; }
+        List<Long> ids = new ArrayList<>();
+        for (File f : files) ids.add(hero.idFor(f));
+        pickPlaylistIds(ids, -1);
+    }
+
+    private void pickPlaylistIds(List<Long> ids, long except) {
+        List<String> names = new ArrayList<>(); List<Runnable> acts = new ArrayList<>();
+        names.add("New playlist…"); acts.add(() -> newPlaylist(ids));
+        for (HeroStore.Playlist p : hero.store.playlists()) {
+            if (p.id == except) continue;
+            names.add(p.name); acts.add(() -> {
+                List<Long> n = new ArrayList<>(p.songs);
+                int added = 0;
+                for (long id : ids) if (!n.contains(id)) { n.add(id); added++; }
+                hero.store.setSongs(p.id, n); xmb.refresh();
+                toast(added == 0 ? "Already in " + p.name : (added == 1 ? "Added to " : "Added " + added + " songs to ") + p.name);
+            });
+        }
+        xmb.openMenu(names, acts);
+    }
+
+    private void newPlaylist(List<Long> ids) {
+        askName("Playlist name", "", n -> {
+            hero.store.createPlaylist(n, ids); xmb.refresh();
+            toast(ids.isEmpty() ? "Made " + n : "Saved " + n + " (" + (ids.size() == 1 ? "1 song" : ids.size() + " songs") + ")");
+        });
+    }
+
+    private void renamePlaylist(HeroStore.Playlist p) {
+        askName("Rename playlist", p.name, n -> { hero.store.rename(p.id, n); xmb.refresh(); });
+    }
+
+    private void askName(String title, String start, Consumer<String> done) {
+        osk.open(title, start, false, new OskView.Listener() {
+            @Override public void onDone(String t) {
+                String n = t.trim().replace("\n", " ");
+                if (!n.isEmpty()) done.accept(n);
+            }
+            @Override public void onCancel() { }
+        });
     }
 
     // ---- Internet ------------------------------------------------------------------------------

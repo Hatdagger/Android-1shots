@@ -110,8 +110,10 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
 
     private void playCurrent() {
         if (queue.isEmpty()) return;
+        logEnd(false);
         release();
         File f = queue.get(index);
+        logFile = f; logStart = System.currentTimeMillis();
         mp = new MediaPlayer();
         if (Compat.SDK >= 21) mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build());
@@ -120,10 +122,10 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
         try {
             mp.setDataSource(f.getAbsolutePath());
             mp.setOnPreparedListener(m -> { if (requestFocus()) m.start(); changed(); });
-            mp.setOnCompletionListener(m -> onSongDone());
-            mp.setOnErrorListener((m, w, x) -> { onSongDone(); return true; });
+            mp.setOnCompletionListener(m -> { logEnd(true); onSongDone(); });
+            mp.setOnErrorListener((m, w, x) -> { logFile = null; onSongDone(); return true; });
             mp.prepareAsync();
-        } catch (Exception e) { onSongDone(); return; }
+        } catch (Exception e) { logFile = null; onSongDone(); return; }
         if (session != null) session.setMetadata(new MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, title())
                 .putString(MediaMetadata.METADATA_KEY_ALBUM, f.getParentFile() != null ? f.getParentFile().getName() : "")
@@ -157,6 +159,7 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
     }
 
     public void stopAll() {
+        logEnd(false);
         release(); queue.clear();
         abandonFocus();
         stopForeground(true);
@@ -178,6 +181,21 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
         String n = queue.get(index).getName();
         int dot = n.lastIndexOf('.');
         return dot > 0 ? n.substring(0, dot) : n;
+    }
+
+    // ---- listening history: what you finish and what you skip shapes the playlist mixes ----------
+
+    private File logFile;
+    private long logStart;
+
+    private void logEnd(boolean completed) {
+        File f = logFile;
+        logFile = null;
+        if (f == null) return;
+        int dur = duration();
+        long played = completed ? dur : position();
+        if (dur <= 0 && !completed) return;   // never got going
+        try { Hero.get(this).recordPlay(f, logStart, played, dur, completed); } catch (Exception ignored) { }
     }
 
     private void release() {
@@ -267,6 +285,7 @@ public class MusicService extends Service implements AudioManager.OnAudioFocusCh
     }
 
     @Override public void onDestroy() {
+        logEnd(false);
         release(); abandonFocus(); if (session != null) session.release();
         if (instance == this) instance = null;
         if (onChange != null) onChange.run();
