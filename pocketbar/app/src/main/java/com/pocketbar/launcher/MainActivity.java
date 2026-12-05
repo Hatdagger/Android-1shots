@@ -107,6 +107,10 @@ public class MainActivity extends Activity {
         xmb.requestFocus();
 
         applyLook();
+        // Playlists first: the Music tab reads them while the categories are built
+        hero = Hero.get(this);
+        hero.onChange = () -> xmb.refresh();
+        if (Compat.granted(this, Manifest.permission.READ_EXTERNAL_STORAGE)) hero.refresh();
         buildCategories();
         xmb.cat = 4; // open on Games
         xmb.tabs = new XmbView.TabHandler() {   // portrait: the bottom tab bar
@@ -131,9 +135,6 @@ public class MainActivity extends Activity {
         loadApps();
 
         MusicService.onChange = () -> ui.post(this::updateNowPlaying);
-        hero = Hero.get(this);
-        hero.onChange = () -> xmb.refresh();
-        if (Compat.granted(this, Manifest.permission.READ_EXTERNAL_STORAGE)) hero.refresh();
 
         IntentFilter f = new IntentFilter();
         f.addAction(Intent.ACTION_BATTERY_CHANGED);
