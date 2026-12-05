@@ -1,5 +1,5 @@
 plugins {
     id 'com.android.application' version '8.5.2' apply false
-    // Kotlin: the playlist / mix code is shared with Local Hero, which is written in Kotlin
+    // Kotlin: the Playlists code (hero/) is shared with Local Hero, which is written in Kotlin
     id 'org.jetbrains.kotlin.android' version '1.9.24' apply false
 }
