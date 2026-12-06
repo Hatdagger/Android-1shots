@@ -289,6 +289,14 @@ public class ReaderActivity extends Activity implements ReadView.Listener {
     }
 
     @Override public void onNext() {
+        // Runs after the current touch is finished, since the reading view gets replaced.
+        main.post(new Runnable() {
+            @Override public void run() { openNext(); }
+        });
+    }
+
+    private void openNext() {
+        if (book == null) return;
         File next = Util.nextComic(file);
         if (next == null) return;
         saveProgress(true);
