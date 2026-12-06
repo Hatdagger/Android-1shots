@@ -7,7 +7,7 @@ def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
 
 android {
     namespace 'com.longbox.app'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId 'com.longbox.app'
