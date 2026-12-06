@@ -118,3 +118,21 @@ A quick, simple gallery for photos and videos, made for the Lenovo Tab One (Andr
 - **Code:** `snap-gallery/app/src/main/java/com/snapgallery/app/` — `AlbumsActivity.java` is the album screen, `GridActivity.java` the photo grid (also Trash), `ViewerActivity.java` and `ZoomImageView.java` the full-screen viewer, `VideoActivity.java` plays videos, `Thumbs.java` loads the thumbnails, `Ui.java` does the delete / trash requests.
 
 Any push that changes `snap-gallery/` rebuilds the APK and publishes a new release.
+
+## LongBox
+
+A comic and manga reader for CBZ, CBR (including RAR5) and CB7 files, plus a maker that turns a set of pictures into a comic.
+
+- **Reading modes:** *Left → right* pages for comics, *Right ← left* pages for manga, or *Long strip* for webtoons (pages stacked and scrolled). LongBox guesses: the comic's own ComicInfo.xml first, then whatever you last chose in that folder, then very tall pages mean long strip. Tap the middle of the screen to change it; your choice is kept for that comic and its folder.
+- **Pages:** swipe or tap the sides to turn (manga turns the other way), pinch or double-tap to zoom, *Fit: screen / width*.
+- **Long strip:** scroll like a web page, tap the top or bottom quarter to jump a screen, pinch to zoom. Very tall strips are cut into slices so they stay sharp.
+- **Next comic:** finishing a comic opens the next one in the same folder (in name order). In page mode swipe past the end card; in long strip keep pulling up past the end.
+- **Keys:** volume buttons, D-pad and controller L1/R1 turn pages; Y or Start shows the menu.
+- **Library:** *Recent* (with covers and where you got to) and *Folders* (browse internal storage and SD cards). Long-press a comic to restart it or find its folder.
+- **Make a comic:** pick pictures or a whole folder, reorder them, choose the reading direction (saved inside the file as ComicInfo.xml) and save as CBZ or CBR. A CBR made here is ZIP inside, because only WinRAR can make real RAR files; readers open it fine.
+- **Access:** asks for *All files access* so it can see whole folders and move on to the next comic.
+- **Download:** grab the newest `LongBox` APK from the [Releases](../../releases) page.
+- **Code:** `longbox/app/src/main/java/com/longbox/app/` — `PageView.java` (paged), `StripView.java` (long strip), `Book.java` (opening archives), `MakerActivity.java`.
+- **Uses:** 7-Zip-JBinding-4Android (LGPL 2.1) to read RAR and 7z files.
+
+Any push that changes `longbox/` rebuilds the APK and publishes a new release.

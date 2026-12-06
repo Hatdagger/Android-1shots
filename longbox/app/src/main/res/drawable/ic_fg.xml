@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An open comic book with panels, centred in the 108dp adaptive-icon canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- pages -->
+    <path android:fillColor="#FFFFF8E1"
+        android:pathData="M30,38 L53,34 L53,74 L30,78 z" />
+    <path android:fillColor="#FFFFF8E1"
+        android:pathData="M55,34 L78,38 L78,78 L55,74 z" />
+    <!-- left page panels -->
+    <path android:fillColor="#FFE53935"
+        android:pathData="M33,41 L50,38 L50,52 L33,55 z" />
+    <path android:fillColor="#FF1E88E5"
+        android:pathData="M33,58 L50,55 L50,70 L33,73 z" />
+    <!-- right page panels -->
+    <path android:fillColor="#FFFFB300"
+        android:pathData="M58,38 L75,41 L75,55 L58,52 z" />
+    <path android:fillColor="#FF43A047"
+        android:pathData="M58,55 L75,58 L75,73 L58,70 z" />
+</vector>

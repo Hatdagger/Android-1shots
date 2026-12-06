@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Every GitHub build gets a higher version number, so new builds install over old ones.
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'com.longbox.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.longbox.app'
+        minSdk 21          // Android 5 and up
+        targetSdk 34
+        versionCode buildNumber
+        versionName "1.${buildNumber}"
+    }
+
+    signingConfigs {
+        // A fixed key kept in the repo, so every new build installs over the last one.
+        // (It only signs this app, nothing else.)
+        fixed {
+            storeFile rootProject.file('longbox.keystore')
+            storePassword 'longbox'
+            keyAlias 'longbox'
+            keyPassword 'longbox'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.fixed }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    // The 7-Zip engine: opens CBR (RAR, including RAR5) and CB7 files.
+    // CBZ files are read with Android's own ZIP code and don't need it.
+    implementation 'com.sorrowblue.sevenzipjbinding:7-Zip-JBinding-4Android:16.02-2.03.1'
+}
