@@ -15,3 +15,4 @@ Rules:
 - Modern English pronouns; no thee/thou.
 - Own wording, made from the source text. Do not copy phrasing from copyrighted translations.
 - One verse per line, KJV numbering: `book chapter verse<TAB>text`.
+- Romans: the SBLGNT data has 16:24 (the grace benediction) and leaves out the doxology (KJV 16:25-27), so CLT does the same; the app shows a dash for 16:25-27. πίστις Ἰησοῦ Χριστοῦ is kept as "faith of Jesus Christ" (3:22, 3:26) to leave the genitive open, as the Greek does.
