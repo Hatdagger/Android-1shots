@@ -59,13 +59,17 @@ public class MainActivity extends Activity {
     private int[] rows = new int[0];
 
     private float textSize;
-    private boolean light, serif;
+    private boolean light, serif, numbers;
+    /** The verse the reader tapped (0 = none). Both halves of its row are highlighted. */
+    private int picked;
 
     // colours for the current theme
-    private int cBg, cBar, cText, cNum, cDim, cLine, cHead;
+    private int cBg, cBar, cText, cNum, cDim, cLine, cHead, cPick;
 
     private LinearLayout root, bar;
     private TextView leftBtn, placeBtn, rightBtn, menuBtn, loading;
+    private LinearLayout refBar;
+    private TextView refText, refCopy;
     private ListView list;
     private final RowAdapter adapter = new RowAdapter();
 
@@ -78,6 +82,7 @@ public class MainActivity extends Activity {
         textSize = prefs.getFloat("size", isTablet() ? 19f : 16f);
         light = prefs.getBoolean("light", false);
         serif = prefs.getBoolean("serif", true);
+        numbers = prefs.getBoolean("numbers", true);
 
         buildUi();
         applyTheme();
@@ -123,7 +128,7 @@ public class MainActivity extends Activity {
         placeBtn = barButton();
         rightBtn = barButton();
         menuBtn = barButton();
-        menuBtn.setText("⋮");
+        menuBtn.setText("\u22EE");
         menuBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
         menuBtn.setContentDescription("Menu");
         placeBtn.setTypeface(Typeface.DEFAULT_BOLD);
@@ -158,6 +163,12 @@ public class MainActivity extends Activity {
             @Override public void onScrollStateChanged(AbsListView v, int s) { }
             @Override public void onScroll(AbsListView v, int first, int count, int total) { showPlace(); }
         });
+        list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override public void onItemClick(AdapterView<?> p, View v, int pos, long id) {
+                if (pos < 0 || pos >= rows.length) return;
+                pick(rows[pos] == picked ? 0 : rows[pos]);
+            }
+        });
         list.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             @Override public boolean onItemLongClick(AdapterView<?> p, View v, int pos, long id) {
                 copyVerse(pos);
@@ -169,10 +180,39 @@ public class MainActivity extends Activity {
         loading = new TextView(this);
         loading.setGravity(Gravity.CENTER);
         loading.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
-        loading.setText("Opening…");
+        loading.setText("Opening\u2026");
         frame.addView(loading, new FrameLayout.LayoutParams(-1, -1));
 
         root.addView(frame, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+        // Shown when a verse is tapped: its reference, plus Copy.
+        refBar = new LinearLayout(this);
+        refBar.setOrientation(LinearLayout.HORIZONTAL);
+        refBar.setGravity(Gravity.CENTER_VERTICAL);
+        refText = barButton();
+        refText.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        refText.setPadding(dp(16), 0, dp(8), 0);
+        refText.setTypeface(Typeface.DEFAULT_BOLD);
+        refCopy = barButton();
+        refCopy.setText("Copy");
+        refCopy.setPadding(dp(16), 0, dp(16), 0);
+        TextView refClose = barButton();
+        refClose.setText("\u2715");
+        refClose.setContentDescription("Close");
+        refBar.addView(refText, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        refBar.addView(refCopy, new LinearLayout.LayoutParams(-2, dp(48)));
+        refBar.addView(refClose, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        refBar.setVisibility(View.GONE);
+        root.addView(refBar, new LinearLayout.LayoutParams(-1, -2));
+        refText.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { if (picked != 0) list.setSelectionFromTop(rowFor(picked), dp(40)); }
+        });
+        refCopy.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { if (picked != 0) copyVerse(rowFor(picked)); }
+        });
+        refClose.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { pick(0); }
+        });
         setContentView(root);
     }
 
@@ -194,16 +234,19 @@ public class MainActivity extends Activity {
     private void applyTheme() {
         if (light) {
             cBg = 0xFFFAF6EE; cBar = 0xFFEFE7D8; cText = 0xFF2B2620; cNum = 0xFF9A6B1E;
-            cDim = 0xFFA09886; cLine = 0xFFDDD3C2; cHead = 0xFF7A5216;
+            cDim = 0xFFA09886; cLine = 0xFFDDD3C2; cHead = 0xFF7A5216; cPick = 0xFFF1DFB4;
         } else {
             cBg = 0xFF15171B; cBar = 0xFF0F1114; cText = 0xFFE6E1D6; cNum = 0xFFE0B354;
-            cDim = 0xFF6B7078; cLine = 0xFF2A2E35; cHead = 0xFFE0B354;
+            cDim = 0xFF6B7078; cLine = 0xFF2A2E35; cHead = 0xFFE0B354; cPick = 0xFF3A3220;
         }
         root.setBackgroundColor(cBg);
         bar.setBackgroundColor(cBar);
         list.setBackgroundColor(cBg);
         loading.setTextColor(cDim);
         loading.setBackgroundColor(cBg);
+        refBar.setBackgroundColor(cBar);
+        for (int i = 0; i < refBar.getChildCount(); i++) ((TextView) refBar.getChildAt(i)).setTextColor(cText);
+        refText.setTextColor(cHead);
         for (TextView t : new TextView[]{leftBtn, placeBtn, rightBtn, menuBtn}) t.setTextColor(cText);
         placeBtn.setTextColor(cHead);
         getWindow().setStatusBarColor(cBar);
@@ -223,8 +266,8 @@ public class MainActivity extends Activity {
     private void reload(final int atKey, final int offset) {
         final int gen = ++loadGeneration;
         final String l = leftId, r = rightId;
-        leftBtn.setText(Bible.shortName(l) + " ▾");
-        rightBtn.setText(Bible.shortName(r) + " ▾");
+        leftBtn.setText(Bible.shortName(l) + " \u25BE");
+        rightBtn.setText(Bible.shortName(r) + " \u25BE");
         if (rows.length == 0) loading.setVisibility(View.VISIBLE);
         worker.execute(new Runnable() {
             @Override public void run() {
@@ -413,7 +456,7 @@ public class MainActivity extends Activity {
         String current = isLeft ? leftId : rightId;
         String[] labels = new String[Bible.TRANSLATIONS.length];
         for (int i = 0; i < labels.length; i++)
-            labels[i] = Bible.TRANSLATIONS[i][1] + " – " + Bible.TRANSLATIONS[i][2];
+            labels[i] = Bible.TRANSLATIONS[i][1] + " \u2013 " + Bible.TRANSLATIONS[i][2];
         new AlertDialog.Builder(this)
                 .setTitle(isLeft ? "Left side" : "Right side")
                 .setSingleChoiceItems(labels, Bible.indexOf(current), new android.content.DialogInterface.OnClickListener() {
@@ -435,6 +478,7 @@ public class MainActivity extends Activity {
         m.getMenu().add(0, 3, 0, "Smaller text");
         m.getMenu().add(0, 4, 0, light ? "Dark theme" : "Light theme");
         m.getMenu().add(0, 5, 0, serif ? "Plain font" : "Book font");
+        m.getMenu().add(0, 9, 0, numbers ? "Hide verse numbers" : "Show verse numbers");
         m.getMenu().add(0, 6, 0, "Previous chapter");
         m.getMenu().add(0, 7, 0, "Next chapter");
         m.getMenu().add(0, 8, 0, "About");
@@ -457,6 +501,11 @@ public class MainActivity extends Activity {
                     case 6: stepChapter(-1); break;
                     case 7: stepChapter(1); break;
                     case 8: about(); break;
+                    case 9:
+                        numbers = !numbers;
+                        prefs.edit().putBoolean("numbers", numbers).apply();
+                        keepPlace();
+                        break;
                 }
                 return true;
             }
@@ -492,29 +541,54 @@ public class MainActivity extends Activity {
         s.append("Two translations side by side, lined up verse by verse.\n\n");
         s.append("Tap a translation name at the top to change that side. Tap the book name to jump. ");
         s.append("Drag the scroll handle on the right to move through the books quickly. ");
-        s.append("Press and hold a verse to copy it in both translations.\n\n");
+        s.append("Tap a verse to highlight it and see its reference; press and hold to copy it in both translations. ");
+        s.append("Hide the verse numbers in the menu to read it like a normal book.\n\n");
         s.append("Controller / keyboard: L1 and R1 go to the previous or next chapter, Y opens the book list, ");
         s.append("X opens this menu.\n\n");
-        s.append("Translations (all public domain, all stored in the app, no internet needed):\n");
-        for (String[] t : Bible.TRANSLATIONS) s.append("• ").append(t[1]).append(" – ").append(t[2]).append('\n');
+        s.append("Translations (all stored in the app, no internet needed):\n");
+        for (String[] t : Bible.TRANSLATIONS) s.append("\u2022 ").append(t[1]).append(" \u2013 ").append(t[2]).append('\n');
+        s.append("\nAll are public domain except SMK, a plain modern-English rewording of the KJV New Testament written by Claude (an AI) for this app. It is a paraphrase of the KJV's English, not a new translation from the Greek.\n");
         s.append("\nA dash marks a verse that a translation leaves out (for example Matthew 17:21 in the WEB and BSB).");
         new AlertDialog.Builder(this).setTitle("Parallel Bible").setMessage(s.toString())
                 .setPositiveButton("OK", null).show();
+    }
+
+    /** Highlight a verse and show its reference at the bottom (0 clears it). */
+    private void pick(int key) {
+        picked = key;
+        if (key == 0) {
+            refBar.setVisibility(View.GONE);
+        } else {
+            refText.setText(reference(key) + "   " + Bible.shortName(leftId)
+                    + (rightId.equals(leftId) ? "" : " / " + Bible.shortName(rightId)));
+            refBar.setVisibility(View.VISIBLE);
+        }
+        adapter.notifyDataSetChanged();
+    }
+
+    private static String reference(int k) {
+        return Books.name(Bible.book(k)) + " " + Bible.chapter(k) + ":" + Bible.verse(k);
     }
 
     private void copyVerse(int pos) {
         if (pos < 0 || pos >= rows.length) return;
         int k = rows[pos];
         if (Bible.verse(k) == 0) return;
-        String ref = Books.name(Bible.book(k)) + " " + Bible.chapter(k) + ":" + Bible.verse(k);
+        String ref = reference(k);
         StringBuilder s = new StringBuilder(ref);
         String a = left.text(k), b = right.text(k);
-        s.append("\n").append(Bible.shortName(leftId)).append(": ").append(a == null ? "—" : a);
+        s.append("\n").append(Bible.shortName(leftId)).append(": ").append(a == null ? "\u2014" : a);
         if (!rightId.equals(leftId))
-            s.append("\n").append(Bible.shortName(rightId)).append(": ").append(b == null ? "—" : b);
+            s.append("\n").append(Bible.shortName(rightId)).append(": ").append(b == null ? "\u2014" : b);
         ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
         cm.setPrimaryClip(ClipData.newPlainText(ref, s.toString()));
         Toast.makeText(this, "Copied " + ref, Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (picked != 0) pick(0);
+        else super.onBackPressed();
     }
 
     @Override
@@ -589,6 +663,10 @@ public class MainActivity extends Activity {
                 h = (Holder) v.getTag();
             }
             h.line.setBackgroundColor(cLine);
+            v.setBackgroundColor(k == picked ? cPick : Color.TRANSPARENT);
+            int pad = numbers ? dp(5) : dp(2);
+            h.a.setPadding(dp(12), pad, dp(12), pad);
+            h.b.setPadding(dp(12), pad, dp(12), pad);
             fill(h.a, k, left.text(k), face);
             fill(h.b, k, right.text(k), face);
             return v;
@@ -603,15 +681,17 @@ public class MainActivity extends Activity {
 
         private void fill(TextView t, int k, String text, Typeface face) {
             SpannableStringBuilder s = new SpannableStringBuilder();
-            String num = String.valueOf(Bible.verse(k));
-            s.append(num);
-            s.setSpan(new ForegroundColorSpan(cNum), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            s.setSpan(new RelativeSizeSpan(0.72f), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            s.setSpan(new StyleSpan(Typeface.BOLD), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            s.append(" ");
+            if (numbers) {
+                String num = String.valueOf(Bible.verse(k));
+                s.append(num);
+                s.setSpan(new ForegroundColorSpan(cNum), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                s.setSpan(new RelativeSizeSpan(0.72f), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                s.setSpan(new StyleSpan(Typeface.BOLD), 0, num.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                s.append("\u2002");
+            }
             if (text == null) {
                 int st = s.length();
-                s.append("—");
+                s.append("\u2014");
                 s.setSpan(new ForegroundColorSpan(cDim), st, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             } else {
                 s.append(text);

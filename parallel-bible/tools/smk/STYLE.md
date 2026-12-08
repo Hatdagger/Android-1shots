@@ -1,0 +1,11 @@
+# Simple Modern KJV (New Testament) — Claude's paraphrase
+
+A plain, modern-English rewording of the King James Version New Testament, written by Claude (Anthropic's AI) at the request of the app's owner. It is based on the KJV's English text, not translated fresh from Greek, so it follows the KJV's verses (including ones that newer translations leave out, such as Matthew 17:21 or 1 John 5:7).
+
+Rules kept throughout:
+- One verse per line, same numbering as the KJV: `book chapter verse<TAB>text`.
+- Say what the KJV says, in words a modern reader uses every day. No added teaching or commentary.
+- "Verily, verily" → "I tell you the truth"; "Holy Ghost" → "Holy Spirit"; thee/thou/ye → you.
+- Names in their usual modern spelling (Elijah for Elias, Isaiah for Esaias, Noah for Noe).
+- Keep well-known terms where a plain word would lose meaning: Christ, Son of Man, grace, the kingdom of heaven, baptize.
+- Curly quotes for speech; quotations from the Old Testament are quoted plainly.
