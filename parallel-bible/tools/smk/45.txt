@@ -80,10 +80,10 @@
 45 3 19	Now we know that whatever the law says, it says to those who are under the law, so that every mouth may be silenced and the whole world held accountable to God.
 45 3 20	Therefore no one will be declared righteous in his sight by doing what the law requires; rather, through the law we become conscious of sin.
 45 3 21	But now a righteousness from God, apart from law, has been made known, to which the Law and the Prophets testify.
-45 3 22	This righteousness from God comes through faith in Jesus Christ to all who believe. There is no difference,
+45 3 22	This is the righteousness of God that comes by faith of Jesus Christ, to all and on all who believe. There is no difference,
 45 3 23	for all have sinned and fall short of the glory of God,
 45 3 24	and are justified freely by his grace through the redemption that came by Christ Jesus.
-45 3 25	God presented him as a sacrifice of atonement through faith in his blood. He did this to show his righteousness, because in his patience he had left the sins committed beforehand unpunished.
+45 3 25	God set him forth to be a propitiation through faith in his blood, to show his righteousness in forgiving the sins of the past, through God’s patience.
 45 3 26	He did it to show his righteousness at the present time, so that he would be just and the one who justifies those who have faith in Jesus.
 45 3 27	Where, then, is boasting? It is excluded. On what principle? On that of works? No, but on that of faith.
 45 3 28	For we maintain that a person is justified by faith apart from the works of the law.
@@ -108,7 +108,7 @@
 45 4 16	That is why the promise depends on faith, so that it may rest on grace and be guaranteed to all Abraham’s descendants: not only to those who have the law, but also to those who share the faith of Abraham. He is the father of us all.
 45 4 17	As it is written, “I have made you a father of many nations.” He is our father in the sight of God, in whom he believed, the God who gives life to the dead and calls into being things that do not yet exist.
 45 4 18	Against all hope, Abraham believed in hope and so became the father of many nations, just as he had been told, “So shall your descendants be.”
-45 4 19	He did not weaken in faith when he considered his own body, as good as dead since he was about a hundred years old, or the deadness of Sarah’s womb.
+45 4 19	He was not weak in faith, so he did not dwell on his own body, now as good as dead since he was about a hundred years old, or on the deadness of Sarah’s womb.
 45 4 20	He did not waver in unbelief about the promise of God, but grew strong in faith and gave glory to God,
 45 4 21	being fully convinced that God was able to do what he had promised.
 45 4 22	That is why “it was counted to him as righteousness.”
@@ -125,7 +125,7 @@
 45 5 8	But God shows his love for us in this: while we were still sinners, Christ died for us.
 45 5 9	Since we have now been justified by his blood, how much more will we be saved from God’s wrath through him!
 45 5 10	For if, while we were God’s enemies, we were reconciled to him through the death of his Son, how much more, having been reconciled, will we be saved through his life!
-45 5 11	And not only this, but we also rejoice in God through our Lord Jesus Christ, through whom we have now received reconciliation.
+45 5 11	And not only this, but we also rejoice in God through our Lord Jesus Christ, through whom we have now received the atonement.
 45 5 12	So then, just as sin entered the world through one man, and death came through sin, death spread to all people, because all sinned.
 45 5 13	(Sin was in the world before the law was given, but sin is not charged to anyone’s account where there is no law.
 45 5 14	Nevertheless, death reigned from the time of Adam to the time of Moses, even over those who did not sin by breaking a command as Adam did. Adam was a pattern of the one who was to come.
@@ -146,7 +146,7 @@
 45 6 8	Now if we died with Christ, we believe that we will also live with him.
 45 6 9	We know that since Christ was raised from the dead, he cannot die again; death no longer has power over him.
 45 6 10	The death he died, he died to sin once for all; but the life he lives, he lives to God.
-45 6 11	In the same way, count yourselves dead to sin but alive to God in Christ Jesus our Lord.
+45 6 11	In the same way, count yourselves dead to sin but alive to God through Jesus Christ our Lord.
 45 6 12	So do not let sin reign in your mortal body so that you obey its evil desires.
 45 6 13	Do not offer the parts of your body to sin as tools for wickedness. Instead, offer yourselves to God as those who have been brought from death to life, and offer the parts of your body to him as tools for righteousness.
 45 6 14	For sin shall not be your master, because you are not under law, but under grace.
@@ -158,7 +158,7 @@
 45 6 20	When you were slaves to sin, you were free from the control of righteousness.
 45 6 21	What benefit did you reap at that time from the things you are now ashamed of? Those things end in death!
 45 6 22	But now that you have been set free from sin and have become slaves to God, the benefit you reap leads to holiness, and the result is eternal life.
-45 6 23	For the wages of sin is death, but the gift of God is eternal life in Christ Jesus our Lord.
+45 6 23	For the wages of sin is death, but the gift of God is eternal life through Jesus Christ our Lord.
 45 7 1	Don’t you know, brothers (for I am speaking to people who know the law), that the law has authority over a person only as long as he lives?
 45 7 2	For example, by law a married woman is bound to her husband as long as he lives, but if her husband dies, she is released from the law that bound her to him.
 45 7 3	So if she marries another man while her husband is still alive, she is called an adulteress. But if her husband dies, she is free from that law, and she is not an adulteress if she marries another man.
@@ -217,7 +217,7 @@
 45 8 31	What, then, shall we say in response to this? If God is for us, who can be against us?
 45 8 32	He who did not spare his own Son, but gave him up for us all, how will he not also, along with him, graciously give us all things?
 45 8 33	Who will bring any charge against those whom God has chosen? It is God who justifies.
-45 8 34	Who is the one who condemns? Christ Jesus is the one who died, and more than that, who was raised to life. He is at the right hand of God and is also interceding for us.
+45 8 34	Who is the one who condemns? It is Christ who died, and more than that, who has risen again. He is at the right hand of God and is also interceding for us.
 45 8 35	Who will separate us from the love of Christ? Will trouble or hardship or persecution or famine or nakedness or danger or sword?
 45 8 36	As it is written: “For your sake we face death all day long; we are counted as sheep to be slaughtered.”
 45 8 37	No, in all these things we are more than conquerors through him who loved us.
@@ -250,7 +250,7 @@
 45 9 25	As he says in Hosea: “I will call them ‘my people’ who are not my people; and I will call her ‘my loved one’ who is not my loved one.”
 45 9 26	And, “In the very place where it was said to them, ‘You are not my people,’ there they will be called ‘children of the living God.’”
 45 9 27	Isaiah cries out concerning Israel: “Though the number of the Israelites be like the sand by the sea, only the remnant will be saved.
-45 9 28	For the Lord will carry out his sentence on earth with finality and speed.”
+45 9 28	For he will finish the work and cut it short in righteousness, because the Lord will make a short work on the earth.”
 45 9 29	It is just as Isaiah said earlier: “Unless the Lord of Hosts had left us descendants, we would have become like Sodom, we would have been like Gomorrah.”
 45 9 30	What then shall we say? That the Gentiles, who did not pursue righteousness, have obtained it, a righteousness that comes by faith;
 45 9 31	but Israel, who pursued a law of righteousness, has not attained it.
@@ -280,7 +280,7 @@
 45 11 1	I ask then: Did God reject his people? Certainly not! I am an Israelite myself, a descendant of Abraham, from the tribe of Benjamin.
 45 11 2	God did not reject his people, whom he foreknew. Don’t you know what the Scripture says in the passage about Elijah, how he appealed to God against Israel:
 45 11 3	“Lord, they have killed your prophets and torn down your altars; I am the only one left, and they are trying to kill me”?
-45 11 4	And what was God’s answer to him? “I have kept for myself seven thousand who have not bowed the knee to Baal.”
+45 11 4	And what was God’s answer to him? “I have kept for myself seven thousand men who have not bowed the knee to the image of Baal.”
 45 11 5	So too, at the present time there is a remnant chosen by grace.
 45 11 6	And if it is by grace, then it is no longer by works; if it were, grace would no longer be grace. But if it is by works, then it is no longer grace; otherwise work would no longer be work.
 45 11 7	What then? What Israel sought so earnestly it did not obtain, but the chosen ones did. The others were hardened,
@@ -331,7 +331,7 @@
 45 12 16	Live in harmony with one another. Do not be proud, but be willing to associate with people of low position. Do not think of yourself as wise.
 45 12 17	Do not repay anyone evil for evil. Be careful to do what is honorable in the eyes of everyone.
 45 12 18	If it is possible, as far as it depends on you, live at peace with everyone.
-45 12 19	Do not take revenge, my dear friends, but leave room for God’s wrath, for it is written: “Vengeance is mine; I will repay, says the Lord.”
+45 12 19	Do not take revenge, my dear friends, but rather give place to wrath, for it is written: “Vengeance is mine; I will repay, says the Lord.”
 45 12 20	On the contrary: “If your enemy is hungry, feed him; if he is thirsty, give him something to drink. In doing this, you will heap burning coals on his head.”
 45 12 21	Do not be overcome by evil, but overcome evil with good.
 45 13 1	Everyone must submit to the governing authorities, for there is no authority except what God has established. The authorities that exist have been put in place by God.
@@ -353,15 +353,15 @@
 45 14 3	The one who eats everything must not look down on the one who does not, and the one who does not eat everything must not condemn the one who does, for God has welcomed him.
 45 14 4	Who are you to judge someone else’s servant? To his own master he stands or falls. And he will stand, for the Lord is able to make him stand.
 45 14 5	One person considers one day more sacred than another; another considers every day alike. Each one should be fully convinced in his own mind.
-45 14 6	He who regards one day as special does so to the Lord. He who eats meat eats to the Lord, for he gives thanks to God; and he who abstains does so to the Lord and gives thanks to God.
+45 14 6	He who regards one day as special does so to the Lord, and he who does not regard the day does not regard it to the Lord. He who eats eats to the Lord, for he gives thanks to God; and he who does not eat abstains to the Lord and gives thanks to God.
 45 14 7	For none of us lives for himself alone, and none of us dies for himself alone.
 45 14 8	If we live, we live to the Lord; and if we die, we die to the Lord. So whether we live or die, we belong to the Lord.
 45 14 9	For this very reason Christ died and rose and returned to life, so that he might be the Lord of both the dead and the living.
-45 14 10	You, then, why do you judge your brother? Or why do you look down on your brother? For we will all stand before God’s judgment seat.
+45 14 10	You, then, why do you judge your brother? Or why do you look down on your brother? For we will all stand before the judgment seat of Christ.
 45 14 11	It is written: “As surely as I live, says the Lord, every knee will bow before me; every tongue will confess to God.”
 45 14 12	So then, each of us will give an account of himself to God.
 45 14 13	Therefore let us stop passing judgment on one another. Instead, make up your mind not to put any stumbling block or obstacle in your brother’s way.
-45 14 14	As one who is in the Lord Jesus, I am fully convinced that no food is unclean in itself. But if anyone regards something as unclean, then for him it is unclean.
+45 14 14	I know, and am convinced by the Lord Jesus, that nothing is unclean in itself. But if anyone regards something as unclean, then for him it is unclean.
 45 14 15	If your brother is distressed because of what you eat, you are no longer acting in love. Do not by your eating destroy your brother, for whom Christ died.
 45 14 16	Do not allow what you consider good to be spoken of as evil.
 45 14 17	For the kingdom of God is not a matter of eating and drinking, but of righteousness, peace and joy in the Holy Spirit.
@@ -377,8 +377,8 @@
 45 15 4	For everything that was written in the past was written to teach us, so that through endurance and the encouragement of the Scriptures we might have hope.
 45 15 5	May the God who gives endurance and encouragement give you a spirit of unity among yourselves as you follow Christ Jesus,
 45 15 6	so that with one heart and one voice you may glorify the God and Father of our Lord Jesus Christ.
-45 15 7	Welcome one another, then, just as Christ welcomed you, to bring glory to God.
-45 15 8	For I tell you that Christ became a servant of the Jews on behalf of God’s truth, to confirm the promises made to the patriarchs,
+45 15 7	Welcome one another, then, just as Christ also welcomed us, to the glory of God.
+45 15 8	For I tell you that Jesus Christ became a servant of the circumcision on behalf of God’s truth, to confirm the promises made to the fathers,
 45 15 9	and so that the Gentiles might glorify God for his mercy. As it is written: “Therefore I will praise you among the Gentiles; I will sing to your name.”
 45 15 10	Again, it says, “Rejoice, you Gentiles, with his people.”
 45 15 11	And again, “Praise the Lord, all you Gentiles, and let all the peoples praise him.”
@@ -387,7 +387,7 @@
 45 15 14	I myself am convinced, my brothers, that you yourselves are full of goodness, filled with all knowledge and able to instruct one another.
 45 15 15	Yet I have written to you quite boldly on some points, as if to remind you of them again, because of the grace God gave me
 45 15 16	to be a minister of Jesus Christ to the Gentiles. I serve the gospel of God like a priest, so that the Gentiles might become an offering acceptable to God, made holy by the Holy Spirit.
-45 15 17	Therefore I glory in Christ Jesus in my service to God.
+45 15 17	So I have something to glory in through Jesus Christ in the things that concern God.
 45 15 18	I will not venture to speak of anything except what Christ has accomplished through me in leading the Gentiles to obey God by what I have said and done,
 45 15 19	by the power of signs and wonders, through the power of the Spirit of God. So from Jerusalem all the way around to Illyricum, I have fully proclaimed the gospel of Christ.
 45 15 20	It has always been my ambition to preach the gospel where Christ was not known, so that I would not be building on someone else’s foundation.
@@ -409,7 +409,7 @@
 45 16 3	Greet Priscilla and Aquila, my fellow workers in Christ Jesus.
 45 16 4	They risked their lives for me. Not only I but all the churches of the Gentiles are grateful to them.
 45 16 5	Greet also the church that meets at their house. Greet my dear friend Epenetus, who was the first convert to Christ in Achaia.
-45 16 6	Greet Mary, who worked very hard for you.
+45 16 6	Greet Mary, who worked very hard for us.
 45 16 7	Greet Andronicus and Junia, my relatives who have been in prison with me. They are well known among the apostles, and they were in Christ before I was.
 45 16 8	Greet Ampliatus, my dear friend in the Lord.
 45 16 9	Greet Urbanus, our fellow worker in Christ, and my dear friend Stachys.
