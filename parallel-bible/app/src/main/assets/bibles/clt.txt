@@ -12015,6 +12015,286 @@
 14 36 21	to fulfill the word of Yahweh by the mouth of Jeremiah, until the land had enjoyed its sabbaths. All the days of its desolation it kept sabbath, to fulfill seventy years.
 14 36 22	And in the first year of Cyrus king of Persia, to complete the word of Yahweh by the mouth of Jeremiah, Yahweh stirred up the spirit of Cyrus king of Persia, and he made a proclamation pass through all his kingdom, and also in writing, saying,
 14 36 23	"Thus says Cyrus king of Persia: 'All the kingdoms of the earth Yahweh the God of heaven has given me, and he has appointed me to build him a house in Jerusalem, which is in Judah. Whoever is among you of all his people, may Yahweh his God be with him, and let him go up.'"
+15 1 1	And in the first year of Cyrus king of Persia, to complete the word of Yahweh by the mouth of Jeremiah, Yahweh stirred up the spirit of Cyrus king of Persia, and he made a proclamation pass through all his kingdom, and also in writing, saying,
+15 1 2	"Thus says Cyrus king of Persia: 'All the kingdoms of the earth Yahweh the God of heaven has given me, and he has appointed me to build him a house in Jerusalem, which is in Judah.
+15 1 3	Whoever is among you of all his people, may his God be with him, and let him go up to Jerusalem, which is in Judah, and build the house of Yahweh the God of Israel; he is the God who is in Jerusalem.
+15 1 4	And whoever is left, in any of the places where he sojourns, let the men of his place support him with silver and with gold and with goods and with livestock, besides the freewill offering for the house of God that is in Jerusalem.'"
+15 1 5	Then the heads of the fathers of Judah and Benjamin rose up, and the priests and the Levites, everyone whose spirit God had stirred up to go up to build the house of Yahweh that is in Jerusalem.
+15 1 6	And all who were around them strengthened their hands with vessels of silver, with gold, with goods, and with livestock, and with choice things, besides all that was freely offered.
+15 1 7	And King Cyrus brought out the vessels of the house of Yahweh that Nebuchadnezzar had brought out from Jerusalem and had put in the house of his gods.
+15 1 8	And Cyrus king of Persia brought them out by the hand of Mithredath the treasurer, and he counted them out to Sheshbazzar the prince of Judah.
+15 1 9	And this was their number: thirty basins of gold, a thousand basins of silver, twenty-nine knives,
+15 1 10	thirty bowls of gold, four hundred and ten bowls of silver of a second kind, a thousand other vessels.
+15 1 11	All the vessels of gold and of silver were five thousand four hundred. All these Sheshbazzar brought up when the exiles were brought up from Babylon to Jerusalem.
+15 2 1	And these are the sons of the province who came up out of the captivity of the exiles, whom Nebuchadnezzar king of Babylon had carried into exile to Babylon, and who returned to Jerusalem and Judah, each to his city.
+15 2 2	They came with Zerubbabel, Jeshua, Nehemiah, Seraiah, Reelaiah, Mordecai, Bilshan, Mispar, Bigvai, Rehum, Baanah. The number of the men of the people of Israel:
+15 2 3	the sons of Parosh, two thousand one hundred seventy-two.
+15 2 4	The sons of Shephatiah, three hundred seventy-two.
+15 2 5	The sons of Arah, seven hundred seventy-five.
+15 2 6	The sons of Pahath-moab, of the sons of Jeshua and Joab, two thousand eight hundred twelve.
+15 2 7	The sons of Elam, a thousand two hundred fifty-four.
+15 2 8	The sons of Zattu, nine hundred forty-five.
+15 2 9	The sons of Zaccai, seven hundred sixty.
+15 2 10	The sons of Bani, six hundred forty-two.
+15 2 11	The sons of Bebai, six hundred twenty-three.
+15 2 12	The sons of Azgad, a thousand two hundred twenty-two.
+15 2 13	The sons of Adonikam, six hundred sixty-six.
+15 2 14	The sons of Bigvai, two thousand fifty-six.
+15 2 15	The sons of Adin, four hundred fifty-four.
+15 2 16	The sons of Ater, of Hezekiah, ninety-eight.
+15 2 17	The sons of Bezai, three hundred twenty-three.
+15 2 18	The sons of Jorah, a hundred twelve.
+15 2 19	The sons of Hashum, two hundred twenty-three.
+15 2 20	The sons of Gibbar, ninety-five.
+15 2 21	The sons of Bethlehem, a hundred twenty-three.
+15 2 22	The men of Netophah, fifty-six.
+15 2 23	The men of Anathoth, a hundred twenty-eight.
+15 2 24	The sons of Azmaveth, forty-two.
+15 2 25	The sons of Kiriath-arim, Chephirah, and Beeroth, seven hundred forty-three.
+15 2 26	The sons of Ramah and Geba, six hundred twenty-one.
+15 2 27	The men of Michmas, a hundred twenty-two.
+15 2 28	The men of Bethel and Ai, two hundred twenty-three.
+15 2 29	The sons of Nebo, fifty-two.
+15 2 30	The sons of Magbish, a hundred fifty-six.
+15 2 31	The sons of the other Elam, a thousand two hundred fifty-four.
+15 2 32	The sons of Harim, three hundred twenty.
+15 2 33	The sons of Lod, Hadid, and Ono, seven hundred twenty-five.
+15 2 34	The sons of Jericho, three hundred forty-five.
+15 2 35	The sons of Senaah, three thousand six hundred thirty.
+15 2 36	The priests: the sons of Jedaiah, of the house of Jeshua, nine hundred seventy-three.
+15 2 37	The sons of Immer, a thousand fifty-two.
+15 2 38	The sons of Pashhur, a thousand two hundred forty-seven.
+15 2 39	The sons of Harim, a thousand seventeen.
+15 2 40	The Levites: the sons of Jeshua and Kadmiel, of the sons of Hodaviah, seventy-four.
+15 2 41	The singers: the sons of Asaph, a hundred twenty-eight.
+15 2 42	The sons of the gatekeepers: the sons of Shallum, the sons of Ater, the sons of Talmon, the sons of Akkub, the sons of Hatita, the sons of Shobai, in all a hundred thirty-nine.
+15 2 43	The Nethinim: the sons of Ziha, the sons of Hasupha, the sons of Tabbaoth,
+15 2 44	the sons of Keros, the sons of Siaha, the sons of Padon,
+15 2 45	the sons of Lebanah, the sons of Hagabah, the sons of Akkub,
+15 2 46	the sons of Hagab, the sons of Shalmai, the sons of Hanan,
+15 2 47	the sons of Giddel, the sons of Gahar, the sons of Reaiah,
+15 2 48	the sons of Rezin, the sons of Nekoda, the sons of Gazzam,
+15 2 49	the sons of Uzza, the sons of Paseah, the sons of Besai,
+15 2 50	the sons of Asnah, the sons of Meunim, the sons of Nephusim,
+15 2 51	the sons of Bakbuk, the sons of Hakupha, the sons of Harhur,
+15 2 52	the sons of Bazluth, the sons of Mehida, the sons of Harsha,
+15 2 53	the sons of Barkos, the sons of Sisera, the sons of Temah,
+15 2 54	the sons of Neziah, the sons of Hatipha.
+15 2 55	The sons of the servants of Solomon: the sons of Sotai, the sons of Hassophereth, the sons of Peruda,
+15 2 56	the sons of Jaalah, the sons of Darkon, the sons of Giddel,
+15 2 57	the sons of Shephatiah, the sons of Hattil, the sons of Pochereth-hazzebaim, the sons of Ami.
+15 2 58	All the Nethinim and the sons of the servants of Solomon were three hundred ninety-two.
+15 2 59	And these were the ones who came up from Tel-melah, Tel-harsha, Cherub, Addan, and Immer, but they could not declare their fathers' house and their seed, whether they were of Israel:
+15 2 60	the sons of Delaiah, the sons of Tobiah, the sons of Nekoda, six hundred fifty-two.
+15 2 61	And of the sons of the priests: the sons of Habaiah, the sons of Hakkoz, the sons of Barzillai, who took a wife from the daughters of Barzillai the Gileadite and was called by their name.
+15 2 62	These sought their record among those enrolled by genealogy, but they were not found, and so they were defiled out of the priesthood.
+15 2 63	And the governor said to them that they should not eat of the most holy things until a priest should stand up with Urim and Thummim.
+15 2 64	The whole assembly together was forty-two thousand three hundred sixty,
+15 2 65	besides their male servants and their female servants, these were seven thousand three hundred thirty-seven. And they had two hundred singing men and singing women.
+15 2 66	Their horses were seven hundred thirty-six, their mules two hundred forty-five,
+15 2 67	their camels four hundred thirty-five, donkeys six thousand seven hundred twenty.
+15 2 68	And some of the heads of the fathers, when they came to the house of Yahweh that is in Jerusalem, offered freely for the house of God, to set it up in its place.
+15 2 69	According to their strength they gave to the treasury of the work sixty-one thousand darics of gold and five thousand minas of silver and a hundred priests' tunics.
+15 2 70	And the priests and the Levites and some of the people and the singers and the gatekeepers and the Nethinim lived in their cities, and all Israel in their cities.
+15 3 1	And when the seventh month came, and the sons of Israel were in the cities, the people gathered as one man to Jerusalem.
+15 3 2	Then Jeshua the son of Jozadak arose, and his brothers the priests, and Zerubbabel the son of Shealtiel and his brothers, and they built the altar of the God of Israel, to offer burnt offerings on it, as it is written in the law of Moses the man of God.
+15 3 3	And they set the altar on its foundations, for dread was upon them because of the peoples of the lands, and they offered burnt offerings on it to Yahweh, burnt offerings morning and evening.
+15 3 4	And they kept the Feast of Booths, as it is written, and the burnt offering day by day by number, according to the judgment, the matter of each day in its day.
+15 3 5	And after that the continual burnt offering, and those for the new moons and for all the appointed feasts of Yahweh that were consecrated, and for everyone who made a freewill offering to Yahweh.
+15 3 6	From the first day of the seventh month they began to offer burnt offerings to Yahweh, but the temple of Yahweh was not yet founded.
+15 3 7	And they gave silver to the masons and to the craftsmen, and food and drink and oil to the Sidonians and to the Tyrians, to bring cedar timber from Lebanon to the sea, to Joppa, according to the grant that they had from Cyrus king of Persia.
+15 3 8	And in the second year of their coming to the house of God at Jerusalem, in the second month, Zerubbabel the son of Shealtiel and Jeshua the son of Jozadak began, and the rest of their brothers, the priests and the Levites and all who had come from the captivity to Jerusalem. And they appointed the Levites, from a son of twenty years and upward, to oversee the work of the house of Yahweh.
+15 3 9	And Jeshua stood with his sons and his brothers, Kadmiel and his sons, the sons of Judah, together, to oversee the doers of the work in the house of God, along with the sons of Henadad, their sons and their brothers the Levites.
+15 3 10	And when the builders founded the temple of Yahweh, they set the priests in their vestments with trumpets, and the Levites, the sons of Asaph, with cymbals, to praise Yahweh according to the hands of David king of Israel.
+15 3 11	And they answered one another in praising and giving thanks to Yahweh: "For he is good, for his steadfast love is forever toward Israel." And all the people shouted with a great shout when they praised Yahweh, because the house of Yahweh was founded.
+15 3 12	But many of the priests and the Levites and the heads of the fathers, the old men who had seen the first house, wept with a loud voice when this house was founded before their eyes, and many shouted aloud for joy,
+15 3 13	so that the people could not distinguish the sound of the shout of joy from the sound of the weeping of the people, for the people shouted with a great shout, and the sound was heard far away.
+15 4 1	And the adversaries of Judah and Benjamin heard that the sons of the exile were building a temple for Yahweh the God of Israel.
+15 4 2	And they approached Zerubbabel and the heads of the fathers and said to them, "Let us build with you, for we seek your God as you do, and to him we have been sacrificing since the days of Esarhaddon king of Assyria, who brought us up here."
+15 4 3	But Zerubbabel and Jeshua and the rest of the heads of the fathers of Israel said to them, "It is not for you and for us to build a house for our God, but we ourselves together will build for Yahweh the God of Israel, as King Cyrus the king of Persia has commanded us."
+15 4 4	And the people of the land were weakening the hands of the people of Judah and terrifying them from building,
+15 4 5	and they were hiring counselors against them to frustrate their counsel all the days of Cyrus king of Persia, until the reign of Darius king of Persia.
+15 4 6	And in the reign of Ahasuerus, in the beginning of his reign, they wrote an accusation against the inhabitants of Judah and Jerusalem.
+15 4 7	And in the days of Artaxerxes, Bishlam, Mithredath, Tabeel, and the rest of his associates wrote to Artaxerxes king of Persia. And the writing of the letter was written in Aramaic and translated in Aramaic.
+15 4 8	Rehum the commander and Shimshai the scribe wrote one letter against Jerusalem to Artaxerxes the king, as follows:
+15 4 9	then Rehum the commander and Shimshai the scribe and the rest of their associates, the judges and the envoys, the officials, the Persians, the men of Erech, the Babylonians, the men of Susa, that is, the Elamites,
+15 4 10	and the rest of the nations whom the great and honorable Osnappar deported and settled in the cities of Samaria and the rest of the province Beyond the River, and now.
+15 4 11	This is the copy of the letter that they sent to him: "To Artaxerxes the king: your servants, the men of the province Beyond the River, and now.
+15 4 12	Be it known to the king that the Jews who came up from you have come to us at Jerusalem. They are building the rebellious and wicked city. They are finishing the walls and repairing the foundations.
+15 4 13	Now be it known to the king that if this city is built and the walls are finished, they will not pay tribute, custom, or toll, and the revenue of the kings will be harmed.
+15 4 14	Now because we eat the salt of the palace, and it is not fitting for us to see the king's dishonor, therefore we have sent and informed the king,
+15 4 15	in order that search may be made in the book of the records of your fathers. And you will find in the book of the records and learn that this city is a rebellious city, harmful to kings and provinces, and that they have made sedition within it from the days of old. For this reason this city was laid waste.
+15 4 16	We make known to the king that if this city is built and its walls are finished, by this you will have no portion in the province Beyond the River."
+15 4 17	The king sent an answer: "To Rehum the commander and Shimshai the scribe and the rest of their associates who live in Samaria and in the rest of the province Beyond the River: Peace. And now,
+15 4 18	the letter that you sent to us has been plainly read before me.
+15 4 19	And a decree was made by me, and search has been made, and it has been found that this city from the days of old has risen up against kings, and that rebellion and sedition have been made in it.
+15 4 20	And mighty kings have been over Jerusalem, ruling over all the province Beyond the River, and tribute, custom, and toll were paid to them.
+15 4 21	Now make a decree that these men be made to cease, and that this city not be built until a decree is made by me.
+15 4 22	And take care not to be negligent in doing this. Why should damage grow to the harm of kings?"
+15 4 23	Then, as soon as the copy of the letter of King Artaxerxes was read before Rehum and Shimshai the scribe and their associates, they went in haste to Jerusalem to the Jews and made them cease by force and power.
+15 4 24	Then the work on the house of God that is in Jerusalem ceased, and it was ceased until the second year of the reign of Darius king of Persia.
+15 5 1	And the prophets, Haggai the prophet and Zechariah the son of Iddo, prophesied to the Jews who were in Judah and in Jerusalem, in the name of the God of Israel who was over them.
+15 5 2	Then Zerubbabel the son of Shealtiel and Jeshua the son of Jozadak arose and began to build the house of God that is in Jerusalem, and with them were the prophets of God, helping them.
+15 5 3	At that time Tattenai the governor of the province Beyond the River and Shethar-bozenai and their associates came to them and said to them thus: "Who made a decree for you to build this house and to finish this structure?"
+15 5 4	Then we said to them thus: "What are the names of the men who are building this building?"
+15 5 5	But the eye of their God was upon the elders of the Jews, and they did not make them cease until a report should go to Darius and then an answer be returned by letter concerning it.
+15 5 6	The copy of the letter that Tattenai the governor of the province Beyond the River and Shethar-bozenai and his associates, the officials who were in the province Beyond the River, sent to Darius the king.
+15 5 7	They sent a report to him, and thus was written in it: "To Darius the king, all peace.
+15 5 8	Be it known to the king that we went to the province of Judah, to the house of the great God. It is being built with rolled stones, and timber is laid in the walls. This work is being done diligently and prospers in their hands.
+15 5 9	Then we asked those elders and said to them thus: 'Who made a decree for you to build this house and to finish this structure?'
+15 5 10	We also asked them their names, to inform you, that we might write the names of the men who are at their head.
+15 5 11	And thus they returned us an answer, saying, 'We are the servants of the God of heaven and earth, and we are building the house that was built many years before this, which a great king of Israel built and finished.
+15 5 12	But because our fathers had angered the God of heaven, he gave them into the hand of Nebuchadnezzar king of Babylon, the Chaldean, who destroyed this house and carried away the people to Babylon.
+15 5 13	However, in the first year of Cyrus king of Babylon, Cyrus the king made a decree to build this house of God.
+15 5 14	And also the vessels of gold and silver of the house of God, which Nebuchadnezzar had taken out of the temple that was in Jerusalem and brought into the temple of Babylon, these Cyrus the king took out of the temple of Babylon, and they were given to one whose name was Sheshbazzar, whom he had made governor.
+15 5 15	And he said to him, "Take these vessels, go, put them in the temple that is in Jerusalem, and let the house of God be built on its place."
+15 5 16	Then this Sheshbazzar came and laid the foundations of the house of God that is in Jerusalem, and from then until now it has been being built, and it is not finished.'
+15 5 17	And now, if it seems good to the king, let search be made in the king's treasure house there in Babylon, whether it is so that a decree was made by Cyrus the king to build this house of God in Jerusalem. And let the king send to us his pleasure concerning this."
+15 6 1	Then Darius the king made a decree, and search was made in the house of the books, where the treasures were stored in Babylon.
+15 6 2	And in Ecbatana, in the citadel that is in the province of Media, a scroll was found, and in it was written thus: "A record.
+15 6 3	In the first year of Cyrus the king, Cyrus the king made a decree: Concerning the house of God at Jerusalem, let the house be built, the place where they offer sacrifices, and let its foundations be retained. Its height shall be sixty cubits and its breadth sixty cubits,
+15 6 4	with three layers of rolled stones and one layer of new timber. And let the cost be paid from the king's house.
+15 6 5	And also let the vessels of gold and silver of the house of God, which Nebuchadnezzar took out of the temple that is in Jerusalem and brought to Babylon, be returned and brought back to the temple that is in Jerusalem, each to its place. And you shall put them in the house of God."
+15 6 6	"Now, Tattenai, governor of the province Beyond the River, Shethar-bozenai, and your associates, the officials who are in the province Beyond the River, keep far away from there.
+15 6 7	Leave the work on this house of God alone. Let the governor of the Jews and the elders of the Jews build this house of God on its place.
+15 6 8	Moreover, I make a decree regarding what you shall do for these elders of the Jews for the building of this house of God: the cost is to be paid to these men diligently from the goods of the king, from the tribute of the province Beyond the River, so that they are not stopped.
+15 6 9	And whatever is needed, young bulls and rams and lambs for burnt offerings to the God of heaven, wheat, salt, wine, and oil, as the priests who are in Jerusalem say, let it be given to them day by day without fail,
+15 6 10	that they may offer pleasing sacrifices to the God of heaven and pray for the life of the king and his sons.
+15 6 11	Also I make a decree that whoever alters this word, a beam shall be pulled out of his house, and he shall be lifted up and struck upon it, and his house shall be made a dunghill for this.
+15 6 12	And may the God who has caused his name to dwell there overthrow any king or people who sends forth his hand to alter this, to destroy this house of God that is in Jerusalem. I, Darius, have made a decree. Let it be done diligently."
+15 6 13	Then Tattenai, the governor of the province Beyond the River, Shethar-bozenai, and their associates did diligently according to what Darius the king had sent.
+15 6 14	And the elders of the Jews were building and prospering through the prophesying of Haggai the prophet and Zechariah the son of Iddo. And they built and finished by the decree of the God of Israel and by the decree of Cyrus and Darius and Artaxerxes king of Persia.
+15 6 15	And this house was finished on the third day of the month of Adar, which was the sixth year of the reign of Darius the king.
+15 6 16	And the sons of Israel, the priests and the Levites and the rest of the sons of the exile, celebrated the dedication of this house of God with joy.
+15 6 17	And they offered at the dedication of this house of God a hundred bulls, two hundred rams, four hundred lambs, and as a sin offering for all Israel twelve male goats, according to the number of the tribes of Israel.
+15 6 18	And they set the priests in their divisions and the Levites in their divisions for the service of God at Jerusalem, as it is written in the book of Moses.
+15 6 19	And the sons of the exile kept the Passover on the fourteenth day of the first month.
+15 6 20	For the priests and the Levites had purified themselves together; all of them were clean. And they slaughtered the Passover for all the sons of the exile and for their brothers the priests and for themselves.
+15 6 21	And the sons of Israel who had returned from the exile ate it, and everyone who had separated himself from the uncleanness of the nations of the land to them, to seek Yahweh the God of Israel.
+15 6 22	And they kept the Feast of Unleavened Bread seven days with joy, for Yahweh had made them joyful and had turned the heart of the king of Assyria to them, to strengthen their hands in the work of the house of God, the God of Israel.
+15 7 1	And after these things, in the reign of Artaxerxes king of Persia, Ezra the son of Seraiah, son of Azariah, son of Hilkiah,
+15 7 2	son of Shallum, son of Zadok, son of Ahitub,
+15 7 3	son of Amariah, son of Azariah, son of Meraioth,
+15 7 4	son of Zerahiah, son of Uzzi, son of Bukki,
+15 7 5	son of Abishua, son of Phinehas, son of Eleazar, son of Aaron the chief priest,
+15 7 6	this Ezra went up from Babylon. And he was a scribe skilled in the law of Moses that Yahweh the God of Israel had given. And the king gave him all his request, according to the hand of Yahweh his God upon him.
+15 7 7	And some of the sons of Israel went up, and of the priests and the Levites and the singers and the gatekeepers and the Nethinim, to Jerusalem, in the seventh year of Artaxerxes the king.
+15 7 8	And he came to Jerusalem in the fifth month, which was in the seventh year of the king.
+15 7 9	For on the first day of the first month he began the going up from Babylon, and on the first day of the fifth month he came to Jerusalem, according to the good hand of his God upon him.
+15 7 10	For Ezra had set his heart to seek the law of Yahweh and to do it and to teach statute and judgment in Israel.
+15 7 11	And this is the copy of the letter that King Artaxerxes gave to Ezra the priest, the scribe, a scribe of the words of the commandments of Yahweh and his statutes for Israel:
+15 7 12	"Artaxerxes, king of kings, to Ezra the priest, the scribe of the law of the God of heaven, complete. And now,
+15 7 13	I make a decree that anyone in my kingdom of the people of Israel and their priests and the Levites who freely offers to go to Jerusalem may go with you.
+15 7 14	Because you are sent from before the king and his seven counselors to inquire about Judah and Jerusalem according to the law of your God, which is in your hand,
+15 7 15	and to carry the silver and gold that the king and his counselors have freely offered to the God of Israel, whose dwelling is in Jerusalem,
+15 7 16	and all the silver and gold that you shall find in all the province of Babylon, with the freewill offerings of the people and the priests, freely offered for the house of their God that is in Jerusalem,
+15 7 17	therefore with this money you shall diligently buy bulls, rams, and lambs, with their grain offerings and their drink offerings, and you shall offer them on the altar of the house of your God that is in Jerusalem.
+15 7 18	And whatever seems good to you and to your brothers to do with the rest of the silver and gold, you may do according to the will of your God.
+15 7 19	And the vessels that are given to you for the service of the house of your God, deliver in full before the God of Jerusalem.
+15 7 20	And the rest of what is needed for the house of your God, which falls to you to give, you may give from the king's treasure house.
+15 7 21	And I, I Artaxerxes the king, make a decree to all the treasurers in the province Beyond the River: whatever Ezra the priest, the scribe of the law of the God of heaven, asks of you, let it be done diligently,
+15 7 22	up to a hundred talents of silver, a hundred cors of wheat, a hundred baths of wine, a hundred baths of oil, and salt without prescribing how much.
+15 7 23	Whatever is by the decree of the God of heaven, let it be done with zeal for the house of the God of heaven, lest there be wrath against the kingdom of the king and his sons.
+15 7 24	We also make known to you that it shall not be lawful to impose tribute, custom, or toll on any of the priests, the Levites, the singers, the gatekeepers, the Nethinim, or the servants of this house of God.
+15 7 25	And you, Ezra, according to the wisdom of your God that is in your hand, appoint magistrates and judges who may judge all the people in the province Beyond the River, all who know the laws of your God. And those who do not know them, you shall teach.
+15 7 26	And whoever will not do the law of your God and the law of the king, let judgment be executed on him diligently, whether for death or for banishment or for confiscation of goods or for imprisonment."
+15 7 27	Blessed be Yahweh the God of our fathers, who put such a thing as this into the heart of the king, to beautify the house of Yahweh that is in Jerusalem,
+15 7 28	and who extended steadfast love to me before the king and his counselors and before all the king's mighty officials. And I strengthened myself according to the hand of Yahweh my God upon me, and I gathered heads out of Israel to go up with me.
+15 8 1	And these are the heads of their fathers and their genealogy, those who went up with me from Babylon in the reign of Artaxerxes the king:
+15 8 2	Of the sons of Phinehas, Gershom. Of the sons of Ithamar, Daniel. Of the sons of David, Hattush.
+15 8 3	Of the sons of Shecaniah, of the sons of Parosh, Zechariah, and with him were enrolled by genealogy a hundred and fifty males.
+15 8 4	Of the sons of Pahath-moab, Eliehoenai the son of Zerahiah, and with him two hundred males.
+15 8 5	Of the sons of Shecaniah, the son of Jahaziel, and with him three hundred males.
+15 8 6	And of the sons of Adin, Ebed the son of Jonathan, and with him fifty males.
+15 8 7	And of the sons of Elam, Jeshaiah the son of Athaliah, and with him seventy males.
+15 8 8	And of the sons of Shephatiah, Zebadiah the son of Michael, and with him eighty males.
+15 8 9	Of the sons of Joab, Obadiah the son of Jehiel, and with him two hundred and eighteen males.
+15 8 10	And of the sons of Shelomith, the son of Josiphiah, and with him a hundred and sixty males.
+15 8 11	And of the sons of Bebai, Zechariah the son of Bebai, and with him twenty-eight males.
+15 8 12	And of the sons of Azgad, Johanan the son of Hakkatan, and with him a hundred and ten males.
+15 8 13	And of the sons of Adonikam, the last ones, and these are their names: Eliphelet, Jeiel, and Shemaiah, and with them sixty males.
+15 8 14	And of the sons of Bigvai, Uthai and Zakkur, and with them seventy males.
+15 8 15	And I gathered them to the river that flows to Ahava, and we encamped there three days. And I looked over the people and the priests, and of the sons of Levi I found none there.
+15 8 16	Then I sent for Eliezer, Ariel, Shemaiah, Elnathan, Jarib, Elnathan, Nathan, Zechariah, and Meshullam, heads, and for Joiarib and Elnathan, men of understanding,
+15 8 17	and I sent them out to Iddo, the head at the place Casiphia, and I put words in their mouth to speak to Iddo and his brothers the Nethinim at the place Casiphia, to bring us ministers for the house of our God.
+15 8 18	And according to the good hand of our God upon us, they brought us a man of insight, of the sons of Mahli the son of Levi, son of Israel, namely Sherebiah, with his sons and his brothers, eighteen;
+15 8 19	and Hashabiah, and with him Jeshaiah of the sons of Merari, his brothers and their sons, twenty;
+15 8 20	and of the Nethinim, whom David and the officials had given for the service of the Levites, two hundred and twenty Nethinim. All of them were designated by name.
+15 8 21	Then I proclaimed a fast there, at the river Ahava, that we might humble ourselves before our God, to seek from him a straight way for us and for our little ones and for all our goods.
+15 8 22	For I was ashamed to ask the king for a force and horsemen to help us against the enemy on the way, because we had said to the king, saying, "The hand of our God is upon all who seek him for good, and his power and his anger are against all who forsake him."
+15 8 23	So we fasted and sought our God concerning this, and he was moved by our entreaty.
+15 8 24	Then I set apart twelve of the officers of the priests, Sherebiah, Hashabiah, and ten of their brothers with them.
+15 8 25	And I weighed out to them the silver and the gold and the vessels, the contribution for the house of our God that the king and his counselors and his officials and all Israel who were present had contributed.
+15 8 26	I weighed out into their hand six hundred and fifty talents of silver, and silver vessels worth a hundred talents, and a hundred talents of gold,
+15 8 27	and twenty bowls of gold worth a thousand darics, and two vessels of fine shining bronze, as desirable as gold.
+15 8 28	And I said to them, "You are holy to Yahweh, and the vessels are holy, and the silver and the gold are a freewill offering to Yahweh the God of your fathers.
+15 8 29	Watch and keep them until you weigh them before the officers of the priests and the Levites and the officers of the fathers of Israel at Jerusalem, in the chambers of the house of Yahweh."
+15 8 30	So the priests and the Levites received the weight of the silver and the gold and the vessels, to bring them to Jerusalem to the house of our God.
+15 8 31	And we set out from the river Ahava on the twelfth day of the first month to go to Jerusalem. And the hand of our God was upon us, and he delivered us from the hand of the enemy and the ambusher on the way.
+15 8 32	And we came to Jerusalem, and we stayed there three days.
+15 8 33	And on the fourth day the silver and the gold and the vessels were weighed in the house of our God into the hand of Meremoth the son of Uriah the priest, and with him was Eleazar the son of Phinehas, and with them were Jozabad the son of Jeshua and Noadiah the son of Binnui, the Levites.
+15 8 34	The whole was counted and weighed, and all the weight was written down at that time.
+15 8 35	Those who came from the captivity, the sons of the exile, offered burnt offerings to the God of Israel: twelve bulls for all Israel, ninety-six rams, seventy-seven lambs, and as a sin offering twelve male goats. All was a burnt offering to Yahweh.
+15 8 36	And they delivered the king's laws to the king's satraps and to the governors of the province Beyond the River, and they lifted up the people and the house of God.
+15 9 1	And when these things were completed, the officials approached me, saying, "The people Israel and the priests and the Levites have not separated themselves from the peoples of the lands, according to their abominations, from the Canaanites, the Hittites, the Perizzites, the Jebusites, the Ammonites, the Moabites, the Egyptians, and the Amorites.
+15 9 2	For they have taken some of their daughters for themselves and for their sons, and the holy seed has mixed itself with the peoples of the lands. And the hand of the officials and the rulers has been foremost in this unfaithfulness."
+15 9 3	And when I heard this thing, I tore my garment and my robe and pulled out some of the hair of my head and my beard and sat appalled.
+15 9 4	Then all who trembled at the words of the God of Israel gathered to me because of the unfaithfulness of the exiles, while I sat appalled until the evening offering.
+15 9 5	And at the evening offering I rose from my humiliation, with my garment and my robe torn, and I fell on my knees and spread out my palms to Yahweh my God,
+15 9 6	and I said, "O my God, I am ashamed and humiliated to lift my face to you, my God, for our iniquities have multiplied above our head, and our guilt has grown up to the heavens.
+15 9 7	From the days of our fathers we have been in great guilt to this day. And for our iniquities we, our kings, and our priests have been given into the hand of the kings of the lands, to the sword, to captivity, to plunder, and to shame of face, as it is this day.
+15 9 8	And now for a brief moment favor has been shown from Yahweh our God, to leave us a remnant that has escaped and to give us a peg in his holy place, that our God may brighten our eyes and give us a little reviving in our slavery.
+15 9 9	For we are slaves. Yet in our slavery our God has not forsaken us, but has extended steadfast love to us before the kings of Persia, to give us reviving, to raise up the house of our God, to restore its ruins, and to give us a wall in Judah and in Jerusalem.
+15 9 10	And now, our God, what shall we say after this? For we have forsaken your commandments,
+15 9 11	which you commanded by the hand of your servants the prophets, saying, 'The land that you are entering to possess is a land of impurity, through the impurity of the peoples of the lands, through their abominations with which they have filled it from mouth to mouth with their uncleanness.
+15 9 12	And now do not give your daughters to their sons, and do not take their daughters for your sons, and do not seek their peace or their good forever, that you may be strong and eat the good of the land and leave it as an inheritance to your sons forever.'
+15 9 13	And after all that has come upon us for our evil deeds and for our great guilt, seeing that you, our God, have held back below our iniquities and have given us such a remnant as this,
+15 9 14	shall we again break your commandments and intermarry with the peoples of these abominations? Would you not be angry with us until you consumed us, so that there should be no remnant or escape?
+15 9 15	Yahweh, God of Israel, you are righteous, for we are left a remnant that has escaped, as it is this day. Look, we are before you in our guilt, for no one can stand before you because of this."
+15 10 1	And while Ezra was praying and making confession, weeping and casting himself down before the house of God, a very great assembly of men, women, and children gathered to him out of Israel, for the people wept with much weeping.
+15 10 2	And Shecaniah the son of Jehiel, of the sons of Elam, answered and said to Ezra, "We have been unfaithful to our God and have married foreign women from the peoples of the land. But now there is hope for Israel concerning this.
+15 10 3	And now let us cut a covenant with our God to send away all the wives and those born of them, according to the counsel of my lord and of those who tremble at the commandment of our God, and let it be done according to the law.
+15 10 4	Arise, for the matter is upon you, and we are with you. Be strong and do it."
+15 10 5	Then Ezra arose and made the officers of the priests, the Levites, and all Israel swear that they would do according to this word. And they swore.
+15 10 6	Then Ezra arose from before the house of God and went to the chamber of Jehohanan the son of Eliashib. And he went there; he did not eat bread or drink water, for he was mourning over the unfaithfulness of the exiles.
+15 10 7	And they made a proclamation pass through Judah and Jerusalem to all the sons of the exile that they should gather at Jerusalem,
+15 10 8	and that whoever did not come within three days, according to the counsel of the officials and the elders, all his goods should be devoted to destruction, and he himself should be separated from the assembly of the exiles.
+15 10 9	Then all the men of Judah and Benjamin gathered at Jerusalem within the three days; it was the ninth month, on the twentieth of the month. And all the people sat in the square of the house of God, trembling because of the matter and because of the heavy rains.
+15 10 10	And Ezra the priest stood up and said to them, "You have been unfaithful and have married foreign women, to add to the guilt of Israel.
+15 10 11	Now then make confession to Yahweh the God of your fathers and do his will. Separate yourselves from the peoples of the land and from the foreign women."
+15 10 12	Then all the assembly answered and said with a loud voice, "So it is. According to your words it is upon us to do.
+15 10 13	But the people are many, and it is a time of heavy rains; we have no strength to stand outside. Nor is this a work for one day or for two, for we have greatly transgressed in this matter.
+15 10 14	Let our officials stand for all the assembly, and let all in our cities who have married foreign women come at appointed times, and with them the elders of each city and its judges, until the burning anger of our God over this matter is turned away from us."
+15 10 15	Only Jonathan the son of Asahel and Jahzeiah the son of Tikvah stood against this, and Meshullam and Shabbethai the Levite supported them.
+15 10 16	And the sons of the exile did so. And Ezra the priest selected men, heads of the fathers, according to their fathers' houses, all of them by name. And they sat down on the first day of the tenth month to examine the matter.
+15 10 17	And by the first day of the first month they had finished with all the men who had married foreign women.
+15 10 18	And among the sons of the priests there were found some who had married foreign women: of the sons of Jeshua the son of Jozadak and his brothers, Maaseiah, Eliezer, Jarib, and Gedaliah.
+15 10 19	And they gave their hand to send away their wives, and being guilty, they offered a ram of the flock for their guilt.
+15 10 20	And of the sons of Immer: Hanani and Zebadiah.
+15 10 21	And of the sons of Harim: Maaseiah, Elijah, Shemaiah, Jehiel, and Uzziah.
+15 10 22	And of the sons of Pashhur: Elioenai, Maaseiah, Ishmael, Nethanel, Jozabad, and Elasah.
+15 10 23	And of the Levites: Jozabad, Shimei, Kelaiah (that is, Kelita), Pethahiah, Judah, and Eliezer.
+15 10 24	And of the singers: Eliashib. And of the gatekeepers: Shallum, Telem, and Uri.
+15 10 25	And of Israel: of the sons of Parosh, Ramiah, Izziah, Malchijah, Mijamin, Eleazar, Malchijah, and Benaiah.
+15 10 26	And of the sons of Elam: Mattaniah, Zechariah, Jehiel, Abdi, Jeremoth, and Elijah.
+15 10 27	And of the sons of Zattu: Elioenai, Eliashib, Mattaniah, Jeremoth, Zabad, and Aziza.
+15 10 28	And of the sons of Bebai: Jehohanan, Hananiah, Zabbai, and Athlai.
+15 10 29	And of the sons of Bani: Meshullam, Malluch, Adaiah, Jashub, Sheal, and Ramoth.
+15 10 30	And of the sons of Pahath-moab: Adna, Chelal, Benaiah, Maaseiah, Mattaniah, Bezalel, Binnui, and Manasseh.
+15 10 31	And the sons of Harim: Eliezer, Isshijah, Malchijah, Shemaiah, Shimeon,
+15 10 32	Benjamin, Malluch, Shemariah.
+15 10 33	Of the sons of Hashum: Mattenai, Mattattah, Zabad, Eliphelet, Jeremai, Manasseh, Shimei.
+15 10 34	Of the sons of Bani: Maadai, Amram, Uel,
+15 10 35	Benaiah, Bedeiah, Cheluhu,
+15 10 36	Vaniah, Meremoth, Eliashib,
+15 10 37	Mattaniah, Mattenai, Jaasai.
+15 10 38	And Bani, and Binnui, Shimei,
+15 10 39	and Shelemiah, and Nathan, and Adaiah,
+15 10 40	Machnadebai, Shashai, Sharai,
+15 10 41	Azarel, and Shelemiah, Shemariah,
+15 10 42	Shallum, Amariah, Joseph.
+15 10 43	Of the sons of Nebo: Jeiel, Mattithiah, Zabad, Zebina, Jaddai, and Joel, Benaiah.
+15 10 44	All these had taken foreign wives, and some of them had wives, and they had borne sons.
 40 1 1	The book of the genealogy of Jesus Christ, the son of David, the son of Abraham.
 40 1 2	Abraham fathered Isaac, and Isaac fathered Jacob, and Jacob fathered Judah and his brothers,
 40 1 3	and Judah fathered Perez and Zerah by Tamar, and Perez fathered Hezron, and Hezron fathered Ram,
