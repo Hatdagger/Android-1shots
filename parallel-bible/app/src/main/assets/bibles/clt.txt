@@ -6798,3 +6798,306 @@
 57 1 23	Epaphras, my fellow prisoner in Christ Jesus, greets you,
 57 1 24	as do Mark, Aristarchus, Demas, Luke, my fellow workers.
 57 1 25	The grace of the Lord Jesus Christ be with your spirit.
+58 1 1	God, having spoken long ago to the fathers in the prophets in many portions and in many ways,
+58 1 2	in these last days has spoken to us in a Son, whom he appointed heir of all things, through whom also he made the ages;
+58 1 3	who, being the radiance of his glory and the exact imprint of his nature, and upholding all things by the word of his power, having made purification for sins, sat down at the right hand of the Majesty on high,
+58 1 4	having become as much better than the angels as the name he has inherited is more excellent than theirs.
+58 1 5	For to which of the angels did he ever say, "You are my Son; today I have begotten you"? And again, "I will be to him a Father, and he will be to me a Son"?
+58 1 6	And again, when he brings the firstborn into the inhabited world, he says, "And let all the angels of God worship him."
+58 1 7	And of the angels he says, "Who makes his angels winds, and his ministers a flame of fire."
+58 1 8	But of the Son: "Your throne, O God, is forever and ever, and the scepter of uprightness is the scepter of your kingdom.
+58 1 9	You have loved righteousness and hated lawlessness; therefore God, your God, has anointed you with the oil of gladness beyond your companions."
+58 1 10	And, "You, Lord, in the beginning laid the foundation of the earth, and the heavens are the works of your hands;
+58 1 11	they will perish, but you remain; and they all will grow old like a garment,
+58 1 12	and like a cloak you will roll them up, like a garment they will also be changed. But you are the same, and your years will not fail."
+58 1 13	But to which of the angels has he ever said, "Sit at my right hand until I make your enemies a footstool for your feet"?
+58 1 14	Are they not all ministering spirits sent out for service for the sake of those who are going to inherit salvation?
+58 2 1	For this reason we must pay much closer attention to what we have heard, lest we drift away.
+58 2 2	For if the word spoken through angels proved steadfast, and every transgression and disobedience received a just recompense,
+58 2 3	how will we escape if we neglect so great a salvation? It was first spoken through the Lord, and was confirmed to us by those who heard,
+58 2 4	God also bearing witness with them by signs and wonders and various powerful works and by distributions of the Holy Spirit according to his own will.
+58 2 5	For it was not to angels that he subjected the inhabited world to come, about which we are speaking.
+58 2 6	But someone has testified somewhere, saying, "What is man, that you remember him, or the son of man, that you visit him?
+58 2 7	You made him for a little while lower than the angels; you crowned him with glory and honor;
+58 2 8	you subjected all things under his feet." For in subjecting all things to him, he left nothing that is not subject to him. But now we do not yet see all things subjected to him.
+58 2 9	But we see him who was made for a little while lower than the angels, Jesus, crowned with glory and honor because of the suffering of death, so that by the grace of God he might taste death for everyone.
+58 2 10	For it was fitting for him, for whom are all things and through whom are all things, in bringing many sons to glory, to make the author of their salvation perfect through sufferings.
+58 2 11	For both the one who sanctifies and those who are sanctified are all from one; for this reason he is not ashamed to call them brothers,
+58 2 12	saying, "I will proclaim your name to my brothers; in the midst of the assembly I will sing praise to you."
+58 2 13	And again, "I will put my trust in him." And again, "Look, I and the children whom God has given me."
+58 2 14	Since then the children share in blood and flesh, he himself likewise partook of the same things, so that through death he might bring to nothing the one who has the power of death, that is, the devil,
+58 2 15	and might set free those who through fear of death were subject to slavery all their lives.
+58 2 16	For surely it is not angels that he takes hold of, but he takes hold of the seed of Abraham.
+58 2 17	Therefore he had to be made like his brothers in all things, so that he might become a merciful and faithful high priest in things pertaining to God, to make propitiation for the sins of the people.
+58 2 18	For in that he himself has suffered when tempted, he is able to help those who are being tempted.
+58 3 1	Therefore, holy brothers, partakers of a heavenly calling, consider the Apostle and High Priest of our confession, Jesus,
+58 3 2	who was faithful to the one who appointed him, as Moses also was in all his house.
+58 3 3	For he has been counted worthy of more glory than Moses, by as much as the builder of a house has more honor than the house.
+58 3 4	For every house is built by someone, but the one who built all things is God.
+58 3 5	Now Moses was faithful in all his house as a servant, for a testimony of the things that were going to be spoken,
+58 3 6	but Christ as a Son over his house; whose house we are, if we hold fast our boldness and the boast of our hope.
+58 3 7	Therefore, as the Holy Spirit says, "Today, if you hear his voice,
+58 3 8	do not harden your hearts as in the rebellion, in the day of the testing in the wilderness,
+58 3 9	where your fathers tested me by trying me, and saw my works
+58 3 10	for forty years. Therefore I was provoked with that generation, and said, 'They always go astray in their heart, and they did not know my ways';
+58 3 11	as I swore in my wrath, 'They shall not enter my rest.'"
+58 3 12	Watch out, brothers, lest there be in any of you an evil heart of unbelief, in falling away from the living God.
+58 3 13	But exhort one another every day, as long as it is called "Today," so that none of you may be hardened by the deceitfulness of sin.
+58 3 14	For we have become partakers of Christ, if indeed we hold fast the beginning of our confidence firm until the end,
+58 3 15	while it is said, "Today, if you hear his voice, do not harden your hearts as in the rebellion."
+58 3 16	For who, having heard, rebelled? Was it not all who came out of Egypt through Moses?
+58 3 17	And with whom was he provoked for forty years? Was it not with those who sinned, whose corpses fell in the wilderness?
+58 3 18	And to whom did he swear that they would not enter his rest, if not to those who disobeyed?
+58 3 19	And we see that they were not able to enter because of unbelief.
+58 4 1	Therefore let us fear, lest, while a promise of entering his rest remains, any of you should seem to have fallen short.
+58 4 2	For indeed we have had good news proclaimed to us, just as they also did; but the word they heard did not profit them, since they were not united by faith with those who heard.
+58 4 3	For we who have believed enter that rest, just as he has said, "As I swore in my wrath, 'They shall not enter my rest,'" although his works were finished from the foundation of the world.
+58 4 4	For he has spoken somewhere concerning the seventh day thus: "And God rested on the seventh day from all his works";
+58 4 5	and again in this passage: "They shall not enter my rest."
+58 4 6	Since therefore it remains for some to enter it, and those who formerly had good news proclaimed to them did not enter because of disobedience,
+58 4 7	he again appoints a certain day, "Today," saying through David after so long a time, just as has been said before, "Today, if you hear his voice, do not harden your hearts."
+58 4 8	For if Joshua had given them rest, he would not have spoken of another day after that.
+58 4 9	So then there remains a sabbath rest for the people of God.
+58 4 10	For the one who has entered his rest has himself also rested from his works, as God did from his own.
+58 4 11	Let us therefore be diligent to enter that rest, so that no one may fall by the same example of disobedience.
+58 4 12	For the word of God is living and active, and sharper than any two-edged sword, and piercing as far as the division of soul and spirit, of both joints and marrow, and able to judge the thoughts and intentions of the heart.
+58 4 13	And no creature is hidden before him, but all things are naked and laid bare to the eyes of him to whom we must give account.
+58 4 14	Having therefore a great high priest who has passed through the heavens, Jesus the Son of God, let us hold fast our confession.
+58 4 15	For we do not have a high priest who is unable to sympathize with our weaknesses, but one who has been tempted in all things in the same way, yet without sin.
+58 4 16	Let us therefore approach the throne of grace with boldness, so that we may receive mercy and find grace for help in time of need.
+58 5 1	For every high priest taken from among men is appointed on behalf of men in things pertaining to God, so that he may offer both gifts and sacrifices for sins.
+58 5 2	He is able to deal gently with the ignorant and those who go astray, since he himself also is beset with weakness;
+58 5 3	and because of it he is obligated to offer for sins, as for the people, so also for himself.
+58 5 4	And no one takes the honor for himself, but receives it when called by God, just as Aaron also was.
+58 5 5	So also Christ did not glorify himself to become a high priest, but it was the one who said to him, "You are my Son; today I have begotten you";
+58 5 6	just as he also says in another place, "You are a priest forever according to the order of Melchizedek."
+58 5 7	In the days of his flesh, having offered up both petitions and supplications with loud crying and tears to the one who was able to save him from death, and having been heard because of his reverence,
+58 5 8	although he was a Son, he learned obedience from the things he suffered.
+58 5 9	And having been made perfect, he became the source of eternal salvation to all who obey him,
+58 5 10	having been designated by God a high priest according to the order of Melchizedek.
+58 5 11	About this we have much to say, and it is hard to explain, since you have become sluggish in hearing.
+58 5 12	For though by this time you ought to be teachers, you again have need for someone to teach you the elementary principles of the oracles of God, and you have come to need milk, not solid food.
+58 5 13	For everyone who partakes of milk is unacquainted with the word of righteousness, for he is an infant.
+58 5 14	But solid food is for the mature, who because of practice have their senses trained to discern both good and evil.
+58 6 1	Therefore leaving the word of the beginning of Christ, let us press on to maturity, not laying again a foundation of repentance from dead works and of faith toward God,
+58 6 2	of teaching about washings and laying on of hands, and resurrection of the dead and eternal judgment.
+58 6 3	And this we will do, if God permits.
+58 6 4	For it is impossible, in the case of those who have once been enlightened, and have tasted the heavenly gift, and have become partakers of the Holy Spirit,
+58 6 5	and have tasted the good word of God and the powers of the age to come,
+58 6 6	and have fallen away, to renew them again to repentance, since they are crucifying again for themselves the Son of God and putting him to open shame.
+58 6 7	For ground that drinks the rain that often comes upon it, and brings forth vegetation useful to those for whose sake it is also cultivated, receives a blessing from God;
+58 6 8	but if it bears thorns and thistles, it is worthless and near to a curse, and its end is to be burned.
+58 6 9	But we are persuaded of better things concerning you, beloved, and things that belong to salvation, even though we speak in this way.
+58 6 10	For God is not unjust so as to forget your work and the love that you showed toward his name, having ministered to the saints and still ministering.
+58 6 11	And we desire each one of you to show the same diligence for the full assurance of hope until the end,
+58 6 12	so that you will not become sluggish, but imitators of those who through faith and patience inherit the promises.
+58 6 13	For when God made the promise to Abraham, since he could swear by no one greater, he swore by himself,
+58 6 14	saying, "Surely blessing I will bless you, and multiplying I will multiply you."
+58 6 15	And so, having patiently waited, he obtained the promise.
+58 6 16	For men swear by one greater, and for them an oath for confirmation is an end of every dispute.
+58 6 17	In this, God, wanting to show more abundantly to the heirs of the promise the unchangeableness of his counsel, interposed with an oath,
+58 6 18	so that by two unchangeable things, in which it is impossible for God to lie, we who have fled for refuge may have strong encouragement to take hold of the hope set before us.
+58 6 19	This hope we have as an anchor of the soul, both sure and steadfast, and one which enters into the inner place behind the curtain,
+58 6 20	where Jesus has entered as a forerunner for us, having become a high priest forever according to the order of Melchizedek.
+58 7 1	For this Melchizedek, king of Salem, priest of God Most High, who met Abraham returning from the slaughter of the kings and blessed him,
+58 7 2	to whom also Abraham apportioned a tenth of everything, is first, by translation of his name, king of righteousness, and then also king of Salem, which is king of peace;
+58 7 3	without father, without mother, without genealogy, having neither beginning of days nor end of life, but made like the Son of God, he remains a priest perpetually.
+58 7 4	Now consider how great this man was, to whom Abraham the patriarch gave a tenth of the choicest spoils.
+58 7 5	And those of the sons of Levi who receive the priesthood have a commandment in the law to collect a tenth from the people, that is, from their brothers, although these have come out of the loins of Abraham.
+58 7 6	But the one whose genealogy is not traced from them collected a tenth from Abraham and blessed the one who had the promises.
+58 7 7	And without any dispute the lesser is blessed by the greater.
+58 7 8	And here dying men receive tenths, but there one receives them of whom it is testified that he lives.
+58 7 9	And, so to speak, through Abraham even Levi, who receives tenths, has paid tenths,
+58 7 10	for he was still in the loins of his father when Melchizedek met him.
+58 7 11	Now if perfection were through the Levitical priesthood (for on the basis of it the people received the law), what further need was there for another priest to arise according to the order of Melchizedek, and not to be called according to the order of Aaron?
+58 7 12	For when the priesthood is changed, of necessity a change of law also takes place.
+58 7 13	For the one about whom these things are said belongs to another tribe, from which no one has officiated at the altar.
+58 7 14	For it is evident that our Lord has sprung from Judah, a tribe about which Moses spoke nothing concerning priests.
+58 7 15	And this is still more abundantly evident if another priest arises in the likeness of Melchizedek,
+58 7 16	who has become such not according to a law of a fleshly commandment, but according to the power of an indestructible life.
+58 7 17	For it is testified, "You are a priest forever according to the order of Melchizedek."
+58 7 18	For on the one hand there is a setting aside of a former commandment because of its weakness and unprofitableness
+58 7 19	(for the law made nothing perfect), and on the other hand there is the bringing in of a better hope, through which we draw near to God.
+58 7 20	And inasmuch as it was not without an oath (for those indeed have become priests without an oath,
+58 7 21	but he with an oath through the one who said to him, "The Lord has sworn and will not change his mind, 'You are a priest forever'"),
+58 7 22	by so much also Jesus has become the guarantee of a better covenant.
+58 7 23	And the former priests, on the one hand, existed in greater numbers because they were prevented by death from continuing;
+58 7 24	but he, on the other hand, because he remains forever, holds his priesthood permanently.
+58 7 25	Therefore he is also able to save completely those who draw near to God through him, since he always lives to make intercession for them.
+58 7 26	For it was fitting for us to have such a high priest, holy, innocent, undefiled, separated from sinners, and become higher than the heavens;
+58 7 27	who does not need daily, like those high priests, to offer up sacrifices first for his own sins and then for those of the people; for this he did once for all when he offered up himself.
+58 7 28	For the law appoints men as high priests who have weakness, but the word of the oath, which came after the law, appoints a Son, made perfect forever.
+58 8 1	Now the main point in what is being said is this: we have such a high priest, who sat down at the right hand of the throne of the Majesty in the heavens,
+58 8 2	a minister of the holy places and of the true tabernacle, which the Lord pitched, not man.
+58 8 3	For every high priest is appointed to offer both gifts and sacrifices; hence it is necessary that this one also have something to offer.
+58 8 4	Now if he were on earth, he would not be a priest at all, since there are those who offer the gifts according to the law;
+58 8 5	who serve a copy and shadow of the heavenly things, just as Moses was divinely warned when he was about to complete the tabernacle: "See," he says, "that you make all things according to the pattern that was shown to you on the mountain."
+58 8 6	But now he has obtained a more excellent ministry, by as much as he is also mediator of a better covenant, which has been enacted on better promises.
+58 8 7	For if that first covenant had been faultless, no place would have been sought for a second.
+58 8 8	For finding fault with them he says, "Look, days are coming, says the Lord, when I will complete a new covenant with the house of Israel and with the house of Judah,
+58 8 9	not according to the covenant that I made with their fathers on the day when I took them by the hand to lead them out of the land of Egypt; because they did not continue in my covenant, and I disregarded them, says the Lord.
+58 8 10	For this is the covenant that I will make with the house of Israel after those days, says the Lord: putting my laws into their mind, I will also write them on their hearts, and I will be their God, and they shall be my people.
+58 8 11	And they shall by no means teach each one his fellow citizen and each one his brother, saying, 'Know the Lord,' for all will know me, from the least of them to the greatest.
+58 8 12	For I will be merciful to their unrighteousness, and their sins I will by no means remember any longer."
+58 8 13	In saying "new," he has made the first old; and what is becoming old and growing aged is near to vanishing.
+58 9 1	Now even the first covenant had regulations of worship and its earthly holy place.
+58 9 2	For a tabernacle was prepared, the first one, in which were the lampstand and the table and the presentation of the loaves; this is called the Holy Place.
+58 9 3	And behind the second curtain was a tabernacle called the Holy of Holies,
+58 9 4	having a golden altar of incense and the ark of the covenant covered on all sides with gold, in which was a golden jar holding the manna, and Aaron's rod that budded, and the tablets of the covenant;
+58 9 5	and above it were the cherubim of glory overshadowing the mercy seat; of these things we cannot now speak in detail.
+58 9 6	Now these things having been so prepared, the priests continually enter the first tabernacle, performing the services of worship,
+58 9 7	but into the second only the high priest enters, once a year, not without blood, which he offers for himself and for the sins of ignorance of the people.
+58 9 8	The Holy Spirit is showing this, that the way into the holy places has not yet been made manifest while the first tabernacle is still standing,
+58 9 9	which is a parable for the present time, according to which both gifts and sacrifices are offered that cannot make the worshiper perfect as to the conscience,
+58 9 10	since they relate only to foods and drinks and various washings, regulations of the flesh imposed until a time of reformation.
+58 9 11	But when Christ appeared as a high priest of the good things that have come, through the greater and more perfect tabernacle not made with hands, that is, not of this creation,
+58 9 12	and not through the blood of goats and calves but through his own blood, he entered once for all into the holy places, having obtained eternal redemption.
+58 9 13	For if the blood of goats and bulls and the ashes of a heifer, sprinkling those who have been defiled, sanctify for the cleansing of the flesh,
+58 9 14	how much more will the blood of Christ, who through the eternal Spirit offered himself without blemish to God, cleanse our conscience from dead works to serve the living God!
+58 9 15	And for this reason he is mediator of a new covenant, so that, since a death has taken place for the redemption of the transgressions under the first covenant, those who have been called may receive the promise of the eternal inheritance.
+58 9 16	For where a covenant is, the death of the one who made it must be established.
+58 9 17	For a covenant is valid only over the dead, since it never has force while the one who made it is living.
+58 9 18	Therefore not even the first was inaugurated without blood.
+58 9 19	For when every commandment had been spoken by Moses to all the people according to the law, he took the blood of the calves, with water and scarlet wool and hyssop, and sprinkled both the book itself and all the people,
+58 9 20	saying, "This is the blood of the covenant which God commanded for you."
+58 9 21	And in the same way he sprinkled with the blood both the tabernacle and all the vessels of the ministry.
+58 9 22	And according to the law, one may almost say, all things are cleansed with blood, and without shedding of blood there is no forgiveness.
+58 9 23	It was necessary, then, for the copies of the things in the heavens to be cleansed with these, but the heavenly things themselves with better sacrifices than these.
+58 9 24	For Christ did not enter holy places made with hands, copies of the true ones, but into heaven itself, now to appear in the presence of God for us;
+58 9 25	nor was it so that he would offer himself often, as the high priest enters the holy places year by year with blood not his own,
+58 9 26	since then he would have had to suffer often since the foundation of the world; but now once at the consummation of the ages he has been manifested to put away sin by the sacrifice of himself.
+58 9 27	And just as it is appointed for men to die once, and after this comes judgment,
+58 9 28	so also Christ, having been offered once to bear the sins of many, will appear a second time, apart from sin, to those who eagerly wait for him, for salvation.
+58 10 1	For the law, having a shadow of the good things to come and not the very image of the things, can never, by the same sacrifices which they offer continually year by year, make perfect those who draw near.
+58 10 2	Otherwise, would they not have ceased to be offered, because the worshipers, once cleansed, would no longer have had any consciousness of sins?
+58 10 3	But in these sacrifices there is a reminder of sins year by year.
+58 10 4	For it is impossible for the blood of bulls and goats to take away sins.
+58 10 5	Therefore, when he comes into the world, he says, "Sacrifice and offering you did not want, but a body you prepared for me;
+58 10 6	in burnt offerings and sacrifices for sin you took no pleasure.
+58 10 7	Then I said, 'Look, I have come (in the roll of the book it is written of me) to do your will, O God.'"
+58 10 8	After saying above, "Sacrifices and offerings and burnt offerings and sacrifices for sin you did not want, nor did you take pleasure in them" (which are offered according to the law),
+58 10 9	then he has said, "Look, I have come to do your will." He takes away the first in order to establish the second.
+58 10 10	By this will we have been sanctified through the offering of the body of Jesus Christ once for all.
+58 10 11	And every priest stands daily ministering and offering often the same sacrifices, which can never take away sins.
+58 10 12	But this one, having offered one sacrifice for sins for all time, sat down at the right hand of God,
+58 10 13	waiting from then on until his enemies are made a footstool for his feet.
+58 10 14	For by one offering he has perfected for all time those who are being sanctified.
+58 10 15	And the Holy Spirit also testifies to us; for after saying,
+58 10 16	"This is the covenant that I will make with them after those days, says the Lord: putting my laws upon their hearts, I will also write them on their mind,"
+58 10 17	he then says, "And their sins and their lawless deeds I will by no means remember any longer."
+58 10 18	Now where there is forgiveness of these, there is no longer an offering for sin.
+58 10 19	Having therefore, brothers, boldness for entering the holy places by the blood of Jesus,
+58 10 20	by the new and living way which he inaugurated for us through the curtain, that is, his flesh,
+58 10 21	and having a great priest over the house of God,
+58 10 22	let us draw near with a true heart in full assurance of faith, having our hearts sprinkled clean from an evil conscience and our body washed with pure water.
+58 10 23	Let us hold fast the confession of our hope without wavering, for he who promised is faithful;
+58 10 24	and let us consider one another to stir up love and good works,
+58 10 25	not forsaking our own assembling together, as is the habit of some, but exhorting one another, and all the more as you see the day drawing near.
+58 10 26	For if we go on sinning willfully after receiving the knowledge of the truth, there no longer remains a sacrifice for sins,
+58 10 27	but a certain fearful expectation of judgment and a fury of fire that is going to consume the adversaries.
+58 10 28	Anyone who has set aside the law of Moses dies without mercy on the testimony of two or three witnesses.
+58 10 29	How much worse punishment, do you think, will he deserve who has trampled underfoot the Son of God, and has regarded as common the blood of the covenant by which he was sanctified, and has insulted the Spirit of grace?
+58 10 30	For we know the one who said, "Vengeance is mine; I will repay." And again, "The Lord will judge his people."
+58 10 31	It is a fearful thing to fall into the hands of the living God.
+58 10 32	But remember the former days, in which, after being enlightened, you endured a great struggle of sufferings,
+58 10 33	partly by being made a public spectacle through reproaches and afflictions, and partly by becoming partners with those who were so treated.
+58 10 34	For you both sympathized with the prisoners and accepted with joy the seizure of your possessions, knowing that you yourselves have a better and an abiding possession.
+58 10 35	Therefore do not throw away your boldness, which has a great reward.
+58 10 36	For you have need of endurance, so that when you have done the will of God you may receive the promise.
+58 10 37	For yet in a very little while, the one who is coming will come and will not delay;
+58 10 38	but my righteous one will live by faith; and if he shrinks back, my soul has no pleasure in him.
+58 10 39	But we are not of those who shrink back to destruction, but of those who have faith to the preserving of the soul.
+58 11 1	Now faith is the substance of things hoped for, the proof of things not seen.
+58 11 2	For by it the elders were attested.
+58 11 3	By faith we understand that the ages were prepared by the word of God, so that what is seen has not come into being from things that appear.
+58 11 4	By faith Abel offered to God a greater sacrifice than Cain, through which he was attested as righteous, God bearing witness about his gifts; and through it, though he died, he still speaks.
+58 11 5	By faith Enoch was taken up so that he would not see death, and he was not found, because God had taken him up; for before he was taken up he was attested to have pleased God.
+58 11 6	And without faith it is impossible to please him, for the one who comes to God must believe that he exists and that he becomes a rewarder of those who seek him.
+58 11 7	By faith Noah, having been divinely warned about things not yet seen, in reverence prepared an ark for the salvation of his household, through which he condemned the world and became an heir of the righteousness that is according to faith.
+58 11 8	By faith Abraham, when he was called, obeyed by going out to a place which he was going to receive as an inheritance; and he went out, not knowing where he was going.
+58 11 9	By faith he lived as a sojourner in the land of promise, as in a foreign land, dwelling in tents with Isaac and Jacob, fellow heirs of the same promise;
+58 11 10	for he was waiting for the city that has the foundations, whose designer and builder is God.
+58 11 11	By faith, with Sarah herself, he received power to beget, even beyond the proper time of life, since he considered faithful the one who had promised.
+58 11 12	Therefore also from one man, and him as good as dead, there were born descendants as the stars of heaven in number and as the innumerable sand by the seashore.
+58 11 13	These all died in faith, not having received the promises, but having seen them from afar and greeted them, and having confessed that they were strangers and sojourners on the earth.
+58 11 14	For those who say such things make it plain that they are seeking a homeland.
+58 11 15	And if they had been remembering that country from which they went out, they would have had opportunity to return.
+58 11 16	But as it is, they long for a better one, that is, a heavenly one. Therefore God is not ashamed of them, to be called their God; for he has prepared a city for them.
+58 11 17	By faith Abraham, when he was tested, offered up Isaac, and he who had received the promises was offering up his only begotten son,
+58 11 18	of whom it was said, "In Isaac your seed shall be called,"
+58 11 19	reckoning that God was able to raise people even from the dead, from which, figuratively speaking, he also received him back.
+58 11 20	By faith Isaac blessed Jacob and Esau, even concerning things to come.
+58 11 21	By faith Jacob, when he was dying, blessed each of the sons of Joseph, and worshiped, leaning on the top of his staff.
+58 11 22	By faith Joseph, when he was coming to his end, made mention of the exodus of the sons of Israel and gave orders concerning his bones.
+58 11 23	By faith Moses, when he was born, was hidden for three months by his parents, because they saw that the child was beautiful, and they were not afraid of the king's decree.
+58 11 24	By faith Moses, when he had grown up, refused to be called the son of Pharaoh's daughter,
+58 11 25	choosing rather to be mistreated with the people of God than to enjoy the passing pleasure of sin,
+58 11 26	considering the reproach of Christ greater riches than the treasures of Egypt, for he was looking to the reward.
+58 11 27	By faith he left Egypt, not fearing the wrath of the king; for he endured as seeing him who is invisible.
+58 11 28	By faith he kept the Passover and the sprinkling of the blood, so that the destroyer of the firstborn would not touch them.
+58 11 29	By faith they passed through the Red Sea as through dry land, and when the Egyptians attempted it, they were swallowed up.
+58 11 30	By faith the walls of Jericho fell after they had been encircled for seven days.
+58 11 31	By faith Rahab the prostitute did not perish with those who disobeyed, after she had welcomed the spies in peace.
+58 11 32	And what more shall I say? For time will fail me if I tell of Gideon, Barak, Samson, Jephthah, of David and Samuel and the prophets,
+58 11 33	who through faith conquered kingdoms, worked righteousness, obtained promises, shut the mouths of lions,
+58 11 34	quenched the power of fire, escaped the edge of the sword, were made strong out of weakness, became mighty in war, put foreign armies to flight.
+58 11 35	Women received back their dead by resurrection; and others were tortured, not accepting release, so that they might obtain a better resurrection;
+58 11 36	and others experienced mockings and scourgings, and even chains and imprisonment.
+58 11 37	They were stoned, they were sawn in two, they died by murder with the sword; they went about in sheepskins, in goatskins, being in want, afflicted, mistreated
+58 11 38	(of whom the world was not worthy), wandering in deserts and mountains and caves and the holes of the earth.
+58 11 39	And all these, having been attested through their faith, did not receive what was promised,
+58 11 40	since God had provided something better for us, so that apart from us they would not be made perfect.
+58 12 1	Therefore, since we also have so great a cloud of witnesses surrounding us, let us lay aside every weight and the sin that so easily entangles, and let us run with endurance the race set before us,
+58 12 2	looking to Jesus, the author and perfecter of the faith, who for the joy set before him endured a cross, despising the shame, and has sat down at the right hand of the throne of God.
+58 12 3	For consider him who endured such hostility from sinners against himself, so that you may not grow weary, fainting in your souls.
+58 12 4	You have not yet resisted to the point of blood in your struggle against sin;
+58 12 5	and you have forgotten the exhortation that addresses you as sons: "My son, do not think lightly of the discipline of the Lord, nor faint when you are reproved by him;
+58 12 6	for the Lord disciplines the one he loves, and scourges every son whom he receives."
+58 12 7	It is for discipline that you endure; God is dealing with you as with sons. For what son is there whom a father does not discipline?
+58 12 8	But if you are without discipline, of which all have become partakers, then you are illegitimate children and not sons.
+58 12 9	Furthermore, we had fathers of our flesh who disciplined us, and we respected them; shall we not much more be subject to the Father of spirits and live?
+58 12 10	For they disciplined us for a few days as seemed good to them, but he disciplines us for our benefit, so that we may share in his holiness.
+58 12 11	Now all discipline for the present seems to be not of joy but of grief; but afterward it yields the peaceful fruit of righteousness to those who have been trained by it.
+58 12 12	Therefore straighten up the hands that hang down and the weakened knees,
+58 12 13	and make straight paths for your feet, so that what is lame may not be turned aside but rather be healed.
+58 12 14	Pursue peace with all men, and the sanctification without which no one will see the Lord,
+58 12 15	seeing to it that no one falls short of the grace of God; that no root of bitterness springing up causes trouble, and by it many be defiled;
+58 12 16	that there be no sexually immoral or profane person like Esau, who sold his own birthright for a single meal.
+58 12 17	For you know that afterward, when he wanted to inherit the blessing, he was rejected, for he found no place for repentance, though he sought it with tears.
+58 12 18	For you have not come to something that can be touched and to a blazing fire, and to darkness and gloom and a whirlwind,
+58 12 19	and to the sound of a trumpet and a voice of words, which those who heard begged that no further word be spoken to them.
+58 12 20	For they could not bear what was commanded: "If even a beast touches the mountain, it shall be stoned."
+58 12 21	And so terrifying was the sight that Moses said, "I am terrified and trembling."
+58 12 22	But you have come to Mount Zion and to the city of the living God, the heavenly Jerusalem, and to myriads of angels in festal gathering,
+58 12 23	and to the assembly of the firstborn who are enrolled in the heavens, and to God, the Judge of all, and to the spirits of righteous ones made perfect,
+58 12 24	and to Jesus, the mediator of a new covenant, and to the blood of sprinkling that speaks better than Abel.
+58 12 25	See that you do not refuse the one who is speaking. For if they did not escape when they refused the one who warned them on earth, much less will we escape if we turn away from the one who warns from the heavens,
+58 12 26	whose voice then shook the earth, but now he has promised, saying, "Yet once more I will shake not only the earth but also the heaven."
+58 12 27	And this "Yet once more" indicates the removal of the things that are shaken, as of things that have been made, so that the things that are not shaken may remain.
+58 12 28	Therefore, since we are receiving a kingdom that cannot be shaken, let us have grace, by which we may serve God acceptably with reverence and awe;
+58 12 29	for our God is indeed a consuming fire.
+58 13 1	Let brotherly love continue.
+58 13 2	Do not forget hospitality to strangers, for by it some have entertained angels without knowing it.
+58 13 3	Remember the prisoners as though bound with them, and those who are mistreated, since you yourselves also are in the body.
+58 13 4	Let marriage be held in honor among all, and let the marriage bed be undefiled; for God will judge the sexually immoral and adulterers.
+58 13 5	Let your way of life be free from the love of money, being content with what you have; for he himself has said, "I will never leave you, nor will I ever forsake you,"
+58 13 6	so that we confidently say, "The Lord is my helper; I will not fear. What will man do to me?"
+58 13 7	Remember your leaders, who spoke the word of God to you; considering the outcome of their way of life, imitate their faith.
+58 13 8	Jesus Christ is the same yesterday and today and to the ages.
+58 13 9	Do not be carried away by various and strange teachings; for it is good for the heart to be strengthened by grace, not by foods, by which those who walked in them were not benefited.
+58 13 10	We have an altar from which those who serve the tabernacle have no right to eat.
+58 13 11	For the bodies of those animals whose blood is brought into the holy places by the high priest as an offering for sin are burned outside the camp.
+58 13 12	Therefore Jesus also, so that he might sanctify the people through his own blood, suffered outside the gate.
+58 13 13	So let us go out to him outside the camp, bearing his reproach.
+58 13 14	For here we do not have a lasting city, but we are seeking the one to come.
+58 13 15	Through him then let us continually offer up a sacrifice of praise to God, that is, the fruit of lips that confess his name.
+58 13 16	And do not forget doing good and sharing, for with such sacrifices God is well pleased.
+58 13 17	Obey your leaders and submit to them, for they keep watch over your souls as those who will give an account, so that they may do this with joy and not with groaning, for that would be unprofitable for you.
+58 13 18	Pray for us; for we are persuaded that we have a good conscience, wanting to conduct ourselves well in all things.
+58 13 19	And I urge you all the more to do this, so that I may be restored to you sooner.
+58 13 20	Now may the God of peace, who brought up from the dead the great shepherd of the sheep by the blood of an eternal covenant, our Lord Jesus,
+58 13 21	equip you in every good thing to do his will, working in us what is well pleasing before him, through Jesus Christ, to whom be the glory to the ages. Amen.
+58 13 22	But I urge you, brothers, bear with the word of exhortation, for I have written to you briefly.
+58 13 23	Know that our brother Timothy has been released; with him, if he comes soon, I will see you.
+58 13 24	Greet all your leaders and all the saints. Those from Italy greet you.
+58 13 25	Grace be with you all.
