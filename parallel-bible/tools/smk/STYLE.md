@@ -15,3 +15,6 @@ Work from the KJV only. Keep close to the KJV's sentence order and plainly moder
 
 ## Accuracy pass (requested 2026-12-08, clarified the same day)
 SMK stays in line with the KJV as its base. The pass checks that SMK's plain wording says what the KJV says (no drift, no lost meaning, no misleading modern sense of an old KJV word). It does not change SMK to follow the Greek or Hebrew where the KJV reads differently (for example KJV "hell" for Hades, or "teach all nations"). Greek- and Hebrew-driven readings belong in CLT.
+
+## Old Testament (started 2026-12-08)
+Same rules, from the KJV Old Testament. The app's KJV text does not print LORD in capitals, so SMK follows it and writes "the Lord" and "the Lord God" (CLT shows the name Yahweh). Keep KJV names and verse numbers (English versification, psalm titles as in the KJV). Keep "hell" where the KJV has it, "shew" becomes "show", "behold" becomes "look" or is dropped when it only marks attention. Weights and measures stay as the KJV gives them (cubit, shekel, ephah). Avoid NIV/ESV echoes: modernize the KJV's own sentence rather than reaching for a familiar modern rendering.
