@@ -46,3 +46,16 @@ jobs:
             --title "Parallel Bible 1.${{ github.run_number }}" \
             --notes "Automatic build from commit ${{ github.sha }}." \
             --target "${{ github.sha }}"
+
+      - name: Publish preview build
+        if: github.ref == 'refs/heads/parallel-bible'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp ParallelBible-*.apk ParallelBible-preview.apk
+          gh release delete parallelbible-preview --cleanup-tag -y || true
+          gh release create parallelbible-preview ParallelBible-preview.apk \
+            --prerelease \
+            --title "Parallel Bible preview (build 1.${{ github.run_number }})" \
+            --notes "Latest test build from the parallel-bible branch, commit ${{ github.sha }}. Replaced on every push." \
+            --target "${{ github.sha }}"
