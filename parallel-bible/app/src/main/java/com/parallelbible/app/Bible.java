@@ -28,7 +28,7 @@ final class Bible {
             {"darby", "Darby", "Darby Bible (1890)"},
             {"webster", "Webster", "Webster Bible (1833)"},
             {"smk", "SMK", "Simple Modern KJV, New Testament (Claude's paraphrase)"},
-            {"clt", "CLT", "Claude's Literal Translation (from the Greek and Hebrew, in progress)"},
+            {"clt", "CLT", "Claude's Literal Translation (from the Greek and Hebrew)"},
             {"sblgnt", "Greek", "SBL Greek New Testament (original Greek)"},
             {"wlc", "Hebrew", "Westminster Leningrad Codex (original Hebrew Old Testament)"},
     };
