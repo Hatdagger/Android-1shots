@@ -1,0 +1,8 @@
+All eight translations are in the public domain.
+
+kjv, asv, ylt, bbe, webster: scrollmapper/bible_databases (https://github.com/scrollmapper/bible_databases)
+web, bsb, darby: seven1m/open-bibles (https://github.com/seven1m/open-bibles)
+  - World English Bible: public domain (https://worldenglish.bible)
+  - Berean Standard Bible: dedicated to the public domain in 2023 (https://berean.bible)
+
+Converted with parallel-bible/tools/convert.py.
