@@ -5892,3 +5892,152 @@
 47 13 12	Greet one another with a holy kiss.
 47 13 13	All the saints greet you.
 47 13 14	The grace of the Lord Jesus Christ and the love of God and the fellowship of the Holy Spirit be with you all.
+48 1 1	Paul, an apostle, not from men nor through man, but through Jesus Christ and God the Father, who raised him from the dead,
+48 1 2	and all the brothers who are with me, to the churches of Galatia:
+48 1 3	Grace to you and peace from God the Father and our Lord Jesus Christ,
+48 1 4	who gave himself for our sins, so that he might rescue us out of the present evil age, according to the will of our God and Father,
+48 1 5	to whom be the glory to the ages of the ages. Amen.
+48 1 6	I am amazed that you are so quickly deserting the one who called you in the grace of Christ, for a different gospel,
+48 1 7	which is not another; only there are some who are troubling you and want to distort the gospel of Christ.
+48 1 8	But even if we or an angel from heaven should proclaim to you a gospel contrary to what we proclaimed to you, let him be accursed.
+48 1 9	As we have said before, so now I say again: if anyone proclaims to you a gospel contrary to what you received, let him be accursed.
+48 1 10	For am I now persuading men, or God? Or am I seeking to please men? If I were still pleasing men, I would not be a slave of Christ.
+48 1 11	For I make known to you, brothers, the gospel that was proclaimed by me, that it is not according to man.
+48 1 12	For I did not receive it from man, nor was I taught it, but it came through a revelation of Jesus Christ.
+48 1 13	For you have heard of my former way of life in Judaism, that I persecuted the church of God beyond measure and was trying to destroy it,
+48 1 14	and I was advancing in Judaism beyond many of my own age among my people, being far more a zealot for the traditions of my fathers.
+48 1 15	But when he who set me apart from my mother's womb and called me through his grace was pleased
+48 1 16	to reveal his Son in me, so that I might proclaim him among the nations, I did not immediately consult with flesh and blood,
+48 1 17	nor did I go up to Jerusalem to those who were apostles before me, but I went away into Arabia, and returned again to Damascus.
+48 1 18	Then after three years I went up to Jerusalem to get acquainted with Cephas, and I stayed with him fifteen days.
+48 1 19	But I did not see any other of the apostles except James the brother of the Lord.
+48 1 20	Now in what I am writing to you, look, before God, I am not lying.
+48 1 21	Then I went into the regions of Syria and Cilicia.
+48 1 22	And I was unknown by face to the churches of Judea that are in Christ;
+48 1 23	they were only hearing, "The one who once persecuted us is now proclaiming the faith he once tried to destroy,"
+48 1 24	and they glorified God because of me.
+48 2 1	Then after fourteen years I went up again to Jerusalem with Barnabas, taking Titus along also.
+48 2 2	And I went up according to a revelation, and I laid before them the gospel that I proclaim among the nations, but privately before those who seemed to be something, lest somehow I was running, or had run, in vain.
+48 2 3	But not even Titus, who was with me, being a Greek, was compelled to be circumcised,
+48 2 4	but because of the false brothers secretly brought in, who slipped in to spy out our freedom which we have in Christ Jesus, so that they might enslave us,
+48 2 5	to whom we did not yield in submission even for an hour, so that the truth of the gospel might remain with you.
+48 2 6	But from those who seemed to be something (what they once were makes no difference to me; God does not receive the face of a man), for those who seemed to be something added nothing to me.
+48 2 7	But on the contrary, seeing that I had been entrusted with the gospel of the uncircumcision, just as Peter with that of the circumcision
+48 2 8	(for the one who worked in Peter for apostleship to the circumcision worked also in me for the nations),
+48 2 9	and knowing the grace that was given to me, James and Cephas and John, who seemed to be pillars, gave to me and Barnabas the right hands of fellowship, that we should go to the nations and they to the circumcision.
+48 2 10	Only they asked that we remember the poor, the very thing I was also eager to do.
+48 2 11	But when Cephas came to Antioch, I opposed him to his face, because he stood condemned.
+48 2 12	For before certain men came from James, he used to eat with the nations; but when they came, he began to draw back and separate himself, fearing those of the circumcision.
+48 2 13	And the rest of the Jews also joined him in hypocrisy, so that even Barnabas was carried away with their hypocrisy.
+48 2 14	But when I saw that they were not walking straight according to the truth of the gospel, I said to Cephas before them all, "If you, being a Jew, live like the nations and not like the Jews, how can you compel the nations to live like Jews?"
+48 2 15	We, Jews by nature and not sinners from the nations,
+48 2 16	yet knowing that a man is not justified by works of law but through faith of Jesus Christ, even we have believed in Christ Jesus, so that we might be justified by faith of Christ and not by works of law, because by works of law no flesh will be justified.
+48 2 17	But if, while seeking to be justified in Christ, we ourselves were also found to be sinners, is Christ then a minister of sin? May it never be!
+48 2 18	For if I build up again the very things I tore down, I prove myself a transgressor.
+48 2 19	For through law I died to law, so that I might live to God. I have been crucified with Christ;
+48 2 20	and it is no longer I who live, but Christ lives in me; and the life I now live in the flesh I live in faith, the faith of the Son of God, who loved me and gave himself up for me.
+48 2 21	I do not set aside the grace of God; for if righteousness comes through law, then Christ died for nothing.
+48 3 1	O foolish Galatians, who has bewitched you, before whose eyes Jesus Christ was publicly portrayed as crucified?
+48 3 2	This only I want to learn from you: did you receive the Spirit by works of law or by the hearing of faith?
+48 3 3	Are you so foolish? Having begun by the Spirit, are you now being completed by the flesh?
+48 3 4	Did you suffer so many things in vain? If indeed it was in vain.
+48 3 5	So then, does the one who supplies the Spirit to you and works powerful works among you do it by works of law, or by the hearing of faith?
+48 3 6	Just as Abraham "believed God, and it was reckoned to him as righteousness."
+48 3 7	Know then that those who are of faith, these are sons of Abraham.
+48 3 8	And the Scripture, foreseeing that God would justify the nations by faith, proclaimed the gospel beforehand to Abraham: "In you all the nations will be blessed."
+48 3 9	So then those who are of faith are blessed with Abraham, the believer.
+48 3 10	For as many as are of works of law are under a curse; for it is written, "Cursed is everyone who does not continue in all the things written in the book of the law, to do them."
+48 3 11	Now that no one is justified before God by law is evident, because "The righteous one will live by faith."
+48 3 12	But the law is not of faith; rather, "The one who does them will live by them."
+48 3 13	Christ redeemed us from the curse of the law by becoming a curse for us, because it is written, "Cursed is everyone who hangs on a tree,"
+48 3 14	so that the blessing of Abraham might come to the nations in Christ Jesus, so that we might receive the promise of the Spirit through faith.
+48 3 15	Brothers, I speak in human terms: even a man's covenant, once ratified, no one sets aside or adds to.
+48 3 16	Now the promises were spoken to Abraham and to his seed. It does not say, "And to seeds," as of many, but as of one, "And to your seed," who is Christ.
+48 3 17	And this is what I mean: a covenant previously ratified by God, the law, which came four hundred and thirty years afterward, does not annul, so as to make the promise of no effect.
+48 3 18	For if the inheritance is from law, it is no longer from promise; but God has graciously given it to Abraham through promise.
+48 3 19	Why then the law? It was added for the sake of transgressions, until the seed should come to whom the promise had been made, and it was ordained through angels by the hand of a mediator.
+48 3 20	Now a mediator is not of one, but God is one.
+48 3 21	Is the law then against the promises of God? May it never be! For if a law had been given that was able to give life, then righteousness would indeed have been from law.
+48 3 22	But the Scripture shut up all things under sin, so that the promise by faith of Jesus Christ might be given to those who believe.
+48 3 23	Now before the faith came, we were being guarded under law, shut up for the faith that was about to be revealed.
+48 3 24	So the law has become our guardian until Christ, so that we might be justified by faith.
+48 3 25	But now that the faith has come, we are no longer under a guardian.
+48 3 26	For you are all sons of God through faith in Christ Jesus.
+48 3 27	For as many of you as were baptized into Christ have put on Christ.
+48 3 28	There is neither Jew nor Greek, there is neither slave nor free, there is no male and female; for you are all one in Christ Jesus.
+48 3 29	And if you are Christ's, then you are Abraham's seed, heirs according to promise.
+48 4 1	Now I say, as long as the heir is a child, he differs in nothing from a slave, though he is lord of all,
+48 4 2	but he is under guardians and managers until the time set beforehand by the father.
+48 4 3	So we also, when we were children, were enslaved under the elementary principles of the world.
+48 4 4	But when the fullness of the time came, God sent out his Son, born of a woman, born under law,
+48 4 5	so that he might redeem those under law, so that we might receive the adoption as sons.
+48 4 6	And because you are sons, God sent out the Spirit of his Son into our hearts, crying, "Abba, Father!"
+48 4 7	So you are no longer a slave but a son; and if a son, also an heir through God.
+48 4 8	But formerly, when you did not know God, you were slaves to those that by nature are not gods.
+48 4 9	But now that you have come to know God, or rather to be known by God, how can you turn back again to the weak and beggarly elementary principles, to which you want to be slaves all over again?
+48 4 10	You observe days and months and seasons and years.
+48 4 11	I am afraid for you, that perhaps I have labored over you in vain.
+48 4 12	Become as I am, because I also have become as you are, brothers, I beg you. You did me no wrong.
+48 4 13	And you know that it was because of a weakness of the flesh that I proclaimed the gospel to you the first time,
+48 4 14	and your trial in my flesh you did not despise or spit out, but you received me as an angel of God, as Christ Jesus.
+48 4 15	Where then is your blessing? For I testify to you that, if possible, you would have gouged out your eyes and given them to me.
+48 4 16	So have I become your enemy by telling you the truth?
+48 4 17	They are zealous for you, not in a good way; but they want to shut you out, so that you will be zealous for them.
+48 4 18	But it is good to be zealously sought in a good thing always, and not only when I am present with you,
+48 4 19	my children, for whom I am again in labor pains until Christ is formed in you.
+48 4 20	I wish I could be present with you now and change my tone, because I am perplexed about you.
+48 4 21	Tell me, you who want to be under law, do you not hear the law?
+48 4 22	For it is written that Abraham had two sons, one by the slave woman and one by the free woman.
+48 4 23	But the one by the slave woman was born according to the flesh, while the one by the free woman was born through promise.
+48 4 24	These things are spoken allegorically, for these women are two covenants. One is from Mount Sinai, bearing children for slavery; she is Hagar.
+48 4 25	Now Hagar is Mount Sinai in Arabia; she corresponds to the present Jerusalem, for she is in slavery with her children.
+48 4 26	But the Jerusalem above is free, and she is our mother.
+48 4 27	For it is written, "Rejoice, barren one who does not bear; break forth and cry out, you who are not in labor; for the children of the desolate one are more than those of the one who has the husband."
+48 4 28	But you, brothers, are children of promise, like Isaac.
+48 4 29	But just as at that time the one born according to the flesh persecuted the one born according to the Spirit, so it is also now.
+48 4 30	But what does the Scripture say? "Cast out the slave woman and her son, for the son of the slave woman shall never inherit with the son of the free woman."
+48 4 31	Therefore, brothers, we are not children of the slave woman but of the free woman.
+48 5 1	For freedom Christ has set us free; stand firm therefore, and do not be held again in a yoke of slavery.
+48 5 2	Look, I, Paul, say to you that if you receive circumcision, Christ will profit you nothing.
+48 5 3	And I testify again to every man who receives circumcision that he is a debtor to do the whole law.
+48 5 4	You have been cut off from Christ, you who are seeking to be justified by law; you have fallen away from grace.
+48 5 5	For we, by the Spirit, out of faith, eagerly await the hope of righteousness.
+48 5 6	For in Christ Jesus neither circumcision nor uncircumcision has any strength, but faith working through love.
+48 5 7	You were running well. Who cut in on you so that you would not obey the truth?
+48 5 8	This persuasion is not from the one who calls you.
+48 5 9	A little leaven leavens the whole lump.
+48 5 10	I am confident about you in the Lord that you will think nothing else; but the one who is troubling you will bear the judgment, whoever he is.
+48 5 11	But I, brothers, if I am still proclaiming circumcision, why am I still being persecuted? In that case the stumbling block of the cross has been brought to nothing.
+48 5 12	I wish those who are unsettling you would even cut themselves off!
+48 5 13	For you were called to freedom, brothers; only do not use the freedom as an opportunity for the flesh, but through love be slaves to one another.
+48 5 14	For the whole law is fulfilled in one word, in this: "You shall love your neighbor as yourself."
+48 5 15	But if you bite and devour one another, watch out that you are not consumed by one another.
+48 5 16	But I say, walk by the Spirit, and you will by no means carry out the desire of the flesh.
+48 5 17	For the flesh desires against the Spirit, and the Spirit against the flesh; for these are opposed to each other, so that you do not do the things you want.
+48 5 18	But if you are led by the Spirit, you are not under law.
+48 5 19	Now the works of the flesh are manifest, which are: sexual immorality, uncleanness, licentiousness,
+48 5 20	idolatry, sorcery, enmities, strife, jealousy, outbursts of anger, selfish ambitions, dissensions, factions,
+48 5 21	envyings, drunkenness, carousings, and things like these, about which I tell you beforehand, just as I told you before, that those who practice such things will not inherit the kingdom of God.
+48 5 22	But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness,
+48 5 23	meekness, self-control; against such things there is no law.
+48 5 24	And those who are of Christ have crucified the flesh with its passions and desires.
+48 5 25	If we live by the Spirit, let us also keep in step with the Spirit.
+48 5 26	Let us not become conceited, provoking one another, envying one another.
+48 6 1	Brothers, even if a man is caught in some trespass, you who are spiritual restore such a one in a spirit of meekness, looking to yourself, lest you also be tempted.
+48 6 2	Bear one another's burdens, and so you will fulfill the law of Christ.
+48 6 3	For if anyone thinks he is something when he is nothing, he deceives himself.
+48 6 4	But let each one test his own work, and then he will have reason for boasting in himself alone and not in the other.
+48 6 5	For each one will bear his own load.
+48 6 6	And let the one who is taught the word share in all good things with the one who teaches.
+48 6 7	Do not be deceived: God is not mocked; for whatever a man sows, this he will also reap.
+48 6 8	For the one who sows to his own flesh will reap corruption from the flesh, but the one who sows to the Spirit will reap eternal life from the Spirit.
+48 6 9	And let us not lose heart in doing good, for in due time we will reap, if we do not give up.
+48 6 10	So then, as we have opportunity, let us work what is good toward all, and especially toward those who are of the household of the faith.
+48 6 11	See with what large letters I have written to you with my own hand.
+48 6 12	As many as want to make a good showing in the flesh, these compel you to be circumcised, only so that they may not be persecuted for the cross of Christ.
+48 6 13	For not even those who are circumcised keep the law themselves, but they want you to be circumcised so that they may boast in your flesh.
+48 6 14	But may it never be that I should boast, except in the cross of our Lord Jesus Christ, through whom the world has been crucified to me, and I to the world.
+48 6 15	For neither circumcision is anything, nor uncircumcision, but a new creation.
+48 6 16	And as many as will keep in step with this rule, peace be upon them, and mercy, and upon the Israel of God.
+48 6 17	From now on let no one cause me trouble, for I bear on my body the marks of Jesus.
+48 6 18	The grace of our Lord Jesus Christ be with your spirit, brothers. Amen.
