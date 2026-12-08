@@ -6300,3 +6300,98 @@
 50 4 21	Greet every saint in Christ Jesus. The brothers who are with me greet you.
 50 4 22	All the saints greet you, especially those of Caesar's household.
 50 4 23	The grace of the Lord Jesus Christ be with your spirit.
+51 1 1	Paul, an apostle of Christ Jesus through the will of God, and Timothy the brother,
+51 1 2	to the saints and faithful brothers in Christ who are in Colossae: Grace to you and peace from God our Father.
+51 1 3	We give thanks to God, the Father of our Lord Jesus Christ, always praying for you,
+51 1 4	having heard of your faith in Christ Jesus and the love that you have toward all the saints
+51 1 5	because of the hope laid up for you in the heavens, of which you heard before in the word of the truth of the gospel
+51 1 6	that has come to you, just as in all the world also it is bearing fruit and growing, as it is also among you, from the day you heard and came to know the grace of God in truth;
+51 1 7	just as you learned from Epaphras, our beloved fellow slave, who is a faithful minister of Christ on our behalf,
+51 1 8	who also made known to us your love in the Spirit.
+51 1 9	For this reason we also, from the day we heard, have not ceased praying for you and asking that you may be filled with the knowledge of his will in all spiritual wisdom and understanding,
+51 1 10	so as to walk worthily of the Lord, to please him in every way, bearing fruit in every good work and growing in the knowledge of God,
+51 1 11	being strengthened with all power according to the might of his glory, for all endurance and patience with joy,
+51 1 12	giving thanks to the Father, who has qualified you for the share of the inheritance of the saints in the light,
+51 1 13	who rescued us from the authority of the darkness and transferred us into the kingdom of the Son of his love,
+51 1 14	in whom we have the redemption, the forgiveness of sins;
+51 1 15	who is the image of the invisible God, the firstborn of all creation,
+51 1 16	because in him all things were created, in the heavens and on the earth, the visible and the invisible, whether thrones or lordships or rulers or authorities; all things have been created through him and for him.
+51 1 17	And he is before all things, and in him all things hold together.
+51 1 18	And he is the head of the body, the church; he is the beginning, the firstborn from the dead, so that he himself might come to have first place in all things,
+51 1 19	because in him all the fullness was pleased to dwell,
+51 1 20	and through him to reconcile all things to him, having made peace through the blood of his cross, [through him,] whether the things on the earth or the things in the heavens.
+51 1 21	And you, who were once alienated and enemies in mind in evil works,
+51 1 22	he has now reconciled in the body of his flesh through death, to present you holy and blameless and above reproach before him,
+51 1 23	if indeed you continue in the faith, grounded and steadfast and not being moved away from the hope of the gospel that you heard, which was proclaimed in all creation under heaven, of which I, Paul, became a minister.
+51 1 24	Now I rejoice in my sufferings for you, and I am filling up in my flesh what is lacking of the afflictions of Christ on behalf of his body, which is the church,
+51 1 25	of which I became a minister according to the stewardship of God that was given to me for you, to fulfill the word of God,
+51 1 26	the mystery that has been hidden from the ages and from the generations, but now has been made manifest to his saints,
+51 1 27	to whom God willed to make known what is the riches of the glory of this mystery among the nations, which is Christ in you, the hope of glory.
+51 1 28	Him we announce, admonishing every man and teaching every man in all wisdom, so that we may present every man mature in Christ;
+51 1 29	for which I also labor, striving according to his working, which works in me in power.
+51 2 1	For I want you to know how great a struggle I have for you and for those in Laodicea, and for as many as have not seen my face in the flesh,
+51 2 2	so that their hearts may be encouraged, being knit together in love, and unto all the riches of the full assurance of understanding, unto the knowledge of the mystery of God, Christ,
+51 2 3	in whom are hidden all the treasures of wisdom and knowledge.
+51 2 4	I say this so that no one may delude you with persuasive speech.
+51 2 5	For even though I am absent in the flesh, yet I am with you in spirit, rejoicing and seeing your good order and the firmness of your faith in Christ.
+51 2 6	Therefore, as you received Christ Jesus the Lord, walk in him,
+51 2 7	having been rooted and being built up in him and established in the faith, just as you were taught, abounding in thanksgiving.
+51 2 8	See to it that no one takes you captive through philosophy and empty deceit, according to the tradition of men, according to the elementary principles of the world, and not according to Christ;
+51 2 9	because in him all the fullness of the Godhead dwells bodily,
+51 2 10	and you have been filled in him, who is the head of every ruler and authority,
+51 2 11	in whom you were also circumcised with a circumcision not made with hands, in the putting off of the body of the flesh, in the circumcision of Christ,
+51 2 12	having been buried with him in baptism, in which you were also raised with him through faith in the working of God, who raised him from the dead.
+51 2 13	And you, being dead in your trespasses and the uncircumcision of your flesh, he made alive together with him, having forgiven us all our trespasses,
+51 2 14	having wiped out the handwriting of decrees that was against us, which was opposed to us; and he has taken it out of the way, having nailed it to the cross.
+51 2 15	Having stripped the rulers and the authorities, he made a public display of them, triumphing over them in it.
+51 2 16	Therefore let no one judge you in eating or in drinking, or in respect of a festival or a new moon or sabbaths,
+51 2 17	which are a shadow of the things to come, but the body belongs to Christ.
+51 2 18	Let no one disqualify you, delighting in humility and the worship of the angels, going into detail about what he has seen, vainly puffed up by the mind of his flesh,
+51 2 19	and not holding fast to the head, from whom the whole body, supplied and knit together through the joints and ligaments, grows with the growth of God.
+51 2 20	If you died with Christ from the elementary principles of the world, why, as though living in the world, do you submit to decrees:
+51 2 21	"Do not handle, do not taste, do not touch,"
+51 2 22	(things which are all destined to perish with use), according to the commandments and teachings of men?
+51 2 23	These things indeed have a word of wisdom in self-made worship and humility and severe treatment of the body, but are not of any value against the indulgence of the flesh.
+51 3 1	If then you were raised with Christ, seek the things above, where Christ is, seated at the right hand of God.
+51 3 2	Set your mind on the things above, not on the things on the earth.
+51 3 3	For you died, and your life has been hidden with Christ in God.
+51 3 4	When Christ, your life, is made manifest, then you also will be made manifest with him in glory.
+51 3 5	Put to death therefore the members that are on the earth: sexual immorality, uncleanness, passion, evil desire, and greed, which is idolatry,
+51 3 6	because of which the wrath of God is coming upon the sons of disobedience;
+51 3 7	in which you also once walked, when you were living in these things.
+51 3 8	But now you also, put them all away: anger, fury, malice, slander, filthy talk out of your mouth.
+51 3 9	Do not lie to one another, since you have put off the old man with its practices
+51 3 10	and have put on the new, which is being renewed unto knowledge according to the image of the one who created it,
+51 3 11	where there is not Greek and Jew, circumcision and uncircumcision, barbarian, Scythian, slave, free, but Christ is all and in all.
+51 3 12	Put on therefore, as God's chosen ones, holy and beloved, inward affections of compassion, kindness, humility, meekness, patience,
+51 3 13	bearing with one another and forgiving each other, if anyone has a complaint against anyone; just as the Lord forgave you, so also you.
+51 3 14	And over all these things put on love, which is the bond of perfection.
+51 3 15	And let the peace of Christ rule in your hearts, to which also you were called in one body; and be thankful.
+51 3 16	Let the word of Christ dwell in you richly in all wisdom, teaching and admonishing one another with psalms, hymns, spiritual songs, in grace singing in your hearts to God.
+51 3 17	And whatever you do, in word or in deed, do all in the name of the Lord Jesus, giving thanks to God the Father through him.
+51 3 18	Wives, submit to your husbands, as is fitting in the Lord.
+51 3 19	Husbands, love your wives and do not be bitter toward them.
+51 3 20	Children, obey your parents in all things, for this is well pleasing in the Lord.
+51 3 21	Fathers, do not provoke your children, so that they may not lose heart.
+51 3 22	Slaves, obey in all things those who are your lords according to the flesh, not with eye-service as men-pleasers, but in singleness of heart, fearing the Lord.
+51 3 23	Whatever you do, work from the soul, as to the Lord and not to men,
+51 3 24	knowing that from the Lord you will receive the reward of the inheritance. You serve the Lord Christ as slaves.
+51 3 25	For the one who does wrong will receive back the wrong he has done, and there is no partiality.
+51 4 1	Lords, grant to your slaves what is just and equal, knowing that you also have a Lord in heaven.
+51 4 2	Continue steadfastly in prayer, keeping alert in it with thanksgiving,
+51 4 3	praying at the same time for us also, that God may open to us a door for the word, to speak the mystery of Christ, on account of which I am also bound,
+51 4 4	so that I may make it manifest as I ought to speak.
+51 4 5	Walk in wisdom toward those outside, redeeming the time.
+51 4 6	Let your word always be with grace, seasoned with salt, so that you may know how you ought to answer each one.
+51 4 7	All my affairs Tychicus will make known to you, the beloved brother and faithful minister and fellow slave in the Lord,
+51 4 8	whom I have sent to you for this very purpose, so that you may know the things about us and that he may comfort your hearts,
+51 4 9	with Onesimus, the faithful and beloved brother, who is one of you. They will make known to you all the things here.
+51 4 10	Aristarchus my fellow prisoner greets you, and Mark the cousin of Barnabas (about whom you received commands: if he comes to you, welcome him),
+51 4 11	and Jesus who is called Justus. These are the only ones of the circumcision who are fellow workers for the kingdom of God; they have become a comfort to me.
+51 4 12	Epaphras, who is one of you, a slave of Christ, greets you, always striving on your behalf in his prayers, that you may stand mature and fully assured in all the will of God.
+51 4 13	For I testify of him that he has much toil for you and for those in Laodicea and those in Hierapolis.
+51 4 14	Luke the beloved physician greets you, and Demas.
+51 4 15	Greet the brothers in Laodicea, and Nympha and the church in her house.
+51 4 16	And when this letter has been read among you, see that it is also read in the church of the Laodiceans, and that you also read the letter from Laodicea.
+51 4 17	And say to Archippus, "See to the ministry which you received in the Lord, that you fulfill it."
+51 4 18	The greeting by my own hand, Paul's. Remember my chains. Grace be with you.
