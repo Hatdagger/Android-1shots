@@ -6550,3 +6550,270 @@
 53 3 16	Now may the Lord of peace himself give you peace at all times and in every way. The Lord be with you all.
 53 3 17	I, Paul, write this greeting with my own hand. This is the mark in every letter; this is how I write.
 53 3 18	The grace of our Lord Jesus Christ be with you all. Amen.
+54 1 1	From Paul, an apostle of Jesus Christ by the command of God our Savior and of the Lord Jesus Christ, our hope,
+54 1 2	to Timothy, my true son in the faith: Grace, mercy, and peace from God our Father and Christ Jesus our Lord.
+54 1 3	When I was going into Macedonia, I urged you to stay on in Ephesus so that you could command certain people not to teach any different doctrine,
+54 1 4	and not to pay attention to myths and endless family trees. These things stir up arguments rather than building up God's work, which is by faith. So keep doing this.
+54 1 5	The goal of this command is love that comes from a pure heart, a good conscience, and sincere faith.
+54 1 6	Some have wandered away from these things and turned aside to empty talk.
+54 1 7	They want to be teachers of the law, but they do not understand what they are saying or the things they so confidently insist on.
+54 1 8	We know that the law is good if one uses it properly.
+54 1 9	We know that the law is not made for a righteous person, but for the lawless and rebellious, for the ungodly and sinful, for the unholy and irreverent, for those who kill their fathers or mothers, for murderers,
+54 1 10	for the sexually immoral, for men who have sex with men, for kidnappers, for liars, for perjurers, and for whatever else is contrary to sound teaching,
+54 1 11	the teaching that agrees with the glorious gospel of the blessed God, which he entrusted to me.
+54 1 12	I thank Christ Jesus our Lord, who has given me strength, because he judged me faithful and appointed me to his service.
+54 1 13	Even though I was once a blasphemer, a persecutor, and a violent man, I was shown mercy, because I acted in ignorance and unbelief.
+54 1 14	And the grace of our Lord overflowed for me, along with the faith and love that are in Christ Jesus.
+54 1 15	This saying is trustworthy and deserves full acceptance: Christ Jesus came into the world to save sinners, and I am the worst of them.
+54 1 16	But for that very reason I was shown mercy, so that in me, the worst of sinners, Jesus Christ might display his perfect patience, as an example for those who would believe in him for eternal life.
+54 1 17	Now to the King eternal, immortal, invisible, the only wise God, be honor and glory forever and ever. Amen.
+54 1 18	Timothy, my son, I give you this command, in keeping with the prophecies once made about you, so that by them you may fight the good fight,
+54 1 19	holding on to faith and a good conscience. Some have pushed these aside and have shipwrecked their faith.
+54 1 20	Among them are Hymenaeus and Alexander, whom I have handed over to Satan so that they may learn not to blaspheme.
+54 2 1	First of all, then, I urge that requests, prayers, intercessions, and thanksgiving be made for all people,
+54 2 2	for kings and for all who are in authority, so that we may live quiet and peaceful lives in all godliness and dignity.
+54 2 3	This is good, and it pleases God our Savior,
+54 2 4	who wants all people to be saved and to come to the knowledge of the truth.
+54 2 5	For there is one God, and one go-between between God and mankind, the man Christ Jesus,
+54 2 6	who gave himself as a ransom for all, the testimony given at the proper time.
+54 2 7	For this I was appointed a preacher and an apostle (I am telling the truth in Christ, I am not lying), a teacher of the Gentiles in faith and truth.
+54 2 8	So I want men everywhere to pray, lifting up holy hands, without anger or arguing.
+54 2 9	In the same way I want women to dress modestly, with decency and good sense, not with braided hair or gold or pearls or expensive clothes,
+54 2 10	but with good works, which is fitting for women who claim to worship God.
+54 2 11	Let a woman learn quietly with all submission.
+54 2 12	I do not allow a woman to teach or to have authority over a man; she is to remain quiet.
+54 2 13	For Adam was formed first, then Eve.
+54 2 14	And Adam was not deceived, but the woman was deceived and fell into wrongdoing.
+54 2 15	Yet she will be saved through childbearing, if they continue in faith, love, and holiness, with good sense.
+54 3 1	This saying is true: if anyone wants to be an overseer, he desires a good work.
+54 3 2	An overseer, then, must be beyond reproach, the husband of one wife, clear-headed, self-controlled, respectable, welcoming to guests, and able to teach.
+54 3 3	He must not be a drunkard, not violent, not greedy for dishonest gain, but gentle, not quarrelsome, and not a lover of money.
+54 3 4	He must manage his own household well, keeping his children under control with all dignity.
+54 3 5	(For if someone does not know how to manage his own household, how will he take care of God's church?)
+54 3 6	He must not be a new believer, or he may become puffed up with pride and fall into the same judgment as the devil.
+54 3 7	He must also have a good reputation with outsiders, so that he will not fall into disgrace and into the devil's trap.
+54 3 8	In the same way, deacons must be worthy of respect, not two-faced, not given to much wine, not greedy for dishonest gain.
+54 3 9	They must hold on to the mystery of the faith with a clear conscience.
+54 3 10	They too must first be tested. Then, if there is nothing against them, let them serve as deacons.
+54 3 11	In the same way their wives must be worthy of respect, not slanderers, but clear-headed and faithful in everything.
+54 3 12	A deacon must be the husband of one wife, managing his children and his own household well.
+54 3 13	For those who serve well as deacons gain a good standing for themselves and great confidence in the faith that is in Christ Jesus.
+54 3 14	I am writing these things to you, though I hope to come to you soon.
+54 3 15	But if I am delayed, I write so that you will know how people ought to conduct themselves in God's household, which is the church of the living God, the pillar and foundation of the truth.
+54 3 16	Beyond all question, the mystery of godliness is great: God was revealed in the flesh, shown to be right by the Spirit, seen by angels, preached among the Gentiles, believed on in the world, taken up in glory.
+54 4 1	Now the Spirit clearly says that in later times some will abandon the faith and follow deceiving spirits and teachings of demons.
+54 4 2	These teachings come through the hypocrisy of liars, whose consciences have been burned as with a hot iron.
+54 4 3	They forbid people to marry and order them to keep away from certain foods, which God created to be received with thanksgiving by those who believe and know the truth.
+54 4 4	For everything God created is good, and nothing is to be rejected if it is received with thanksgiving,
+54 4 5	because it is made holy by the word of God and prayer.
+54 4 6	If you point these things out to the brothers, you will be a good servant of Christ Jesus, nourished on the words of the faith and of the good teaching you have followed.
+54 4 7	But have nothing to do with godless myths and old wives' tales. Instead, train yourself for godliness.
+54 4 8	For physical training is of some value, but godliness is of value in every way, holding promise for the present life and for the life to come.
+54 4 9	This saying is trustworthy and deserves full acceptance.
+54 4 10	For this is why we work hard and suffer insults: because we have put our hope in the living God, who is the Savior of all people, especially of those who believe.
+54 4 11	Command and teach these things.
+54 4 12	Do not let anyone look down on you because you are young, but set an example for the believers in speech, in conduct, in love, in spirit, in faith, and in purity.
+54 4 13	Until I come, devote yourself to the public reading of scripture, to encouragement, and to teaching.
+54 4 14	Do not neglect the gift that is in you, which was given to you through prophecy when the elders laid their hands on you.
+54 4 15	Think carefully about these things and give yourself completely to them, so that everyone may see your progress.
+54 4 16	Keep a close watch on yourself and on your teaching. Stay with them, for by doing this you will save both yourself and those who hear you.
+54 5 1	Do not speak harshly to an older man, but appeal to him as you would to a father. Treat younger men as brothers,
+54 5 2	older women as mothers, and younger women as sisters, with complete purity.
+54 5 3	Honor widows who are truly widows.
+54 5 4	But if a widow has children or grandchildren, let them first learn to show godliness to their own family and to repay their parents, for this pleases God.
+54 5 5	The woman who is truly a widow and left all alone has put her hope in God, and she continues night and day in requests and prayers.
+54 5 6	But the widow who lives for pleasure is dead even while she lives.
+54 5 7	Give these commands too, so that they will be beyond reproach.
+54 5 8	But if anyone does not provide for his own relatives, and especially for his own household, he has denied the faith and is worse than an unbeliever.
+54 5 9	No widow should be put on the list unless she is at least sixty years old and was faithful to her husband,
+54 5 10	and is known for good works: if she has brought up children, shown hospitality to strangers, washed the feet of the saints, helped those in trouble, and given herself to every kind of good work.
+54 5 11	But do not put younger widows on the list. For when their passions draw them away from Christ, they want to marry,
+54 5 12	and so they bring judgment on themselves for breaking their first pledge.
+54 5 13	Besides that, they learn to be idle, going around from house to house. And they are not only idle, but also gossips and busybodies, saying things they should not.
+54 5 14	So I want the younger widows to marry, have children, manage their homes, and give the enemy no opportunity for slander.
+54 5 15	For some have already turned away to follow Satan.
+54 5 16	If any believing man or woman has widows in the family, let them help them, and do not let the church be burdened, so that it can help those who are truly widows.
+54 5 17	Elders who lead well should be considered worthy of double honor, especially those who work hard at preaching and teaching.
+54 5 18	For the scripture says, "Do not muzzle the ox while it is treading out the grain," and, "The worker deserves his wages."
+54 5 19	Do not accept an accusation against an elder unless it is brought by two or three witnesses.
+54 5 20	Those who keep on sinning should be corrected in front of everyone, so that the rest may be afraid.
+54 5 21	I charge you before God and Christ Jesus and the chosen angels to keep these instructions without prejudice, doing nothing out of favoritism.
+54 5 22	Do not be quick to lay hands on anyone, and do not share in the sins of others. Keep yourself pure.
+54 5 23	Stop drinking only water, and use a little wine for the sake of your stomach and your frequent illnesses.
+54 5 24	The sins of some people are obvious, going ahead of them to judgment, but the sins of others show up later.
+54 5 25	In the same way, good works are obvious, and even those that are not cannot stay hidden.
+54 6 1	All who are under the yoke as slaves should consider their masters worthy of full respect, so that the name of God and our teaching will not be spoken against.
+54 6 2	Those who have believing masters should not show them less respect because they are brothers. Instead they should serve them all the better, because those who benefit from their work are believers and dearly loved. Teach and urge these things.
+54 6 3	If anyone teaches something different and does not agree with the sound words of our Lord Jesus Christ and with the teaching that fits with godliness,
+54 6 4	he is puffed up with pride and understands nothing. He has an unhealthy craving for arguments and fights about words. These lead to envy, quarreling, insults, evil suspicions,
+54 6 5	and constant friction between people whose minds are corrupt and who have lost hold of the truth. They think that godliness is a way to get rich. Keep away from such people.
+54 6 6	But godliness with contentment is great gain.
+54 6 7	For we brought nothing into the world, and we certainly cannot take anything out of it.
+54 6 8	If we have food and clothing, we will be content with that.
+54 6 9	But those who want to get rich fall into temptation and a trap, and into many foolish and harmful desires that plunge people into ruin and destruction.
+54 6 10	For the love of money is a root of all kinds of evil. Some people, longing for it, have wandered from the faith and pierced themselves with many sorrows.
+54 6 11	But you, man of God, run from these things. Pursue righteousness, godliness, faith, love, endurance, and gentleness.
+54 6 12	Fight the good fight of the faith. Take hold of the eternal life to which you were called when you made your good confession in front of many witnesses.
+54 6 13	I charge you before God, who gives life to all things, and before Christ Jesus, who made the good confession when he testified before Pontius Pilate,
+54 6 14	to keep this command without stain or reproach until the appearing of our Lord Jesus Christ.
+54 6 15	God will bring this about in his own time. He is the blessed and only Ruler, the King of kings and Lord of lords,
+54 6 16	who alone is immortal, who lives in light no one can approach, whom no one has seen or can see. To him be honor and power forever. Amen.
+54 6 17	Command those who are rich in this present world not to be proud, and not to put their hope in riches, which are so uncertain, but in the living God, who richly gives us everything to enjoy.
+54 6 18	Command them to do good, to be rich in good works, to be generous and ready to share.
+54 6 19	In this way they will store up for themselves a good foundation for the future, so that they may take hold of the life that is real.
+54 6 20	Timothy, guard what has been entrusted to you. Turn away from godless, empty chatter and the contradictions of what is falsely called knowledge.
+54 6 21	By claiming it, some have wandered from the faith. Grace be with you. Amen.
+55 1 1	From Paul, an apostle of Jesus Christ by the will of God, sent to tell of the promise of life that is in Christ Jesus,
+55 1 2	to Timothy, my dearly loved son: Grace, mercy, and peace from God the Father and Christ Jesus our Lord.
+55 1 3	I thank God, whom I serve with a clear conscience as my ancestors did, as I remember you constantly in my prayers night and day.
+55 1 4	I remember your tears, and I long to see you, so that I may be filled with joy.
+55 1 5	I am reminded of your sincere faith, which first lived in your grandmother Lois and your mother Eunice, and I am sure it lives in you as well.
+55 1 6	That is why I remind you to fan into flame the gift of God that is in you through the laying on of my hands.
+55 1 7	For God did not give us a spirit of fear, but of power, of love, and of a sound mind.
+55 1 8	So do not be ashamed of the testimony about our Lord, or of me his prisoner. Instead, share in suffering for the gospel by the power of God.
+55 1 9	He saved us and called us with a holy calling, not because of anything we had done, but because of his own purpose and grace. This grace was given us in Christ Jesus before time began,
+55 1 10	but it has now been revealed through the appearing of our Savior Christ Jesus, who has destroyed death and brought life and immortality to light through the gospel.
+55 1 11	For this gospel I was appointed a preacher, an apostle, and a teacher of the Gentiles.
+55 1 12	That is why I am suffering these things. But I am not ashamed, for I know whom I have believed, and I am sure he is able to guard what I have entrusted to him until that day.
+55 1 13	Hold on to the pattern of sound words you heard from me, in the faith and love that are in Christ Jesus.
+55 1 14	Guard the good thing entrusted to you, with the help of the Holy Spirit who lives in us.
+55 1 15	You know that everyone in Asia has turned away from me, including Phygelus and Hermogenes.
+55 1 16	May the Lord show mercy to the household of Onesiphorus, because he often refreshed me and was not ashamed of my chain.
+55 1 17	In fact, when he was in Rome, he searched hard for me until he found me.
+55 1 18	May the Lord grant that he finds mercy from the Lord on that day. And you know very well how much he helped me in Ephesus.
+55 2 1	So you, my son, be strong in the grace that is in Christ Jesus.
+55 2 2	And what you have heard from me in front of many witnesses, entrust to faithful men who will be able to teach others as well.
+55 2 3	Endure hardship with us like a good soldier of Christ Jesus.
+55 2 4	No soldier on duty gets tangled up in the affairs of everyday life, since he wants to please the one who enlisted him.
+55 2 5	Likewise, an athlete is not crowned unless he competes by the rules.
+55 2 6	The farmer who does the hard work should be the first to get a share of the crops.
+55 2 7	Think over what I am saying, and the Lord will give you understanding in everything.
+55 2 8	Remember Jesus Christ, raised from the dead, descended from David. This is my gospel,
+55 2 9	for which I am suffering, even to the point of being chained like a criminal. But the word of God is not chained.
+55 2 10	So I endure everything for the sake of those God has chosen, so that they too may obtain the salvation that is in Christ Jesus, with eternal glory.
+55 2 11	This saying is trustworthy: if we died with him, we will also live with him;
+55 2 12	if we endure, we will also reign with him; if we deny him, he will also deny us;
+55 2 13	if we are faithless, he remains faithful, for he cannot deny himself.
+55 2 14	Keep reminding them of these things. Warn them before the Lord not to fight about words. It does no good and only ruins those who listen.
+55 2 15	Do your best to present yourself to God as one approved, a worker who has nothing to be ashamed of, handling the word of truth correctly.
+55 2 16	But avoid godless, empty chatter, because it leads people further and further into ungodliness.
+55 2 17	Their teaching will spread like gangrene. Among them are Hymenaeus and Philetus,
+55 2 18	who have wandered away from the truth. They say that the resurrection has already happened, and they are overturning the faith of some.
+55 2 19	Nevertheless, God's firm foundation stands, bearing this seal: "The Lord knows those who are his," and, "Everyone who names the name of the Lord must turn away from wickedness."
+55 2 20	In a large house there are not only things made of gold and silver, but also of wood and clay. Some are for honorable use and some for common use.
+55 2 21	So if anyone cleanses himself from what is dishonorable, he will be a vessel for honorable use, set apart as holy, useful to the master of the house, and ready for every good work.
+55 2 22	Run from youthful passions, and pursue righteousness, faith, love, and peace, along with those who call on the Lord from a pure heart.
+55 2 23	Have nothing to do with foolish and ignorant arguments, because you know they breed quarrels.
+55 2 24	The Lord's servant must not quarrel, but must be kind to everyone, able to teach, and patient when wronged,
+55 2 25	gently correcting those who oppose him. Perhaps God will give them repentance that leads them to know the truth,
+55 2 26	and they will come to their senses and escape from the trap of the devil, who has taken them captive to do his will.
+55 3 1	But understand this: in the last days there will be dangerous times.
+55 3 2	For people will be lovers of themselves, lovers of money, boastful, proud, abusive, disobedient to their parents, ungrateful, unholy,
+55 3 3	without natural affection, unforgiving, slanderers, without self-control, brutal, haters of what is good,
+55 3 4	traitors, reckless, conceited, lovers of pleasure rather than lovers of God.
+55 3 5	They will have an outward form of godliness but deny its power. Stay away from such people.
+55 3 6	For among them are those who worm their way into homes and gain control over weak-willed women, who are weighed down with sins and led astray by all kinds of desires.
+55 3 7	These women are always learning but never able to arrive at a knowledge of the truth.
+55 3 8	Just as Jannes and Jambres opposed Moses, so these men also oppose the truth. They are men of corrupt minds, and as far as the faith is concerned, they have failed the test.
+55 3 9	But they will not get very far, for their folly will be plain to everyone, as was the folly of those two.
+55 3 10	But you have closely followed my teaching, my way of life, my purpose, faith, patience, love, and endurance,
+55 3 11	my persecutions and sufferings, the things that happened to me at Antioch, Iconium, and Lystra. What persecutions I endured! Yet the Lord rescued me from all of them.
+55 3 12	In fact, everyone who wants to live a godly life in Christ Jesus will be persecuted.
+55 3 13	But evil men and impostors will go from bad to worse, deceiving others and being deceived themselves.
+55 3 14	But as for you, continue in what you have learned and have become convinced of, because you know who taught you.
+55 3 15	And since you were a child you have known the holy scriptures, which are able to make you wise for salvation through faith in Christ Jesus.
+55 3 16	All scripture is breathed out by God and is useful for teaching, for correcting, for setting things right, and for training in righteousness,
+55 3 17	so that the man of God may be complete, fully equipped for every good work.
+55 4 1	So I charge you before God and Christ Jesus, who will judge the living and the dead when he appears and comes in his kingdom:
+55 4 2	preach the word. Be ready when it is convenient and when it is not. Correct, rebuke, and encourage, with great patience and careful teaching.
+55 4 3	For the time will come when people will not put up with sound teaching. Instead, to suit their own desires, they will gather around them a great number of teachers to say what their itching ears want to hear.
+55 4 4	They will turn their ears away from the truth and turn aside to myths.
+55 4 5	But you, keep a clear head in everything, endure hardship, do the work of an evangelist, and carry out your ministry fully.
+55 4 6	For I am already being poured out like an offering, and the time of my departure has come.
+55 4 7	I have fought the good fight, I have finished the race, I have kept the faith.
+55 4 8	Now there is stored up for me the crown of righteousness, which the Lord, the righteous Judge, will give me on that day, and not only to me, but also to all who have longed for his appearing.
+55 4 9	Do your best to come to me soon,
+55 4 10	for Demas has deserted me because he loved this present world, and he has gone to Thessalonica. Crescens has gone to Galatia, and Titus to Dalmatia.
+55 4 11	Only Luke is with me. Get Mark and bring him with you, because he is useful to me in my ministry.
+55 4 12	I have sent Tychicus to Ephesus.
+55 4 13	When you come, bring the cloak I left with Carpus at Troas, and the books, especially the parchments.
+55 4 14	Alexander the coppersmith did me a great deal of harm. The Lord will pay him back for what he has done.
+55 4 15	You too should be on your guard against him, for he strongly opposed our message.
+55 4 16	At my first defense no one stood with me; everyone deserted me. May it not be held against them.
+55 4 17	But the Lord stood by me and gave me strength, so that through me the message might be fully proclaimed and all the Gentiles might hear it. And I was rescued from the lion's mouth.
+55 4 18	The Lord will rescue me from every evil work and bring me safely into his heavenly kingdom. To him be glory forever and ever. Amen.
+55 4 19	Greet Prisca and Aquila, and the household of Onesiphorus.
+55 4 20	Erastus stayed in Corinth, and I left Trophimus sick at Miletus.
+55 4 21	Do your best to come before winter. Eubulus greets you, and so do Pudens, Linus, Claudia, and all the brothers.
+55 4 22	The Lord Jesus Christ be with your spirit. Grace be with you. Amen.
+56 1 1	From Paul, a servant of God and an apostle of Jesus Christ, sent to further the faith of God's chosen people and their knowledge of the truth that leads to godliness,
+56 1 2	in the hope of eternal life, which God, who does not lie, promised before time began.
+56 1 3	At the proper time he revealed his word through the preaching entrusted to me by the command of God our Savior.
+56 1 4	To Titus, my true son in the faith we share: Grace, mercy, and peace from God the Father and the Lord Jesus Christ our Savior.
+56 1 5	The reason I left you in Crete was so that you could put in order what was still unfinished and appoint elders in every town, as I directed you.
+56 1 6	An elder must be blameless, the husband of one wife, with children who believe and are not accused of wild living or rebellion.
+56 1 7	For an overseer, as God's manager, must be blameless. He must not be arrogant or quick-tempered, not a drunkard, not violent, not greedy for dishonest gain.
+56 1 8	Instead he must be welcoming to guests, a lover of what is good, sensible, fair, holy, and self-controlled.
+56 1 9	He must hold firmly to the trustworthy message as it was taught, so that he can encourage others with sound teaching and correct those who oppose it.
+56 1 10	For there are many rebellious people, empty talkers and deceivers, especially those of the circumcision group.
+56 1 11	They must be silenced, because they are upsetting whole households by teaching what they should not, all for dishonest gain.
+56 1 12	One of their own, a prophet of theirs, said, "Cretans are always liars, evil beasts, lazy gluttons."
+56 1 13	This statement is true. So correct them sharply, so that they may be sound in the faith,
+56 1 14	and pay no attention to Jewish myths or to the commands of people who turn away from the truth.
+56 1 15	To the pure, all things are pure. But to those who are defiled and do not believe, nothing is pure. In fact, both their minds and their consciences are defiled.
+56 1 16	They claim to know God, but they deny him by what they do. They are detestable, disobedient, and unfit for any good work.
+56 2 1	But as for you, teach what fits with sound doctrine.
+56 2 2	Older men are to be clear-headed, worthy of respect, self-controlled, and sound in faith, in love, and in endurance.
+56 2 3	Likewise, older women are to live in a way that fits holiness, not slanderers, not slaves to much wine. They are to teach what is good,
+56 2 4	and so train the younger women to love their husbands and their children,
+56 2 5	to be sensible and pure, to take care of their homes, to be kind, and to submit to their own husbands, so that no one will speak against the word of God.
+56 2 6	In the same way, urge the young men to be sensible.
+56 2 7	In everything set them an example by doing good works. In your teaching show integrity, seriousness, and sincerity,
+56 2 8	and sound speech that cannot be criticized, so that anyone who opposes you will be ashamed, having nothing bad to say about us.
+56 2 9	Teach slaves to submit to their own masters in everything, to try to please them, and not to talk back,
+56 2 10	not to steal from them, but to show that they can be fully trusted, so that in every way they will make the teaching about God our Savior attractive.
+56 2 11	For the grace of God has appeared, bringing salvation to all people.
+56 2 12	It teaches us to say no to ungodliness and worldly passions, and to live sensible, upright, and godly lives in this present age,
+56 2 13	while we wait for the blessed hope, the glorious appearing of our great God and Savior Jesus Christ.
+56 2 14	He gave himself for us to buy us back from all lawlessness and to purify for himself a people that are his very own, eager to do good works.
+56 2 15	Teach these things. Encourage and correct with all authority. Do not let anyone look down on you.
+56 3 1	Remind them to submit to rulers and authorities, to obey, and to be ready for every good work.
+56 3 2	Remind them to speak evil of no one, to avoid quarreling, to be gentle, and to show true courtesy to everyone.
+56 3 3	For we too were once foolish, disobedient, and led astray, slaves to all kinds of passions and pleasures. We lived in malice and envy, being hated and hating one another.
+56 3 4	But when the kindness and love of God our Savior for mankind appeared,
+56 3 5	he saved us, not because of righteous things we had done, but because of his mercy. He saved us through the washing of new birth and the renewing of the Holy Spirit,
+56 3 6	whom he poured out on us richly through Jesus Christ our Savior,
+56 3 7	so that, having been made right by his grace, we might become heirs with the hope of eternal life.
+56 3 8	This saying is trustworthy, and I want you to stress these things, so that those who have believed in God will be careful to devote themselves to good works. These things are good and useful for everyone.
+56 3 9	But avoid foolish arguments, family trees, quarrels, and fights about the law, because they are useless and empty.
+56 3 10	Warn a divisive person once, and then a second time. After that, have nothing more to do with him.
+56 3 11	You can be sure that such a person is twisted and sinful; he condemns himself.
+56 3 12	When I send Artemas or Tychicus to you, do your best to come to me at Nicopolis, because I have decided to spend the winter there.
+56 3 13	Do all you can to help Zenas the lawyer and Apollos on their way, and see that they have everything they need.
+56 3 14	Our people must also learn to devote themselves to good works, to meet urgent needs, so that they will not be unfruitful.
+56 3 15	Everyone with me sends you greetings. Greet those who love us in the faith. Grace be with you all. Amen.
+57 1 1	From Paul, a prisoner of Christ Jesus, and Timothy our brother, to Philemon, our dear friend and fellow worker,
+57 1 2	and to our dear sister Apphia, to Archippus our fellow soldier, and to the church that meets in your house:
+57 1 3	Grace and peace to you from God our Father and the Lord Jesus Christ.
+57 1 4	I always thank my God when I mention you in my prayers,
+57 1 5	because I hear of your love and of the faith you have toward the Lord Jesus and toward all the saints.
+57 1 6	I pray that the sharing of your faith may become effective as you come to know fully every good thing that is ours in Christ Jesus.
+57 1 7	Your love has given me great joy and encouragement, because you, brother, have refreshed the hearts of the saints.
+57 1 8	So, although in Christ I could be bold enough to order you to do what you ought to do,
+57 1 9	I would rather appeal to you on the basis of love. I, Paul, an old man and now also a prisoner of Christ Jesus,
+57 1 10	appeal to you for my son Onesimus, who became my son while I was in chains.
+57 1 11	Once he was useless to you, but now he is useful both to you and to me.
+57 1 12	I am sending him back to you, and with him I am sending my very heart.
+57 1 13	I would have liked to keep him with me, so that he could serve me in your place while I am in chains for the gospel.
+57 1 14	But I did not want to do anything without your consent, so that your good deed would not be forced, but done willingly.
+57 1 15	Perhaps the reason he was separated from you for a little while was so that you could have him back forever,
+57 1 16	no longer as a slave, but more than a slave, as a dear brother. He is very dear to me, and how much more to you, both as a man and as a brother in the Lord.
+57 1 17	So if you consider me your partner, welcome him as you would welcome me.
+57 1 18	If he has wronged you in any way or owes you anything, charge it to my account.
+57 1 19	I, Paul, am writing this with my own hand: I will repay it. Not to mention that you owe me your very self.
+57 1 20	Yes, brother, let me have some benefit from you in the Lord. Refresh my heart in Christ.
+57 1 21	I write to you confident of your obedience, knowing that you will do even more than I ask.
+57 1 22	And one more thing: get a guest room ready for me, because I hope that through your prayers I will be given back to you.
+57 1 23	Epaphras, my fellow prisoner in Christ Jesus, sends you greetings,
+57 1 24	and so do Mark, Aristarchus, Demas, and Luke, my fellow workers.
+57 1 25	The grace of our Lord Jesus Christ be with your spirit. Amen.
