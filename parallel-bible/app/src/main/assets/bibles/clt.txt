@@ -11193,6 +11193,828 @@
 13 29 28	And he died at a good old age, full of days, riches, and honor. And Solomon his son reigned in his place.
 13 29 29	And the acts of David the king, first and last, look, they are written in the words of Samuel the seer, and in the words of Nathan the prophet, and in the words of Gad the seer,
 13 29 30	with all his reign and his might and the times that passed over him and over Israel and over all the kingdoms of the lands.
+14 1 1	And Solomon the son of David established himself in his kingdom, and Yahweh his God was with him and made him exceedingly great.
+14 1 2	And Solomon spoke to all Israel, to the commanders of thousands and of hundreds, and to the judges, and to every leader in all Israel, the heads of fathers' houses.
+14 1 3	And Solomon, and all the assembly with him, went to the high place that was at Gibeon, for the tent of meeting of God, which Moses the servant of Yahweh had made in the wilderness, was there.
+14 1 4	But David had brought up the ark of God from Kiriath-jearim to the place that David had prepared for it, for he had pitched a tent for it in Jerusalem.
+14 1 5	And the bronze altar that Bezalel the son of Uri, son of Hur, had made was there before the tabernacle of Yahweh. And Solomon and the assembly sought it.
+14 1 6	And Solomon went up there to the bronze altar before Yahweh, which was at the tent of meeting, and offered a thousand burnt offerings on it.
+14 1 7	In that night God appeared to Solomon and said to him, "Ask what I shall give you."
+14 1 8	And Solomon said to God, "You have shown great steadfast love to David my father and have made me king in his place.
+14 1 9	Now, Yahweh God, let your word to David my father be confirmed, for you have made me king over a people as many as the dust of the earth.
+14 1 10	Now give me wisdom and knowledge, that I may go out and come in before this people, for who can judge this great people of yours?"
+14 1 11	And God said to Solomon, "Because this was in your heart, and you have not asked for riches, possessions, and honor, or the soul of those who hate you, and have not even asked for many days, but have asked for yourself wisdom and knowledge that you may judge my people over whom I have made you king,
+14 1 12	wisdom and knowledge are given to you. And I will also give you riches, possessions, and honor, such as none of the kings had who were before you, and none after you shall have the like."
+14 1 13	And Solomon came from the high place that was at Gibeon, from before the tent of meeting, to Jerusalem. And he reigned over Israel.
+14 1 14	And Solomon gathered chariots and horsemen. And he had one thousand four hundred chariots and twelve thousand horsemen, whom he stationed in the chariot cities and with the king in Jerusalem.
+14 1 15	And the king made silver and gold as common in Jerusalem as stones, and he made cedar as plentiful as the sycamores of the Shephelah.
+14 1 16	And the export of horses that Solomon had was from Egypt and Kue, and the king's traders received them from Kue at a price.
+14 1 17	And they brought up and exported from Egypt a chariot for six hundred shekels of silver and a horse for a hundred and fifty. And so, by their hand, they exported them to all the kings of the Hittites and the kings of Aram.
+14 2 1	And Solomon purposed to build a house for the name of Yahweh, and a house for his kingdom.
+14 2 2	And Solomon counted out seventy thousand men to carry burdens and eighty thousand to quarry in the hill country, and three thousand six hundred to oversee them.
+14 2 3	And Solomon sent to Huram king of Tyre, saying, "As you dealt with David my father and sent him cedars to build himself a house to dwell in, so deal with me.
+14 2 4	Look, I am building a house for the name of Yahweh my God, to dedicate it to him, to burn incense of sweet spices before him, and for the continual row of bread, and for burnt offerings morning and evening, on the Sabbaths and on the new moons and at the appointed feasts of Yahweh our God, forever. This is for Israel.
+14 2 5	And the house that I am building will be great, for our God is greater than all gods.
+14 2 6	But who is able to build him a house, since the heavens and the heavens of heavens cannot contain him? And who am I, that I should build him a house, except to burn incense before him?
+14 2 7	And now send me a skilled man to work in gold and in silver and in bronze and in iron, and in purple and crimson and blue, who knows how to engrave engravings, to be with the skilled men who are with me in Judah and in Jerusalem, whom David my father provided.
+14 2 8	And send me cedar, cypress, and algum timber from Lebanon, for I know that your servants know how to cut the timber of Lebanon. And look, my servants will be with your servants,
+14 2 9	to prepare timber for me in abundance, for the house that I am building will be great and wonderful.
+14 2 10	And look, to the woodcutters who cut the timber, your servants, I will give twenty thousand cors of crushed wheat, twenty thousand cors of barley, twenty thousand baths of wine, and twenty thousand baths of oil."
+14 2 11	And Huram the king of Tyre answered in writing, which he sent to Solomon: "Because Yahweh loves his people, he has made you king over them."
+14 2 12	And Huram said, "Blessed be Yahweh, the God of Israel, who made the heavens and the earth, who has given King David a wise son, knowing insight and understanding, who will build a house for Yahweh and a house for his kingdom.
+14 2 13	And now I have sent a skilled man, knowing understanding, Huram-abi,
+14 2 14	the son of a woman of the daughters of Dan, and his father was a man of Tyre. He knows how to work in gold and silver, bronze and iron, stone and wood, and in purple, blue, fine linen, and crimson, and to engrave any engraving and to devise any design that may be assigned him, with your skilled men and the skilled men of my lord David your father.
+14 2 15	And now the wheat and the barley, the oil and the wine, of which my lord has spoken, let him send to his servants.
+14 2 16	And we will cut timber from Lebanon, as much as you need, and bring it to you in rafts by sea to Joppa, and you shall bring it up to Jerusalem."
+14 2 17	And Solomon counted all the sojourners who were in the land of Israel, after the census that David his father had taken of them, and they were found to be a hundred and fifty-three thousand six hundred.
+14 2 18	And he made seventy thousand of them carriers of burdens, eighty thousand to quarry in the hill country, and three thousand six hundred as overseers to make the people work.
+14 3 1	And Solomon began to build the house of Yahweh in Jerusalem on Mount Moriah, where Yahweh had appeared to David his father, at the place that David had prepared, on the threshing floor of Ornan the Jebusite.
+14 3 2	And he began to build in the second month, on the second day, in the fourth year of his reign.
+14 3 3	And these are the foundations that Solomon laid for building the house of God: the length in cubits by the former measure was sixty cubits, and the breadth twenty cubits.
+14 3 4	And the porch in front of the house, its length across the breadth of the house, was twenty cubits, and the height a hundred and twenty. And he overlaid it on the inside with pure gold.
+14 3 5	And the great house he paneled with cypress wood and overlaid it with fine gold and made palm trees and chains on it.
+14 3 6	And he adorned the house with precious stones for beauty. And the gold was gold of Parvaim.
+14 3 7	And he overlaid the house with gold, the beams, the thresholds, and its walls and its doors, and he engraved cherubim on the walls.
+14 3 8	And he made the house of the holy of holies. Its length, corresponding to the breadth of the house, was twenty cubits, and its breadth was twenty cubits. And he overlaid it with fine gold, six hundred talents.
+14 3 9	And the weight of the nails was fifty shekels of gold. And he overlaid the upper rooms with gold.
+14 3 10	And in the house of the holy of holies he made two cherubim of sculptured work, and they overlaid them with gold.
+14 3 11	And the wings of the cherubim were twenty cubits long: one wing of the one, of five cubits, touched the wall of the house, and its other wing, of five cubits, touched the wing of the other cherub;
+14 3 12	and one wing of the other cherub, of five cubits, touched the wall of the house, and its other wing, also of five cubits, was joined to the wing of the first cherub.
+14 3 13	The wings of these cherubim spread out twenty cubits. And they stood on their feet, and their faces were toward the house.
+14 3 14	And he made the veil of blue and purple and crimson and fine linen, and worked cherubim on it.
+14 3 15	And in front of the house he made two pillars, thirty-five cubits long, and the capital that was on the top of each was five cubits.
+14 3 16	And he made chains in the inner sanctuary and put them on the tops of the pillars, and he made a hundred pomegranates and put them on the chains.
+14 3 17	And he set up the pillars in front of the temple, one on the right and one on the left. And he called the name of the one on the right Jachin, and the name of the one on the left Boaz.
+14 4 1	And he made an altar of bronze, twenty cubits its length and twenty cubits its breadth and ten cubits its height.
+14 4 2	And he made the sea of cast metal, ten cubits from brim to brim, round all around, and its height was five cubits, and a line of thirty cubits measured its circumference.
+14 4 3	And under it was the likeness of oxen all around encircling it, ten to a cubit, surrounding the sea all around. The oxen were in two rows, cast with it when it was cast.
+14 4 4	It stood on twelve oxen, three facing north, three facing west, three facing south, and three facing east. And the sea was set on them, and all their hindquarters were inward.
+14 4 5	And its thickness was a handbreadth, and its brim was made like the brim of a cup, like the flower of a lily. It held, it could contain, three thousand baths.
+14 4 6	And he made ten basins and set five on the right and five on the left, to wash in them. In them they rinsed what was used for the burnt offering. And the sea was for the priests to wash in.
+14 4 7	And he made the ten lampstands of gold according to their ordinance and set them in the temple, five on the right and five on the left.
+14 4 8	And he made ten tables and placed them in the temple, five on the right and five on the left. And he made a hundred basins of gold.
+14 4 9	And he made the court of the priests and the great court and doors for the court, and overlaid their doors with bronze.
+14 4 10	And he set the sea at the right side, toward the east, facing south.
+14 4 11	And Huram made the pots, the shovels, and the basins. So Huram finished doing the work that he did for King Solomon in the house of God:
+14 4 12	the two pillars, the bowls, and the two capitals on the tops of the pillars, and the two networks to cover the two bowls of the capitals that were on the tops of the pillars,
+14 4 13	and the four hundred pomegranates for the two networks, two rows of pomegranates for each network, to cover the two bowls of the capitals that were on the pillars.
+14 4 14	He made the stands, and he made the basins on the stands,
+14 4 15	the one sea, and the twelve oxen under it.
+14 4 16	And the pots, the shovels, the forks, and all their vessels Huram his father made for King Solomon for the house of Yahweh, of burnished bronze.
+14 4 17	In the plain of the Jordan the king cast them, in the thick clay between Succoth and Zeredah.
+14 4 18	And Solomon made all these vessels in great abundance, for the weight of the bronze was not sought out.
+14 4 19	And Solomon made all the vessels that were in the house of God: the golden altar, and the tables with the bread of the presence on them,
+14 4 20	and the lampstands and their lamps of pure gold to burn according to the ordinance before the inner sanctuary,
+14 4 21	and the flowers, the lamps, and the tongs, of gold, of purest gold,
+14 4 22	and the snuffers, the basins, the dishes, and the fire pans, of pure gold. And as for the entrance of the house, its inner doors to the holy of holies and the doors of the house to the temple were of gold.
+14 5 1	Thus all the work that Solomon did for the house of Yahweh was finished. And Solomon brought in the holy things of David his father, and the silver and the gold and all the vessels he put in the treasuries of the house of God.
+14 5 2	Then Solomon assembled the elders of Israel and all the heads of the tribes, the leaders of the fathers' houses of the sons of Israel, to Jerusalem, to bring up the ark of the covenant of Yahweh out of the city of David, that is, Zion.
+14 5 3	And all the men of Israel assembled to the king at the feast, that is, in the seventh month.
+14 5 4	And all the elders of Israel came, and the Levites took up the ark.
+14 5 5	And they brought up the ark and the tent of meeting and all the holy vessels that were in the tent; the priests, the Levites, brought them up.
+14 5 6	And King Solomon and all the congregation of Israel who had assembled to him were before the ark, sacrificing sheep and oxen that could not be counted or numbered for multitude.
+14 5 7	And the priests brought the ark of the covenant of Yahweh to its place, to the inner sanctuary of the house, to the holy of holies, underneath the wings of the cherubim.
+14 5 8	And the cherubim spread out their wings over the place of the ark, and the cherubim covered the ark and its poles from above.
+14 5 9	And the poles were so long that the ends of the poles were seen from the ark before the inner sanctuary, but they were not seen outside. And it is there to this day.
+14 5 10	There was nothing in the ark except the two tablets that Moses put there at Horeb, when Yahweh cut a covenant with the sons of Israel when they came out of Egypt.
+14 5 11	And when the priests came out of the holy place (for all the priests who were present had sanctified themselves, without keeping to their divisions,
+14 5 12	and the Levites who were singers, all of them, Asaph, Heman, and Jeduthun, and their sons and their brothers, clothed in fine linen, with cymbals and harps and lyres, were standing east of the altar, and with them a hundred and twenty priests blowing trumpets;
+14 5 13	and it was as one for the trumpeters and the singers to make one sound heard in praising and giving thanks to Yahweh), and when they raised the sound with trumpets and cymbals and instruments of song, and in praising Yahweh, "For he is good, for his steadfast love is forever," then the house was filled with a cloud, the house of Yahweh,
+14 5 14	and the priests could not stand to minister because of the cloud, for the glory of Yahweh filled the house of God.
+14 6 1	Then Solomon said, "Yahweh has said that he would dwell in thick darkness.
+14 6 2	But I have built you an exalted house, a place for you to dwell in forever."
+14 6 3	And the king turned his face around and blessed all the assembly of Israel, while all the assembly of Israel was standing.
+14 6 4	And he said, "Blessed be Yahweh, the God of Israel, who spoke with his mouth to David my father, and with his hands has fulfilled it, saying,
+14 6 5	'Since the day that I brought my people out of the land of Egypt, I have not chosen a city out of all the tribes of Israel in which to build a house, that my name might be there, and I chose no man to be leader over my people Israel;
+14 6 6	but I have chosen Jerusalem, that my name might be there, and I have chosen David to be over my people Israel.'
+14 6 7	And it was in the heart of David my father to build a house for the name of Yahweh, the God of Israel.
+14 6 8	But Yahweh said to David my father, 'Because it was in your heart to build a house for my name, you did well that it was in your heart.
+14 6 9	Nevertheless, you shall not build the house, but your son who shall come out from your loins, he shall build the house for my name.'
+14 6 10	And Yahweh has established his word that he spoke. For I have risen in place of David my father and sit on the throne of Israel, as Yahweh spoke, and I have built the house for the name of Yahweh, the God of Israel.
+14 6 11	And there I have set the ark, in which is the covenant of Yahweh that he cut with the sons of Israel."
+14 6 12	And he stood before the altar of Yahweh in front of all the assembly of Israel and spread out his palms.
+14 6 13	For Solomon had made a bronze platform, five cubits long, five cubits wide, and three cubits high, and had set it in the midst of the court. And he stood on it, and he knelt on his knees in front of all the assembly of Israel and spread out his palms toward the heavens,
+14 6 14	and said, "Yahweh, God of Israel, there is no God like you, in the heavens or on the earth, keeping covenant and steadfast love for your servants who walk before you with all their heart,
+14 6 15	who have kept for your servant David my father what you spoke to him. And you spoke with your mouth, and with your hand you have fulfilled it, as it is this day.
+14 6 16	And now, Yahweh, God of Israel, keep for your servant David my father what you spoke to him, saying, 'There shall not be cut off for you a man before me to sit on the throne of Israel, if only your sons guard their way, to walk in my law as you have walked before me.'
+14 6 17	And now, Yahweh, God of Israel, let your word be confirmed, which you spoke to your servant David.
+14 6 18	But will God indeed dwell with man on the earth? Look, the heavens and the heaven of heavens cannot contain you; how much less this house that I have built!
+14 6 19	Yet turn to the prayer of your servant and to his plea, Yahweh my God, listening to the cry and to the prayer that your servant prays before you,
+14 6 20	that your eyes may be open toward this house day and night, toward the place where you have said you would put your name, to listen to the prayer that your servant prays toward this place.
+14 6 21	And listen to the pleas of your servant and of your people Israel, when they pray toward this place. And you, listen from the place of your dwelling, from the heavens; and listen and forgive.
+14 6 22	If a man sins against his neighbor and an oath is laid on him to make him swear, and he comes and swears before your altar in this house,
+14 6 23	then listen from the heavens and act and judge your servants, repaying the wicked by bringing his way on his own head, and justifying the righteous by giving him according to his righteousness.
+14 6 24	And if your people Israel are struck down before an enemy because they have sinned against you, and they turn back and confess your name and pray and plead before you in this house,
+14 6 25	then listen from the heavens and forgive the sin of your people Israel, and bring them back to the ground that you gave to them and to their fathers.
+14 6 26	When the heavens are shut up and there is no rain because they have sinned against you, and they pray toward this place and confess your name and turn from their sin, because you afflict them,
+14 6 27	then listen in the heavens and forgive the sin of your servants and of your people Israel, when you teach them the good way in which they should walk, and give rain on your land, which you have given to your people as an inheritance.
+14 6 28	If there is famine in the land, if there is pestilence, blight, mildew, locust, caterpillar; if their enemies besiege them in the land of their gates; whatever plague, whatever sickness;
+14 6 29	whatever prayer, whatever plea is made by any man, by all your people Israel, each knowing his own plague and his own pain, and spreading out his palms toward this house,
+14 6 30	then listen from the heavens, the place of your dwelling, and forgive, and give to each man according to all his ways, whose heart you know (for you, you alone, know the heart of the sons of man),
+14 6 31	that they may fear you, to walk in your ways all the days that they live on the face of the ground that you gave to our fathers.
+14 6 32	And also concerning the foreigner, who is not of your people Israel, but comes from a far land for the sake of your great name and your strong hand and your outstretched arm, when they come and pray toward this house,
+14 6 33	then listen from the heavens, from the place of your dwelling, and do according to all for which the foreigner calls to you, that all the peoples of the earth may know your name and fear you, as do your people Israel, and that they may know that your name is called upon this house that I have built.
+14 6 34	When your people go out to battle against their enemies, by whatever way you send them, and they pray to you toward this city that you have chosen and the house that I have built for your name,
+14 6 35	then listen from the heavens to their prayer and their plea, and maintain their cause.
+14 6 36	When they sin against you (for there is no man who does not sin), and you are angry with them and give them to an enemy, and their captors carry them away captive to a land far or near,
+14 6 37	yet if they bring it back to their heart in the land where they have been carried captive, and turn and plead with you in the land of their captivity, saying, 'We have sinned; we have done perversely and acted wickedly,'
+14 6 38	and they turn back to you with all their heart and with all their soul in the land of their captivity, where they were carried captive, and pray toward their land, which you gave to their fathers, and the city that you have chosen, and the house that I have built for your name,
+14 6 39	then listen from the heavens, from the place of your dwelling, to their prayer and their pleas, and maintain their cause, and forgive your people who have sinned against you.
+14 6 40	Now, my God, let your eyes be open, please, and your ears attentive to the prayer of this place.
+14 6 41	And now arise, Yahweh God, to your resting place, you and the ark of your strength. Let your priests, Yahweh God, be clothed with salvation, and let your faithful ones rejoice in good.
+14 6 42	Yahweh God, do not turn away the face of your anointed one. Remember the steadfast love for David your servant."
+14 7 1	And when Solomon had finished praying, fire came down from the heavens and consumed the burnt offering and the sacrifices, and the glory of Yahweh filled the house.
+14 7 2	And the priests could not enter the house of Yahweh, because the glory of Yahweh filled the house of Yahweh.
+14 7 3	And all the sons of Israel were watching when the fire came down and the glory of Yahweh was on the house, and they bowed with their faces to the ground on the pavement and bowed down and gave thanks to Yahweh, "For he is good, for his steadfast love is forever."
+14 7 4	And the king and all the people were offering sacrifice before Yahweh.
+14 7 5	And King Solomon offered as a sacrifice twenty-two thousand oxen and a hundred and twenty thousand sheep. So the king and all the people dedicated the house of God.
+14 7 6	And the priests stood at their posts, and the Levites with the instruments of song of Yahweh that King David had made for giving thanks to Yahweh, "for his steadfast love is forever," whenever David praised by their hand. And the priests were blowing trumpets opposite them, and all Israel was standing.
+14 7 7	And Solomon sanctified the middle of the court that was before the house of Yahweh, for there he offered the burnt offerings and the fat of the peace offerings, because the bronze altar that Solomon had made could not hold the burnt offering and the grain offering and the fat.
+14 7 8	And Solomon held the feast at that time seven days, and all Israel with him, a very great assembly, from Lebo-hamath to the Brook of Egypt.
+14 7 9	And on the eighth day they held a solemn assembly, for they had kept the dedication of the altar seven days and the feast seven days.
+14 7 10	And on the twenty-third day of the seventh month he sent the people away to their tents, rejoicing and good of heart for the good that Yahweh had done for David and for Solomon and for Israel his people.
+14 7 11	Thus Solomon finished the house of Yahweh and the king's house. All that came into Solomon's heart to do in the house of Yahweh and in his own house he accomplished successfully.
+14 7 12	And Yahweh appeared to Solomon in the night and said to him, "I have heard your prayer and have chosen this place for myself as a house of sacrifice.
+14 7 13	If I shut up the heavens so that there is no rain, or if I command the locust to devour the land, or if I send pestilence among my people,
+14 7 14	and my people, who are called by my name, humble themselves and pray and seek my face and turn from their evil ways, then I will hear from the heavens and will forgive their sin and heal their land.
+14 7 15	Now my eyes will be open and my ears attentive to the prayer of this place.
+14 7 16	And now I have chosen and sanctified this house, that my name may be there forever. And my eyes and my heart will be there all the days.
+14 7 17	And as for you, if you will walk before me as David your father walked, doing according to all that I have commanded you and keeping my statutes and my ordinances,
+14 7 18	then I will establish the throne of your kingdom, as I covenanted with David your father, saying, 'There shall not be cut off for you a man ruling in Israel.'
+14 7 19	But if you turn away and forsake my statutes and my commandments that I have set before you, and go and serve other gods and bow down to them,
+14 7 20	then I will pluck them up from my ground that I have given them, and this house that I have sanctified for my name I will cast out of my sight, and I will make it a proverb and a byword among all the peoples.
+14 7 21	And this house, which was exalted, everyone passing by it will be appalled and say, 'Why has Yahweh done thus to this land and to this house?'
+14 7 22	And they will say, 'Because they forsook Yahweh, the God of their fathers, who brought them out of the land of Egypt, and laid hold on other gods and bowed down to them and served them. Therefore he has brought all this evil on them.'"
+14 8 1	And at the end of twenty years, in which Solomon had built the house of Yahweh and his own house,
+14 8 2	Solomon built the cities that Huram had given to Solomon, and settled the sons of Israel there.
+14 8 3	And Solomon went to Hamath-zobah and prevailed against it.
+14 8 4	And he built Tadmor in the wilderness and all the store cities that he built in Hamath.
+14 8 5	And he built Upper Beth-horon and Lower Beth-horon, fortified cities with walls, doors, and bar,
+14 8 6	and Baalath, and all the store cities that Solomon had, and all the cities for his chariots, and the cities for his horsemen, and all that Solomon desired to build in Jerusalem, in Lebanon, and in all the land of his dominion.
+14 8 7	All the people who were left of the Hittites, the Amorites, the Perizzites, the Hivites, and the Jebusites, who were not of Israel,
+14 8 8	of their sons who were left after them in the land, whom the sons of Israel had not destroyed, Solomon raised up as forced labor to this day.
+14 8 9	But of the sons of Israel Solomon made no slaves for his work; they were men of war, and commanders of his officers, and commanders of his chariots and his horsemen.
+14 8 10	And these were the chief officers of King Solomon, two hundred and fifty, who ruled over the people.
+14 8 11	And Solomon brought the daughter of Pharaoh up from the city of David to the house that he had built for her, for he said, "My wife shall not dwell in the house of David king of Israel, for the places to which the ark of Yahweh has come are holy."
+14 8 12	Then Solomon offered burnt offerings to Yahweh on the altar of Yahweh that he had built before the porch,
+14 8 13	as the matter of each day required, offering according to the commandment of Moses for the Sabbaths, the new moons, and the appointed feasts, three times in the year: at the Feast of Unleavened Bread, at the Feast of Weeks, and at the Feast of Booths.
+14 8 14	And according to the ordinance of David his father, he appointed the divisions of the priests for their service, and the Levites for their offices of praise and ministry before the priests as the matter of each day required, and the gatekeepers in their divisions for each gate, for so David the man of God had commanded.
+14 8 15	And they did not turn aside from the commandment of the king to the priests and Levites concerning any matter, or concerning the treasuries.
+14 8 16	Thus all the work of Solomon was accomplished from the day the foundation of the house of Yahweh was laid until it was finished. The house of Yahweh was complete.
+14 8 17	Then Solomon went to Ezion-geber and to Eloth on the shore of the sea in the land of Edom.
+14 8 18	And Huram sent him, by the hand of his servants, ships and servants who knew the sea, and they went with the servants of Solomon to Ophir and took from there four hundred and fifty talents of gold and brought it to King Solomon.
+14 9 1	And the queen of Sheba heard of the fame of Solomon, and she came to Jerusalem to test Solomon with riddles, with a very great retinue and camels bearing spices and gold in abundance and precious stones. And when she came to Solomon, she spoke with him all that was in her heart.
+14 9 2	And Solomon told her all her words; there was nothing hidden from Solomon that he did not tell her.
+14 9 3	And the queen of Sheba saw the wisdom of Solomon, and the house that he had built,
+14 9 4	and the food of his table, the seating of his servants, the attendance of his ministers and their clothing, his cupbearers and their clothing, and his ascent by which he went up to the house of Yahweh, and there was no more spirit in her.
+14 9 5	And she said to the king, "True was the word that I heard in my land of your words and of your wisdom,
+14 9 6	but I did not believe their words until I came and my own eyes had seen it. And look, not half the greatness of your wisdom was told me; you surpass the report that I heard.
+14 9 7	Happy are your men! Happy are these your servants, who stand before you continually and hear your wisdom!
+14 9 8	Blessed be Yahweh your God, who has delighted in you and set you on his throne as king for Yahweh your God! Because your God loved Israel to establish them forever, he has made you king over them, to do judgment and righteousness."
+14 9 9	And she gave the king a hundred and twenty talents of gold, and a very great abundance of spices, and precious stones. There were no spices such as those that the queen of Sheba gave to King Solomon.
+14 9 10	And also the servants of Huram and the servants of Solomon, who brought gold from Ophir, brought algum wood and precious stones.
+14 9 11	And the king made of the algum wood stairways for the house of Yahweh and for the king's house, and lyres and harps for the singers. There was nothing like them seen before in the land of Judah.
+14 9 12	And King Solomon gave to the queen of Sheba all her desire, whatever she asked, besides what she had brought to the king. And she turned and went to her own land, she and her servants.
+14 9 13	And the weight of the gold that came to Solomon in one year was six hundred and sixty-six talents of gold,
+14 9 14	besides that which the envoys and the merchants brought. And all the kings of Arabia and the governors of the land brought gold and silver to Solomon.
+14 9 15	And King Solomon made two hundred large shields of beaten gold; six hundred shekels of beaten gold went into each large shield.
+14 9 16	And three hundred shields of beaten gold; three hundred shekels of gold went into each shield. And the king put them in the House of the Forest of Lebanon.
+14 9 17	And the king made a great throne of ivory and overlaid it with pure gold.
+14 9 18	And the throne had six steps and a footstool of gold, which were fastened to the throne, and on each side of the seat were armrests, and two lions standing beside the armrests,
+14 9 19	and twelve lions standing there on the six steps, on each side. The like was never made for any kingdom.
+14 9 20	And all King Solomon's drinking vessels were of gold, and all the vessels of the House of the Forest of Lebanon were of pure gold. Silver was not counted as anything in the days of Solomon.
+14 9 21	For the king's ships went to Tarshish with the servants of Huram. Once every three years the ships of Tarshish came bringing gold, silver, ivory, apes, and peacocks.
+14 9 22	And King Solomon became greater than all the kings of the earth in riches and in wisdom.
+14 9 23	And all the kings of the earth sought the face of Solomon to hear his wisdom, which God had put in his heart.
+14 9 24	And each of them brought his present, articles of silver and of gold, garments, weapons, spices, horses, and mules, the matter of a year in its year.
+14 9 25	And Solomon had four thousand stalls for horses and chariots, and twelve thousand horsemen, whom he stationed in the chariot cities and with the king in Jerusalem.
+14 9 26	And he ruled over all the kings from the River to the land of the Philistines and to the border of Egypt.
+14 9 27	And the king made silver as common in Jerusalem as stones, and he made cedar as plentiful as the sycamores of the Shephelah.
+14 9 28	And horses were brought out for Solomon from Egypt and from all the lands.
+14 9 29	And the rest of the acts of Solomon, first and last, are they not written in the words of Nathan the prophet, and in the prophecy of Ahijah the Shilonite, and in the visions of Iddo the seer concerning Jeroboam the son of Nebat?
+14 9 30	And Solomon reigned in Jerusalem over all Israel forty years.
+14 9 31	And Solomon lay down with his fathers and was buried in the city of David his father, and Rehoboam his son reigned in his place.
+14 10 1	And Rehoboam went to Shechem, for all Israel had come to Shechem to make him king.
+14 10 2	And when Jeroboam the son of Nebat heard of it (for he was in Egypt, where he had fled from King Solomon), Jeroboam returned from Egypt.
+14 10 3	And they sent and called him. And Jeroboam and all Israel came and spoke to Rehoboam, saying,
+14 10 4	"Your father made our yoke hard. And now lighten the hard service of your father and his heavy yoke that he put on us, and we will serve you."
+14 10 5	And he said to them, "Come back to me again in three days." And the people went away.
+14 10 6	And King Rehoboam took counsel with the old men who had stood before Solomon his father while he was alive, saying, "How do you counsel me to answer this people?"
+14 10 7	And they spoke to him, saying, "If you will be good to this people and please them and speak good words to them, then they will be your servants all the days."
+14 10 8	But he forsook the counsel that the old men gave him and took counsel with the young men who had grown up with him, who stood before him.
+14 10 9	And he said to them, "What do you counsel, that we may answer this people who have spoken to me, saying, 'Lighten the yoke that your father put on us'?"
+14 10 10	And the young men who had grown up with him spoke to him, saying, "Thus you shall say to the people who spoke to you, saying, 'Your father made our yoke heavy, but you lighten it for us,' thus you shall say to them: 'My little finger is thicker than my father's loins.
+14 10 11	And now, whereas my father laid on you a heavy yoke, I will add to your yoke. My father disciplined you with whips, but I with scorpions.'"
+14 10 12	And Jeroboam and all the people came to Rehoboam on the third day, as the king had said, "Come back to me on the third day."
+14 10 13	And the king answered them harshly. And King Rehoboam forsook the counsel of the old men,
+14 10 14	and spoke to them according to the counsel of the young men, saying, "I will make your yoke heavy, and I will add to it. My father disciplined you with whips, but I with scorpions."
+14 10 15	So the king did not listen to the people, for it was a turn of affairs brought about by God, that Yahweh might establish his word that he spoke by the hand of Ahijah the Shilonite to Jeroboam the son of Nebat.
+14 10 16	And all Israel saw that the king did not listen to them. And the people answered the king, saying, "What portion do we have in David? We have no inheritance in the son of Jesse. Each to your tents, O Israel! Now see to your own house, David." And all Israel went to their tents.
+14 10 17	But as for the sons of Israel who lived in the cities of Judah, Rehoboam reigned over them.
+14 10 18	And King Rehoboam sent Hadoram, who was over the forced labor, and the sons of Israel stoned him with stones, and he died. And King Rehoboam hurried to mount his chariot to flee to Jerusalem.
+14 10 19	So Israel has rebelled against the house of David to this day.
+14 11 1	And Rehoboam came to Jerusalem and assembled the house of Judah and Benjamin, a hundred and eighty thousand chosen warriors, to fight against Israel, to restore the kingdom to Rehoboam.
+14 11 2	And the word of Yahweh came to Shemaiah the man of God, saying,
+14 11 3	"Say to Rehoboam the son of Solomon, king of Judah, and to all Israel in Judah and Benjamin, saying,
+14 11 4	'Thus says Yahweh: You shall not go up or fight against your brothers. Return each to his house, for this thing is from me.'" And they listened to the words of Yahweh and turned back from going against Jeroboam.
+14 11 5	And Rehoboam dwelt in Jerusalem, and he built cities for defense in Judah.
+14 11 6	And he built Bethlehem, Etam, Tekoa,
+14 11 7	Beth-zur, Soco, Adullam,
+14 11 8	Gath, Mareshah, Ziph,
+14 11 9	Adoraim, Lachish, Azekah,
+14 11 10	Zorah, Aijalon, and Hebron, which are in Judah and in Benjamin, fortified cities.
+14 11 11	And he strengthened the fortresses and put leaders in them, and stores of food, oil, and wine.
+14 11 12	And in every city were shields and spears, and he made them very strong. So Judah and Benjamin were his.
+14 11 13	And the priests and the Levites who were in all Israel presented themselves to him from all their territory.
+14 11 14	For the Levites left their pasturelands and their possessions and came to Judah and Jerusalem, because Jeroboam and his sons had cast them out from serving as priests of Yahweh,
+14 11 15	and he appointed for himself priests for the high places and for the goat demons and for the calves that he had made.
+14 11 16	And after them, those from all the tribes of Israel who set their heart to seek Yahweh, the God of Israel, came to Jerusalem to sacrifice to Yahweh, the God of their fathers.
+14 11 17	And they strengthened the kingdom of Judah and made Rehoboam the son of Solomon secure for three years, for they walked in the way of David and Solomon for three years.
+14 11 18	And Rehoboam took as a wife Mahalath the daughter of Jerimoth the son of David, and of Abihail the daughter of Eliab the son of Jesse.
+14 11 19	And she bore him sons: Jeush, Shemariah, and Zaham.
+14 11 20	And after her he took Maacah the daughter of Absalom, and she bore him Abijah, Attai, Ziza, and Shelomith.
+14 11 21	And Rehoboam loved Maacah the daughter of Absalom above all his wives and concubines (for he took eighteen wives and sixty concubines, and fathered twenty-eight sons and sixty daughters).
+14 11 22	And Rehoboam appointed Abijah the son of Maacah as chief, as leader among his brothers, for he intended to make him king.
+14 11 23	And he acted wisely and distributed some of his sons through all the lands of Judah and Benjamin, in all the fortified cities, and he gave them food in abundance and sought for them many wives.
+14 12 1	And when the kingdom of Rehoboam was established and he was strong, he forsook the law of Yahweh, and all Israel with him.
+14 12 2	And in the fifth year of King Rehoboam, Shishak king of Egypt came up against Jerusalem, because they had been unfaithful to Yahweh,
+14 12 3	with twelve hundred chariots and sixty thousand horsemen. And the people who came with him from Egypt were without number: Libyans, Sukkiim, and Cushites.
+14 12 4	And he took the fortified cities that belonged to Judah and came as far as Jerusalem.
+14 12 5	And Shemaiah the prophet came to Rehoboam and to the commanders of Judah, who had gathered at Jerusalem because of Shishak, and said to them, "Thus says Yahweh: 'You have forsaken me, so I also have forsaken you into the hand of Shishak.'"
+14 12 6	And the commanders of Israel and the king humbled themselves and said, "Yahweh is righteous."
+14 12 7	And when Yahweh saw that they had humbled themselves, the word of Yahweh came to Shemaiah, saying, "They have humbled themselves; I will not destroy them, but I will give them a little escape, and my wrath shall not be poured out on Jerusalem by the hand of Shishak.
+14 12 8	But they shall be his servants, that they may know my service and the service of the kingdoms of the lands."
+14 12 9	And Shishak king of Egypt came up against Jerusalem and took the treasures of the house of Yahweh and the treasures of the king's house. He took everything. And he took the shields of gold that Solomon had made.
+14 12 10	And King Rehoboam made in their place shields of bronze and committed them to the hand of the officers of the runners, who kept the door of the king's house.
+14 12 11	And as often as the king went into the house of Yahweh, the runners came and carried them and brought them back to the guardroom of the runners.
+14 12 12	And when he humbled himself, the anger of Yahweh turned from him, so as not to destroy him completely. And also in Judah there were good things.
+14 12 13	And King Rehoboam established himself in Jerusalem and reigned. For Rehoboam was a son of forty-one years when he began to reign, and he reigned seventeen years in Jerusalem, the city that Yahweh had chosen out of all the tribes of Israel to put his name there. And his mother's name was Naamah the Ammonite.
+14 12 14	And he did evil, for he did not set his heart to seek Yahweh.
+14 12 15	And the acts of Rehoboam, first and last, are they not written in the words of Shemaiah the prophet and of Iddo the seer, in the genealogical records? And there were wars between Rehoboam and Jeroboam all the days.
+14 12 16	And Rehoboam lay down with his fathers and was buried in the city of David, and Abijah his son reigned in his place.
+14 13 1	In the eighteenth year of King Jeroboam, Abijah began to reign over Judah.
+14 13 2	He reigned three years in Jerusalem. And his mother's name was Micaiah the daughter of Uriel of Gibeah. And there was war between Abijah and Jeroboam.
+14 13 3	And Abijah joined battle with an army of mighty men of war, four hundred thousand chosen men. And Jeroboam arrayed for battle against him with eight hundred thousand chosen men, mighty men of valor.
+14 13 4	And Abijah stood up on Mount Zemaraim, which is in the hill country of Ephraim, and said, "Hear me, Jeroboam and all Israel!
+14 13 5	Ought you not to know that Yahweh, the God of Israel, gave the kingship over Israel forever to David, to him and to his sons, by a covenant of salt?
+14 13 6	Yet Jeroboam the son of Nebat, a servant of Solomon the son of David, rose up and rebelled against his lord,
+14 13 7	and worthless men, sons of Belial, gathered about him and showed themselves strong against Rehoboam the son of Solomon, when Rehoboam was young and tender of heart and could not stand firm before them.
+14 13 8	And now you think to stand firm before the kingdom of Yahweh in the hand of the sons of David, because you are a great multitude and have with you the golden calves that Jeroboam made you for gods.
+14 13 9	Have you not driven out the priests of Yahweh, the sons of Aaron, and the Levites, and made for yourselves priests like the peoples of the lands? Whoever comes to fill his hand with a young bull or seven rams becomes a priest of what are not gods.
+14 13 10	But as for us, Yahweh is our God, and we have not forsaken him. And we have priests ministering to Yahweh who are sons of Aaron, and Levites at their work.
+14 13 11	And they burn to Yahweh every morning and every evening burnt offerings and incense of sweet spices, and the row of bread on the pure table, and the lampstand of gold with its lamps to burn every evening. For we keep the charge of Yahweh our God, but you have forsaken him.
+14 13 12	And look, God is with us at our head, and his priests with their battle trumpets to sound the alarm against you. O sons of Israel, do not fight against Yahweh, the God of your fathers, for you will not succeed."
+14 13 13	And Jeroboam had sent an ambush around to come behind them. So they were in front of Judah, and the ambush was behind them.
+14 13 14	And Judah turned, and look, the battle was before them and behind. And they cried to Yahweh, and the priests blew the trumpets.
+14 13 15	And the men of Judah raised the battle shout. And when the men of Judah shouted, God struck down Jeroboam and all Israel before Abijah and Judah.
+14 13 16	And the sons of Israel fled before Judah, and God gave them into their hand.
+14 13 17	And Abijah and his people struck them with a great blow, and there fell slain of Israel five hundred thousand chosen men.
+14 13 18	Thus the sons of Israel were humbled at that time, and the sons of Judah prevailed, because they relied on Yahweh, the God of their fathers.
+14 13 19	And Abijah pursued Jeroboam and took cities from him: Bethel with its daughters, Jeshanah with its daughters, and Ephron with its daughters.
+14 13 20	And Jeroboam did not recover strength again in the days of Abijah. And Yahweh struck him, and he died.
+14 13 21	But Abijah grew strong. And he took fourteen wives and fathered twenty-two sons and sixteen daughters.
+14 13 22	And the rest of the acts of Abijah, his ways and his words, are written in the commentary of the prophet Iddo.
+14 14 1	And Abijah lay down with his fathers, and they buried him in the city of David. And Asa his son reigned in his place. In his days the land was quiet ten years.
+14 14 2	And Asa did what was good and right in the eyes of Yahweh his God.
+14 14 3	And he removed the foreign altars and the high places and broke the pillars and cut down the Asherim,
+14 14 4	and commanded Judah to seek Yahweh, the God of their fathers, and to do the law and the commandment.
+14 14 5	And he removed from all the cities of Judah the high places and the incense altars. And the kingdom was quiet before him.
+14 14 6	And he built fortified cities in Judah, for the land was quiet. He had no war in those years, for Yahweh gave him rest.
+14 14 7	And he said to Judah, "Let us build these cities and surround them with walls and towers, doors and bars. The land is still before us, because we have sought Yahweh our God. We have sought him, and he has given us rest all around." So they built and prospered.
+14 14 8	And Asa had an army of three hundred thousand from Judah, bearing large shields and spears, and two hundred and eighty thousand from Benjamin, bearing shields and drawing bows. All these were mighty men of valor.
+14 14 9	And Zerah the Cushite came out against them with an army of a million and three hundred chariots, and came as far as Mareshah.
+14 14 10	And Asa went out before him, and they arrayed for battle in the Valley of Zephathah at Mareshah.
+14 14 11	And Asa cried to Yahweh his God and said, "Yahweh, there is none besides you to help, between the mighty and the one who has no strength. Help us, Yahweh our God, for we rely on you, and in your name we have come against this multitude. Yahweh, you are our God; let not mortal man prevail against you."
+14 14 12	And Yahweh struck the Cushites before Asa and before Judah, and the Cushites fled.
+14 14 13	And Asa and the people who were with him pursued them as far as Gerar, and of the Cushites so many fell that none of them remained alive, for they were broken before Yahweh and before his army. And they carried away very much spoil.
+14 14 14	And they struck all the cities around Gerar, for the dread of Yahweh was on them. And they plundered all the cities, for there was much plunder in them.
+14 14 15	And they also struck the tents of the livestock and carried away sheep in abundance and camels, and returned to Jerusalem.
+14 15 1	And the Spirit of God came on Azariah the son of Oded,
+14 15 2	and he went out to meet Asa and said to him, "Hear me, Asa, and all Judah and Benjamin: Yahweh is with you while you are with him. If you seek him, he will be found by you, but if you forsake him, he will forsake you.
+14 15 3	For many days Israel was without the true God, and without a teaching priest, and without law,
+14 15 4	but when in their distress they turned to Yahweh, the God of Israel, and sought him, he was found by them.
+14 15 5	And in those times there was no peace for the one who went out or for the one who came in, for great disturbances were on all the inhabitants of the lands.
+14 15 6	And they were crushed, nation by nation and city by city, for God troubled them with every distress.
+14 15 7	But you, be strong, and do not let your hands go slack, for there is a reward for your work."
+14 15 8	And when Asa heard these words, the prophecy of Oded the prophet, he took courage and put away the detestable things from all the land of Judah and Benjamin and from the cities that he had taken in the hill country of Ephraim, and he renewed the altar of Yahweh that was in front of the porch of Yahweh.
+14 15 9	And he gathered all Judah and Benjamin, and those from Ephraim, Manasseh, and Simeon who were sojourning with them, for great numbers had deserted to him from Israel when they saw that Yahweh his God was with him.
+14 15 10	And they were gathered at Jerusalem in the third month of the fifteenth year of the reign of Asa.
+14 15 11	And they sacrificed to Yahweh on that day, from the spoil that they had brought, seven hundred oxen and seven thousand sheep.
+14 15 12	And they entered into the covenant to seek Yahweh, the God of their fathers, with all their heart and with all their soul,
+14 15 13	and that whoever would not seek Yahweh, the God of Israel, should be put to death, whether small or great, whether man or woman.
+14 15 14	And they swore an oath to Yahweh with a loud voice and with shouting and with trumpets and with shofars.
+14 15 15	And all Judah rejoiced over the oath, for they had sworn with all their heart and had sought him with all their desire, and he was found by them. And Yahweh gave them rest all around.
+14 15 16	And even Maacah, the mother of King Asa, he removed from being queen mother, because she had made a horrid thing for Asherah. And Asa cut down her horrid thing and crushed it and burned it at the brook Kidron.
+14 15 17	But the high places were not taken away from Israel. Yet the heart of Asa was whole all his days.
+14 15 18	And he brought into the house of God the holy things of his father and his own holy things, silver and gold and vessels.
+14 15 19	And there was no war until the thirty-fifth year of the reign of Asa.
+14 16 1	In the thirty-sixth year of the reign of Asa, Baasha king of Israel went up against Judah and built Ramah, so as not to let anyone go out or come in to Asa king of Judah.
+14 16 2	And Asa brought out silver and gold from the treasures of the house of Yahweh and the king's house and sent to Ben-hadad king of Aram, who lived in Damascus, saying,
+14 16 3	"There is a covenant between me and you, as there was between my father and your father. Look, I am sending you silver and gold. Go, break your covenant with Baasha king of Israel, that he may go up from me."
+14 16 4	And Ben-hadad listened to King Asa and sent the commanders of his armies against the cities of Israel, and they struck Ijon, Dan, Abel-maim, and all the store cities of Naphtali.
+14 16 5	And when Baasha heard of it, he stopped building Ramah and let his work cease.
+14 16 6	Then King Asa took all Judah, and they carried away the stones of Ramah and its timber, with which Baasha had been building, and with them he built Geba and Mizpah.
+14 16 7	And at that time Hanani the seer came to Asa king of Judah and said to him, "Because you relied on the king of Aram and did not rely on Yahweh your God, therefore the army of the king of Aram has escaped out of your hand.
+14 16 8	Were not the Cushites and the Libyans a huge army, with chariots and horsemen in great abundance? Yet because you relied on Yahweh, he gave them into your hand.
+14 16 9	For as for Yahweh, his eyes run to and fro throughout the whole earth, to show himself strong on behalf of those whose heart is whole toward him. You have acted foolishly in this, for from now on you will have wars."
+14 16 10	And Asa was angry with the seer and put him in the house of the stocks, for he was enraged with him because of this. And Asa crushed some of the people at that time.
+14 16 11	And look, the acts of Asa, first and last, look, they are written in the book of the kings of Judah and Israel.
+14 16 12	And in the thirty-ninth year of his reign Asa was diseased in his feet, until his disease became severe. Yet even in his disease he did not seek Yahweh, but the healers.
+14 16 13	And Asa lay down with his fathers, dying in the forty-first year of his reign.
+14 16 14	And they buried him in his tomb that he had cut for himself in the city of David. And they laid him on a bier that had been filled with spices and various kinds of perfume prepared by the perfumer's art, and they made a very great burning for him.
+14 17 1	And Jehoshaphat his son reigned in his place and strengthened himself against Israel.
+14 17 2	And he placed forces in all the fortified cities of Judah and set garrisons in the land of Judah and in the cities of Ephraim that Asa his father had taken.
+14 17 3	And Yahweh was with Jehoshaphat, because he walked in the former ways of David his father. He did not seek the Baals,
+14 17 4	but sought the God of his father and walked in his commandments, and not according to the practices of Israel.
+14 17 5	And Yahweh established the kingdom in his hand. And all Judah brought tribute to Jehoshaphat, and he had riches and honor in abundance.
+14 17 6	And his heart was lifted up in the ways of Yahweh. And furthermore he removed the high places and the Asherim from Judah.
+14 17 7	And in the third year of his reign he sent his officials, Ben-hail, Obadiah, Zechariah, Nethanel, and Micaiah, to teach in the cities of Judah;
+14 17 8	and with them the Levites, Shemaiah, Nethaniah, Zebadiah, Asahel, Shemiramoth, Jehonathan, Adonijah, Tobijah, and Tob-adonijah, the Levites; and with them Elishama and Jehoram, the priests.
+14 17 9	And they taught in Judah, having the book of the law of Yahweh with them. They went around through all the cities of Judah and taught among the people.
+14 17 10	And the dread of Yahweh fell on all the kingdoms of the lands that were around Judah, and they did not make war against Jehoshaphat.
+14 17 11	And some of the Philistines brought Jehoshaphat tribute and silver as a load, and the Arabians also brought him flocks: seven thousand seven hundred rams and seven thousand seven hundred male goats.
+14 17 12	And Jehoshaphat went on growing greater and greater, and he built in Judah fortresses and store cities.
+14 17 13	And he had much work in the cities of Judah, and men of war, mighty men of valor, in Jerusalem.
+14 17 14	And this was their muster by their fathers' houses: Of Judah, the commanders of thousands: Adnah the commander, and with him three hundred thousand mighty men of valor;
+14 17 15	and next to him Jehohanan the commander, and with him two hundred and eighty thousand;
+14 17 16	and next to him Amasiah the son of Zichri, who volunteered himself for Yahweh, and with him two hundred thousand mighty men of valor.
+14 17 17	And of Benjamin: Eliada, a mighty man of valor, and with him two hundred thousand men armed with bow and shield;
+14 17 18	and next to him Jehozabad, and with him a hundred and eighty thousand armed for war.
+14 17 19	These were those who served the king, besides those whom the king had placed in the fortified cities throughout all Judah.
+14 18 1	And Jehoshaphat had riches and honor in abundance, and he made a marriage alliance with Ahab.
+14 18 2	And after some years he went down to Ahab in Samaria. And Ahab sacrificed sheep and oxen in abundance for him and for the people who were with him, and induced him to go up against Ramoth-gilead.
+14 18 3	And Ahab king of Israel said to Jehoshaphat king of Judah, "Will you go with me to Ramoth-gilead?" And he said to him, "I am as you are, and my people as your people; we will be with you in the war."
+14 18 4	And Jehoshaphat said to the king of Israel, "Inquire, please, today for the word of Yahweh."
+14 18 5	And the king of Israel gathered the prophets, four hundred men, and said to them, "Shall we go to battle against Ramoth-gilead, or shall I refrain?" And they said, "Go up, and God will give it into the hand of the king."
+14 18 6	And Jehoshaphat said, "Is there not here another prophet of Yahweh, that we may inquire of him?"
+14 18 7	And the king of Israel said to Jehoshaphat, "There is yet one man by whom we may inquire of Yahweh, but I hate him, for he never prophesies good concerning me, but always evil. He is Micaiah the son of Imla." And Jehoshaphat said, "Let not the king say so."
+14 18 8	And the king of Israel called a certain eunuch and said, "Bring quickly Micaiah the son of Imla."
+14 18 9	And the king of Israel and Jehoshaphat the king of Judah were sitting each on his throne, clothed in their robes. And they were sitting at the threshing floor at the entrance of the gate of Samaria, and all the prophets were prophesying before them.
+14 18 10	And Zedekiah the son of Chenaanah made for himself horns of iron and said, "Thus says Yahweh: 'With these you shall gore Aram until they are destroyed.'"
+14 18 11	And all the prophets prophesied so, saying, "Go up to Ramoth-gilead and prosper, and Yahweh will give it into the hand of the king."
+14 18 12	And the messenger who went to call Micaiah spoke to him, saying, "Look, the words of the prophets with one mouth are good for the king. Let your word, please, be like one of theirs, and speak good."
+14 18 13	And Micaiah said, "As Yahweh lives, what my God says, that I will speak."
+14 18 14	And he came to the king, and the king said to him, "Micah, shall we go to Ramoth-gilead to battle, or shall I refrain?" And he said, "Go up and prosper; they will be given into your hand."
+14 18 15	And the king said to him, "How many times must I make you swear that you speak to me nothing but the truth in the name of Yahweh?"
+14 18 16	And he said, "I saw all Israel scattered on the mountains, like sheep that have no shepherd. And Yahweh said, 'These have no master; let each return to his house in peace.'"
+14 18 17	And the king of Israel said to Jehoshaphat, "Did I not tell you that he would not prophesy good concerning me, but evil?"
+14 18 18	And he said, "Therefore hear the word of Yahweh: I saw Yahweh sitting on his throne, and all the host of the heavens standing on his right hand and on his left.
+14 18 19	And Yahweh said, 'Who will entice Ahab the king of Israel, that he may go up and fall at Ramoth-gilead?' And one said this way, and another said that way.
+14 18 20	Then the spirit came out and stood before Yahweh and said, 'I will entice him.' And Yahweh said to him, 'By what means?'
+14 18 21	And he said, 'I will go out and be a lying spirit in the mouth of all his prophets.' And he said, 'You shall entice him, and you shall also prevail. Go out and do so.'
+14 18 22	And now, look, Yahweh has put a lying spirit in the mouth of these your prophets, and Yahweh has spoken evil concerning you."
+14 18 23	And Zedekiah the son of Chenaanah came near and struck Micaiah on the cheek and said, "Which way did the Spirit of Yahweh pass from me to speak with you?"
+14 18 24	And Micaiah said, "Look, you shall see on that day when you go into an inner chamber to hide yourself."
+14 18 25	And the king of Israel said, "Take Micaiah and return him to Amon the governor of the city and to Joash the king's son,
+14 18 26	and say, 'Thus says the king: "Put this man in the prison and feed him with scant bread and scant water until I return in peace."'"
+14 18 27	And Micaiah said, "If you return at all in peace, Yahweh has not spoken by me." And he said, "Hear, all you peoples!"
+14 18 28	And the king of Israel and Jehoshaphat the king of Judah went up to Ramoth-gilead.
+14 18 29	And the king of Israel said to Jehoshaphat, "I will disguise myself and go into battle, but you wear your robes." And the king of Israel disguised himself, and they went into battle.
+14 18 30	And the king of Aram had commanded the commanders of his chariots, saying, "Do not fight with small or great, but only with the king of Israel."
+14 18 31	And when the commanders of the chariots saw Jehoshaphat, they said, "It is the king of Israel." And they turned around to fight against him. And Jehoshaphat cried out, and Yahweh helped him, and God drew them away from him.
+14 18 32	And when the commanders of the chariots saw that it was not the king of Israel, they turned back from pursuing him.
+14 18 33	And a man drew his bow in his innocence and struck the king of Israel between the joints of the armor and the breastplate. And he said to the chariot driver, "Turn your hands and carry me out of the camp, for I am wounded."
+14 18 34	And the battle went up that day, and the king of Israel was propped up in his chariot facing Aram until evening, and at the time of the going down of the sun he died.
+14 19 1	And Jehoshaphat the king of Judah returned in peace to his house in Jerusalem.
+14 19 2	And Jehu the son of Hanani the seer went out to meet him and said to King Jehoshaphat, "Should you help the wicked and love those who hate Yahweh? Because of this, wrath has come on you from before Yahweh.
+14 19 3	Nevertheless, good things are found with you, for you have burned away the Asheroth out of the land and have set your heart to seek God."
+14 19 4	And Jehoshaphat dwelt in Jerusalem. And he went out again among the people, from Beersheba to the hill country of Ephraim, and brought them back to Yahweh, the God of their fathers.
+14 19 5	And he appointed judges in the land in all the fortified cities of Judah, city by city,
+14 19 6	and said to the judges, "Consider what you are doing, for you judge not for man but for Yahweh, and he is with you in the matter of judgment.
+14 19 7	And now let the dread of Yahweh be on you. Be careful what you do, for there is no injustice with Yahweh our God, or lifting up of faces, or taking of bribes."
+14 19 8	And in Jerusalem also Jehoshaphat appointed some of the Levites and priests and heads of the fathers of Israel, for the judgment of Yahweh and for disputes. And they returned to Jerusalem.
+14 19 9	And he commanded them, saying, "Thus you shall do in the fear of Yahweh, in faithfulness, and with a whole heart:
+14 19 10	whenever any dispute comes to you from your brothers who dwell in their cities, between blood and blood, between law and commandment, statutes and ordinances, you shall warn them, that they may not incur guilt before Yahweh and wrath may not come on you and your brothers. Thus you shall do, and you will not incur guilt.
+14 19 11	And look, Amariah the chief priest is over you in every matter of Yahweh, and Zebadiah the son of Ishmael, the leader of the house of Judah, in every matter of the king, and the Levites will serve as officers before you. Be strong and do it, and may Yahweh be with the good!"
+14 20 1	And after this the sons of Moab and the sons of Ammon, and with them some of the Ammonites, came against Jehoshaphat for battle.
+14 20 2	And some came and told Jehoshaphat, saying, "A great multitude is coming against you from beyond the sea, from Aram. And look, they are in Hazazon-tamar, that is, En-gedi."
+14 20 3	And Jehoshaphat was afraid and set his face to seek Yahweh, and proclaimed a fast throughout all Judah.
+14 20 4	And Judah gathered to seek help from Yahweh; from all the cities of Judah they came to seek Yahweh.
+14 20 5	And Jehoshaphat stood in the assembly of Judah and Jerusalem, in the house of Yahweh, before the new court,
+14 20 6	and said, "Yahweh, God of our fathers, are you not God in the heavens? And you rule over all the kingdoms of the nations. In your hand are power and might, so that none is able to stand against you.
+14 20 7	Did you not, our God, drive out the inhabitants of this land before your people Israel, and give it forever to the seed of Abraham, your friend?
+14 20 8	And they have dwelt in it and have built you in it a sanctuary for your name, saying,
+14 20 9	'If evil comes on us, the sword, judgment, or pestilence, or famine, we will stand before this house and before you, for your name is in this house, and cry out to you in our distress, and you will hear and save.'
+14 20 10	And now look, the sons of Ammon and Moab and Mount Seir, whom you would not let Israel invade when they came from the land of Egypt, but they turned aside from them and did not destroy them,
+14 20 11	look, they are repaying us by coming to drive us out of your possession, which you have given us to possess.
+14 20 12	Our God, will you not execute judgment on them? For we have no power before this great multitude that is coming against us. And we do not know what to do, but our eyes are on you."
+14 20 13	And all Judah was standing before Yahweh, with their little ones, their wives, and their sons.
+14 20 14	And the Spirit of Yahweh came on Jahaziel the son of Zechariah, son of Benaiah, son of Jeiel, son of Mattaniah, the Levite, of the sons of Asaph, in the midst of the assembly.
+14 20 15	And he said, "Listen, all Judah and inhabitants of Jerusalem and King Jehoshaphat: Thus says Yahweh to you: 'Do not be afraid and do not be dismayed at this great multitude, for the battle is not yours but God's.
+14 20 16	Tomorrow go down against them. Look, they will come up by the ascent of Ziz. And you will find them at the end of the valley, east of the wilderness of Jeruel.
+14 20 17	You will not need to fight in this battle. Take your position, stand, and see the salvation of Yahweh on your behalf, O Judah and Jerusalem.' Do not be afraid and do not be dismayed. Tomorrow go out against them, and Yahweh will be with you."
+14 20 18	And Jehoshaphat bowed his head with his face to the ground, and all Judah and the inhabitants of Jerusalem fell down before Yahweh, bowing down to Yahweh.
+14 20 19	And the Levites, of the sons of the Kohathites and of the sons of the Korahites, stood up to praise Yahweh, the God of Israel, with an exceedingly loud voice.
+14 20 20	And they rose early in the morning and went out into the wilderness of Tekoa. And as they went out, Jehoshaphat stood and said, "Hear me, Judah and inhabitants of Jerusalem! Believe in Yahweh your God, and you will be established; believe his prophets, and you will prosper."
+14 20 21	And when he had taken counsel with the people, he appointed those who were to sing to Yahweh and praise him in the splendor of holiness, as they went out before the army, and say, "Give thanks to Yahweh, for his steadfast love is forever."
+14 20 22	And when they began to sing and praise, Yahweh set ambushes against the sons of Ammon, Moab, and Mount Seir, who had come against Judah, and they were struck down.
+14 20 23	For the sons of Ammon and Moab rose against the inhabitants of Mount Seir, devoting them to destruction and destroying them. And when they had made an end of the inhabitants of Seir, they all helped to destroy one another.
+14 20 24	And when Judah came to the watchtower of the wilderness, they looked toward the multitude, and look, there were dead bodies lying on the ground; none had escaped.
+14 20 25	And Jehoshaphat and his people came to take their spoil, and they found among them in abundance goods, and corpses, and precious things, which they took for themselves until they could carry no more. They were three days taking the spoil, it was so much.
+14 20 26	And on the fourth day they assembled in the Valley of Beracah, for there they blessed Yahweh. Therefore the name of that place has been called the Valley of Beracah to this day.
+14 20 27	And all the men of Judah and Jerusalem returned, with Jehoshaphat at their head, returning to Jerusalem with joy, for Yahweh had made them rejoice over their enemies.
+14 20 28	And they came to Jerusalem with harps and lyres and trumpets, to the house of Yahweh.
+14 20 29	And the dread of God came on all the kingdoms of the lands when they heard that Yahweh had fought against the enemies of Israel.
+14 20 30	So the kingdom of Jehoshaphat was quiet, for his God gave him rest all around.
+14 20 31	Thus Jehoshaphat reigned over Judah. He was a son of thirty-five years when he began to reign, and he reigned twenty-five years in Jerusalem. And his mother's name was Azubah the daughter of Shilhi.
+14 20 32	And he walked in the way of Asa his father and did not turn aside from it, doing what was right in the eyes of Yahweh.
+14 20 33	Yet the high places were not taken away; the people had not yet set their heart on the God of their fathers.
+14 20 34	And the rest of the acts of Jehoshaphat, first and last, look, they are written in the words of Jehu the son of Hanani, which are recorded in the book of the kings of Israel.
+14 20 35	And after this Jehoshaphat king of Judah joined with Ahaziah king of Israel, who acted wickedly.
+14 20 36	And he joined him in making ships to go to Tarshish, and they made the ships in Ezion-geber.
+14 20 37	And Eliezer the son of Dodavahu of Mareshah prophesied against Jehoshaphat, saying, "Because you have joined with Ahaziah, Yahweh has broken down your works." And the ships were wrecked and were not able to go to Tarshish.
+14 21 1	And Jehoshaphat lay down with his fathers and was buried with his fathers in the city of David, and Jehoram his son reigned in his place.
+14 21 2	And he had brothers, the sons of Jehoshaphat: Azariah, Jehiel, Zechariah, Azariahu, Michael, and Shephatiah. All these were the sons of Jehoshaphat king of Israel.
+14 21 3	And their father gave them many gifts of silver and gold and precious things, with fortified cities in Judah, but he gave the kingdom to Jehoram, because he was the firstborn.
+14 21 4	And when Jehoram had risen over the kingdom of his father and strengthened himself, he killed all his brothers with the sword, and also some of the commanders of Israel.
+14 21 5	Jehoram was a son of thirty-two years when he began to reign, and he reigned eight years in Jerusalem.
+14 21 6	And he walked in the way of the kings of Israel, as the house of Ahab had done, for the daughter of Ahab was his wife. And he did evil in the eyes of Yahweh.
+14 21 7	Yet Yahweh was not willing to destroy the house of David, because of the covenant that he had cut with David, and since he had said that he would give a lamp to him and to his sons all the days.
+14 21 8	In his days Edom rebelled from under the hand of Judah and made a king over themselves.
+14 21 9	And Jehoram crossed over with his commanders and all his chariots with him. And he rose by night and struck Edom, who had surrounded him, and the commanders of the chariots.
+14 21 10	And Edom rebelled from under the hand of Judah to this day. Then Libnah rebelled at that time from under his hand, because he had forsaken Yahweh, the God of his fathers.
+14 21 11	He also made high places in the hill country of Judah and made the inhabitants of Jerusalem go whoring and drove Judah astray.
+14 21 12	And a letter came to him from Elijah the prophet, saying, "Thus says Yahweh, the God of David your father: 'Because you have not walked in the ways of Jehoshaphat your father or in the ways of Asa king of Judah,
+14 21 13	but have walked in the way of the kings of Israel and have made Judah and the inhabitants of Jerusalem go whoring, as the house of Ahab made them go whoring, and also you have killed your brothers, your father's house, who were better than you,
+14 21 14	look, Yahweh will strike with a great plague your people, your sons, your wives, and all your possessions,
+14 21 15	and you yourself with many sicknesses, with a disease of your bowels, until your bowels come out because of the disease, day after day.'"
+14 21 16	And Yahweh stirred up against Jehoram the spirit of the Philistines and of the Arabians who were near the Cushites.
+14 21 17	And they came up against Judah and broke into it and carried away all the possessions that were found in the king's house, and also his sons and his wives, so that no son was left to him except Jehoahaz, the youngest of his sons.
+14 21 18	And after all this Yahweh struck him in his bowels with an incurable disease.
+14 21 19	And in the course of time, at the end of two years, his bowels came out because of his disease, and he died in great agony. And his people made no burning for him like the burning for his fathers.
+14 21 20	He was a son of thirty-two years when he began to reign, and he reigned eight years in Jerusalem. And he departed with no one's regret. And they buried him in the city of David, but not in the tombs of the kings.
+14 22 1	And the inhabitants of Jerusalem made Ahaziah his youngest son king in his place, for the band of men that came with the Arabians to the camp had killed all the older sons. So Ahaziah the son of Jehoram king of Judah reigned.
+14 22 2	Ahaziah was a son of forty-two years when he began to reign, and he reigned one year in Jerusalem. And his mother's name was Athaliah the daughter of Omri.
+14 22 3	He also walked in the ways of the house of Ahab, for his mother was his counselor in doing wickedly.
+14 22 4	And he did evil in the eyes of Yahweh, as the house of Ahab, for they were his counselors after the death of his father, to his destruction.
+14 22 5	He also walked in their counsel and went with Jehoram the son of Ahab king of Israel to war against Hazael king of Aram at Ramoth-gilead. And the Arameans struck Joram.
+14 22 6	And he returned to be healed in Jezreel of the wounds that they had given him at Ramah, when he fought against Hazael king of Aram. And Azariah the son of Jehoram king of Judah went down to see Jehoram the son of Ahab in Jezreel, because he was sick.
+14 22 7	And it was from God, for the downfall of Ahaziah, that he came to Joram. For when he came, he went out with Jehoram against Jehu the son of Nimshi, whom Yahweh had anointed to cut off the house of Ahab.
+14 22 8	And when Jehu was executing judgment on the house of Ahab, he found the commanders of Judah and the sons of Ahaziah's brothers, who attended Ahaziah, and he killed them.
+14 22 9	And he searched for Ahaziah, and they captured him while he was hiding in Samaria, and they brought him to Jehu and put him to death. And they buried him, for they said, "He is the son of Jehoshaphat, who sought Yahweh with all his heart." And the house of Ahaziah had no one able to rule the kingdom.
+14 22 10	And Athaliah the mother of Ahaziah saw that her son was dead, and she arose and destroyed all the seed of the kingdom of the house of Judah.
+14 22 11	But Jehoshabeath, the daughter of the king, took Joash the son of Ahaziah and stole him away from among the king's sons who were being put to death, and she put him and his nurse in the bedchamber. So Jehoshabeath, the daughter of King Jehoram and the wife of Jehoiada the priest, because she was the sister of Ahaziah, hid him from Athaliah, so that she did not put him to death.
+14 22 12	And he was with them in the house of God, hidden six years, while Athaliah reigned over the land.
+14 23 1	And in the seventh year Jehoiada strengthened himself and took the commanders of hundreds, Azariah the son of Jeroham, Ishmael the son of Jehohanan, Azariah the son of Obed, Maaseiah the son of Adaiah, and Elishaphat the son of Zichri, into covenant with him.
+14 23 2	And they went around through Judah and gathered the Levites from all the cities of Judah, and the heads of fathers' houses of Israel, and they came to Jerusalem.
+14 23 3	And all the assembly cut a covenant with the king in the house of God. And he said to them, "Look, the king's son shall reign, as Yahweh spoke concerning the sons of David.
+14 23 4	This is the thing that you shall do: a third of you, priests and Levites, who come in on the Sabbath, shall be gatekeepers of the thresholds,
+14 23 5	and a third shall be at the king's house, and a third at the Gate of the Foundation. And all the people shall be in the courts of the house of Yahweh.
+14 23 6	Let no one enter the house of Yahweh except the priests and the ministering Levites. They may enter, for they are holy, but all the people shall keep the charge of Yahweh.
+14 23 7	And the Levites shall surround the king all around, each with his weapons in his hand. And whoever enters the house shall be put to death. And be with the king when he comes in and when he goes out."
+14 23 8	And the Levites and all Judah did according to all that Jehoiada the priest commanded. And they took each his men, those who were to come in on the Sabbath with those who were to go out on the Sabbath, for Jehoiada the priest did not dismiss the divisions.
+14 23 9	And Jehoiada the priest gave to the commanders of hundreds the spears and the large and small shields that had been King David's, which were in the house of God.
+14 23 10	And he stationed all the people, each with his weapon in his hand, from the right side of the house to the left side of the house, by the altar and the house, around the king.
+14 23 11	And they brought out the king's son and put on him the crown and the testimony, and they made him king. And Jehoiada and his sons anointed him, and they said, "Let the king live!"
+14 23 12	And Athaliah heard the noise of the people running and praising the king, and she came to the people into the house of Yahweh.
+14 23 13	And she looked, and look, the king was standing by his pillar at the entrance, and the commanders and the trumpets beside the king, and all the people of the land rejoicing and blowing trumpets, and the singers with their instruments of song leading in the praise. And Athaliah tore her clothes and said, "Conspiracy! Conspiracy!"
+14 23 14	And Jehoiada the priest brought out the commanders of hundreds who were appointed over the army and said to them, "Bring her out between the ranks, and whoever follows her shall be put to death with the sword." For the priest said, "Do not put her to death in the house of Yahweh."
+14 23 15	And they laid hands on her, and she went into the entrance of the Horse Gate of the king's house, and they put her to death there.
+14 23 16	And Jehoiada cut a covenant between himself and all the people and the king, that they should be a people for Yahweh.
+14 23 17	And all the people went to the house of Baal and tore it down, and his altars and his images they broke in pieces, and they killed Mattan the priest of Baal before the altars.
+14 23 18	And Jehoiada placed the oversight of the house of Yahweh in the hand of the priests, the Levites, whom David had divided over the house of Yahweh, to offer the burnt offerings of Yahweh, as it is written in the law of Moses, with rejoicing and with song, according to the hands of David.
+14 23 19	And he stationed the gatekeepers at the gates of the house of Yahweh, so that no one unclean in any matter should enter.
+14 23 20	And he took the commanders of hundreds, the nobles, the rulers of the people, and all the people of the land, and he brought the king down from the house of Yahweh. And they came through the upper gate to the king's house and set the king on the throne of the kingdom.
+14 23 21	And all the people of the land rejoiced, and the city was quiet. And Athaliah they had put to death with the sword.
+14 24 1	Joash was a son of seven years when he began to reign, and he reigned forty years in Jerusalem. And his mother's name was Zibiah of Beersheba.
+14 24 2	And Joash did what was right in the eyes of Yahweh all the days of Jehoiada the priest.
+14 24 3	And Jehoiada took for him two wives, and he fathered sons and daughters.
+14 24 4	And after this it was in the heart of Joash to restore the house of Yahweh.
+14 24 5	And he gathered the priests and the Levites and said to them, "Go out to the cities of Judah and gather from all Israel silver to repair the house of your God from year to year, and you shall hurry in the matter." But the Levites did not hurry.
+14 24 6	And the king called Jehoiada the chief and said to him, "Why have you not required the Levites to bring in from Judah and Jerusalem the levy of Moses the servant of Yahweh and of the assembly of Israel for the tent of the testimony?"
+14 24 7	For the sons of Athaliah, that wicked woman, had broken into the house of God and had also used all the holy things of the house of Yahweh for the Baals.
+14 24 8	And the king commanded, and they made a chest and set it outside the gate of the house of Yahweh.
+14 24 9	And proclamation was made throughout Judah and Jerusalem to bring in for Yahweh the levy that Moses the servant of God laid on Israel in the wilderness.
+14 24 10	And all the commanders and all the people rejoiced and brought it and threw it into the chest until it was full.
+14 24 11	And whenever the chest was brought to the king's officers by the hand of the Levites, and when they saw that there was much silver, the king's scribe and the officer of the chief priest would come and empty the chest and take it and return it to its place. Thus they did day after day, and they gathered silver in abundance.
+14 24 12	And the king and Jehoiada gave it to those who did the work of the service of the house of Yahweh, and they hired masons and carpenters to restore the house of Yahweh, and also workers in iron and bronze to repair the house of Yahweh.
+14 24 13	And those doing the work labored, and the repairing went up by their hand, and they set up the house of God according to its proportion and strengthened it.
+14 24 14	And when they had finished, they brought the rest of the silver before the king and Jehoiada, and with it were made vessels for the house of Yahweh, vessels for ministering and for offering, and dishes and vessels of gold and silver. And they offered burnt offerings in the house of Yahweh continually all the days of Jehoiada.
+14 24 15	And Jehoiada grew old and full of days, and he died. He was a son of a hundred and thirty years at his death.
+14 24 16	And they buried him in the city of David among the kings, because he had done good in Israel, and toward God and his house.
+14 24 17	And after the death of Jehoiada the commanders of Judah came and bowed down to the king. Then the king listened to them.
+14 24 18	And they forsook the house of Yahweh, the God of their fathers, and served the Asherim and the idols. And wrath came on Judah and Jerusalem for this guilt of theirs.
+14 24 19	And he sent prophets among them to bring them back to Yahweh. And they testified against them, but they would not give ear.
+14 24 20	And the Spirit of God clothed Zechariah the son of Jehoiada the priest, and he stood above the people and said to them, "Thus says God: 'Why do you transgress the commandments of Yahweh, so that you cannot prosper? Because you have forsaken Yahweh, he has forsaken you.'"
+14 24 21	But they conspired against him, and by command of the king they stoned him with stones in the court of the house of Yahweh.
+14 24 22	And Joash the king did not remember the steadfast love that Jehoiada his father had shown him, but killed his son. And when he was dying, he said, "May Yahweh see and require it!"
+14 24 23	And at the turn of the year the army of Aram came up against him. They came to Judah and Jerusalem and destroyed all the commanders of the people from among the people and sent all their spoil to the king of Damascus.
+14 24 24	For with a small company of men the army of Aram came, and Yahweh gave into their hand a very great army, because they had forsaken Yahweh, the God of their fathers. Thus they executed judgments on Joash.
+14 24 25	And when they had departed from him, leaving him with many wounds, his servants conspired against him because of the blood of the sons of Jehoiada the priest, and killed him on his bed, and he died. And they buried him in the city of David, but they did not bury him in the tombs of the kings.
+14 24 26	And these are the ones who conspired against him: Zabad the son of Shimeath the Ammonitess, and Jehozabad the son of Shimrith the Moabitess.
+14 24 27	And as for his sons, and the many oracles against him, and the rebuilding of the house of God, look, they are written in the commentary on the book of the kings. And Amaziah his son reigned in his place.
+14 25 1	Amaziah was a son of twenty-five years when he began to reign, and he reigned twenty-nine years in Jerusalem. And his mother's name was Jehoaddan of Jerusalem.
+14 25 2	And he did what was right in the eyes of Yahweh, yet not with a whole heart.
+14 25 3	And as soon as the kingdom was firmly his, he killed his servants who had struck down the king his father.
+14 25 4	But he did not put their sons to death, as it is written in the law, in the book of Moses, where Yahweh commanded, saying, "Fathers shall not die for sons, and sons shall not die for fathers, but each shall die for his own sin."
+14 25 5	And Amaziah gathered Judah and set them by fathers' houses under commanders of thousands and commanders of hundreds for all Judah and Benjamin. And he mustered them from a son of twenty years and upward, and found them to be three hundred thousand chosen men, fit for war, able to handle spear and shield.
+14 25 6	And he hired from Israel a hundred thousand mighty men of valor for a hundred talents of silver.
+14 25 7	But a man of God came to him, saying, "O king, do not let the army of Israel go with you, for Yahweh is not with Israel, with all these sons of Ephraim.
+14 25 8	But if you go, act, be strong for the battle; God will make you stumble before the enemy. For God has power to help and to make stumble."
+14 25 9	And Amaziah said to the man of God, "But what shall we do about the hundred talents that I have given to the band of Israel?" And the man of God said, "Yahweh is able to give you much more than this."
+14 25 10	Then Amaziah separated them, the band that had come to him from Ephraim, to go to their own place. And their anger burned greatly against Judah, and they returned to their own place in burning anger.
+14 25 11	And Amaziah took courage and led out his people and went to the Valley of Salt and struck down ten thousand of the sons of Seir.
+14 25 12	And the sons of Judah captured another ten thousand alive and brought them to the top of the rock and threw them down from the top of the rock, and they were all dashed to pieces.
+14 25 13	But the men of the band whom Amaziah sent back, not letting them go with him to battle, raided the cities of Judah, from Samaria to Beth-horon, and struck down three thousand of them and took much plunder.
+14 25 14	And after Amaziah came from striking down the Edomites, he brought the gods of the sons of Seir and set them up as his gods and bowed down before them and burned incense to them.
+14 25 15	And the anger of Yahweh burned against Amaziah, and he sent to him a prophet, who said to him, "Why have you sought the gods of the people, which did not deliver their own people from your hand?"
+14 25 16	And as he was speaking to him, the king said to him, "Have we made you a counselor to the king? Stop! Why should you be struck down?" And the prophet stopped, but said, "I know that God has counseled to destroy you, because you have done this and have not listened to my counsel."
+14 25 17	And Amaziah king of Judah took counsel and sent to Joash the son of Jehoahaz, son of Jehu, king of Israel, saying, "Come, let us look one another in the face."
+14 25 18	And Joash king of Israel sent to Amaziah king of Judah, saying, "The thornbush that was in Lebanon sent to the cedar that was in Lebanon, saying, 'Give your daughter to my son for a wife.' And a wild beast of the field that was in Lebanon passed by and trampled the thornbush.
+14 25 19	You say, 'Look, I have struck down Edom,' and your heart has lifted you up to boast. Now stay in your house. Why should you stir up evil, so that you fall, you and Judah with you?"
+14 25 20	But Amaziah would not listen, for it was from God, in order to give them into a hand, because they had sought the gods of Edom.
+14 25 21	So Joash king of Israel went up, and he and Amaziah king of Judah looked one another in the face at Beth-shemesh, which belongs to Judah.
+14 25 22	And Judah was struck down before Israel, and they fled each to his tent.
+14 25 23	And Joash king of Israel captured Amaziah king of Judah, the son of Joash, son of Jehoahaz, at Beth-shemesh, and brought him to Jerusalem and broke down the wall of Jerusalem from the gate of Ephraim to the corner gate, four hundred cubits.
+14 25 24	And he took all the gold and silver, and all the vessels that were found in the house of God with Obed-edom, and the treasures of the king's house, and hostages, and returned to Samaria.
+14 25 25	And Amaziah the son of Joash king of Judah lived fifteen years after the death of Joash the son of Jehoahaz king of Israel.
+14 25 26	And the rest of the acts of Amaziah, first and last, look, are they not written in the book of the kings of Judah and Israel?
+14 25 27	And from the time that Amaziah turned away from following Yahweh, they conspired a conspiracy against him in Jerusalem, and he fled to Lachish. But they sent after him to Lachish and put him to death there.
+14 25 28	And they carried him on the horses and buried him with his fathers in the city of Judah.
+14 26 1	And all the people of Judah took Uzziah, and he was a son of sixteen years, and made him king in place of his father Amaziah.
+14 26 2	He built Eloth and restored it to Judah, after the king lay down with his fathers.
+14 26 3	Uzziah was a son of sixteen years when he began to reign, and he reigned fifty-two years in Jerusalem. And his mother's name was Jecoliah of Jerusalem.
+14 26 4	And he did what was right in the eyes of Yahweh, according to all that Amaziah his father had done.
+14 26 5	And he set himself to seek God in the days of Zechariah, who had understanding in the visions of God. And as long as he sought Yahweh, God made him prosper.
+14 26 6	And he went out and fought against the Philistines and broke through the wall of Gath and the wall of Jabneh and the wall of Ashdod, and he built cities in the territory of Ashdod and among the Philistines.
+14 26 7	And God helped him against the Philistines and against the Arabians who lived in Gur-baal, and against the Meunites.
+14 26 8	And the Ammonites gave tribute to Uzziah, and his name spread as far as the entrance of Egypt, for he became exceedingly strong.
+14 26 9	And Uzziah built towers in Jerusalem at the Corner Gate and at the Valley Gate and at the Angle, and fortified them.
+14 26 10	And he built towers in the wilderness and cut out many cisterns, for he had much livestock, both in the Shephelah and in the plain, and he had farmers and vinedressers in the hills and in the fertile lands, for he loved the soil.
+14 26 11	And Uzziah had an army of soldiers fit for war, going out to battle in bands according to the numbers in their muster, made by Jeiel the scribe and Maaseiah the officer, under the hand of Hananiah, one of the king's commanders.
+14 26 12	The whole number of the heads of fathers' houses of mighty men of valor was two thousand six hundred.
+14 26 13	And under their hand was an army of three hundred and seven thousand five hundred, who could make war with mighty power, to help the king against the enemy.
+14 26 14	And Uzziah prepared for them, for all the army, shields, spears, helmets, coats of mail, bows, and stones for slinging.
+14 26 15	And in Jerusalem he made devices, invented by a skilled man, to be on the towers and the corners, to shoot arrows and great stones. And his name went out far, for he was marvelously helped, until he was strong.
+14 26 16	But when he was strong, his heart was lifted up to his destruction. And he acted unfaithfully against Yahweh his God and entered the temple of Yahweh to burn incense on the altar of incense.
+14 26 17	And Azariah the priest went in after him, and with him eighty priests of Yahweh, sons of valor,
+14 26 18	and they withstood King Uzziah and said to him, "It is not for you, Uzziah, to burn incense to Yahweh, but for the priests, the sons of Aaron, who are sanctified to burn incense. Go out of the sanctuary, for you have acted unfaithfully, and it will bring you no honor from Yahweh God."
+14 26 19	And Uzziah was enraged, and in his hand was a censer to burn incense. And while he was enraged with the priests, leprosy broke out on his forehead before the priests in the house of Yahweh, beside the altar of incense.
+14 26 20	And Azariah the chief priest and all the priests turned toward him, and look, he was leprous in his forehead. And they rushed him out from there, and he himself hurried to go out, because Yahweh had struck him.
+14 26 21	And King Uzziah was a leper to the day of his death, and he lived in a separate house as a leper, for he was cut off from the house of Yahweh. And Jotham his son was over the king's house, judging the people of the land.
+14 26 22	And the rest of the acts of Uzziah, first and last, Isaiah the son of Amoz, the prophet, wrote.
+14 26 23	And Uzziah lay down with his fathers, and they buried him with his fathers in the burial field that belonged to the kings, for they said, "He is a leper." And Jotham his son reigned in his place.
+14 27 1	Jotham was a son of twenty-five years when he began to reign, and he reigned sixteen years in Jerusalem. And his mother's name was Jerushah the daughter of Zadok.
+14 27 2	And he did what was right in the eyes of Yahweh, according to all that Uzziah his father had done, except that he did not enter the temple of Yahweh. But the people still acted corruptly.
+14 27 3	He built the upper gate of the house of Yahweh, and he built much on the wall of Ophel.
+14 27 4	And he built cities in the hill country of Judah, and in the forests he built fortresses and towers.
+14 27 5	And he fought with the king of the sons of Ammon and prevailed against them. And the sons of Ammon gave him in that year a hundred talents of silver and ten thousand cors of wheat and ten thousand of barley. The sons of Ammon paid him this also in the second and the third years.
+14 27 6	So Jotham became strong, because he ordered his ways before Yahweh his God.
+14 27 7	And the rest of the acts of Jotham, and all his wars and his ways, look, they are written in the book of the kings of Israel and Judah.
+14 27 8	He was a son of twenty-five years when he began to reign, and he reigned sixteen years in Jerusalem.
+14 27 9	And Jotham lay down with his fathers, and they buried him in the city of David, and Ahaz his son reigned in his place.
+14 28 1	Ahaz was a son of twenty years when he began to reign, and he reigned sixteen years in Jerusalem. And he did not do what was right in the eyes of Yahweh, like David his father,
+14 28 2	but he walked in the ways of the kings of Israel. He even made cast images for the Baals,
+14 28 3	and he burned incense in the Valley of the Son of Hinnom and burned his sons in the fire, according to the abominations of the nations whom Yahweh drove out before the sons of Israel.
+14 28 4	And he sacrificed and burned incense on the high places and on the hills and under every green tree.
+14 28 5	And Yahweh his God gave him into the hand of the king of Aram, who struck him and carried away from him a great number of captives and brought them to Damascus. And he was also given into the hand of the king of Israel, who struck him with a great blow.
+14 28 6	For Pekah the son of Remaliah killed a hundred and twenty thousand in Judah in one day, all of them sons of valor, because they had forsaken Yahweh, the God of their fathers.
+14 28 7	And Zichri, a mighty man of Ephraim, killed Maaseiah the king's son and Azrikam the commander of the house and Elkanah the second to the king.
+14 28 8	And the sons of Israel took captive two hundred thousand of their brothers, women, sons, and daughters. They also took much spoil from them and brought the spoil to Samaria.
+14 28 9	But a prophet of Yahweh was there, whose name was Oded, and he went out to meet the army that came to Samaria and said to them, "Look, because Yahweh, the God of your fathers, was angry with Judah, he gave them into your hand, but you have killed them in a rage that has reached up to the heavens.
+14 28 10	And now you intend to subdue the sons of Judah and Jerusalem as male and female slaves for yourselves. Are there not with you yourselves guilty deeds against Yahweh your God?
+14 28 11	And now hear me, and send back the captives from your brothers whom you have taken, for the burning anger of Yahweh is on you."
+14 28 12	And some of the heads of the sons of Ephraim, Azariah the son of Johanan, Berechiah the son of Meshillemoth, Jehizkiah the son of Shallum, and Amasa the son of Hadlai, stood up against those who were coming from the war
+14 28 13	and said to them, "You shall not bring the captives in here, for you intend to bring on us guilt against Yahweh in addition to our present sins and guilt. For our guilt is already great, and there is burning anger against Israel."
+14 28 14	So the armed men left the captives and the spoil before the commanders and all the assembly.
+14 28 15	And the men who have been mentioned by name rose and took the captives, and with the spoil they clothed all who were naked among them. They clothed them, gave them sandals, gave them food and drink, and anointed them, and carrying all the feeble among them on donkeys, they brought them to their brothers at Jericho, the city of palm trees. Then they returned to Samaria.
+14 28 16	At that time King Ahaz sent to the kings of Assyria for help.
+14 28 17	For the Edomites had again come and struck Judah and carried away captives.
+14 28 18	And the Philistines had made raids on the cities in the Shephelah and the Negeb of Judah, and had taken Beth-shemesh, Aijalon, Gederoth, and Soco with its daughters, Timnah with its daughters, and Gimzo with its daughters. And they settled there.
+14 28 19	For Yahweh humbled Judah because of Ahaz king of Israel, for he had let Judah run wild and had acted very unfaithfully against Yahweh.
+14 28 20	And Tilgath-pilneser king of Assyria came against him and distressed him instead of strengthening him.
+14 28 21	For Ahaz took a portion from the house of Yahweh and from the house of the king and of the commanders, and gave it to the king of Assyria, but it did not help him.
+14 28 22	And in the time of his distress he became yet more unfaithful to Yahweh, this King Ahaz.
+14 28 23	For he sacrificed to the gods of Damascus that had struck him and said, "Because the gods of the kings of Aram helped them, I will sacrifice to them, that they may help me." But they were the ruin of him and of all Israel.
+14 28 24	And Ahaz gathered together the vessels of the house of God and cut in pieces the vessels of the house of God, and he shut up the doors of the house of Yahweh, and he made himself altars in every corner of Jerusalem.
+14 28 25	And in every city of Judah he made high places to burn incense to other gods, provoking Yahweh, the God of his fathers, to anger.
+14 28 26	And the rest of his acts and all his ways, first and last, look, they are written in the book of the kings of Judah and Israel.
+14 28 27	And Ahaz lay down with his fathers, and they buried him in the city, in Jerusalem, for they did not bring him into the tombs of the kings of Israel. And Hezekiah his son reigned in his place.
+14 29 1	Hezekiah began to reign when he was a son of twenty-five years, and he reigned twenty-nine years in Jerusalem. And his mother's name was Abijah the daughter of Zechariah.
+14 29 2	And he did what was right in the eyes of Yahweh, according to all that David his father had done.
+14 29 3	In the first year of his reign, in the first month, he opened the doors of the house of Yahweh and repaired them.
+14 29 4	And he brought in the priests and the Levites and gathered them in the square on the east
+14 29 5	and said to them, "Hear me, Levites! Now sanctify yourselves, and sanctify the house of Yahweh, the God of your fathers, and carry out the filth from the holy place.
+14 29 6	For our fathers have been unfaithful and have done what was evil in the eyes of Yahweh our God. They have forsaken him and turned away their faces from the tabernacle of Yahweh and turned their backs.
+14 29 7	They also shut the doors of the porch and put out the lamps and have not burned incense or offered burnt offerings in the holy place to the God of Israel.
+14 29 8	Therefore the wrath of Yahweh came on Judah and Jerusalem, and he has made them an object of terror, of horror, and of hissing, as you see with your own eyes.
+14 29 9	And look, our fathers have fallen by the sword, and our sons and our daughters and our wives are in captivity for this.
+14 29 10	Now it is in my heart to cut a covenant with Yahweh, the God of Israel, that his burning anger may turn away from us.
+14 29 11	My sons, do not now be negligent, for Yahweh has chosen you to stand before him, to minister to him, and to be his ministers and burn incense to him."
+14 29 12	Then the Levites arose: Mahath the son of Amasai and Joel the son of Azariah, of the sons of the Kohathites; and of the sons of Merari, Kish the son of Abdi and Azariah the son of Jehallelel; and of the Gershonites, Joah the son of Zimmah and Eden the son of Joah;
+14 29 13	and of the sons of Elizaphan, Shimri and Jeuel; and of the sons of Asaph, Zechariah and Mattaniah;
+14 29 14	and of the sons of Heman, Jehuel and Shimei; and of the sons of Jeduthun, Shemaiah and Uzziel.
+14 29 15	And they gathered their brothers and sanctified themselves and went in as the king had commanded, by the words of Yahweh, to cleanse the house of Yahweh.
+14 29 16	And the priests went into the inner part of the house of Yahweh to cleanse it, and they brought out all the uncleanness that they found in the temple of Yahweh into the court of the house of Yahweh. And the Levites took it and carried it out to the brook Kidron.
+14 29 17	And they began to sanctify on the first day of the first month, and on the eighth day of the month they came to the porch of Yahweh. Then for eight days they sanctified the house of Yahweh, and on the sixteenth day of the first month they finished.
+14 29 18	And they went in to Hezekiah the king and said, "We have cleansed all the house of Yahweh, the altar of burnt offering and all its vessels, and the table of the row and all its vessels.
+14 29 19	And all the vessels that King Ahaz discarded in his reign when he was unfaithful, we have prepared and sanctified, and look, they are before the altar of Yahweh."
+14 29 20	And Hezekiah the king rose early and gathered the officials of the city and went up to the house of Yahweh.
+14 29 21	And they brought seven bulls, seven rams, seven lambs, and seven male goats for a sin offering for the kingdom and for the sanctuary and for Judah. And he commanded the priests, the sons of Aaron, to offer them on the altar of Yahweh.
+14 29 22	And they slaughtered the bulls, and the priests received the blood and threw it on the altar. And they slaughtered the rams, and their blood was thrown on the altar. And they slaughtered the lambs, and their blood was thrown on the altar.
+14 29 23	And they brought the male goats for the sin offering near before the king and the assembly, and they laid their hands on them.
+14 29 24	And the priests slaughtered them and made a sin offering with their blood on the altar, to make atonement for all Israel. For the king commanded that the burnt offering and the sin offering should be made for all Israel.
+14 29 25	And he stationed the Levites in the house of Yahweh with cymbals, harps, and lyres, according to the commandment of David and of Gad the king's seer and of Nathan the prophet, for the commandment was by the hand of Yahweh, by the hand of his prophets.
+14 29 26	And the Levites stood with the instruments of David, and the priests with the trumpets.
+14 29 27	And Hezekiah commanded that the burnt offering be offered on the altar. And when the burnt offering began, the song of Yahweh began, and the trumpets, accompanied by the instruments of David king of Israel.
+14 29 28	And all the assembly bowed down, and the song was sung, and the trumpets sounded. All this continued until the burnt offering was finished.
+14 29 29	And when the offering was finished, the king and all who were present with him bowed and bowed down.
+14 29 30	And Hezekiah the king and the officials commanded the Levites to praise Yahweh with the words of David and of Asaph the seer. And they praised with joy, and they bowed and bowed down.
+14 29 31	And Hezekiah answered and said, "Now you have filled your hand for Yahweh. Come near; bring sacrifices and thank offerings to the house of Yahweh." And the assembly brought sacrifices and thank offerings, and all who were of a willing heart brought burnt offerings.
+14 29 32	And the number of the burnt offerings that the assembly brought was seventy bulls, a hundred rams, and two hundred lambs; all these were for a burnt offering to Yahweh.
+14 29 33	And the consecrated offerings were six hundred bulls and three thousand sheep.
+14 29 34	But the priests were too few and could not flay all the burnt offerings, so their brothers the Levites helped them until the work was finished and until the priests had sanctified themselves, for the Levites were more upright in heart than the priests in sanctifying themselves.
+14 29 35	And there were also burnt offerings in abundance, with the fat of the peace offerings and with the drink offerings for the burnt offerings. Thus the service of the house of Yahweh was restored.
+14 29 36	And Hezekiah and all the people rejoiced over what God had prepared for the people, for the thing came about suddenly.
+14 30 1	And Hezekiah sent to all Israel and Judah, and wrote letters also to Ephraim and Manasseh, that they should come to the house of Yahweh at Jerusalem to keep the Passover to Yahweh, the God of Israel.
+14 30 2	For the king and his officials and all the assembly in Jerusalem had taken counsel to keep the Passover in the second month,
+14 30 3	for they could not keep it at that time, because the priests had not sanctified themselves in sufficient number, and the people had not gathered at Jerusalem.
+14 30 4	And the thing was right in the eyes of the king and in the eyes of all the assembly.
+14 30 5	So they established a decree to make a proclamation throughout all Israel, from Beersheba to Dan, that they should come and keep the Passover to Yahweh, the God of Israel, at Jerusalem, for they had not kept it in great numbers as it is written.
+14 30 6	And the couriers went with the letters from the hand of the king and his officials throughout all Israel and Judah, and according to the king's command, saying, "Sons of Israel, return to Yahweh, the God of Abraham, Isaac, and Israel, that he may return to the remnant of you who have escaped from the palm of the kings of Assyria.
+14 30 7	And do not be like your fathers and your brothers, who were unfaithful to Yahweh, the God of their fathers, so that he gave them up to desolation, as you see.
+14 30 8	Now do not stiffen your neck as your fathers did, but give your hand to Yahweh and come to his sanctuary, which he has sanctified forever, and serve Yahweh your God, that his burning anger may turn away from you.
+14 30 9	For if you return to Yahweh, your brothers and your sons will find compassion before their captors and return to this land. For Yahweh your God is gracious and compassionate and will not turn away his face from you, if you return to him."
+14 30 10	And the couriers passed from city to city through the land of Ephraim and Manasseh, and as far as Zebulun, but they laughed them to scorn and mocked them.
+14 30 11	However, some men of Asher, of Manasseh, and of Zebulun humbled themselves and came to Jerusalem.
+14 30 12	The hand of God was also on Judah to give them one heart to do the command of the king and the officials by the word of Yahweh.
+14 30 13	And many people gathered at Jerusalem to keep the Feast of Unleavened Bread in the second month, a very great assembly.
+14 30 14	And they arose and removed the altars that were in Jerusalem, and all the incense altars they removed and threw into the brook Kidron.
+14 30 15	And they slaughtered the Passover lamb on the fourteenth day of the second month. And the priests and the Levites were ashamed, and they sanctified themselves and brought burnt offerings into the house of Yahweh.
+14 30 16	And they took their posts according to their ordinance, according to the law of Moses the man of God. The priests threw the blood that they received from the hand of the Levites.
+14 30 17	For there were many in the assembly who had not sanctified themselves. Therefore the Levites were in charge of slaughtering the Passover lambs for everyone who was not clean, to sanctify them to Yahweh.
+14 30 18	For a multitude of the people, many of them from Ephraim, Manasseh, Issachar, and Zebulun, had not cleansed themselves, yet they ate the Passover otherwise than as it is written. For Hezekiah had prayed for them, saying, "May the good Yahweh make atonement for everyone
+14 30 19	who sets his heart to seek God, Yahweh, the God of his fathers, even though not according to the cleanness of the sanctuary."
+14 30 20	And Yahweh listened to Hezekiah and healed the people.
+14 30 21	And the sons of Israel who were present at Jerusalem kept the Feast of Unleavened Bread seven days with great joy, and the Levites and the priests praised Yahweh day by day with instruments of strength to Yahweh.
+14 30 22	And Hezekiah spoke to the heart of all the Levites who showed good insight in the service of Yahweh. So they ate the appointed feast for seven days, sacrificing peace offerings and giving thanks to Yahweh, the God of their fathers.
+14 30 23	And the whole assembly took counsel to keep another seven days, and they kept another seven days with joy.
+14 30 24	For Hezekiah king of Judah gave the assembly a thousand bulls and seven thousand sheep, and the officials gave the assembly a thousand bulls and ten thousand sheep. And the priests sanctified themselves in great numbers.
+14 30 25	And all the assembly of Judah rejoiced, and the priests and the Levites, and all the assembly that came out of Israel, and the sojourners who came out of the land of Israel, and those who dwelt in Judah.
+14 30 26	And there was great joy in Jerusalem, for since the days of Solomon the son of David king of Israel there had been nothing like this in Jerusalem.
+14 30 27	Then the priests, the Levites, arose and blessed the people, and their voice was heard, and their prayer came to his holy habitation, to the heavens.
+14 31 1	And when all this was finished, all Israel who were present went out to the cities of Judah and broke in pieces the pillars and cut down the Asherim and broke down the high places and the altars throughout all Judah and Benjamin, and in Ephraim and Manasseh, until they had destroyed them all. Then all the sons of Israel returned to their cities, each to his possession.
+14 31 2	And Hezekiah appointed the divisions of the priests and of the Levites, division by division, each according to his service, the priests and the Levites, for burnt offerings and peace offerings, to minister and to give thanks and praise in the gates of the camp of Yahweh.
+14 31 3	And the king's portion from his own possessions was for the burnt offerings: the burnt offerings of morning and evening, and the burnt offerings for the Sabbaths, the new moons, and the appointed feasts, as it is written in the law of Yahweh.
+14 31 4	And he commanded the people who lived in Jerusalem to give the portion of the priests and the Levites, that they might hold fast to the law of Yahweh.
+14 31 5	And as soon as the word spread, the sons of Israel gave in abundance the firstfruits of grain, new wine, oil, honey, and of all the produce of the field. And they brought in abundantly the tithe of everything.
+14 31 6	And the sons of Israel and Judah who lived in the cities of Judah also brought in the tithe of oxen and sheep, and the tithe of the holy things that had been consecrated to Yahweh their God, and laid them in heaps upon heaps.
+14 31 7	In the third month they began to lay the foundation of the heaps, and in the seventh month they finished.
+14 31 8	And when Hezekiah and the officials came and saw the heaps, they blessed Yahweh and his people Israel.
+14 31 9	And Hezekiah questioned the priests and the Levites about the heaps.
+14 31 10	And Azariah the chief priest, of the house of Zadok, answered him and said, "Since they began to bring the contributions into the house of Yahweh, we have eaten and been satisfied and have plenty left, for Yahweh has blessed his people, so that we have this great amount left."
+14 31 11	And Hezekiah commanded them to prepare chambers in the house of Yahweh, and they prepared them.
+14 31 12	And they faithfully brought in the contributions, the tithes, and the consecrated things. The chief officer in charge of them was Conaniah the Levite, with Shimei his brother as second,
+14 31 13	while Jehiel, Azaziah, Nahath, Asahel, Jerimoth, Jozabad, Eliel, Ismachiah, Mahath, and Benaiah were overseers under the hand of Conaniah and Shimei his brother, by the appointment of Hezekiah the king and Azariah the chief officer of the house of God.
+14 31 14	And Kore the son of Imnah the Levite, keeper of the east gate, was over the freewill offerings to God, to apportion the contribution of Yahweh and the most holy things.
+14 31 15	And under his hand were Eden, Miniamin, Jeshua, Shemaiah, Amariah, and Shecaniah, in the cities of the priests, in their office of trust, to give to their brothers by divisions, great and small alike,
+14 31 16	besides those enrolled by genealogy, males from a son of three years and upward, all who entered the house of Yahweh as the matter of each day required, for their service in their charges according to their divisions.
+14 31 17	And the enrollment of the priests was by their fathers' houses, and that of the Levites from a son of twenty years and upward was by their charges, by their divisions.
+14 31 18	And they were enrolled with all their little ones, their wives, their sons, and their daughters, the whole assembly, for in their faithfulness they sanctified themselves in holiness.
+14 31 19	And for the sons of Aaron, the priests, who were in the fields of pastureland of their cities, in every city there were men designated by name to give portions to every male among the priests and to everyone among the Levites who was enrolled.
+14 31 20	Thus Hezekiah did throughout all Judah, and he did what was good and right and faithful before Yahweh his God.
+14 31 21	And in every work that he began in the service of the house of God and in the law and in the commandments, seeking his God, he did it with all his heart, and prospered.
+14 32 1	After these things and this faithfulness, Sennacherib king of Assyria came and entered Judah and encamped against the fortified cities, and he said he would break them open for himself.
+14 32 2	And Hezekiah saw that Sennacherib had come and that his face was set for war against Jerusalem,
+14 32 3	and he took counsel with his officials and his mighty men to stop up the waters of the springs that were outside the city, and they helped him.
+14 32 4	And many people were gathered, and they stopped up all the springs and the brook that flowed through the midst of the land, saying, "Why should the kings of Assyria come and find much water?"
+14 32 5	And he strengthened himself and built up all the wall that was broken down and raised it up to the towers, and outside it another wall, and he strengthened the Millo in the city of David, and he made weapons in abundance and shields.
+14 32 6	And he set officers of war over the people and gathered them to him at the square of the gate of the city and spoke to their heart, saying,
+14 32 7	"Be strong and be courageous. Do not fear and do not be dismayed before the king of Assyria and before all the multitude that is with him, for there are more with us than with him.
+14 32 8	With him is an arm of flesh, but with us is Yahweh our God, to help us and to fight our battles." And the people leaned on the words of Hezekiah king of Judah.
+14 32 9	After this Sennacherib king of Assyria sent his servants to Jerusalem (and he was at Lachish, and all his dominion with him) to Hezekiah king of Judah and to all Judah that were in Jerusalem, saying,
+14 32 10	"Thus says Sennacherib king of Assyria: 'On what are you trusting, that you sit under siege in Jerusalem?
+14 32 11	Is not Hezekiah inciting you, to give you over to die by famine and by thirst, saying, "Yahweh our God will deliver us from the hand of the king of Assyria"?
+14 32 12	Has not this same Hezekiah removed his high places and his altars and said to Judah and to Jerusalem, saying, "Before one altar you shall bow down, and on it you shall burn sacrifices"?
+14 32 13	Do you not know what I and my fathers have done to all the peoples of the lands? Were the gods of the nations of the lands at all able to deliver their land out of my hand?
+14 32 14	Who among all the gods of these nations that my fathers devoted to destruction was able to deliver his people out of my hand, that your God should be able to deliver you out of my hand?
+14 32 15	And now, do not let Hezekiah deceive you, and do not let him incite you like this, and do not believe him, for no god of any nation or kingdom has been able to deliver his people out of my hand and out of the hand of my fathers. How much less will your God deliver you out of my hand!'"
+14 32 16	And his servants spoke still more against Yahweh God and against Hezekiah his servant.
+14 32 17	And he wrote letters to taunt Yahweh the God of Israel and to speak against him, saying, "As the gods of the nations of the lands have not delivered their people out of my hand, so the God of Hezekiah will not deliver his people out of my hand."
+14 32 18	And they called out with a loud voice in the language of Judah to the people of Jerusalem who were on the wall, to frighten them and to terrify them, so that they might capture the city.
+14 32 19	And they spoke of the God of Jerusalem as of the gods of the peoples of the earth, the work of the hands of man.
+14 32 20	And Hezekiah the king and Isaiah the son of Amoz the prophet prayed because of this and cried out to heaven.
+14 32 21	And Yahweh sent an angel, who cut off every mighty man of valor and leader and officer in the camp of the king of Assyria. And he returned with shame of face to his land. And he came into the house of his god, and some of those who came out of his own bowels struck him down there with the sword.
+14 32 22	So Yahweh saved Hezekiah and the inhabitants of Jerusalem from the hand of Sennacherib king of Assyria and from the hand of all, and he guided them on every side.
+14 32 23	And many were bringing a gift to Yahweh at Jerusalem and choice things to Hezekiah king of Judah, and he was lifted up in the eyes of all the nations from then on.
+14 32 24	In those days Hezekiah was sick to the point of death, and he prayed to Yahweh, and he spoke to him and gave him a sign.
+14 32 25	But Hezekiah did not return according to the benefit done to him, for his heart was lifted up. And there was wrath upon him and upon Judah and Jerusalem.
+14 32 26	And Hezekiah humbled himself for the pride of his heart, he and the inhabitants of Jerusalem, and the wrath of Yahweh did not come upon them in the days of Hezekiah.
+14 32 27	And Hezekiah had very great riches and honor, and he made for himself treasuries for silver and for gold and for precious stones and for spices and for shields and for all kinds of desirable vessels,
+14 32 28	and storehouses for the produce of grain and new wine and fresh oil, and stalls for every kind of livestock, and flocks for the folds.
+14 32 29	And he made cities for himself, and possessions of flocks and herds in abundance, for God had given him very great goods.
+14 32 30	And this same Hezekiah stopped up the upper outlet of the waters of Gihon and directed them down to the west of the city of David. And Hezekiah prospered in all his work.
+14 32 31	And so in the matter of the envoys of the officials of Babylon, who were sent to him to inquire about the sign that had been in the land, God left him, to test him, to know all that was in his heart.
+14 32 32	And the rest of the acts of Hezekiah and his steadfast deeds, look, they are written in the vision of Isaiah the son of Amoz the prophet, in the book of the kings of Judah and Israel.
+14 32 33	And Hezekiah lay down with his fathers, and they buried him in the ascent of the tombs of the sons of David, and all Judah and the inhabitants of Jerusalem did him honor at his death. And Manasseh his son reigned in his place.
+14 33 1	Manasseh was a son of twelve years when he began to reign, and he reigned fifty-five years in Jerusalem.
+14 33 2	And he did what was evil in the eyes of Yahweh, according to the abominations of the nations whom Yahweh dispossessed before the sons of Israel.
+14 33 3	For he built again the high places that Hezekiah his father had broken down, and he raised up altars for the Baals and made Asherahs and bowed down to all the host of heaven and served them.
+14 33 4	And he built altars in the house of Yahweh, of which Yahweh had said, "In Jerusalem shall my name be forever."
+14 33 5	And he built altars for all the host of heaven in the two courts of the house of Yahweh.
+14 33 6	And he made his sons pass through the fire in the Valley of the Son of Hinnom, and he practiced soothsaying and divination and sorcery and dealt with mediums and with spiritists. He did much evil in the eyes of Yahweh, to provoke him to anger.
+14 33 7	And he set the carved image of the idol that he had made in the house of God, of which God had said to David and to Solomon his son, "In this house and in Jerusalem, which I have chosen out of all the tribes of Israel, I will put my name forever.
+14 33 8	And I will no more remove the foot of Israel from the land that I appointed for your fathers, if only they will be careful to do all that I have commanded them, all the law and the statutes and the judgments by the hand of Moses."
+14 33 9	And Manasseh led Judah and the inhabitants of Jerusalem astray, to do more evil than the nations whom Yahweh had destroyed before the sons of Israel.
+14 33 10	And Yahweh spoke to Manasseh and to his people, but they did not pay attention.
+14 33 11	And Yahweh brought upon them the commanders of the army that belonged to the king of Assyria, and they captured Manasseh with hooks and bound him with bronze fetters and brought him to Babylon.
+14 33 12	And when he was in distress, he entreated the face of Yahweh his God and humbled himself greatly before the God of his fathers.
+14 33 13	And he prayed to him, and he was moved by his entreaty and heard his supplication and brought him back to Jerusalem into his kingdom. And Manasseh knew that Yahweh, he is God.
+14 33 14	And afterward he built an outer wall for the city of David west of Gihon, in the valley, and to the entrance at the Fish Gate, and he went around the Ophel and raised it very high. And he put commanders of the army in all the fortified cities in Judah.
+14 33 15	And he removed the foreign gods and the idol from the house of Yahweh, and all the altars that he had built on the mountain of the house of Yahweh and in Jerusalem, and he threw them outside the city.
+14 33 16	And he restored the altar of Yahweh and sacrificed on it sacrifices of peace offerings and of thanksgiving, and he told Judah to serve Yahweh the God of Israel.
+14 33 17	Yet the people still sacrificed at the high places, only to Yahweh their God.
+14 33 18	And the rest of the acts of Manasseh, and his prayer to his God, and the words of the seers who spoke to him in the name of Yahweh the God of Israel, look, they are in the acts of the kings of Israel.
+14 33 19	And his prayer, and how he was moved by his entreaty, and all his sin and his unfaithfulness, and the places in which he built high places and set up the Asherahs and the carved images before he humbled himself, look, they are written in the words of Hozai.
+14 33 20	And Manasseh lay down with his fathers, and they buried him in his house. And Amon his son reigned in his place.
+14 33 21	Amon was a son of twenty-two years when he began to reign, and he reigned two years in Jerusalem.
+14 33 22	And he did what was evil in the eyes of Yahweh, as Manasseh his father had done. And Amon sacrificed to all the carved images that Manasseh his father had made, and served them.
+14 33 23	And he did not humble himself before Yahweh, as Manasseh his father had humbled himself, for this same Amon multiplied guilt.
+14 33 24	And his servants conspired against him and put him to death in his house.
+14 33 25	But the people of the land struck down all those who had conspired against King Amon, and the people of the land made Josiah his son king in his place.
+14 34 1	Josiah was a son of eight years when he began to reign, and he reigned thirty-one years in Jerusalem.
+14 34 2	And he did what was right in the eyes of Yahweh and walked in the ways of David his father, and he did not turn aside to the right or to the left.
+14 34 3	For in the eighth year of his reign, while he was still a youth, he began to seek the God of David his father, and in the twelfth year he began to purify Judah and Jerusalem from the high places and the Asherahs and the carved images and the cast images.
+14 34 4	And they broke down the altars of the Baals before him, and he cut down the incense altars that were above them. And he broke in pieces the Asherahs and the carved images and the cast images and crushed them to dust and scattered it on the face of the graves of those who had sacrificed to them.
+14 34 5	And he burned the bones of the priests on their altars and purified Judah and Jerusalem.
+14 34 6	And in the cities of Manasseh and Ephraim and Simeon, and as far as Naphtali, in their ruins all around,
+14 34 7	he broke down the altars and beat the Asherahs and the carved images into dust and cut down all the incense altars throughout all the land of Israel. Then he returned to Jerusalem.
+14 34 8	And in the eighteenth year of his reign, when he had purified the land and the house, he sent Shaphan the son of Azaliah and Maaseiah the official of the city and Joah the son of Joahaz the recorder to repair the house of Yahweh his God.
+14 34 9	And they came to Hilkiah the high priest and gave the money that had been brought into the house of God, which the Levites, the keepers of the threshold, had collected from the hand of Manasseh and Ephraim and from all the remnant of Israel and from all Judah and Benjamin, and they returned to Jerusalem.
+14 34 10	And they gave it into the hand of the doers of the work who were appointed over the house of Yahweh, and the doers of the work who were working in the house of Yahweh gave it to mend and to repair the house.
+14 34 11	And they gave it to the craftsmen and to the builders, to buy quarried stone and timber for couplings and to make beams for the houses that the kings of Judah had let go to ruin.
+14 34 12	And the men were doing the work in faithfulness. And over them were appointed Jahath and Obadiah the Levites, of the sons of Merari, and Zechariah and Meshullam, of the sons of the Kohathites, to oversee. And the Levites, all who were skilled with instruments of song,
+14 34 13	were over the burden bearers and were overseeing all who did the work for every kind of service. And of the Levites there were scribes and officers and gatekeepers.
+14 34 14	And when they brought out the money that had been brought into the house of Yahweh, Hilkiah the priest found the book of the law of Yahweh by the hand of Moses.
+14 34 15	And Hilkiah answered and said to Shaphan the scribe, "I have found the book of the law in the house of Yahweh." And Hilkiah gave the book to Shaphan.
+14 34 16	And Shaphan brought the book to the king and further brought back word to the king, saying, "All that was given into the hand of your servants, they are doing.
+14 34 17	And they have poured out the money that was found in the house of Yahweh and have given it into the hand of the appointed men and into the hand of the doers of the work."
+14 34 18	And Shaphan the scribe told the king, saying, "Hilkiah the priest has given me a book." And Shaphan read in it before the king.
+14 34 19	And it came to pass, when the king heard the words of the law, that he tore his garments.
+14 34 20	And the king commanded Hilkiah and Ahikam the son of Shaphan and Abdon the son of Micah and Shaphan the scribe and Asaiah the servant of the king, saying,
+14 34 21	"Go, inquire of Yahweh for me and for those who are left in Israel and in Judah concerning the words of the book that has been found. For great is the wrath of Yahweh that is poured out on us, because our fathers have not kept the word of Yahweh, to do according to all that is written in this book."
+14 34 22	So Hilkiah and those whom the king had sent went to Huldah the prophetess, the wife of Shallum the son of Tokhath, son of Hasrah, keeper of the wardrobe (and she was dwelling in Jerusalem in the Second Quarter), and they spoke to her to this effect.
+14 34 23	And she said to them, "Thus says Yahweh the God of Israel: 'Say to the man who sent you to me,
+14 34 24	"Thus says Yahweh: Look, I am bringing evil upon this place and upon its inhabitants, all the curses that are written in the book that they read before the king of Judah.
+14 34 25	Because they have forsaken me and have burned sacrifices to other gods, that they might provoke me to anger with all the works of their hands, my wrath will be poured out on this place and will not be quenched."'
+14 34 26	But to the king of Judah, who sent you to inquire of Yahweh, thus you shall say to him: 'Thus says Yahweh the God of Israel: "As for the words that you have heard,
+14 34 27	because your heart was tender and you humbled yourself before God when you heard his words against this place and against its inhabitants, and you humbled yourself before me and tore your garments and wept before me, I also have heard," declares Yahweh.
+14 34 28	"Look, I will gather you to your fathers, and you shall be gathered to your grave in peace, and your eyes shall not see all the evil that I am bringing upon this place and upon its inhabitants."'" And they brought back word to the king.
+14 34 29	Then the king sent and gathered all the elders of Judah and Jerusalem.
+14 34 30	And the king went up to the house of Yahweh, and all the men of Judah and the inhabitants of Jerusalem and the priests and the Levites and all the people, from great to small. And he read in their ears all the words of the book of the covenant that had been found in the house of Yahweh.
+14 34 31	And the king stood in his place and cut the covenant before Yahweh, to walk after Yahweh and to keep his commandments and his testimonies and his statutes with all his heart and with all his soul, to do the words of the covenant that were written in this book.
+14 34 32	And he made all who were found in Jerusalem and Benjamin stand to it. And the inhabitants of Jerusalem did according to the covenant of God, the God of their fathers.
+14 34 33	And Josiah removed all the abominations from all the lands that belonged to the sons of Israel and made all who were found in Israel serve, to serve Yahweh their God. All his days they did not turn aside from following Yahweh the God of their fathers.
+14 35 1	And Josiah kept a Passover to Yahweh in Jerusalem, and they slaughtered the Passover on the fourteenth day of the first month.
+14 35 2	And he set the priests in their charges and strengthened them for the service of the house of Yahweh.
+14 35 3	And he said to the Levites who taught all Israel, who were holy to Yahweh, "Put the holy ark in the house that Solomon the son of David, king of Israel, built. You have no burden on the shoulder. Now serve Yahweh your God and his people Israel.
+14 35 4	And prepare yourselves by your fathers' houses according to your divisions, according to the writing of David king of Israel and according to the document of Solomon his son.
+14 35 5	And stand in the holy place according to the groupings of the fathers' houses of your brothers, the sons of the people, and let there be a portion of a fathers' house of the Levites for each.
+14 35 6	And slaughter the Passover, and sanctify yourselves, and prepare for your brothers, to do according to the word of Yahweh by the hand of Moses."
+14 35 7	And Josiah contributed to the sons of the people flock animals, lambs and young goats, all for the Passover offerings for all who were present, to the number of thirty thousand, and three thousand cattle. These were from the possessions of the king.
+14 35 8	And his officials contributed as a freewill offering to the people, to the priests, and to the Levites. Hilkiah and Zechariah and Jehiel, the leaders of the house of God, gave to the priests for the Passover offerings two thousand six hundred, and three hundred cattle.
+14 35 9	And Conaniah, and Shemaiah and Nethanel his brothers, and Hashabiah and Jeiel and Jozabad, the officers of the Levites, contributed to the Levites for the Passover offerings five thousand, and five hundred cattle.
+14 35 10	So the service was prepared, and the priests stood in their place and the Levites in their divisions, according to the command of the king.
+14 35 11	And they slaughtered the Passover, and the priests sprinkled the blood from their hand, and the Levites were flaying.
+14 35 12	And they set aside the burnt offerings, to give them to the groupings of the fathers' houses of the sons of the people, to offer to Yahweh, as it is written in the book of Moses. And so with the cattle.
+14 35 13	And they cooked the Passover with fire according to the judgment, and they cooked the holy offerings in pots and in cauldrons and in pans and quickly carried them to all the sons of the people.
+14 35 14	And afterward they prepared for themselves and for the priests, because the priests, the sons of Aaron, were busy offering the burnt offerings and the fat until night. So the Levites prepared for themselves and for the priests, the sons of Aaron.
+14 35 15	And the singers, the sons of Asaph, were in their place according to the command of David and Asaph and Heman and Jeduthun the seer of the king, and the gatekeepers were at each gate. They did not need to depart from their service, for their brothers the Levites prepared for them.
+14 35 16	So all the service of Yahweh was prepared that day, to keep the Passover and to offer burnt offerings on the altar of Yahweh, according to the command of King Josiah.
+14 35 17	And the sons of Israel who were present kept the Passover at that time, and the Feast of Unleavened Bread seven days.
+14 35 18	And no Passover like it had been kept in Israel since the days of Samuel the prophet. None of the kings of Israel had kept such a Passover as Josiah kept, and the priests and the Levites and all Judah and Israel who were present, and the inhabitants of Jerusalem.
+14 35 19	In the eighteenth year of the reign of Josiah this Passover was kept.
+14 35 20	After all this, when Josiah had prepared the house, Neco king of Egypt went up to fight at Carchemish on the Euphrates, and Josiah went out to meet him.
+14 35 21	And he sent messengers to him, saying, "What is there between me and you, king of Judah? It is not against you that I come this day, but against the house with which I am at war. And God has said to hurry me. Cease opposing God, who is with me, lest he destroy you."
+14 35 22	But Josiah did not turn his face from him, but disguised himself in order to fight with him. And he did not listen to the words of Neco from the mouth of God, but came to fight in the valley of Megiddo.
+14 35 23	And the archers shot at King Josiah. And the king said to his servants, "Take me away, for I am badly wounded."
+14 35 24	So his servants took him out of the chariot and set him in the second chariot that he had and brought him to Jerusalem. And he died and was buried in the tombs of his fathers. And all Judah and Jerusalem mourned for Josiah.
+14 35 25	And Jeremiah lamented for Josiah, and all the singing men and singing women have spoken of Josiah in their laments to this day. And they made them a statute for Israel, and look, they are written in the Laments.
+14 35 26	And the rest of the acts of Josiah and his steadfast deeds according to what is written in the law of Yahweh,
+14 35 27	and his acts, the first and the last, look, they are written in the book of the kings of Israel and Judah.
+14 36 1	And the people of the land took Jehoahaz the son of Josiah and made him king in his father's place in Jerusalem.
+14 36 2	Jehoahaz was a son of twenty-three years when he began to reign, and he reigned three months in Jerusalem.
+14 36 3	And the king of Egypt removed him in Jerusalem and fined the land a hundred talents of silver and a talent of gold.
+14 36 4	And the king of Egypt made Eliakim his brother king over Judah and Jerusalem and changed his name to Jehoiakim. And Neco took Jehoahaz his brother and brought him to Egypt.
+14 36 5	Jehoiakim was a son of twenty-five years when he began to reign, and he reigned eleven years in Jerusalem. And he did what was evil in the eyes of Yahweh his God.
+14 36 6	Against him came up Nebuchadnezzar king of Babylon and bound him in bronze fetters to take him to Babylon.
+14 36 7	Nebuchadnezzar also brought some of the vessels of the house of Yahweh to Babylon and put them in his palace in Babylon.
+14 36 8	And the rest of the acts of Jehoiakim, and his abominations that he did, and what was found against him, look, they are written in the book of the kings of Israel and Judah. And Jehoiachin his son reigned in his place.
+14 36 9	Jehoiachin was a son of eight years when he began to reign, and he reigned three months and ten days in Jerusalem. And he did what was evil in the eyes of Yahweh.
+14 36 10	And at the turn of the year King Nebuchadnezzar sent and brought him to Babylon with the desirable vessels of the house of Yahweh, and he made Zedekiah his brother king over Judah and Jerusalem.
+14 36 11	Zedekiah was a son of twenty-one years when he began to reign, and he reigned eleven years in Jerusalem.
+14 36 12	And he did what was evil in the eyes of Yahweh his God. He did not humble himself before Jeremiah the prophet, who spoke from the mouth of Yahweh.
+14 36 13	And he also rebelled against King Nebuchadnezzar, who had made him swear by God. And he stiffened his neck and hardened his heart against turning to Yahweh the God of Israel.
+14 36 14	All the officers of the priests and the people also multiplied unfaithfulness, according to all the abominations of the nations, and they defiled the house of Yahweh that he had consecrated in Jerusalem.
+14 36 15	And Yahweh the God of their fathers sent to them by the hand of his messengers, rising early and sending, because he had compassion on his people and on his dwelling place.
+14 36 16	But they kept mocking the messengers of God and despising his words and scoffing at his prophets, until the wrath of Yahweh rose against his people, until there was no healing.
+14 36 17	And he brought up against them the king of the Chaldeans, who killed their young men with the sword in the house of their sanctuary and had no compassion on young man or virgin, old man or aged. He gave them all into his hand.
+14 36 18	And all the vessels of the house of God, great and small, and the treasures of the house of Yahweh, and the treasures of the king and of his officials, all he brought to Babylon.
+14 36 19	And they burned the house of God and broke down the wall of Jerusalem and burned all its palaces with fire and destroyed all its desirable vessels.
+14 36 20	And he carried into exile to Babylon the remnant from the sword, and they became servants to him and to his sons until the reign of the kingdom of Persia,
+14 36 21	to fulfill the word of Yahweh by the mouth of Jeremiah, until the land had enjoyed its sabbaths. All the days of its desolation it kept sabbath, to fulfill seventy years.
+14 36 22	And in the first year of Cyrus king of Persia, to complete the word of Yahweh by the mouth of Jeremiah, Yahweh stirred up the spirit of Cyrus king of Persia, and he made a proclamation pass through all his kingdom, and also in writing, saying,
+14 36 23	"Thus says Cyrus king of Persia: 'All the kingdoms of the earth Yahweh the God of heaven has given me, and he has appointed me to build him a house in Jerusalem, which is in Judah. Whoever is among you of all his people, may Yahweh his God be with him, and let him go up.'"
 40 1 1	The book of the genealogy of Jesus Christ, the son of David, the son of Abraham.
 40 1 2	Abraham fathered Isaac, and Isaac fathered Jacob, and Jacob fathered Judah and his brothers,
 40 1 3	and Judah fathered Perez and Zerah by Tamar, and Perez fathered Hezron, and Hezron fathered Ram,
