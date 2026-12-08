@@ -6508,6 +6508,624 @@
 6 24 31	And Israel served Yahweh all the days of Joshua and all the days of the elders who prolonged their days after Joshua and who had known all the work of Yahweh that he did for Israel.
 6 24 32	And the bones of Joseph, which the sons of Israel brought up from Egypt, they buried in Shechem, in the portion of the field that Jacob had bought from the sons of Hamor the father of Shechem for a hundred qesitahs; and they became an inheritance for the sons of Joseph.
 6 24 33	And Eleazar the son of Aaron died, and they buried him at Gibeah of Phinehas his son, which had been given to him in the hill country of Ephraim.
+7 1 1	And it came to pass after the death of Joshua that the sons of Israel asked of Yahweh, saying, "Who shall go up for us first against the Canaanite, to fight against him?"
+7 1 2	And Yahweh said, "Judah shall go up. Look, I have given the land into his hand."
+7 1 3	And Judah said to Simeon his brother, "Go up with me into my lot, and let us fight against the Canaanite; and I also will go with you into your lot." And Simeon went with him.
+7 1 4	And Judah went up, and Yahweh gave the Canaanite and the Perizzite into their hand, and they struck them at Bezek, ten thousand men.
+7 1 5	And they found Adoni-bezek at Bezek and fought against him and struck the Canaanite and the Perizzite.
+7 1 6	And Adoni-bezek fled, and they pursued after him and seized him and cut off the thumbs of his hands and of his feet.
+7 1 7	And Adoni-bezek said, "Seventy kings with the thumbs of their hands and of their feet cut off used to gather scraps under my table. As I have done, so God has repaid me." And they brought him to Jerusalem, and he died there.
+7 1 8	And the sons of Judah fought against Jerusalem and captured it and struck it with the mouth of the sword, and the city they sent up in fire.
+7 1 9	And afterward the sons of Judah went down to fight against the Canaanite dwelling in the hill country and the Negev and the lowland.
+7 1 10	And Judah went against the Canaanite who dwelt in Hebron (and the name of Hebron before was Kiriath-arba), and they struck Sheshai and Ahiman and Talmai.
+7 1 11	And from there he went against the inhabitants of Debir (and the name of Debir before was Kiriath-sepher).
+7 1 12	And Caleb said, "Whoever strikes Kiriath-sepher and captures it, I will give him Achsah my daughter as wife."
+7 1 13	And Othniel the son of Kenaz, Caleb's younger brother, captured it, and he gave him Achsah his daughter as wife.
+7 1 14	And it came to pass when she came that she urged him to ask a field from her father. And she got down from the donkey, and Caleb said to her, "What is it with you?"
+7 1 15	And she said to him, "Give me a blessing. Since you have given me the land of the Negev, give me also springs of water." And Caleb gave her the upper springs and the lower springs.
+7 1 16	And the sons of the Kenite, Moses' father-in-law, went up from the city of palms with the sons of Judah to the wilderness of Judah, which is in the Negev of Arad, and he went and dwelt with the people.
+7 1 17	And Judah went with Simeon his brother, and they struck the Canaanite dwelling in Zephath and devoted it to destruction. And the name of the city was called Hormah.
+7 1 18	And Judah captured Gaza and its territory, and Ashkelon and its territory, and Ekron and its territory.
+7 1 19	And Yahweh was with Judah, and he took possession of the hill country, but he could not dispossess the inhabitants of the valley, because they had chariots of iron.
+7 1 20	And they gave Hebron to Caleb, as Moses had spoken, and he dispossessed from there the three sons of Anak.
+7 1 21	But the Jebusite dwelling in Jerusalem the sons of Benjamin did not dispossess, and the Jebusite has dwelt with the sons of Benjamin in Jerusalem to this day.
+7 1 22	And the house of Joseph, they also went up against Bethel, and Yahweh was with them.
+7 1 23	And the house of Joseph spied out Bethel (and the name of the city before was Luz).
+7 1 24	And the watchers saw a man coming out of the city, and they said to him, "Show us, please, the way into the city, and we will deal with you in steadfast love."
+7 1 25	And he showed them the way into the city, and they struck the city with the mouth of the sword, but the man and all his clan they let go.
+7 1 26	And the man went to the land of the Hittites and built a city and called its name Luz; that is its name to this day.
+7 1 27	And Manasseh did not dispossess Beth-shean and its daughters, or Taanach and its daughters, or the inhabitants of Dor and its daughters, or the inhabitants of Ibleam and its daughters, or the inhabitants of Megiddo and its daughters, and the Canaanite was determined to dwell in this land.
+7 1 28	And it came to pass when Israel grew strong that they put the Canaanite to forced labor, but they did not utterly dispossess him.
+7 1 29	And Ephraim did not dispossess the Canaanite who dwelt in Gezer, and the Canaanite dwelt in their midst in Gezer.
+7 1 30	Zebulun did not dispossess the inhabitants of Kitron or the inhabitants of Nahalol, and the Canaanite dwelt in their midst and became forced labor.
+7 1 31	Asher did not dispossess the inhabitants of Acco or the inhabitants of Sidon, or Ahlab or Achzib or Helbah or Aphik or Rehob.
+7 1 32	And the Asherite dwelt in the midst of the Canaanite, the inhabitants of the land, for they did not dispossess him.
+7 1 33	Naphtali did not dispossess the inhabitants of Beth-shemesh or the inhabitants of Beth-anath, and he dwelt in the midst of the Canaanite, the inhabitants of the land; and the inhabitants of Beth-shemesh and of Beth-anath became forced labor for them.
+7 1 34	And the Amorites pressed the sons of Dan into the hill country, for they did not allow them to come down to the valley.
+7 1 35	And the Amorite was determined to dwell in Mount Heres, in Aijalon and in Shaalbim; but the hand of the house of Joseph was heavy, and they became forced labor.
+7 1 36	And the border of the Amorite was from the ascent of Akrabbim, from the Rock and upward.
+7 2 1	And the angel of Yahweh went up from Gilgal to Bochim and said, "I brought you up from Egypt and brought you into the land that I swore to your fathers, and I said, 'I will never break my covenant with you,
+7 2 2	and as for you, you shall not cut a covenant with the inhabitants of this land; their altars you shall tear down.' But you have not listened to my voice. What is this you have done?
+7 2 3	And I also said, 'I will not drive them out from before you, and they shall be to you as thorns in your sides, and their gods shall be to you a snare.'"
+7 2 4	And it came to pass, as the angel of Yahweh spoke these words to all the sons of Israel, that the people lifted up their voice and wept.
+7 2 5	And they called the name of that place Bochim, and they sacrificed there to Yahweh.
+7 2 6	And Joshua sent the people away, and the sons of Israel went each man to his inheritance to take possession of the land.
+7 2 7	And the people served Yahweh all the days of Joshua and all the days of the elders who prolonged their days after Joshua, who had seen all the great work of Yahweh that he did for Israel.
+7 2 8	And Joshua the son of Nun, the servant of Yahweh, died, a son of a hundred and ten years.
+7 2 9	And they buried him within the border of his inheritance in Timnath-heres, in the hill country of Ephraim, north of Mount Gaash.
+7 2 10	And all that generation also were gathered to their fathers, and another generation arose after them who did not know Yahweh, nor even the work that he had done for Israel.
+7 2 11	And the sons of Israel did what was evil in the eyes of Yahweh and served the Baals.
+7 2 12	And they forsook Yahweh, the God of their fathers, who had brought them out of the land of Egypt, and went after other gods, from the gods of the peoples who were all around them, and bowed down to them, and provoked Yahweh to anger.
+7 2 13	And they forsook Yahweh and served Baal and the Ashtaroth.
+7 2 14	And the anger of Yahweh burned against Israel, and he gave them into the hand of plunderers, and they plundered them; and he sold them into the hand of their enemies all around, and they could no longer stand before their enemies.
+7 2 15	Everywhere they went out, the hand of Yahweh was against them for evil, as Yahweh had spoken and as Yahweh had sworn to them, and they were in great distress.
+7 2 16	And Yahweh raised up judges, and they saved them from the hand of those who plundered them.
+7 2 17	And yet they did not listen even to their judges, for they whored after other gods and bowed down to them. They turned aside quickly from the way in which their fathers had walked, obeying the commandments of Yahweh; they did not do so.
+7 2 18	And when Yahweh raised up judges for them, Yahweh was with the judge, and he saved them from the hand of their enemies all the days of the judge; for Yahweh was moved to pity by their groaning because of those who oppressed and crushed them.
+7 2 19	And it came to pass, when the judge died, they turned back and acted more corruptly than their fathers, going after other gods to serve them and to bow down to them. They did not let fall any of their practices or their stubborn way.
+7 2 20	And the anger of Yahweh burned against Israel, and he said, "Because this nation has transgressed my covenant that I commanded their fathers and has not listened to my voice,
+7 2 21	I also will no longer dispossess before them any of the nations that Joshua left when he died,
+7 2 22	in order to test Israel by them, whether they will keep the way of Yahweh, to walk in it as their fathers kept it, or not."
+7 2 23	And Yahweh left those nations, not dispossessing them quickly, and he did not give them into the hand of Joshua.
+7 3 1	And these are the nations that Yahweh left, to test Israel by them, all who had not known any of the wars of Canaan,
+7 3 2	only so that the generations of the sons of Israel might know, to teach them war, at least those who had not known it before:
+7 3 3	the five lords of the Philistines, and all the Canaanites and the Sidonians and the Hivites dwelling in Mount Lebanon, from Mount Baal-hermon as far as Lebo-hamath.
+7 3 4	And they were for testing Israel by them, to know whether they would listen to the commandments of Yahweh, which he commanded their fathers by the hand of Moses.
+7 3 5	And the sons of Israel dwelt in the midst of the Canaanite, the Hittite and the Amorite and the Perizzite and the Hivite and the Jebusite.
+7 3 6	And they took their daughters for themselves as wives, and their own daughters they gave to their sons, and they served their gods.
+7 3 7	And the sons of Israel did what was evil in the eyes of Yahweh and forgot Yahweh their God and served the Baals and the Asheroth.
+7 3 8	And the anger of Yahweh burned against Israel, and he sold them into the hand of Cushan-rishathaim king of Aram-naharaim, and the sons of Israel served Cushan-rishathaim eight years.
+7 3 9	And the sons of Israel cried out to Yahweh, and Yahweh raised up a savior for the sons of Israel, and he saved them: Othniel the son of Kenaz, Caleb's younger brother.
+7 3 10	And the Spirit of Yahweh was upon him, and he judged Israel. And he went out to war, and Yahweh gave Cushan-rishathaim king of Aram into his hand, and his hand prevailed over Cushan-rishathaim.
+7 3 11	And the land had quiet forty years. And Othniel the son of Kenaz died.
+7 3 12	And the sons of Israel again did what was evil in the eyes of Yahweh, and Yahweh strengthened Eglon king of Moab against Israel, because they had done what was evil in the eyes of Yahweh.
+7 3 13	And he gathered to himself the sons of Ammon and Amalek, and he went and struck Israel, and they took possession of the city of palms.
+7 3 14	And the sons of Israel served Eglon king of Moab eighteen years.
+7 3 15	And the sons of Israel cried out to Yahweh, and Yahweh raised up for them a savior, Ehud the son of Gera, the Benjaminite, a man bound in his right hand. And the sons of Israel sent tribute by his hand to Eglon king of Moab.
+7 3 16	And Ehud made for himself a sword with two edges, a cubit in length, and he girded it under his garment on his right thigh.
+7 3 17	And he presented the tribute to Eglon king of Moab. Now Eglon was a very fat man.
+7 3 18	And it came to pass when he had finished presenting the tribute that he sent away the people who carried the tribute.
+7 3 19	But he himself turned back from the carved images that were by Gilgal and said, "I have a secret word for you, O king." And he said, "Silence!" And all who stood by him went out from him.
+7 3 20	And Ehud came to him as he was sitting in the cool upper room that was his alone. And Ehud said, "I have a word of God for you." And he arose from the seat.
+7 3 21	And Ehud reached out his left hand and took the sword from his right thigh and thrust it into his belly.
+7 3 22	And the hilt also went in after the blade, and the fat closed over the blade, for he did not draw the sword out of his belly; and the dung came out.
+7 3 23	And Ehud went out into the porch and shut the doors of the upper room behind him and locked them.
+7 3 24	And he went out, and his servants came, and they looked, and look, the doors of the upper room were locked. And they said, "Surely he is covering his feet in the cool chamber."
+7 3 25	And they waited until they were ashamed, and look, he was not opening the doors of the upper room. And they took the key and opened them, and look, their lord had fallen to the ground dead.
+7 3 26	And Ehud escaped while they delayed, and he passed beyond the carved images and escaped to Seirah.
+7 3 27	And it came to pass when he arrived that he blew the shofar in the hill country of Ephraim, and the sons of Israel went down with him from the hill country, and he before them.
+7 3 28	And he said to them, "Pursue after me, for Yahweh has given your enemies, Moab, into your hand." And they went down after him and captured the fords of the Jordan against Moab and did not allow a man to cross.
+7 3 29	And they struck Moab at that time, about ten thousand men, every one stout and every one a man of valor, and not a man escaped.
+7 3 30	And Moab was subdued that day under the hand of Israel, and the land had quiet eighty years.
+7 3 31	And after him was Shamgar the son of Anath, and he struck the Philistines, six hundred men, with an ox goad; and he too saved Israel.
+7 4 1	And the sons of Israel again did what was evil in the eyes of Yahweh, when Ehud was dead.
+7 4 2	And Yahweh sold them into the hand of Jabin king of Canaan, who reigned in Hazor; and the commander of his army was Sisera, and he dwelt in Harosheth-hagoyim.
+7 4 3	And the sons of Israel cried out to Yahweh, for he had nine hundred chariots of iron, and he oppressed the sons of Israel harshly twenty years.
+7 4 4	And Deborah, a woman, a prophetess, the wife of Lappidoth, she was judging Israel at that time.
+7 4 5	And she would sit under the palm of Deborah between Ramah and Bethel in the hill country of Ephraim, and the sons of Israel went up to her for judgment.
+7 4 6	And she sent and called Barak the son of Abinoam from Kedesh-naphtali and said to him, "Has not Yahweh, the God of Israel, commanded, 'Go, and draw toward Mount Tabor, and take with you ten thousand men from the sons of Naphtali and from the sons of Zebulun.
+7 4 7	And I will draw to you, to the wadi Kishon, Sisera, the commander of Jabin's army, and his chariots and his multitude, and I will give him into your hand'?"
+7 4 8	And Barak said to her, "If you will go with me, I will go; but if you will not go with me, I will not go."
+7 4 9	And she said, "I will surely go with you. Only, the glory will not be yours on the way that you are going, for Yahweh will sell Sisera into the hand of a woman." And Deborah arose and went with Barak to Kedesh.
+7 4 10	And Barak called out Zebulun and Naphtali to Kedesh, and ten thousand men went up at his feet, and Deborah went up with him.
+7 4 11	Now Heber the Kenite had separated from Kain, from the sons of Hobab, Moses' father-in-law, and had pitched his tent as far as the oak in Zaanannim, which is near Kedesh.
+7 4 12	And they told Sisera that Barak the son of Abinoam had gone up to Mount Tabor.
+7 4 13	And Sisera called out all his chariots, nine hundred chariots of iron, and all the people who were with him, from Harosheth-hagoyim to the wadi Kishon.
+7 4 14	And Deborah said to Barak, "Arise, for this is the day in which Yahweh has given Sisera into your hand. Has not Yahweh gone out before you?" And Barak went down from Mount Tabor, and ten thousand men after him.
+7 4 15	And Yahweh threw Sisera and all the chariots and all the camp into confusion with the mouth of the sword before Barak. And Sisera got down from the chariot and fled on his feet.
+7 4 16	And Barak pursued after the chariots and after the camp as far as Harosheth-hagoyim, and all the camp of Sisera fell by the mouth of the sword; not even one was left.
+7 4 17	And Sisera fled on his feet to the tent of Jael, the wife of Heber the Kenite, for there was peace between Jabin king of Hazor and the house of Heber the Kenite.
+7 4 18	And Jael went out to meet Sisera and said to him, "Turn aside, my lord, turn aside to me; do not fear." And he turned aside to her into the tent, and she covered him with a rug.
+7 4 19	And he said to her, "Give me, please, a little water to drink, for I am thirsty." And she opened the skin of milk and gave him drink and covered him.
+7 4 20	And he said to her, "Stand at the entrance of the tent, and if any man comes and asks you and says, 'Is there a man here?' you shall say, 'No.'"
+7 4 21	But Jael the wife of Heber took the tent peg and put the hammer in her hand and came to him softly and drove the peg into his temple, and it went down into the ground, while he was fast asleep and weary. And he died.
+7 4 22	And look, Barak was pursuing Sisera, and Jael went out to meet him and said to him, "Come, and I will show you the man whom you are seeking." And he came in to her, and look, Sisera was lying dead, and the peg was in his temple.
+7 4 23	And God subdued on that day Jabin king of Canaan before the sons of Israel.
+7 4 24	And the hand of the sons of Israel went on, growing harder and harder against Jabin king of Canaan, until they had cut off Jabin king of Canaan.
+7 5 1	And Deborah and Barak the son of Abinoam sang on that day, saying:
+7 5 2	"When locks hang loose in Israel, when the people offer themselves willingly, bless Yahweh!
+7 5 3	Hear, O kings; give ear, O rulers! I, to Yahweh I will sing; I will make music to Yahweh, the God of Israel.
+7 5 4	Yahweh, when you went out from Seir, when you marched from the field of Edom, the earth trembled, the heavens also dripped, the clouds also dripped water.
+7 5 5	The mountains flowed down before Yahweh, this one of Sinai, before Yahweh, the God of Israel.
+7 5 6	In the days of Shamgar the son of Anath, in the days of Jael, the highways ceased, and those who walked the paths walked by crooked ways.
+7 5 7	The villagers ceased in Israel, they ceased, until I arose, Deborah, until I arose, a mother in Israel.
+7 5 8	They chose new gods; then there was war in the gates. Was a shield seen, or a spear, among forty thousand in Israel?
+7 5 9	My heart is toward the commanders of Israel who offered themselves willingly among the people. Bless Yahweh!
+7 5 10	You who ride on white donkeys, you who sit on rich carpets, and you who walk on the way, consider it!
+7 5 11	Louder than the sound of the archers, between the watering places, there they recount the righteous acts of Yahweh, the righteous acts of his villagers in Israel. Then the people of Yahweh went down to the gates.
+7 5 12	Awake, awake, Deborah! Awake, awake, utter a song! Arise, Barak, and lead away your captives, son of Abinoam!
+7 5 13	Then a remnant went down to the nobles; the people of Yahweh went down for me against the mighty.
+7 5 14	From Ephraim, those whose root is in Amalek; after you, Benjamin, with your kinsmen; from Machir commanders went down, and from Zebulun those who carry the staff of the scribe.
+7 5 15	And the princes in Issachar were with Deborah, and as Issachar, so Barak; into the valley they rushed at his feet. Among the divisions of Reuben there were great resolves of heart.
+7 5 16	Why did you sit among the sheepfolds, to hear the piping for the flocks? Among the divisions of Reuben there were great searchings of heart.
+7 5 17	Gilead dwelt beyond the Jordan; and Dan, why did he stay with the ships? Asher sat at the coast of the seas and dwelt by his landings.
+7 5 18	Zebulun is a people who scorned their soul to the death, and Naphtali, on the heights of the field.
+7 5 19	Kings came, they fought; then the kings of Canaan fought at Taanach, by the waters of Megiddo. Gain of silver they did not take.
+7 5 20	From heaven the stars fought; from their courses they fought against Sisera.
+7 5 21	The wadi Kishon swept them away, the ancient wadi, the wadi Kishon. March on, my soul, with strength!
+7 5 22	Then the hoofs of the horse hammered, from the galloping, the galloping of his mighty ones.
+7 5 23	'Curse Meroz,' said the angel of Yahweh, 'curse bitterly its inhabitants, because they did not come to the help of Yahweh, to the help of Yahweh against the mighty.'
+7 5 24	Most blessed of women be Jael, the wife of Heber the Kenite; of women in the tent most blessed.
+7 5 25	Water he asked; milk she gave; in a bowl of nobles she brought curds.
+7 5 26	Her hand she sent out to the peg, and her right hand to the workmen's hammer, and she hammered Sisera; she crushed his head, and she shattered and pierced his temple.
+7 5 27	Between her feet he bowed, he fell, he lay; between her feet he bowed, he fell; where he bowed, there he fell, destroyed.
+7 5 28	Through the window she looked down and wailed, the mother of Sisera, through the lattice: 'Why is his chariot ashamed to come? Why do the hoofbeats of his chariots delay?'
+7 5 29	The wisest of her princesses answer her; indeed, she returns her own words to herself:
+7 5 30	'Are they not finding and dividing the spoil? A womb, two wombs, for the head of every man; spoil of dyed cloths for Sisera, spoil of dyed cloths embroidered, a dyed cloth, two embroidered cloths, for the necks of the spoil?'
+7 5 31	So may all your enemies perish, Yahweh! But may those who love him be as the going out of the sun in its might." And the land had quiet forty years.
+7 6 1	And the sons of Israel did what was evil in the eyes of Yahweh, and Yahweh gave them into the hand of Midian seven years.
+7 6 2	And the hand of Midian prevailed over Israel. Because of Midian the sons of Israel made for themselves the dens that are in the mountains, and the caves and the strongholds.
+7 6 3	And it would be, whenever Israel had sown, that Midian and Amalek and the sons of the east would come up; they would come up against them.
+7 6 4	And they would encamp against them and destroy the produce of the land as far as Gaza, and they would leave no sustenance in Israel, neither sheep nor ox nor donkey.
+7 6 5	For they and their livestock would come up, and their tents, and they would come like locusts for multitude, and of them and of their camels there was no number; and they came into the land to destroy it.
+7 6 6	And Israel was brought very low because of Midian, and the sons of Israel cried out to Yahweh.
+7 6 7	And it came to pass when the sons of Israel cried out to Yahweh on account of Midian,
+7 6 8	that Yahweh sent a man, a prophet, to the sons of Israel, and he said to them, "Thus says Yahweh, the God of Israel: 'I brought you up from Egypt and brought you out of the house of slaves.
+7 6 9	And I delivered you from the hand of Egypt and from the hand of all who oppressed you, and I drove them out from before you and gave you their land.
+7 6 10	And I said to you, "I am Yahweh your God; you shall not fear the gods of the Amorites in whose land you are dwelling." But you have not listened to my voice.'"
+7 6 11	And the angel of Yahweh came and sat under the oak that was in Ophrah, which belonged to Joash the Abiezrite, while Gideon his son was beating out wheat in the winepress to hide it from Midian.
+7 6 12	And the angel of Yahweh appeared to him and said to him, "Yahweh is with you, mighty man of valor."
+7 6 13	And Gideon said to him, "Please, my lord, if Yahweh is with us, why then has all this found us? And where are all his wonders that our fathers recounted to us, saying, 'Did not Yahweh bring us up from Egypt?' But now Yahweh has forsaken us and given us into the palm of Midian."
+7 6 14	And Yahweh turned to him and said, "Go in this strength of yours and save Israel from the palm of Midian. Have I not sent you?"
+7 6 15	And he said to him, "Please, Lord, with what shall I save Israel? Look, my clan is the poorest in Manasseh, and I am the least in my father's house."
+7 6 16	And Yahweh said to him, "Because I will be with you, you shall strike Midian as one man."
+7 6 17	And he said to him, "If now I have found favor in your eyes, then make for me a sign that it is you who are speaking with me.
+7 6 18	Do not depart from here, please, until I come to you and bring out my offering and set it before you." And he said, "I will sit until you return."
+7 6 19	And Gideon went in and prepared a young goat and an ephah of flour as unleavened bread. The meat he put in a basket, and the broth he put in a pot, and he brought them out to him under the oak and presented them.
+7 6 20	And the angel of God said to him, "Take the meat and the unleavened bread and set them on this rock, and pour out the broth." And he did so.
+7 6 21	And the angel of Yahweh reached out the tip of the staff that was in his hand and touched the meat and the unleavened bread, and fire went up from the rock and consumed the meat and the unleavened bread. And the angel of Yahweh went from his sight.
+7 6 22	And Gideon saw that he was the angel of Yahweh. And Gideon said, "Alas, Lord Yahweh! For I have seen the angel of Yahweh face to face."
+7 6 23	And Yahweh said to him, "Peace to you. Do not fear; you shall not die."
+7 6 24	And Gideon built an altar there to Yahweh and called it Yahweh Is Peace. To this day it is still in Ophrah of the Abiezrites.
+7 6 25	And it came to pass on that night that Yahweh said to him, "Take your father's bull, and the second bull seven years old, and tear down the altar of Baal that belongs to your father, and cut down the Asherah that is beside it.
+7 6 26	And build an altar to Yahweh your God on the top of this stronghold, in the proper arrangement, and take the second bull and offer it as a burnt offering with the wood of the Asherah that you cut down."
+7 6 27	And Gideon took ten men from his servants and did as Yahweh had spoken to him. And it came to pass, because he feared his father's house and the men of the city too much to do it by day, that he did it by night.
+7 6 28	And the men of the city rose early in the morning, and look, the altar of Baal was torn down, and the Asherah that was beside it was cut down, and the second bull was offered on the altar that had been built.
+7 6 29	And they said each man to his neighbor, "Who has done this thing?" And they inquired and searched, and they said, "Gideon the son of Joash has done this thing."
+7 6 30	And the men of the city said to Joash, "Bring out your son, that he may die, for he has torn down the altar of Baal, and he has cut down the Asherah that was beside it."
+7 6 31	And Joash said to all who stood against him, "Will you contend for Baal? Or will you save him? Whoever contends for him shall be put to death by morning. If he is a god, let him contend for himself, because someone has torn down his altar."
+7 6 32	And on that day he called him Jerubbaal, saying, "Let Baal contend against him, because he has torn down his altar."
+7 6 33	And all Midian and Amalek and the sons of the east gathered together, and they crossed over and encamped in the valley of Jezreel.
+7 6 34	And the Spirit of Yahweh clothed Gideon, and he blew the shofar, and Abiezer was called out after him.
+7 6 35	And he sent messengers throughout all Manasseh, and they too were called out after him. And he sent messengers to Asher and to Zebulun and to Naphtali, and they went up to meet them.
+7 6 36	And Gideon said to God, "If you will save Israel by my hand, as you have spoken,
+7 6 37	look, I am placing a fleece of wool on the threshing floor. If there is dew on the fleece alone, and on all the ground it is dry, then I shall know that you will save Israel by my hand, as you have spoken."
+7 6 38	And it was so. And he rose early the next day and squeezed the fleece and wrung dew from the fleece, a bowl full of water.
+7 6 39	And Gideon said to God, "Let not your anger burn against me, and let me speak just this once. Let me test, please, just this once with the fleece. Let it be dry, please, on the fleece alone, and on all the ground let there be dew."
+7 6 40	And God did so that night: it was dry on the fleece alone, and on all the ground there was dew.
+7 7 1	And Jerubbaal, that is, Gideon, rose early, and all the people who were with him, and they encamped beside the spring of Harod. And the camp of Midian was north of him, from the hill of Moreh, in the valley.
+7 7 2	And Yahweh said to Gideon, "The people who are with you are too many for me to give Midian into their hand, lest Israel glorify itself against me, saying, 'My own hand has saved me.'
+7 7 3	And now, call out, please, in the ears of the people, saying, 'Whoever is fearful and trembling, let him turn back and depart from Mount Gilead.'" And twenty-two thousand of the people turned back, and ten thousand remained.
+7 7 4	And Yahweh said to Gideon, "The people are still too many. Bring them down to the water, and I will refine them for you there. And it shall be that the one of whom I say to you, 'This one shall go with you,' he shall go with you; and anyone of whom I say to you, 'This one shall not go with you,' he shall not go."
+7 7 5	And he brought the people down to the water, and Yahweh said to Gideon, "Everyone who laps the water with his tongue, as a dog laps, you shall set him by himself; likewise everyone who kneels down on his knees to drink."
+7 7 6	And the number of those who lapped, with their hand to their mouth, was three hundred men, and all the rest of the people knelt down on their knees to drink water.
+7 7 7	And Yahweh said to Gideon, "With the three hundred men who lapped I will save you and give Midian into your hand; and let all the people go each man to his place."
+7 7 8	And they took the provisions of the people in their hand, and their shofars. And all the men of Israel he sent each man to his tents, but he held on to the three hundred men. And the camp of Midian was below him in the valley.
+7 7 9	And it came to pass on that night that Yahweh said to him, "Arise, go down against the camp, for I have given it into your hand.
+7 7 10	But if you are afraid to go down, go down, you and Purah your young man, to the camp,
+7 7 11	and you shall hear what they say, and afterward your hands shall be strengthened, and you shall go down against the camp." And he went down, he and Purah his young man, to the edge of the armed men who were in the camp.
+7 7 12	And Midian and Amalek and all the sons of the east were lying in the valley like locusts for multitude, and their camels were without number, like the sand that is on the shore of the sea for multitude.
+7 7 13	And Gideon came, and look, a man was recounting a dream to his companion. And he said, "Look, I dreamed a dream, and look, a cake of barley bread was tumbling into the camp of Midian, and it came to the tent and struck it, and it fell, and turned it upside down, and the tent fell flat."
+7 7 14	And his companion answered and said, "This is nothing other than the sword of Gideon the son of Joash, a man of Israel. God has given Midian and all the camp into his hand."
+7 7 15	And it came to pass when Gideon heard the recounting of the dream and its interpretation that he bowed down. And he returned to the camp of Israel and said, "Arise, for Yahweh has given the camp of Midian into your hand."
+7 7 16	And he divided the three hundred men into three companies and put shofars into the hands of all of them, and empty jars, with torches inside the jars.
+7 7 17	And he said to them, "Look at me, and do likewise. And look, when I come to the edge of the camp, it shall be that as I do, so you shall do.
+7 7 18	When I blow the shofar, I and all who are with me, then you also shall blow the shofars all around the whole camp and say, 'For Yahweh and for Gideon!'"
+7 7 19	And Gideon and the hundred men who were with him came to the edge of the camp at the beginning of the middle watch, when they had just set the watchmen. And they blew the shofars and smashed the jars that were in their hands.
+7 7 20	And the three companies blew the shofars and broke the jars, and they held in their left hand the torches and in their right hand the shofars to blow, and they called out, "A sword for Yahweh and for Gideon!"
+7 7 21	And they stood each man in his place all around the camp, and all the camp ran, and they shouted and fled.
+7 7 22	And they blew the three hundred shofars, and Yahweh set the sword of each man against his companion, even throughout all the camp. And the camp fled as far as Beth-shittah toward Zererah, as far as the edge of Abel-meholah by Tabbath.
+7 7 23	And the men of Israel were called out from Naphtali and from Asher and from all Manasseh, and they pursued after Midian.
+7 7 24	And Gideon sent messengers throughout all the hill country of Ephraim, saying, "Come down to meet Midian, and capture the waters ahead of them as far as Beth-barah, and the Jordan." And all the men of Ephraim were called out, and they captured the waters as far as Beth-barah, and the Jordan.
+7 7 25	And they captured the two princes of Midian, Oreb and Zeeb. And they killed Oreb at the rock of Oreb, and Zeeb they killed at the winepress of Zeeb. And they pursued Midian, and the heads of Oreb and Zeeb they brought to Gideon beyond the Jordan.
+7 8 1	And the men of Ephraim said to him, "What is this thing you have done to us, not calling us when you went to fight against Midian?" And they contended with him sharply.
+7 8 2	And he said to them, "What have I done now compared with you? Is not the gleaning of the grapes of Ephraim better than the vintage of Abiezer?
+7 8 3	Into your hand God has given the princes of Midian, Oreb and Zeeb. And what was I able to do compared with you?" Then their spirit toward him subsided when he spoke this word.
+7 8 4	And Gideon came to the Jordan and crossed over, he and the three hundred men who were with him, weary and pursuing.
+7 8 5	And he said to the men of Succoth, "Give, please, loaves of bread to the people who follow at my feet, for they are weary, and I am pursuing after Zebah and Zalmunna, the kings of Midian."
+7 8 6	And the princes of Succoth said, "Is the palm of Zebah and Zalmunna now in your hand, that we should give bread to your army?"
+7 8 7	And Gideon said, "Therefore, when Yahweh gives Zebah and Zalmunna into my hand, I will thresh your flesh with the thorns of the wilderness and with the briers."
+7 8 8	And he went up from there to Penuel and spoke to them in the same way, and the men of Penuel answered him as the men of Succoth had answered.
+7 8 9	And he said also to the men of Penuel, saying, "When I return in peace, I will tear down this tower."
+7 8 10	Now Zebah and Zalmunna were in Karkor, and their camps with them, about fifteen thousand, all who were left of all the camp of the sons of the east; and those who had fallen were a hundred and twenty thousand men who drew the sword.
+7 8 11	And Gideon went up by the way of those who dwell in tents, east of Nobah and Jogbehah, and he struck the camp, while the camp was secure.
+7 8 12	And Zebah and Zalmunna fled, and he pursued after them and captured the two kings of Midian, Zebah and Zalmunna, and all the camp he threw into terror.
+7 8 13	And Gideon the son of Joash returned from the battle by the ascent of Heres.
+7 8 14	And he captured a young man from the men of Succoth and questioned him, and he wrote down for him the princes of Succoth and its elders, seventy-seven men.
+7 8 15	And he came to the men of Succoth and said, "Look, Zebah and Zalmunna, about whom you taunted me, saying, 'Is the palm of Zebah and Zalmunna now in your hand, that we should give bread to your men who are weary?'"
+7 8 16	And he took the elders of the city, and thorns of the wilderness and briers, and with them he taught the men of Succoth.
+7 8 17	And the tower of Penuel he tore down, and he killed the men of the city.
+7 8 18	And he said to Zebah and to Zalmunna, "Where are the men whom you killed at Tabor?" And they said, "As you are, so were they, each one like the form of the sons of a king."
+7 8 19	And he said, "They were my brothers, the sons of my mother. As Yahweh lives, if you had let them live, I would not kill you."
+7 8 20	And he said to Jether his firstborn, "Arise, kill them." But the young man did not draw his sword, for he was afraid, because he was still a young man.
+7 8 21	And Zebah and Zalmunna said, "Arise yourself and fall upon us, for as the man is, so is his strength." And Gideon arose and killed Zebah and Zalmunna, and he took the crescent ornaments that were on the necks of their camels.
+7 8 22	And the men of Israel said to Gideon, "Rule over us, both you and your son and your son's son, for you have saved us from the hand of Midian."
+7 8 23	And Gideon said to them, "I will not rule over you, and my son will not rule over you; Yahweh will rule over you."
+7 8 24	And Gideon said to them, "Let me make a request of you: give me each man the ring from his spoil." For they had gold rings, because they were Ishmaelites.
+7 8 25	And they said, "We will surely give them." And they spread out the garment and threw there each man the ring from his spoil.
+7 8 26	And the weight of the gold rings that he requested was a thousand and seven hundred shekels of gold, apart from the crescent ornaments and the pendants and the purple garments that were on the kings of Midian, and apart from the collars that were on the necks of their camels.
+7 8 27	And Gideon made it into an ephod and placed it in his city, in Ophrah. And all Israel whored after it there, and it became a snare to Gideon and to his house.
+7 8 28	And Midian was subdued before the sons of Israel, and they did not lift up their heads again. And the land had quiet forty years in the days of Gideon.
+7 8 29	And Jerubbaal the son of Joash went and dwelt in his house.
+7 8 30	And Gideon had seventy sons who came out of his thigh, for he had many wives.
+7 8 31	And his concubine who was in Shechem, she also bore him a son, and he set his name Abimelech.
+7 8 32	And Gideon the son of Joash died in a good old age and was buried in the tomb of Joash his father, in Ophrah of the Abiezrites.
+7 8 33	And it came to pass, as soon as Gideon was dead, that the sons of Israel turned back and whored after the Baals and made Baal-berith their god.
+7 8 34	And the sons of Israel did not remember Yahweh their God, who had delivered them from the hand of all their enemies all around,
+7 8 35	and they did not show steadfast love to the house of Jerubbaal, Gideon, in keeping with all the good that he had done for Israel.
+7 9 1	And Abimelech the son of Jerubbaal went to Shechem to his mother's brothers and spoke to them and to all the clan of the house of his mother's father, saying,
+7 9 2	"Speak, please, in the ears of all the lords of Shechem: 'Which is better for you, that seventy men, all the sons of Jerubbaal, rule over you, or that one man rule over you?' And remember that I am your bone and your flesh."
+7 9 3	And his mother's brothers spoke all these words about him in the ears of all the lords of Shechem, and their heart inclined after Abimelech, for they said, "He is our brother."
+7 9 4	And they gave him seventy pieces of silver from the house of Baal-berith, and with them Abimelech hired worthless and reckless men, and they went after him.
+7 9 5	And he went to his father's house at Ophrah and killed his brothers, the sons of Jerubbaal, seventy men, on one stone. But Jotham, the youngest son of Jerubbaal, was left, for he hid himself.
+7 9 6	And all the lords of Shechem and all Beth-millo gathered together and went and made Abimelech king, by the oak of the pillar that is in Shechem.
+7 9 7	And they told Jotham, and he went and stood on the top of Mount Gerizim and lifted up his voice and called out and said to them, "Listen to me, lords of Shechem, that God may listen to you.
+7 9 8	The trees went forth once to anoint a king over themselves, and they said to the olive tree, 'Reign over us.'
+7 9 9	And the olive tree said to them, 'Shall I leave my fatness, by which God and men are honored, and go to sway over the trees?'
+7 9 10	And the trees said to the fig tree, 'You come, reign over us.'
+7 9 11	And the fig tree said to them, 'Shall I leave my sweetness and my good fruit and go to sway over the trees?'
+7 9 12	And the trees said to the vine, 'You come, reign over us.'
+7 9 13	And the vine said to them, 'Shall I leave my new wine that gladdens God and men and go to sway over the trees?'
+7 9 14	And all the trees said to the bramble, 'You come, reign over us.'
+7 9 15	And the bramble said to the trees, 'If in truth you are anointing me as king over you, come, take refuge in my shade; but if not, let fire come out of the bramble and devour the cedars of Lebanon.'
+7 9 16	And now, if you have acted in truth and in wholeness in making Abimelech king, and if you have done good with Jerubbaal and with his house, and if you have done to him as the deed of his hands deserved,
+7 9 17	for my father fought for you and threw his life out in front and delivered you from the hand of Midian,
+7 9 18	but you have risen up against my father's house today and killed his sons, seventy men, on one stone, and have made Abimelech, the son of his female slave, king over the lords of Shechem, because he is your brother;
+7 9 19	if then you have acted in truth and in wholeness with Jerubbaal and with his house this day, rejoice in Abimelech, and let him also rejoice in you.
+7 9 20	But if not, let fire come out from Abimelech and devour the lords of Shechem and Beth-millo; and let fire come out from the lords of Shechem and from Beth-millo and devour Abimelech."
+7 9 21	And Jotham ran away and fled and went to Beer and dwelt there, because of Abimelech his brother.
+7 9 22	And Abimelech ruled over Israel three years.
+7 9 23	And God sent an evil spirit between Abimelech and the lords of Shechem, and the lords of Shechem dealt treacherously with Abimelech,
+7 9 24	that the violence done to the seventy sons of Jerubbaal might come, and their blood be laid on Abimelech their brother, who killed them, and on the lords of Shechem, who strengthened his hands to kill his brothers.
+7 9 25	And the lords of Shechem set ambushes against him on the tops of the mountains, and they robbed everyone who passed by them on the way. And it was told to Abimelech.
+7 9 26	And Gaal the son of Ebed came with his brothers and crossed into Shechem, and the lords of Shechem trusted in him.
+7 9 27	And they went out into the field and harvested their vineyards and trod the grapes and held a festival of praise, and they went into the house of their god and ate and drank and cursed Abimelech.
+7 9 28	And Gaal the son of Ebed said, "Who is Abimelech, and who is Shechem, that we should serve him? Is he not the son of Jerubbaal, and is not Zebul his officer? Serve the men of Hamor the father of Shechem! But why should we serve him?
+7 9 29	And who would give this people into my hand! Then I would remove Abimelech." And he said to Abimelech, "Increase your army, and come out."
+7 9 30	And Zebul, the ruler of the city, heard the words of Gaal the son of Ebed, and his anger burned.
+7 9 31	And he sent messengers to Abimelech in Tormah, saying, "Look, Gaal the son of Ebed and his brothers have come to Shechem, and look, they are stirring up the city against you.
+7 9 32	And now, rise by night, you and the people who are with you, and lie in ambush in the field.
+7 9 33	And it shall be in the morning, as the sun rises, you shall rise early and rush upon the city. And look, he and the people who are with him will be coming out against you, and you shall do to him as your hand finds."
+7 9 34	And Abimelech rose by night, and all the people who were with him, and they lay in ambush against Shechem in four companies.
+7 9 35	And Gaal the son of Ebed went out and stood at the entrance of the gate of the city, and Abimelech and the people who were with him rose from the ambush.
+7 9 36	And Gaal saw the people and said to Zebul, "Look, people are coming down from the tops of the mountains." And Zebul said to him, "The shadow of the mountains you see as if they were men."
+7 9 37	And Gaal spoke again and said, "Look, people are coming down from the navel of the land, and one company is coming by the way of the Diviners' Oak."
+7 9 38	And Zebul said to him, "Where then is your mouth, that you said, 'Who is Abimelech, that we should serve him?' Is not this the people whom you despised? Go out now, please, and fight against them."
+7 9 39	And Gaal went out before the lords of Shechem and fought against Abimelech.
+7 9 40	And Abimelech pursued him, and he fled before him, and many fell slain up to the entrance of the gate.
+7 9 41	And Abimelech stayed at Arumah, and Zebul drove out Gaal and his brothers so that they could not dwell in Shechem.
+7 9 42	And it came to pass the next day that the people went out into the field, and it was told to Abimelech.
+7 9 43	And he took the people and divided them into three companies and lay in ambush in the field. And he looked, and look, the people were coming out of the city, and he rose against them and struck them.
+7 9 44	And Abimelech and the companies that were with him rushed forward and stood at the entrance of the gate of the city, while the two companies rushed upon all who were in the field and struck them.
+7 9 45	And Abimelech fought against the city all that day, and he captured the city and killed the people who were in it, and he tore down the city and sowed it with salt.
+7 9 46	And all the lords of the tower of Shechem heard, and they went into the stronghold of the house of El-berith.
+7 9 47	And it was told to Abimelech that all the lords of the tower of Shechem had gathered together.
+7 9 48	And Abimelech went up to Mount Zalmon, he and all the people who were with him. And Abimelech took the axes in his hand and cut down a bough of the trees and lifted it and put it on his shoulder, and he said to the people who were with him, "What you have seen me do, hurry, do as I have done."
+7 9 49	And all the people also cut down each man his bough and went after Abimelech, and they put them against the stronghold and set the stronghold on fire over them, so that all the men of the tower of Shechem also died, about a thousand men and women.
+7 9 50	And Abimelech went to Thebez and encamped against Thebez and captured it.
+7 9 51	But there was a strong tower in the midst of the city, and all the men and the women fled there, and all the lords of the city, and shut it behind them and went up onto the roof of the tower.
+7 9 52	And Abimelech came to the tower and fought against it, and he drew near to the entrance of the tower to burn it with fire.
+7 9 53	And a certain woman threw an upper millstone on Abimelech's head and crushed his skull.
+7 9 54	And he called quickly to the young man who carried his armor and said to him, "Draw your sword and kill me, lest they say of me, 'A woman killed him.'" And his young man pierced him through, and he died.
+7 9 55	And the men of Israel saw that Abimelech was dead, and they went each man to his place.
+7 9 56	And God returned the evil of Abimelech, which he did to his father in killing his seventy brothers.
+7 9 57	And all the evil of the men of Shechem God returned on their heads, and the curse of Jotham the son of Jerubbaal came upon them.
+7 10 1	And after Abimelech there arose to save Israel Tola the son of Puah, the son of Dodo, a man of Issachar; and he dwelt in Shamir in the hill country of Ephraim.
+7 10 2	And he judged Israel twenty-three years, and he died and was buried in Shamir.
+7 10 3	And after him arose Jair the Gileadite, and he judged Israel twenty-two years.
+7 10 4	And he had thirty sons who rode on thirty donkeys, and they had thirty cities; them they call Havvoth-jair to this day, which are in the land of Gilead.
+7 10 5	And Jair died and was buried in Kamon.
+7 10 6	And the sons of Israel again did what was evil in the eyes of Yahweh and served the Baals and the Ashtaroth, and the gods of Aram and the gods of Sidon and the gods of Moab and the gods of the sons of Ammon and the gods of the Philistines. And they forsook Yahweh and did not serve him.
+7 10 7	And the anger of Yahweh burned against Israel, and he sold them into the hand of the Philistines and into the hand of the sons of Ammon.
+7 10 8	And they shattered and crushed the sons of Israel that year; for eighteen years they did so to all the sons of Israel who were beyond the Jordan in the land of the Amorites, which is in Gilead.
+7 10 9	And the sons of Ammon crossed the Jordan to fight also against Judah and against Benjamin and against the house of Ephraim, and Israel was in great distress.
+7 10 10	And the sons of Israel cried out to Yahweh, saying, "We have sinned against you, because we have forsaken our God and have served the Baals."
+7 10 11	And Yahweh said to the sons of Israel, "Was it not from Egypt and from the Amorites, from the sons of Ammon and from the Philistines?
+7 10 12	And the Sidonians and Amalek and Maon oppressed you, and you cried out to me, and I saved you from their hand.
+7 10 13	But you have forsaken me and served other gods. Therefore I will not save you again.
+7 10 14	Go and cry out to the gods whom you have chosen; let them save you in the time of your distress."
+7 10 15	And the sons of Israel said to Yahweh, "We have sinned. Do to us whatever is good in your eyes; only deliver us, please, this day."
+7 10 16	And they put away the foreign gods from their midst and served Yahweh, and his soul grew short with the misery of Israel.
+7 10 17	And the sons of Ammon were called out, and they encamped in Gilead. And the sons of Israel gathered together and encamped at Mizpah.
+7 10 18	And the people, the princes of Gilead, said each man to his neighbor, "Who is the man who will begin to fight against the sons of Ammon? He shall be head over all the inhabitants of Gilead."
+7 11 1	Now Jephthah the Gileadite was a mighty man of valor, and he was the son of a prostitute woman; and Gilead fathered Jephthah.
+7 11 2	And Gilead's wife bore him sons, and the wife's sons grew up, and they drove out Jephthah and said to him, "You shall not inherit in our father's house, for you are the son of another woman."
+7 11 3	And Jephthah fled from his brothers and dwelt in the land of Tob, and worthless men gathered themselves to Jephthah and went out with him.
+7 11 4	And it came to pass after some days that the sons of Ammon fought against Israel.
+7 11 5	And it came to pass, when the sons of Ammon fought against Israel, that the elders of Gilead went to bring Jephthah from the land of Tob.
+7 11 6	And they said to Jephthah, "Come and be our commander, that we may fight against the sons of Ammon."
+7 11 7	And Jephthah said to the elders of Gilead, "Did you not hate me and drive me out of my father's house? Why have you come to me now when you are in distress?"
+7 11 8	And the elders of Gilead said to Jephthah, "That is why we have now turned back to you, that you may go with us and fight against the sons of Ammon and be our head over all the inhabitants of Gilead."
+7 11 9	And Jephthah said to the elders of Gilead, "If you bring me back to fight against the sons of Ammon, and Yahweh gives them up before me, I will be your head."
+7 11 10	And the elders of Gilead said to Jephthah, "Yahweh shall be the one who hears between us, if we do not do according to your word."
+7 11 11	And Jephthah went with the elders of Gilead, and the people set him over them as head and commander. And Jephthah spoke all his words before Yahweh at Mizpah.
+7 11 12	And Jephthah sent messengers to the king of the sons of Ammon, saying, "What is there between me and you, that you have come to me to fight against my land?"
+7 11 13	And the king of the sons of Ammon said to the messengers of Jephthah, "Because Israel took my land when they came up from Egypt, from the Arnon to the Jabbok and to the Jordan. And now restore them in peace."
+7 11 14	And Jephthah sent messengers again to the king of the sons of Ammon,
+7 11 15	and said to him, "Thus says Jephthah: 'Israel did not take the land of Moab or the land of the sons of Ammon,
+7 11 16	for when they came up from Egypt, Israel went through the wilderness to the Sea of Reeds and came to Kadesh.
+7 11 17	And Israel sent messengers to the king of Edom, saying, "Let me pass, please, through your land," but the king of Edom did not listen. And they sent also to the king of Moab, but he was not willing. And Israel stayed at Kadesh.
+7 11 18	And they went through the wilderness and went around the land of Edom and the land of Moab and came from the rising of the sun to the land of Moab and encamped beyond the Arnon; and they did not come within the border of Moab, for the Arnon was the border of Moab.
+7 11 19	And Israel sent messengers to Sihon king of the Amorites, king of Heshbon, and Israel said to him, "Let us pass, please, through your land to my place."
+7 11 20	But Sihon did not trust Israel to pass through his territory, and Sihon gathered all his people and encamped at Jahaz and fought against Israel.
+7 11 21	And Yahweh, the God of Israel, gave Sihon and all his people into the hand of Israel, and they struck them. And Israel took possession of all the land of the Amorites, the inhabitants of that land.
+7 11 22	And they took possession of all the territory of the Amorites from the Arnon to the Jabbok and from the wilderness to the Jordan.
+7 11 23	And now Yahweh, the God of Israel, has dispossessed the Amorites from before his people Israel; and are you to take possession of it?
+7 11 24	Will you not possess what Chemosh your god gives you to possess? And all that Yahweh our God has dispossessed from before us, that we will possess.
+7 11 25	And now, are you any better than Balak the son of Zippor, king of Moab? Did he ever contend against Israel, or did he ever fight against them?
+7 11 26	While Israel dwelt in Heshbon and its daughters, and in Aroer and its daughters, and in all the cities that are along the Arnon, three hundred years, why did you not deliver them at that time?
+7 11 27	And I have not sinned against you, but you are doing me wrong by fighting against me. May Yahweh, the Judge, judge today between the sons of Israel and the sons of Ammon.'"
+7 11 28	But the king of the sons of Ammon did not listen to the words of Jephthah that he sent to him.
+7 11 29	And the Spirit of Yahweh was upon Jephthah, and he passed through Gilead and Manasseh, and passed through Mizpah of Gilead, and from Mizpah of Gilead he passed over to the sons of Ammon.
+7 11 30	And Jephthah vowed a vow to Yahweh and said, "If you will indeed give the sons of Ammon into my hand,
+7 11 31	then it shall be that whatever comes out, which comes out from the doors of my house to meet me when I return in peace from the sons of Ammon, it shall be Yahweh's, and I will offer it up as a burnt offering."
+7 11 32	And Jephthah crossed over to the sons of Ammon to fight against them, and Yahweh gave them into his hand.
+7 11 33	And he struck them from Aroer until you come to Minnith, twenty cities, and as far as Abel-keramim, with a very great blow. And the sons of Ammon were subdued before the sons of Israel.
+7 11 34	And Jephthah came to Mizpah, to his house, and look, his daughter was coming out to meet him with tambourines and with dances; and she was his only one; besides her he had neither son nor daughter.
+7 11 35	And it came to pass, when he saw her, that he tore his garments and said, "Alas, my daughter! You have brought me very low, and you have become one of those who trouble me. For I have opened my mouth to Yahweh, and I cannot turn back."
+7 11 36	And she said to him, "My father, you have opened your mouth to Yahweh; do to me according to what has gone out of your mouth, since Yahweh has done vengeance for you on your enemies, on the sons of Ammon."
+7 11 37	And she said to her father, "Let this thing be done for me: leave me alone two months, that I may go and go down upon the mountains and weep over my virginity, I and my companions."
+7 11 38	And he said, "Go." And he sent her away two months, and she went, she and her companions, and wept over her virginity upon the mountains.
+7 11 39	And it came to pass at the end of two months that she returned to her father, and he did to her his vow that he had vowed; and she had not known a man. And it became a statute in Israel:
+7 11 40	from year to year the daughters of Israel go to commemorate the daughter of Jephthah the Gileadite four days in the year.
+7 12 1	And the men of Ephraim were called out, and they crossed over toward Zaphon and said to Jephthah, "Why did you cross over to fight against the sons of Ammon and did not call us to go with you? We will burn your house over you with fire."
+7 12 2	And Jephthah said to them, "I and my people were in a great contention with the sons of Ammon, and I called you, and you did not save me from their hand.
+7 12 3	And when I saw that you were not saving me, I put my life in my palm and crossed over to the sons of Ammon, and Yahweh gave them into my hand. Why then have you come up to me this day to fight against me?"
+7 12 4	And Jephthah gathered all the men of Gilead and fought with Ephraim. And the men of Gilead struck Ephraim, because they had said, "You are fugitives of Ephraim, O Gilead, in the midst of Ephraim, in the midst of Manasseh."
+7 12 5	And Gilead captured the fords of the Jordan against Ephraim. And it would be, when the fugitives of Ephraim said, "Let me cross over," that the men of Gilead would say to him, "Are you an Ephraimite?" And he would say, "No."
+7 12 6	And they would say to him, "Say, please, 'Shibboleth.'" And he would say, "Sibboleth," for he could not manage to speak it right. Then they would seize him and slaughter him at the fords of the Jordan. And there fell at that time of Ephraim forty-two thousand.
+7 12 7	And Jephthah judged Israel six years. And Jephthah the Gileadite died and was buried in the cities of Gilead.
+7 12 8	And after him Ibzan of Bethlehem judged Israel.
+7 12 9	And he had thirty sons, and thirty daughters he sent outside, and thirty daughters he brought in from outside for his sons. And he judged Israel seven years.
+7 12 10	And Ibzan died and was buried at Bethlehem.
+7 12 11	And after him Elon the Zebulunite judged Israel; and he judged Israel ten years.
+7 12 12	And Elon the Zebulunite died and was buried at Aijalon in the land of Zebulun.
+7 12 13	And after him Abdon the son of Hillel the Pirathonite judged Israel.
+7 12 14	And he had forty sons and thirty grandsons, who rode on seventy donkeys. And he judged Israel eight years.
+7 12 15	And Abdon the son of Hillel the Pirathonite died and was buried at Pirathon in the land of Ephraim, in the hill country of the Amalekites.
+7 13 1	And the sons of Israel again did what was evil in the eyes of Yahweh, and Yahweh gave them into the hand of the Philistines forty years.
+7 13 2	And there was a certain man from Zorah, of the clan of the Danites, and his name was Manoah. And his wife was barren and had not borne.
+7 13 3	And the angel of Yahweh appeared to the woman and said to her, "Look, please, you are barren and have not borne, but you shall conceive and bear a son.
+7 13 4	And now be careful, please, and do not drink wine or strong drink, and do not eat anything unclean,
+7 13 5	for look, you shall conceive and bear a son, and a razor shall not come upon his head, for the boy shall be a Nazirite of God from the womb; and he shall begin to save Israel from the hand of the Philistines."
+7 13 6	And the woman came and said to her husband, saying, "A man of God came to me, and his appearance was like the appearance of the angel of God, very awesome. And I did not ask him where he was from, and he did not tell me his name.
+7 13 7	And he said to me, 'Look, you shall conceive and bear a son. And now do not drink wine or strong drink, and do not eat anything unclean, for the boy shall be a Nazirite of God from the womb to the day of his death.'"
+7 13 8	And Manoah entreated Yahweh and said, "Please, Lord, let the man of God whom you sent come again to us and teach us what we are to do for the boy who will be born."
+7 13 9	And God listened to the voice of Manoah, and the angel of God came again to the woman as she was sitting in the field; but Manoah her husband was not with her.
+7 13 10	And the woman hurried and ran and told her husband and said to him, "Look, the man who came to me the other day has appeared to me."
+7 13 11	And Manoah arose and went after his wife and came to the man and said to him, "Are you the man who spoke to the woman?" And he said, "I am."
+7 13 12	And Manoah said, "Now when your words come to pass, what shall be the rule for the boy, and his work?"
+7 13 13	And the angel of Yahweh said to Manoah, "Of all that I said to the woman let her be careful.
+7 13 14	Of anything that comes from the vine of wine she shall not eat, and wine or strong drink she shall not drink, and anything unclean she shall not eat. All that I commanded her let her keep."
+7 13 15	And Manoah said to the angel of Yahweh, "Let us detain you, please, and prepare a young goat before you."
+7 13 16	And the angel of Yahweh said to Manoah, "If you detain me, I will not eat of your bread; but if you prepare a burnt offering, offer it up to Yahweh." For Manoah did not know that he was the angel of Yahweh.
+7 13 17	And Manoah said to the angel of Yahweh, "What is your name, so that when your words come to pass we may honor you?"
+7 13 18	And the angel of Yahweh said to him, "Why is it that you ask my name? It is wonderful."
+7 13 19	And Manoah took the young goat and the grain offering and offered it on the rock to Yahweh, and he was doing wonderfully while Manoah and his wife were watching.
+7 13 20	And it came to pass, as the flame went up from upon the altar toward the heavens, that the angel of Yahweh went up in the flame of the altar. And Manoah and his wife were watching, and they fell on their faces to the ground.
+7 13 21	And the angel of Yahweh did not appear again to Manoah and to his wife. Then Manoah knew that he was the angel of Yahweh.
+7 13 22	And Manoah said to his wife, "We shall surely die, for we have seen God."
+7 13 23	But his wife said to him, "If Yahweh had desired to kill us, he would not have taken a burnt offering and a grain offering from our hand, nor shown us all these things, nor now announced to us such as this."
+7 13 24	And the woman bore a son and called his name Samson. And the boy grew, and Yahweh blessed him.
+7 13 25	And the Spirit of Yahweh began to stir him in Mahaneh-dan, between Zorah and Eshtaol.
+7 14 1	And Samson went down to Timnah, and he saw a woman in Timnah, of the daughters of the Philistines.
+7 14 2	And he came up and told his father and his mother and said, "A woman I have seen in Timnah, of the daughters of the Philistines. And now take her for me as wife."
+7 14 3	And his father and his mother said to him, "Is there no woman among the daughters of your brothers or among all my people, that you are going to take a wife from the uncircumcised Philistines?" And Samson said to his father, "Take her for me, for she is right in my eyes."
+7 14 4	And his father and his mother did not know that it was from Yahweh, for he was seeking an occasion against the Philistines. And at that time the Philistines were ruling over Israel.
+7 14 5	And Samson went down, with his father and his mother, to Timnah, and they came to the vineyards of Timnah. And look, a young lion came roaring to meet him.
+7 14 6	And the Spirit of Yahweh rushed upon him, and he tore it apart as one tears apart a young goat, and he had nothing in his hand. But he did not tell his father or his mother what he had done.
+7 14 7	And he went down and spoke to the woman, and she was right in the eyes of Samson.
+7 14 8	And he returned after some days to take her, and he turned aside to see the carcass of the lion, and look, a swarm of bees was in the body of the lion, and honey.
+7 14 9	And he scraped it out into his palms and went on, eating as he went. And he went to his father and to his mother and gave to them, and they ate. But he did not tell them that he had scraped the honey from the body of the lion.
+7 14 10	And his father went down to the woman, and Samson made a feast there, for so the young men used to do.
+7 14 11	And it came to pass, when they saw him, that they took thirty companions, and they were with him.
+7 14 12	And Samson said to them, "Let me put a riddle to you, please. If you can indeed tell it to me within the seven days of the feast and find it out, then I will give you thirty linen garments and thirty changes of clothes.
+7 14 13	But if you cannot tell it to me, then you shall give me thirty linen garments and thirty changes of clothes." And they said to him, "Put your riddle, that we may hear it."
+7 14 14	And he said to them, "Out of the eater came something to eat, and out of the strong came something sweet." And they could not tell the riddle in three days.
+7 14 15	And it came to pass on the seventh day that they said to Samson's wife, "Entice your husband, that he may tell us the riddle, lest we burn you and your father's house with fire. Have you invited us here to impoverish us? Is it not so?"
+7 14 16	And Samson's wife wept over him and said, "You only hate me, and you do not love me. You have put a riddle to the sons of my people, and you have not told it to me." And he said to her, "Look, I have not told it to my father or my mother, and shall I tell it to you?"
+7 14 17	And she wept over him the seven days that their feast lasted. And it came to pass on the seventh day that he told her, because she pressed him hard. And she told the riddle to the sons of her people.
+7 14 18	And the men of the city said to him on the seventh day before the sun went down, "What is sweeter than honey? And what is stronger than a lion?" And he said to them, "If you had not plowed with my heifer, you would not have found out my riddle."
+7 14 19	And the Spirit of Yahweh rushed upon him, and he went down to Ashkelon and struck thirty men of them and took their spoil and gave the changes of clothes to those who had told the riddle. And his anger burned, and he went up to his father's house.
+7 14 20	And Samson's wife became his companion's, who had been his friend.
+7 15 1	And it came to pass after some days, in the days of the wheat harvest, that Samson visited his wife with a young goat. And he said, "Let me go in to my wife in the chamber." But her father did not allow him to go in.
+7 15 2	And her father said, "I really said that you utterly hated her, so I gave her to your companion. Is not her younger sister better than she? Let her be yours, please, instead of her."
+7 15 3	And Samson said to them, "This time I shall be innocent with regard to the Philistines when I do them evil."
+7 15 4	And Samson went and caught three hundred foxes and took torches, and he turned tail to tail and put one torch between two tails in the middle.
+7 15 5	And he set fire to the torches and sent them into the standing grain of the Philistines, and he burned both the shocks and the standing grain, and the vineyards and olive groves.
+7 15 6	And the Philistines said, "Who has done this?" And they said, "Samson, the son-in-law of the Timnite, because he took his wife and gave her to his companion." And the Philistines came up and burned her and her father with fire.
+7 15 7	And Samson said to them, "If you act like this, surely I will be avenged on you, and after that I will stop."
+7 15 8	And he struck them leg on thigh with a great blow. And he went down and dwelt in the cleft of the rock of Etam.
+7 15 9	And the Philistines came up and encamped in Judah and spread out in Lehi.
+7 15 10	And the men of Judah said, "Why have you come up against us?" And they said, "To bind Samson we have come up, to do to him as he did to us."
+7 15 11	And three thousand men from Judah went down to the cleft of the rock of Etam and said to Samson, "Do you not know that the Philistines are ruling over us? What is this that you have done to us?" And he said to them, "As they did to me, so I have done to them."
+7 15 12	And they said to him, "To bind you we have come down, to give you into the hand of the Philistines." And Samson said to them, "Swear to me that you yourselves will not fall upon me."
+7 15 13	And they said to him, saying, "No, but we will only bind you and give you into their hand; we will surely not kill you." And they bound him with two new ropes and brought him up from the rock.
+7 15 14	He came to Lehi, and the Philistines shouted to meet him. And the Spirit of Yahweh rushed upon him, and the ropes that were on his arms became like flax that has burned with fire, and his bonds melted off his hands.
+7 15 15	And he found a fresh jawbone of a donkey, and he put out his hand and took it and struck a thousand men with it.
+7 15 16	And Samson said, "With the jawbone of a donkey, a heap, two heaps; with the jawbone of a donkey I have struck a thousand men."
+7 15 17	And it came to pass, when he had finished speaking, that he threw the jawbone from his hand; and he called that place Ramath-lehi.
+7 15 18	And he was very thirsty, and he called to Yahweh and said, "You have given this great salvation by the hand of your servant, and now shall I die of thirst and fall into the hand of the uncircumcised?"
+7 15 19	And God split open the hollow place that is at Lehi, and water came out of it, and he drank, and his spirit returned, and he revived. Therefore its name was called En-hakkore; it is at Lehi to this day.
+7 15 20	And he judged Israel in the days of the Philistines twenty years.
+7 16 1	And Samson went to Gaza, and he saw there a prostitute woman, and he went in to her.
+7 16 2	It was told to the Gazites, saying, "Samson has come here." And they went around and lay in wait for him all night in the gate of the city. And they kept quiet all night, saying, "Until the light of the morning; then we will kill him."
+7 16 3	And Samson lay until the middle of the night, and he arose in the middle of the night and took hold of the doors of the gate of the city and the two doorposts, and pulled them up with the bar, and put them on his shoulders and carried them up to the top of the mountain that is in front of Hebron.
+7 16 4	And it came to pass after this that he loved a woman in the valley of Sorek, and her name was Delilah.
+7 16 5	And the lords of the Philistines came up to her and said to her, "Entice him, and see in what his great strength lies, and by what we may overpower him, that we may bind him to humble him. And we will each give you a thousand and a hundred pieces of silver."
+7 16 6	And Delilah said to Samson, "Tell me, please, in what your great strength lies, and with what you could be bound to humble you."
+7 16 7	And Samson said to her, "If they bind me with seven fresh bowstrings that have not been dried, then I shall become weak and be like any other man."
+7 16 8	And the lords of the Philistines brought up to her seven fresh bowstrings that had not been dried, and she bound him with them.
+7 16 9	Now she had men lying in wait in the chamber. And she said to him, "The Philistines are upon you, Samson!" And he snapped the bowstrings as a thread of tow snaps when it smells fire. And his strength was not known.
+7 16 10	And Delilah said to Samson, "Look, you have mocked me and spoken lies to me. Now tell me, please, with what you could be bound."
+7 16 11	And he said to her, "If they bind me tightly with new ropes with which no work has been done, then I shall become weak and be like any other man."
+7 16 12	And Delilah took new ropes and bound him with them and said to him, "The Philistines are upon you, Samson!" And the men lying in wait were sitting in the chamber. And he snapped them off his arms like a thread.
+7 16 13	And Delilah said to Samson, "Until now you have mocked me and spoken lies to me. Tell me with what you could be bound." And he said to her, "If you weave the seven locks of my head with the web."
+7 16 14	And she fastened it with the pin and said to him, "The Philistines are upon you, Samson!" And he awoke from his sleep and pulled away the pin of the loom and the web.
+7 16 15	And she said to him, "How can you say, 'I love you,' when your heart is not with me? These three times you have mocked me and have not told me in what your great strength lies."
+7 16 16	And it came to pass, when she pressed him with her words day after day and urged him, that his soul grew short to the point of death.
+7 16 17	And he told her all his heart and said to her, "A razor has not come upon my head, for I am a Nazirite of God from my mother's womb. If I am shaved, then my strength will turn aside from me, and I shall become weak and be like all men."
+7 16 18	And Delilah saw that he had told her all his heart, and she sent and called the lords of the Philistines, saying, "Come up this time, for he has told me all his heart." And the lords of the Philistines came up to her and brought up the silver in their hand.
+7 16 19	And she made him sleep on her knees and called a man and had him shave off the seven locks of his head. And she began to humble him, and his strength turned aside from him.
+7 16 20	And she said, "The Philistines are upon you, Samson!" And he awoke from his sleep and said, "I will go out as at other times and shake myself free." But he did not know that Yahweh had turned aside from him.
+7 16 21	And the Philistines seized him and gouged out his eyes and brought him down to Gaza and bound him with bronze shackles, and he was grinding in the prison house.
+7 16 22	But the hair of his head began to grow again after it had been shaved.
+7 16 23	And the lords of the Philistines gathered to offer a great sacrifice to Dagon their god and to rejoice, and they said, "Our god has given into our hand Samson our enemy."
+7 16 24	And the people saw him, and they praised their god, for they said, "Our god has given into our hand our enemy, the one who laid waste our land and who multiplied our slain."
+7 16 25	And it came to pass, when their heart was merry, that they said, "Call Samson, that he may entertain us." And they called Samson from the prison house, and he entertained before them. And they stood him between the pillars.
+7 16 26	And Samson said to the young man who held him by the hand, "Let me alone, and let me feel the pillars on which the house rests, that I may lean on them."
+7 16 27	Now the house was full of men and women, and all the lords of the Philistines were there, and on the roof there were about three thousand men and women, who watched while Samson entertained.
+7 16 28	And Samson called to Yahweh and said, "Lord Yahweh, remember me, please, and strengthen me, please, only this once, O God, that I may be avenged on the Philistines with one vengeance for my two eyes."
+7 16 29	And Samson grasped the two middle pillars on which the house rested, and he braced himself against them, one with his right hand and one with his left.
+7 16 30	And Samson said, "Let my soul die with the Philistines." And he bent with strength, and the house fell on the lords and on all the people who were in it. And the dead whom he killed at his death were more than those whom he had killed in his life.
+7 16 31	And his brothers and all his father's house came down and took him and brought him up and buried him between Zorah and Eshtaol in the tomb of Manoah his father. And he had judged Israel twenty years.
+7 17 1	And there was a man from the hill country of Ephraim, and his name was Micayehu.
+7 17 2	And he said to his mother, "The thousand and a hundred pieces of silver that were taken from you, about which you uttered a curse and also spoke it in my ears, look, the silver is with me; I took it." And his mother said, "Blessed be my son by Yahweh."
+7 17 3	And he returned the thousand and a hundred pieces of silver to his mother. And his mother said, "I have wholly consecrated the silver to Yahweh from my hand for my son, to make a carved image and a cast image. And now I will return it to you."
+7 17 4	And he returned the silver to his mother, and his mother took two hundred pieces of silver and gave it to the silversmith, and he made it into a carved image and a cast image, and it was in the house of Micayehu.
+7 17 5	And the man Micah had a house of gods, and he made an ephod and teraphim and filled the hand of one of his sons, and he became his priest.
+7 17 6	In those days there was no king in Israel; each man did what was right in his own eyes.
+7 17 7	And there was a young man from Bethlehem of Judah, of the clan of Judah, and he was a Levite, and he was sojourning there.
+7 17 8	And the man went from the city, from Bethlehem of Judah, to sojourn wherever he could find a place. And he came to the hill country of Ephraim, to the house of Micah, as he made his way.
+7 17 9	And Micah said to him, "Where do you come from?" And he said to him, "I am a Levite from Bethlehem of Judah, and I am going to sojourn wherever I may find a place."
+7 17 10	And Micah said to him, "Dwell with me, and be to me a father and a priest, and I will give you ten pieces of silver a year, and a set of garments, and your living." And the Levite went in.
+7 17 11	And the Levite was content to dwell with the man, and the young man became to him like one of his sons.
+7 17 12	And Micah filled the hand of the Levite, and the young man became his priest, and he was in the house of Micah.
+7 17 13	And Micah said, "Now I know that Yahweh will do me good, because the Levite has become my priest."
+7 18 1	In those days there was no king in Israel. And in those days the tribe of the Danites was seeking for itself an inheritance to dwell in, for until that day no inheritance had fallen to it among the tribes of Israel.
+7 18 2	And the sons of Dan sent from their clan five men from their whole number, men who were sons of valor, from Zorah and from Eshtaol, to spy out the land and to search it. And they said to them, "Go, search the land." And they came to the hill country of Ephraim, to the house of Micah, and lodged there.
+7 18 3	They were by the house of Micah, and they recognized the voice of the young man, the Levite. And they turned aside there and said to him, "Who brought you here? And what are you doing in this place? And what do you have here?"
+7 18 4	And he said to them, "Thus and thus Micah has done for me, and he has hired me, and I have become his priest."
+7 18 5	And they said to him, "Ask of God, please, that we may know whether our way on which we are going will succeed."
+7 18 6	And the priest said to them, "Go in peace. Your way on which you go is before Yahweh."
+7 18 7	And the five men went and came to Laish and saw the people who were in its midst dwelling securely, after the manner of the Sidonians, quiet and secure, with no one in the land putting anything to shame, possessing restraint; and they were far from the Sidonians and had no dealings with any man.
+7 18 8	And they came to their brothers at Zorah and Eshtaol, and their brothers said to them, "What do you say?"
+7 18 9	And they said, "Arise, and let us go up against them, for we have seen the land, and look, it is very good. And are you keeping still? Do not be slow to go, to enter in to take possession of the land.
+7 18 10	When you go, you will come to a people secure, and the land is broad on both hands, for God has given it into your hand, a place where there is no lack of anything that is in the earth."
+7 18 11	And there set out from there, from the clan of the Danites, from Zorah and from Eshtaol, six hundred men girded with weapons of war.
+7 18 12	And they went up and encamped at Kiriath-jearim in Judah. Therefore they called that place Mahaneh-dan to this day; look, it is west of Kiriath-jearim.
+7 18 13	And they passed from there to the hill country of Ephraim and came to the house of Micah.
+7 18 14	And the five men who had gone to spy out the land of Laish answered and said to their brothers, "Do you know that in these houses there are an ephod and teraphim and a carved image and a cast image? And now consider what you will do."
+7 18 15	And they turned aside there and came to the house of the young man, the Levite, the house of Micah, and asked him about his welfare.
+7 18 16	And the six hundred men girded with their weapons of war, who were of the sons of Dan, stood at the entrance of the gate.
+7 18 17	And the five men who had gone to spy out the land went up; they came in there and took the carved image and the ephod and the teraphim and the cast image, while the priest stood at the entrance of the gate with the six hundred men girded with weapons of war.
+7 18 18	And these went into the house of Micah and took the carved image, the ephod and the teraphim and the cast image. And the priest said to them, "What are you doing?"
+7 18 19	And they said to him, "Be silent; put your hand on your mouth and come with us, and be to us a father and a priest. Is it better for you to be priest to the house of one man, or to be priest to a tribe and a clan in Israel?"
+7 18 20	And the priest's heart was glad, and he took the ephod and the teraphim and the carved image and went in the midst of the people.
+7 18 21	And they turned and went, and they put the little ones and the livestock and the goods in front of them.
+7 18 22	They had gone a distance from the house of Micah when the men who were in the houses near the house of Micah were called out, and they overtook the sons of Dan.
+7 18 23	And they called to the sons of Dan, and they turned their faces and said to Micah, "What is the matter with you, that you are called out?"
+7 18 24	And he said, "My gods that I made you have taken, and the priest, and you have gone away; and what do I have left? And how then can you say to me, 'What is the matter with you?'"
+7 18 25	And the sons of Dan said to him, "Do not let your voice be heard among us, lest men bitter of soul fall upon you, and you lose your soul and the soul of your household."
+7 18 26	And the sons of Dan went on their way. And Micah saw that they were too strong for him, and he turned and went back to his house.
+7 18 27	And they took what Micah had made, and the priest who belonged to him, and they came upon Laish, upon a people quiet and secure, and struck them with the mouth of the sword, and the city they burned with fire.
+7 18 28	And there was no deliverer, because it was far from Sidon, and they had no dealings with any man. And it was in the valley that belongs to Beth-rehob. And they built the city and dwelt in it.
+7 18 29	And they called the name of the city Dan, after the name of Dan their father, who was born to Israel; but the name of the city was formerly Laish.
+7 18 30	And the sons of Dan set up for themselves the carved image. And Jonathan the son of Gershom, the son of Manasseh, he and his sons were priests to the tribe of the Danites until the day of the captivity of the land.
+7 18 31	And they set up for themselves the carved image of Micah that he had made, all the days that the house of God was in Shiloh.
+7 19 1	And it came to pass in those days, when there was no king in Israel, that there was a Levite man sojourning in the remote parts of the hill country of Ephraim, and he took for himself a woman, a concubine, from Bethlehem of Judah.
+7 19 2	And his concubine played the harlot against him, and she went away from him to her father's house, to Bethlehem of Judah, and was there some days, four months.
+7 19 3	And her husband arose and went after her, to speak to her heart, to bring her back. And his young man was with him, and a pair of donkeys. And she brought him into her father's house, and the young woman's father saw him and rejoiced to meet him.
+7 19 4	And his father-in-law, the young woman's father, held him fast, and he stayed with him three days, and they ate and drank and lodged there.
+7 19 5	And it came to pass on the fourth day that they rose early in the morning, and he arose to go. And the young woman's father said to his son-in-law, "Sustain your heart with a morsel of bread, and afterward you may go."
+7 19 6	And they sat down, and the two of them ate together and drank. And the young woman's father said to the man, "Be willing, please, and stay the night, and let your heart be merry."
+7 19 7	And the man arose to go, but his father-in-law urged him, and he turned back and lodged there.
+7 19 8	And he rose early in the morning on the fifth day to go, and the young woman's father said, "Sustain your heart, please, and linger until the day declines." And the two of them ate.
+7 19 9	And the man arose to go, he and his concubine and his young man. And his father-in-law, the young woman's father, said to him, "Look, please, the day has sunk toward evening; stay the night, please. Look, the day is coming to an end; lodge here and let your heart be merry, and tomorrow you shall rise early for your journey and go to your tent."
+7 19 10	But the man was not willing to stay the night, and he arose and went and came opposite Jebus, that is, Jerusalem. And with him were a pair of saddled donkeys, and his concubine was with him.
+7 19 11	They were by Jebus, and the day had gone far down. And the young man said to his master, "Come, please, and let us turn aside to this city of the Jebusites and lodge in it."
+7 19 12	And his master said to him, "We will not turn aside to the city of a foreigner, who are not of the sons of Israel; but we will pass on to Gibeah."
+7 19 13	And he said to his young man, "Come, and let us draw near to one of these places and lodge in Gibeah or in Ramah."
+7 19 14	And they passed on and went, and the sun went down on them near Gibeah, which belongs to Benjamin.
+7 19 15	And they turned aside there to go in and lodge in Gibeah. And he went in and sat down in the open square of the city, but there was no man who took them into his house to lodge.
+7 19 16	And look, an old man was coming from his work, from the field, in the evening. And the man was from the hill country of Ephraim, and he was sojourning in Gibeah; but the men of the place were Benjaminites.
+7 19 17	And he lifted up his eyes and saw the traveler in the open square of the city. And the old man said, "Where are you going? And where do you come from?"
+7 19 18	And he said to him, "We are passing from Bethlehem of Judah to the remote parts of the hill country of Ephraim. From there I come, and I went to Bethlehem of Judah, and I am going to the house of Yahweh, and there is no man who takes me into his house.
+7 19 19	And there is both straw and fodder for our donkeys, and also bread and wine for me and for your female servant and for the young man with your servants. There is no lack of anything."
+7 19 20	And the old man said, "Peace to you. Only let all your lack be upon me; only do not lodge in the square."
+7 19 21	And he brought him into his house and gave fodder to the donkeys. And they washed their feet and ate and drank.
+7 19 22	They were making their hearts merry, and look, the men of the city, men who were sons of Belial, surrounded the house, beating on the door. And they said to the man, the master of the house, the old man, saying, "Bring out the man who came into your house, that we may know him."
+7 19 23	And the man, the master of the house, went out to them and said to them, "No, my brothers, do not do evil, please. Since this man has come into my house, do not do this outrageous folly.
+7 19 24	Look, here are my virgin daughter and his concubine. Let me bring them out, please, and humble them and do to them what is good in your eyes; but to this man do not do this outrageous thing."
+7 19 25	But the men were not willing to listen to him. And the man seized his concubine and brought her out to them outside, and they knew her and abused her all night until the morning. And they let her go at the rising of the dawn.
+7 19 26	And the woman came at the turning of the morning and fell down at the entrance of the man's house where her master was, until it was light.
+7 19 27	And her master arose in the morning and opened the doors of the house and went out to go on his way, and look, the woman, his concubine, had fallen at the entrance of the house, with her hands on the threshold.
+7 19 28	And he said to her, "Arise, and let us go." But there was no answer. And he took her upon the donkey, and the man arose and went to his place.
+7 19 29	And he came to his house and took the knife and seized his concubine and cut her up, limb by limb, into twelve pieces, and sent her throughout all the territory of Israel.
+7 19 30	And it was so that everyone who saw it said, "Such a thing has not happened or been seen from the day that the sons of Israel came up from the land of Egypt to this day. Set your minds on it, take counsel, and speak."
+7 20 1	And all the sons of Israel came out, and the congregation assembled as one man, from Dan to Beersheba, and the land of Gilead, to Yahweh at Mizpah.
+7 20 2	And the corners of all the people, all the tribes of Israel, presented themselves in the assembly of the people of God, four hundred thousand men on foot who drew the sword.
+7 20 3	And the sons of Benjamin heard that the sons of Israel had gone up to Mizpah. And the sons of Israel said, "Speak, how did this evil come to pass?"
+7 20 4	And the Levite man, the husband of the woman who was murdered, answered and said, "To Gibeah, which belongs to Benjamin, I came, I and my concubine, to lodge.
+7 20 5	And the lords of Gibeah rose against me and surrounded the house against me by night. Me they intended to kill, and my concubine they humbled, and she died.
+7 20 6	And I seized my concubine and cut her in pieces and sent her throughout all the country of the inheritance of Israel, for they have committed lewdness and outrageous folly in Israel.
+7 20 7	Look, all of you, sons of Israel, give your word and counsel here."
+7 20 8	And all the people arose as one man, saying, "We will not go, any man to his tent, and we will not turn aside, any man to his house.
+7 20 9	And now this is the thing that we will do to Gibeah: against it by lot.
+7 20 10	And we will take ten men of a hundred throughout all the tribes of Israel, and a hundred of a thousand, and a thousand of ten thousand, to take provisions for the people, that they may do, when they come to Geba of Benjamin, according to all the outrageous folly that it has done in Israel."
+7 20 11	And all the men of Israel gathered against the city, united as one man.
+7 20 12	And the tribes of Israel sent men through all the tribe of Benjamin, saying, "What is this evil that has come to pass among you?
+7 20 13	And now give up the men, the sons of Belial, who are in Gibeah, that we may put them to death and burn out evil from Israel." But Benjamin was not willing to listen to the voice of their brothers, the sons of Israel.
+7 20 14	And the sons of Benjamin gathered from the cities to Gibeah to go out to battle against the sons of Israel.
+7 20 15	And the sons of Benjamin were mustered on that day from the cities, twenty-six thousand men who drew the sword, besides the inhabitants of Gibeah, who were mustered, seven hundred chosen men.
+7 20 16	Out of all this people, seven hundred chosen men were bound in their right hand; every one of these could sling a stone at a hair and not miss.
+7 20 17	And the men of Israel, apart from Benjamin, were mustered, four hundred thousand men who drew the sword; every one of these was a man of war.
+7 20 18	And they arose and went up to Bethel and asked of God, and the sons of Israel said, "Who shall go up for us first to battle against the sons of Benjamin?" And Yahweh said, "Judah first."
+7 20 19	And the sons of Israel rose in the morning and encamped against Gibeah.
+7 20 20	And the men of Israel went out to battle against Benjamin, and the men of Israel arrayed for battle against them at Gibeah.
+7 20 21	And the sons of Benjamin came out from Gibeah and destroyed to the ground in Israel on that day twenty-two thousand men.
+7 20 22	But the people, the men of Israel, took strength and again arrayed for battle in the place where they had arrayed on the first day.
+7 20 23	And the sons of Israel went up and wept before Yahweh until the evening, and they asked of Yahweh, saying, "Shall I again draw near to battle against the sons of Benjamin my brother?" And Yahweh said, "Go up against him."
+7 20 24	And the sons of Israel drew near against the sons of Benjamin on the second day.
+7 20 25	And Benjamin went out to meet them from Gibeah on the second day and destroyed to the ground among the sons of Israel again eighteen thousand men; all these drew the sword.
+7 20 26	And all the sons of Israel and all the people went up and came to Bethel and wept, and they sat there before Yahweh and fasted that day until the evening, and they offered up burnt offerings and peace offerings before Yahweh.
+7 20 27	And the sons of Israel asked of Yahweh (for the ark of the covenant of God was there in those days,
+7 20 28	and Phinehas the son of Eleazar, the son of Aaron, stood before it in those days), saying, "Shall I yet again go out to battle against the sons of Benjamin my brother, or shall I stop?" And Yahweh said, "Go up, for tomorrow I will give him into your hand."
+7 20 29	And Israel set men in ambush around Gibeah.
+7 20 30	And the sons of Israel went up against the sons of Benjamin on the third day and arrayed against Gibeah as at other times.
+7 20 31	And the sons of Benjamin went out to meet the people and were drawn away from the city. And they began to strike down some of the people, slain as at other times, on the highways, one of which goes up to Bethel and the other to Gibeah in the open field, about thirty men of Israel.
+7 20 32	And the sons of Benjamin said, "They are struck down before us as at the first." But the sons of Israel said, "Let us flee and draw them away from the city to the highways."
+7 20 33	And all the men of Israel rose up from their place and arrayed at Baal-tamar, while the ambush of Israel burst out of its place from the open area of Geba.
+7 20 34	And there came against Gibeah ten thousand chosen men out of all Israel, and the battle was heavy; but they did not know that evil was touching them.
+7 20 35	And Yahweh struck Benjamin before Israel, and the sons of Israel destroyed of Benjamin on that day twenty-five thousand and a hundred men; all these drew the sword.
+7 20 36	And the sons of Benjamin saw that they were struck down. And the men of Israel gave ground to Benjamin, because they trusted the ambush that they had set against Gibeah.
+7 20 37	And the ambush hurried and rushed upon Gibeah, and the ambush moved out and struck all the city with the mouth of the sword.
+7 20 38	Now the appointed signal between the men of Israel and the ambush was that they should make a great cloud of smoke rise up from the city.
+7 20 39	And the men of Israel turned in the battle. And Benjamin had begun to strike down slain among the men of Israel, about thirty men, for they said, "Surely they are struck down before us, as in the first battle."
+7 20 40	But the cloud began to rise from the city, a pillar of smoke, and Benjamin turned behind him, and look, the whole of the city was going up to the heavens.
+7 20 41	And the men of Israel turned, and the men of Benjamin were terrified, for they saw that evil had touched them.
+7 20 42	And they turned before the men of Israel toward the way of the wilderness, but the battle overtook them, and those from the cities were destroying them in their midst.
+7 20 43	They surrounded Benjamin; they pursued him; at the resting place they trod him down, as far as opposite Gibeah toward the rising of the sun.
+7 20 44	And there fell of Benjamin eighteen thousand men; all these were men of valor.
+7 20 45	And they turned and fled to the wilderness to the rock of Rimmon, and they gleaned of them on the highways five thousand men. And they followed hard after him as far as Gidom and struck of him two thousand men.
+7 20 46	And all who fell of Benjamin that day were twenty-five thousand men who drew the sword; all these were men of valor.
+7 20 47	But six hundred men turned and fled to the wilderness to the rock of Rimmon, and they stayed at the rock of Rimmon four months.
+7 20 48	And the men of Israel turned back against the sons of Benjamin and struck them with the mouth of the sword, from the city, men and beasts and all that was found; also all the cities that were found they sent up in fire.
+7 21 1	And the men of Israel had sworn at Mizpah, saying, "No man of us shall give his daughter to Benjamin as a wife."
+7 21 2	And the people came to Bethel and sat there until the evening before God, and they lifted up their voice and wept a great weeping.
+7 21 3	And they said, "Why, Yahweh, God of Israel, has this come to pass in Israel, that today one tribe should be missing from Israel?"
+7 21 4	And it came to pass the next day that the people rose early and built an altar there and offered up burnt offerings and peace offerings.
+7 21 5	And the sons of Israel said, "Who is there among all the tribes of Israel that did not come up in the assembly to Yahweh?" For the great oath had been concerning whoever did not come up to Yahweh to Mizpah, saying, "He shall surely be put to death."
+7 21 6	And the sons of Israel were moved to pity for Benjamin their brother and said, "One tribe is cut off from Israel today.
+7 21 7	What shall we do for wives for those who are left, since we have sworn by Yahweh not to give them any of our daughters as wives?"
+7 21 8	And they said, "What one is there of the tribes of Israel that did not come up to Yahweh to Mizpah?" And look, no man had come to the camp from Jabesh-gilead, to the assembly.
+7 21 9	For the people were mustered, and look, not a man of the inhabitants of Jabesh-gilead was there.
+7 21 10	And the congregation sent there twelve thousand men of the sons of valor and commanded them, saying, "Go and strike the inhabitants of Jabesh-gilead with the mouth of the sword, with the women and the little ones.
+7 21 11	And this is the thing that you shall do: every male and every woman who has known lying with a male you shall devote to destruction."
+7 21 12	And they found among the inhabitants of Jabesh-gilead four hundred young women, virgins who had not known a man by lying with a male, and they brought them to the camp at Shiloh, which is in the land of Canaan.
+7 21 13	And all the congregation sent and spoke to the sons of Benjamin who were at the rock of Rimmon and proclaimed peace to them.
+7 21 14	And Benjamin returned at that time, and they gave them the women whom they had kept alive of the women of Jabesh-gilead; but they did not find enough for them.
+7 21 15	And the people were moved to pity for Benjamin, because Yahweh had made a breach in the tribes of Israel.
+7 21 16	And the elders of the congregation said, "What shall we do for wives for those who are left, since women have been destroyed out of Benjamin?"
+7 21 17	And they said, "There must be an inheritance for the escaped of Benjamin, that a tribe not be blotted out from Israel.
+7 21 18	But we cannot give them wives from our daughters, for the sons of Israel have sworn, saying, 'Cursed be he who gives a wife to Benjamin.'"
+7 21 19	And they said, "Look, there is the feast of Yahweh in Shiloh from year to year, which is north of Bethel, toward the rising of the sun from the highway that goes up from Bethel to Shechem, and south of Lebonah."
+7 21 20	And they commanded the sons of Benjamin, saying, "Go and lie in ambush in the vineyards,
+7 21 21	and watch, and look, if the daughters of Shiloh come out to dance in the dances, then come out from the vineyards and catch for yourselves each man his wife from the daughters of Shiloh, and go to the land of Benjamin.
+7 21 22	And it shall be, when their fathers or their brothers come to contend with us, that we will say to them, 'Be gracious to us concerning them, because we did not take for each man his wife in the battle; for you did not give them to them, else you would now be guilty.'"
+7 21 23	And the sons of Benjamin did so, and they took wives according to their number from the dancers whom they carried off. And they went and returned to their inheritance and rebuilt the cities and dwelt in them.
+7 21 24	And the sons of Israel departed from there at that time, each man to his tribe and to his clan, and they went out from there each man to his inheritance.
+7 21 25	In those days there was no king in Israel; each man did what was right in his own eyes.
 40 1 1	The book of the genealogy of Jesus Christ, the son of David, the son of Abraham.
 40 1 2	Abraham fathered Isaac, and Isaac fathered Jacob, and Jacob fathered Judah and his brothers,
 40 1 3	and Judah fathered Perez and Zerah by Tamar, and Perez fathered Hezron, and Hezron fathered Ram,
