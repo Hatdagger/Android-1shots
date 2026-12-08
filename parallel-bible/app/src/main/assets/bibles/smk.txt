@@ -1531,6 +1531,1219 @@
 1 50 24	Joseph said to his brothers, “I am dying, but God will surely visit you and bring you up out of this land to the land he swore to Abraham, to Isaac, and to Jacob.”
 1 50 25	Joseph made the sons of Israel swear an oath, saying, “God will surely visit you, and you must carry my bones up from here.”
 1 50 26	So Joseph died, 110 years old. They embalmed him, and he was put in a coffin in Egypt.
+2 1 1	These are the names of the sons of Israel who came into Egypt. Each man came with Jacob, along with his household:
+2 1 2	Reuben, Simeon, Levi, and Judah,
+2 1 3	Issachar, Zebulun, and Benjamin,
+2 1 4	Dan and Naphtali, Gad and Asher.
+2 1 5	All the people who came from Jacob’s own body were seventy, for Joseph was in Egypt already.
+2 1 6	Then Joseph died, and all his brothers, and all that generation.
+2 1 7	But the Israelites were fruitful and increased greatly. They multiplied and grew very strong, and the land was filled with them.
+2 1 8	Then a new king arose over Egypt who did not know Joseph.
+2 1 9	He said to his people, “Look, the people of Israel are more numerous and stronger than we are.
+2 1 10	Come, let us deal shrewdly with them, or they will multiply, and if war breaks out, they will join our enemies, fight against us, and get away out of the land.”
+2 1 11	So they set taskmasters over them to oppress them with their burdens. And they built storage cities for Pharaoh, Pithom and Raamses.
+2 1 12	But the more they oppressed them, the more they multiplied and grew. And the Egyptians were troubled because of the Israelites.
+2 1 13	The Egyptians made the Israelites serve them harshly.
+2 1 14	They made their lives bitter with hard labor in mortar and brick and in all kinds of work in the field. All the work they made them do was harsh.
+2 1 15	The king of Egypt spoke to the Hebrew midwives, one of whom was named Shiphrah and the other Puah.
+2 1 16	He said, “When you serve as midwives to the Hebrew women and see them on the birthstools, if it is a son, kill him, but if it is a daughter, let her live.”
+2 1 17	But the midwives feared God and did not do as the king of Egypt commanded them. They let the boys live.
+2 1 18	The king of Egypt called for the midwives and said to them, “Why have you done this and let the boys live?”
+2 1 19	The midwives said to Pharaoh, “Because the Hebrew women are not like the Egyptian women. They are vigorous and give birth before the midwives come to them.”
+2 1 20	So God dealt well with the midwives, and the people multiplied and grew very strong.
+2 1 21	And because the midwives feared God, he gave them households of their own.
+2 1 22	Then Pharaoh commanded all his people, “Every son that is born you must throw into the river, but every daughter you may let live.”
+2 2 1	A man of the house of Levi went and married a daughter of Levi.
+2 2 2	The woman conceived and bore a son. When she saw that he was a fine child, she hid him three months.
+2 2 3	When she could hide him no longer, she got a basket of bulrushes for him and coated it with tar and pitch. She put the child in it and laid it among the reeds by the bank of the river.
+2 2 4	His sister stood at a distance to find out what would happen to him.
+2 2 5	Pharaoh’s daughter came down to bathe at the river, and her maidens walked along the riverside. When she saw the basket among the reeds, she sent her maid to fetch it.
+2 2 6	When she opened it, she saw the child, and the baby was crying. She had compassion on him and said, “This is one of the Hebrews’ children.”
+2 2 7	Then his sister said to Pharaoh’s daughter, “Shall I go and call a nurse for you from the Hebrew women, so that she may nurse the child for you?”
+2 2 8	Pharaoh’s daughter said to her, “Go.” So the girl went and called the child’s mother.
+2 2 9	Pharaoh’s daughter said to her, “Take this child away and nurse him for me, and I will pay you your wages.” So the woman took the child and nursed him.
+2 2 10	The child grew, and she brought him to Pharaoh’s daughter, and he became her son. She named him Moses, for she said, “Because I drew him out of the water.”
+2 2 11	In those days, when Moses had grown up, he went out to his brothers and looked at their burdens. He saw an Egyptian beating a Hebrew, one of his brothers.
+2 2 12	He looked this way and that, and when he saw that there was no one, he killed the Egyptian and hid him in the sand.
+2 2 13	When he went out the next day, there were two Hebrew men fighting. He said to the one who was in the wrong, “Why are you striking your fellow?”
+2 2 14	He said, “Who made you a prince and a judge over us? Do you intend to kill me as you killed the Egyptian?” Then Moses was afraid and said, “Surely this thing is known.”
+2 2 15	When Pharaoh heard about it, he tried to kill Moses. But Moses fled from Pharaoh and settled in the land of Midian, and he sat down by a well.
+2 2 16	The priest of Midian had seven daughters. They came and drew water and filled the troughs to water their father’s flock.
+2 2 17	The shepherds came and drove them away, but Moses stood up and helped them and watered their flock.
+2 2 18	When they came to Reuel their father, he said, “How is it that you have come back so soon today?”
+2 2 19	They said, “An Egyptian rescued us from the hand of the shepherds. He even drew water for us and watered the flock.”
+2 2 20	He said to his daughters, “Where is he then? Why did you leave the man? Call him, so that he may eat bread.”
+2 2 21	Moses was content to live with the man, and he gave Moses his daughter Zipporah.
+2 2 22	She bore him a son, and he named him Gershom, for he said, “I have been a stranger in a strange land.”
+2 2 23	After a long time the king of Egypt died. The Israelites groaned because of their slavery, and they cried out, and their cry went up to God because of their slavery.
+2 2 24	God heard their groaning, and God remembered his covenant with Abraham, with Isaac, and with Jacob.
+2 2 25	God looked on the Israelites, and God took notice of them.
+2 3 1	Now Moses was keeping the flock of Jethro his father-in-law, the priest of Midian. He led the flock to the far side of the desert and came to Horeb, the mountain of God.
+2 3 2	The angel of the Lord appeared to him in a flame of fire out of the middle of a bush. He looked, and the bush was burning with fire, yet the bush was not burned up.
+2 3 3	Moses said, “I will turn aside now and see this great sight, why the bush is not burned up.”
+2 3 4	When the Lord saw that he turned aside to look, God called to him out of the middle of the bush and said, “Moses, Moses.” He said, “Here I am.”
+2 3 5	He said, “Do not come near. Take your sandals off your feet, for the place where you are standing is holy ground.”
+2 3 6	He also said, “I am the God of your father, the God of Abraham, the God of Isaac, and the God of Jacob.” And Moses hid his face, for he was afraid to look at God.
+2 3 7	The Lord said, “I have surely seen the affliction of my people who are in Egypt and have heard their cry because of their taskmasters, for I know their sorrows.
+2 3 8	I have come down to rescue them from the hand of the Egyptians and to bring them up out of that land to a good and large land, a land flowing with milk and honey, to the place of the Canaanites, the Hittites, the Amorites, the Perizzites, the Hivites, and the Jebusites.
+2 3 9	So now, the cry of the Israelites has come to me, and I have also seen the oppression with which the Egyptians oppress them.
+2 3 10	Come now, I will send you to Pharaoh, so that you may bring my people, the Israelites, out of Egypt.”
+2 3 11	Moses said to God, “Who am I, that I should go to Pharaoh and bring the Israelites out of Egypt?”
+2 3 12	He said, “I will certainly be with you. And this will be the sign to you that I have sent you: when you have brought the people out of Egypt, you will serve God on this mountain.”
+2 3 13	Moses said to God, “Suppose I come to the Israelites and say to them, ‘The God of your fathers has sent me to you,’ and they say to me, ‘What is his name?’ What shall I say to them?”
+2 3 14	God said to Moses, “I AM THAT I AM.” And he said, “This is what you are to say to the Israelites: ‘I AM has sent me to you.’”
+2 3 15	God also said to Moses, “This is what you are to say to the Israelites: ‘The Lord God of your fathers, the God of Abraham, the God of Isaac, and the God of Jacob, has sent me to you.’ This is my name forever, and this is how I am to be remembered through all generations.
+2 3 16	Go and gather the elders of Israel together and say to them, ‘The Lord God of your fathers, the God of Abraham, of Isaac, and of Jacob, appeared to me, saying, “I have surely visited you and seen what has been done to you in Egypt.
+2 3 17	And I have said, I will bring you up out of the affliction of Egypt to the land of the Canaanites, the Hittites, the Amorites, the Perizzites, the Hivites, and the Jebusites, to a land flowing with milk and honey.”’
+2 3 18	They will listen to your voice. Then you and the elders of Israel will go to the king of Egypt and say to him, ‘The Lord God of the Hebrews has met with us. So now please let us go three days’ journey into the wilderness, so that we may sacrifice to the Lord our God.’
+2 3 19	I know that the king of Egypt will not let you go, not even by a mighty hand.
+2 3 20	So I will stretch out my hand and strike Egypt with all my wonders that I will do in it, and after that he will let you go.
+2 3 21	I will give this people favor in the sight of the Egyptians, and when you go, you will not go empty-handed.
+2 3 22	Every woman will ask her neighbor, and the woman staying in her house, for jewelry of silver and jewelry of gold, and clothing. You will put them on your sons and your daughters, and you will plunder the Egyptians.”
+2 4 1	Moses answered, “But look, they will not believe me or listen to my voice, for they will say, ‘The Lord has not appeared to you.’”
+2 4 2	The Lord said to him, “What is that in your hand?” He said, “A staff.”
+2 4 3	He said, “Throw it on the ground.” So he threw it on the ground, and it became a serpent, and Moses ran from it.
+2 4 4	The Lord said to Moses, “Reach out your hand and take it by the tail.” So he reached out his hand and caught it, and it became a staff in his hand.
+2 4 5	“This is so that they may believe that the Lord God of their fathers, the God of Abraham, the God of Isaac, and the God of Jacob, has appeared to you.”
+2 4 6	The Lord also said to him, “Now put your hand inside your cloak.” He put his hand inside his cloak, and when he took it out, his hand was leprous, white as snow.
+2 4 7	He said, “Put your hand inside your cloak again.” So he put his hand inside his cloak again, and when he took it out of his cloak, it was restored like the rest of his flesh.
+2 4 8	“If they will not believe you or pay attention to the first sign, they will believe the second sign.
+2 4 9	And if they will not believe even these two signs or listen to your voice, you shall take some water from the river and pour it on the dry ground, and the water you take from the river will become blood on the dry ground.”
+2 4 10	Moses said to the Lord, “O my Lord, I am not eloquent, neither before nor since you have spoken to your servant. I am slow of speech and slow of tongue.”
+2 4 11	The Lord said to him, “Who made man’s mouth? Who makes the mute or the deaf, the seeing or the blind? Is it not I, the Lord?
+2 4 12	So now go, and I will be with your mouth and teach you what to say.”
+2 4 13	He said, “O my Lord, please send by the hand of whomever you will send.”
+2 4 14	Then the anger of the Lord burned against Moses, and he said, “Is not Aaron the Levite your brother? I know that he can speak well. And look, he is coming out to meet you, and when he sees you, he will be glad in his heart.
+2 4 15	You will speak to him and put the words in his mouth. I will be with your mouth and with his mouth, and I will teach you what to do.
+2 4 16	He will be your spokesman to the people. He will be a mouth for you, and you will be like God to him.
+2 4 17	And take this staff in your hand, with which you will do the signs.”
+2 4 18	Moses went back to Jethro his father-in-law and said to him, “Please let me go back to my brothers in Egypt and see whether they are still alive.” Jethro said to Moses, “Go in peace.”
+2 4 19	The Lord said to Moses in Midian, “Go, return to Egypt, for all the men who sought your life are dead.”
+2 4 20	So Moses took his wife and his sons, set them on a donkey, and returned to the land of Egypt. And Moses took the staff of God in his hand.
+2 4 21	The Lord said to Moses, “When you go back to Egypt, see that you do before Pharaoh all the wonders I have put in your hand. But I will harden his heart, and he will not let the people go.
+2 4 22	Then you will say to Pharaoh, ‘This is what the Lord says: Israel is my son, my firstborn.
+2 4 23	I say to you, let my son go, so that he may serve me. If you refuse to let him go, I will kill your son, your firstborn.’”
+2 4 24	On the way, at the lodging place, the Lord met him and sought to kill him.
+2 4 25	Then Zipporah took a sharp stone, cut off her son’s foreskin, threw it at his feet, and said, “Surely you are a husband of blood to me.”
+2 4 26	So he let him alone. Then she said, “A husband of blood you are, because of the circumcision.”
+2 4 27	The Lord said to Aaron, “Go into the wilderness to meet Moses.” He went and met him at the mountain of God and kissed him.
+2 4 28	Moses told Aaron all the words of the Lord who had sent him, and all the signs he had commanded him to do.
+2 4 29	Moses and Aaron went and gathered together all the elders of the Israelites.
+2 4 30	Aaron spoke all the words the Lord had spoken to Moses and did the signs in the sight of the people.
+2 4 31	The people believed. When they heard that the Lord had visited the Israelites and had seen their affliction, they bowed their heads and worshiped.
+2 5 1	Afterward Moses and Aaron went in and told Pharaoh, “This is what the Lord God of Israel says: ‘Let my people go, so that they may hold a feast to me in the wilderness.’”
+2 5 2	Pharaoh said, “Who is the Lord, that I should obey his voice and let Israel go? I do not know the Lord, and I will not let Israel go.”
+2 5 3	They said, “The God of the Hebrews has met with us. Please let us go three days’ journey into the desert and sacrifice to the Lord our God, or he may fall on us with plague or with the sword.”
+2 5 4	The king of Egypt said to them, “Moses and Aaron, why are you taking the people away from their work? Get back to your burdens.”
+2 5 5	Pharaoh said, “Look, the people of the land are now many, and you are making them rest from their burdens.”
+2 5 6	That same day Pharaoh commanded the taskmasters of the people and their foremen, saying,
+2 5 7	“You will no longer give the people straw to make brick, as before. Let them go and gather straw for themselves.
+2 5 8	But you will require of them the same number of bricks they made before. Do not reduce it at all, for they are lazy. That is why they cry out, ‘Let us go and sacrifice to our God.’
+2 5 9	Let heavier work be laid on the men, so that they keep busy with it and pay no attention to lying words.”
+2 5 10	So the taskmasters of the people and their foremen went out and spoke to the people, saying, “This is what Pharaoh says: ‘I will not give you straw.
+2 5 11	Go and get straw for yourselves wherever you can find it, yet none of your work will be reduced.’”
+2 5 12	So the people were scattered throughout all the land of Egypt to gather stubble for straw.
+2 5 13	The taskmasters pressed them, saying, “Finish your work, your daily quota, just as when there was straw.”
+2 5 14	The foremen of the Israelites, whom Pharaoh’s taskmasters had set over them, were beaten and asked, “Why have you not finished your quota of bricks yesterday and today, as before?”
+2 5 15	Then the foremen of the Israelites came and cried out to Pharaoh, “Why do you treat your servants this way?
+2 5 16	No straw is given to your servants, and they say to us, ‘Make brick!’ And look, your servants are beaten, but the fault is with your own people.”
+2 5 17	But he said, “You are lazy, you are lazy. That is why you say, ‘Let us go and sacrifice to the Lord.’
+2 5 18	So go now and work. No straw will be given to you, yet you must deliver the same number of bricks.”
+2 5 19	The foremen of the Israelites saw that they were in trouble when they were told, “You must not reduce anything from your daily quota of bricks.”
+2 5 20	They met Moses and Aaron, who were standing in the way as they came out from Pharaoh.
+2 5 21	They said to them, “May the Lord look on you and judge, because you have made us stink in the eyes of Pharaoh and in the eyes of his servants, and have put a sword in their hand to kill us.”
+2 5 22	Moses returned to the Lord and said, “Lord, why have you done evil to this people? Why did you ever send me?
+2 5 23	For since I came to Pharaoh to speak in your name, he has done evil to this people, and you have not rescued your people at all.”
+2 6 1	Then the Lord said to Moses, “Now you will see what I will do to Pharaoh. With a strong hand he will let them go, and with a strong hand he will drive them out of his land.”
+2 6 2	God spoke to Moses and said to him, “I am the Lord.
+2 6 3	I appeared to Abraham, to Isaac, and to Jacob as God Almighty, but by my name Jehovah I was not known to them.
+2 6 4	I also established my covenant with them, to give them the land of Canaan, the land where they lived as pilgrims and strangers.
+2 6 5	I have also heard the groaning of the Israelites, whom the Egyptians are keeping in slavery, and I have remembered my covenant.
+2 6 6	So say to the Israelites, ‘I am the Lord. I will bring you out from under the burdens of the Egyptians, I will free you from their slavery, and I will redeem you with an outstretched arm and with great judgments.
+2 6 7	I will take you as my people, and I will be your God. You will know that I am the Lord your God, who brings you out from under the burdens of the Egyptians.
+2 6 8	I will bring you into the land that I swore to give to Abraham, to Isaac, and to Jacob, and I will give it to you as an inheritance. I am the Lord.’”
+2 6 9	Moses told this to the Israelites, but they did not listen to Moses because of their anguish of spirit and their cruel slavery.
+2 6 10	The Lord spoke to Moses, saying,
+2 6 11	“Go in and tell Pharaoh king of Egypt to let the Israelites go out of his land.”
+2 6 12	Moses spoke before the Lord, saying, “Look, the Israelites have not listened to me. How then will Pharaoh listen to me, since I am of uncircumcised lips?”
+2 6 13	The Lord spoke to Moses and Aaron and gave them a charge concerning the Israelites and concerning Pharaoh king of Egypt, to bring the Israelites out of the land of Egypt.
+2 6 14	These are the heads of their fathers’ houses. The sons of Reuben the firstborn of Israel: Hanoch, Pallu, Hezron, and Carmi. These are the families of Reuben.
+2 6 15	The sons of Simeon: Jemuel, Jamin, Ohad, Jachin, Zohar, and Shaul the son of a Canaanite woman. These are the families of Simeon.
+2 6 16	These are the names of the sons of Levi according to their generations: Gershon, Kohath, and Merari. Levi lived 137 years.
+2 6 17	The sons of Gershon: Libni and Shimi, by their families.
+2 6 18	The sons of Kohath: Amram, Izhar, Hebron, and Uzziel. Kohath lived 133 years.
+2 6 19	The sons of Merari: Mahali and Mushi. These are the families of Levi according to their generations.
+2 6 20	Amram married Jochebed his father’s sister, and she bore him Aaron and Moses. Amram lived 137 years.
+2 6 21	The sons of Izhar: Korah, Nepheg, and Zichri.
+2 6 22	The sons of Uzziel: Mishael, Elzaphan, and Zithri.
+2 6 23	Aaron married Elisheba, daughter of Amminadab and sister of Naashon, and she bore him Nadab, Abihu, Eleazar, and Ithamar.
+2 6 24	The sons of Korah: Assir, Elkanah, and Abiasaph. These are the families of the Korhites.
+2 6 25	Eleazar, Aaron’s son, married one of the daughters of Putiel, and she bore him Phinehas. These are the heads of the fathers’ houses of the Levites by their families.
+2 6 26	These are the Aaron and Moses to whom the Lord said, “Bring the Israelites out of the land of Egypt by their armies.”
+2 6 27	They were the ones who spoke to Pharaoh king of Egypt about bringing the Israelites out of Egypt. These are the same Moses and Aaron.
+2 6 28	On the day when the Lord spoke to Moses in the land of Egypt,
+2 6 29	the Lord said to Moses, “I am the Lord. Tell Pharaoh king of Egypt all that I say to you.”
+2 6 30	But Moses said before the Lord, “Look, I am of uncircumcised lips. How will Pharaoh listen to me?”
+2 7 1	The Lord said to Moses, “See, I have made you like a god to Pharaoh, and Aaron your brother will be your prophet.
+2 7 2	You will speak all that I command you, and Aaron your brother will speak to Pharaoh, so that he sends the Israelites out of his land.
+2 7 3	But I will harden Pharaoh’s heart and multiply my signs and my wonders in the land of Egypt.
+2 7 4	Pharaoh will not listen to you, so that I may lay my hand on Egypt and bring out my armies, my people the Israelites, out of the land of Egypt by great judgments.
+2 7 5	The Egyptians will know that I am the Lord when I stretch out my hand on Egypt and bring the Israelites out from among them.”
+2 7 6	Moses and Aaron did as the Lord commanded them. That is what they did.
+2 7 7	Moses was 80 years old and Aaron 83 when they spoke to Pharaoh.
+2 7 8	The Lord spoke to Moses and Aaron, saying,
+2 7 9	“When Pharaoh says to you, ‘Show a miracle,’ then you will say to Aaron, ‘Take your staff and throw it down before Pharaoh,’ and it will become a serpent.”
+2 7 10	So Moses and Aaron went in to Pharaoh and did as the Lord had commanded. Aaron threw down his staff before Pharaoh and before his servants, and it became a serpent.
+2 7 11	Then Pharaoh also called the wise men and the sorcerers, and the magicians of Egypt also did the same with their enchantments.
+2 7 12	Each man threw down his staff, and they became serpents. But Aaron’s staff swallowed up their staffs.
+2 7 13	And he hardened Pharaoh’s heart, so that he did not listen to them, just as the Lord had said.
+2 7 14	The Lord said to Moses, “Pharaoh’s heart is hardened. He refuses to let the people go.
+2 7 15	Go to Pharaoh in the morning. He will be going out to the water. Stand on the bank of the river to meet him, and take in your hand the staff that was turned into a serpent.
+2 7 16	Say to him, ‘The Lord God of the Hebrews has sent me to you, saying, “Let my people go, so that they may serve me in the wilderness.” But so far you have not listened.
+2 7 17	This is what the Lord says: By this you will know that I am the Lord. Look, I will strike the waters of the river with the staff that is in my hand, and they will be turned to blood.
+2 7 18	The fish in the river will die, and the river will stink, and the Egyptians will loathe to drink water from the river.’”
+2 7 19	The Lord said to Moses, “Say to Aaron, ‘Take your staff and stretch out your hand over the waters of Egypt, over their streams, their rivers, their ponds, and all their pools of water, so that they become blood.’ There will be blood throughout all the land of Egypt, both in vessels of wood and in vessels of stone.”
+2 7 20	Moses and Aaron did so, as the Lord commanded. He lifted up the staff and struck the waters in the river in the sight of Pharaoh and his servants, and all the waters in the river were turned to blood.
+2 7 21	The fish in the river died, and the river stank, and the Egyptians could not drink water from the river. There was blood throughout all the land of Egypt.
+2 7 22	But the magicians of Egypt did the same with their enchantments, and Pharaoh’s heart was hardened, and he did not listen to them, just as the Lord had said.
+2 7 23	Pharaoh turned and went into his house, and he did not take even this to heart.
+2 7 24	All the Egyptians dug around the river for water to drink, for they could not drink the water of the river.
+2 7 25	Seven days passed after the Lord had struck the river.
+2 8 1	The Lord spoke to Moses, “Go to Pharaoh and say to him, ‘This is what the Lord says: Let my people go, so that they may serve me.
+2 8 2	If you refuse to let them go, I will strike all your territory with frogs.
+2 8 3	The river will swarm with frogs, which will come up into your house, into your bedroom and onto your bed, into the houses of your servants and onto your people, and into your ovens and your kneading troughs.
+2 8 4	The frogs will come up on you, on your people, and on all your servants.’”
+2 8 5	The Lord said to Moses, “Say to Aaron, ‘Stretch out your hand with your staff over the streams, over the rivers, and over the ponds, and make frogs come up on the land of Egypt.’”
+2 8 6	So Aaron stretched out his hand over the waters of Egypt, and the frogs came up and covered the land of Egypt.
+2 8 7	But the magicians did the same with their enchantments and brought frogs up on the land of Egypt.
+2 8 8	Then Pharaoh called for Moses and Aaron and said, “Pray to the Lord to take the frogs away from me and from my people, and I will let the people go to sacrifice to the Lord.”
+2 8 9	Moses said to Pharaoh, “You may have the honor over me: when shall I pray for you, for your servants, and for your people, that the frogs be destroyed from you and your houses and remain only in the river?”
+2 8 10	He said, “Tomorrow.” Moses said, “Let it be as you say, so that you may know that there is no one like the Lord our God.
+2 8 11	The frogs will leave you, your houses, your servants, and your people. They will remain only in the river.”
+2 8 12	Moses and Aaron went out from Pharaoh, and Moses cried to the Lord about the frogs he had brought on Pharaoh.
+2 8 13	The Lord did as Moses asked, and the frogs died out of the houses, the villages, and the fields.
+2 8 14	They gathered them together in heaps, and the land stank.
+2 8 15	But when Pharaoh saw that there was relief, he hardened his heart and did not listen to them, just as the Lord had said.
+2 8 16	The Lord said to Moses, “Say to Aaron, ‘Stretch out your staff and strike the dust of the land, so that it may become lice throughout all the land of Egypt.’”
+2 8 17	They did so. Aaron stretched out his hand with his staff and struck the dust of the earth, and it became lice on man and on beast. All the dust of the land became lice throughout all the land of Egypt.
+2 8 18	The magicians tried to bring out lice with their enchantments, but they could not. So there were lice on man and on beast.
+2 8 19	Then the magicians said to Pharaoh, “This is the finger of God.” But Pharaoh’s heart was hardened, and he did not listen to them, just as the Lord had said.
+2 8 20	The Lord said to Moses, “Get up early in the morning and stand before Pharaoh as he comes out to the water. Say to him, ‘This is what the Lord says: Let my people go, so that they may serve me.
+2 8 21	Otherwise, if you will not let my people go, I will send swarms of flies on you, on your servants, on your people, and into your houses. The houses of the Egyptians will be full of swarms of flies, and so will the ground they stand on.
+2 8 22	But on that day I will set apart the land of Goshen, where my people live, so that no swarms of flies will be there, so that you may know that I am the Lord in the midst of the earth.
+2 8 23	I will put a division between my people and your people. Tomorrow this sign will happen.’”
+2 8 24	The Lord did so. A heavy swarm of flies came into the house of Pharaoh, into his servants’ houses, and into all the land of Egypt. The land was ruined because of the swarm of flies.
+2 8 25	Then Pharaoh called for Moses and Aaron and said, “Go, sacrifice to your God here in the land.”
+2 8 26	Moses said, “It would not be right to do that, for we will sacrifice to the Lord our God what is detestable to the Egyptians. If we sacrifice what is detestable to the Egyptians before their eyes, will they not stone us?
+2 8 27	We will go three days’ journey into the wilderness and sacrifice to the Lord our God, as he commands us.”
+2 8 28	Pharaoh said, “I will let you go to sacrifice to the Lord your God in the wilderness. Only you must not go very far away. Pray for me.”
+2 8 29	Moses said, “Look, I am going out from you, and I will pray to the Lord that the swarms of flies may leave Pharaoh, his servants, and his people tomorrow. But let Pharaoh not deal deceitfully again by not letting the people go to sacrifice to the Lord.”
+2 8 30	So Moses went out from Pharaoh and prayed to the Lord.
+2 8 31	The Lord did as Moses asked and removed the swarms of flies from Pharaoh, from his servants, and from his people. Not one remained.
+2 8 32	But Pharaoh hardened his heart this time also, and he would not let the people go.
+2 9 1	Then the Lord said to Moses, “Go in to Pharaoh and tell him, ‘This is what the Lord God of the Hebrews says: Let my people go, so that they may serve me.
+2 9 2	For if you refuse to let them go and still hold on to them,
+2 9 3	the hand of the Lord will be on your livestock in the field, on the horses, the donkeys, the camels, the oxen, and the sheep. There will be a very severe disease.
+2 9 4	But the Lord will make a distinction between the livestock of Israel and the livestock of Egypt, so that nothing belonging to the Israelites will die.’”
+2 9 5	The Lord set a time, saying, “Tomorrow the Lord will do this thing in the land.”
+2 9 6	The next day the Lord did it, and all the livestock of Egypt died, but not one of the livestock of the Israelites died.
+2 9 7	Pharaoh sent to find out, and not one of the livestock of the Israelites was dead. But Pharaoh’s heart was hardened, and he did not let the people go.
+2 9 8	The Lord said to Moses and Aaron, “Take handfuls of ashes from the furnace, and let Moses throw them up toward the sky in the sight of Pharaoh.
+2 9 9	It will become fine dust over all the land of Egypt and will become boils breaking out in sores on man and on beast throughout all the land of Egypt.”
+2 9 10	So they took ashes from the furnace and stood before Pharaoh, and Moses threw them up toward the sky. They became boils breaking out in sores on man and on beast.
+2 9 11	The magicians could not stand before Moses because of the boils, for the boils were on the magicians and on all the Egyptians.
+2 9 12	But the Lord hardened Pharaoh’s heart, and he did not listen to them, just as the Lord had told Moses.
+2 9 13	The Lord said to Moses, “Get up early in the morning and stand before Pharaoh and say to him, ‘This is what the Lord God of the Hebrews says: Let my people go, so that they may serve me.
+2 9 14	For this time I will send all my plagues on your heart, on your servants, and on your people, so that you may know that there is no one like me in all the earth.
+2 9 15	For by now I could have stretched out my hand and struck you and your people with plague, and you would have been cut off from the earth.
+2 9 16	But for this very reason I have raised you up: to show my power in you, and so that my name may be declared throughout all the earth.
+2 9 17	Do you still set yourself up against my people and refuse to let them go?
+2 9 18	Tomorrow about this time I will send a very heavy hail, such as has never been in Egypt from the day it was founded until now.
+2 9 19	So now send and gather in your livestock and all that you have in the field. Every man and animal that is found in the field and not brought home will die when the hail comes down on them.’”
+2 9 20	Those among Pharaoh’s servants who feared the word of the Lord made their servants and their livestock flee into the houses.
+2 9 21	But those who paid no attention to the word of the Lord left their servants and their livestock in the field.
+2 9 22	The Lord said to Moses, “Stretch out your hand toward the sky, so that there may be hail in all the land of Egypt, on man and on beast and on every plant of the field, throughout the land of Egypt.”
+2 9 23	Moses stretched out his staff toward the sky, and the Lord sent thunder and hail, and fire ran down to the ground. The Lord rained hail on the land of Egypt.
+2 9 24	So there was hail, with fire flashing in the midst of the hail, very heavy, such as there had never been in all the land of Egypt since it became a nation.
+2 9 25	Throughout all the land of Egypt the hail struck everything in the field, both man and beast. The hail struck every plant of the field and broke every tree of the field.
+2 9 26	Only in the land of Goshen, where the Israelites were, was there no hail.
+2 9 27	Then Pharaoh sent and called for Moses and Aaron and said to them, “I have sinned this time. The Lord is righteous, and I and my people are wicked.
+2 9 28	Pray to the Lord, for there has been enough of this mighty thunder and hail. I will let you go, and you will stay no longer.”
+2 9 29	Moses said to him, “As soon as I have gone out of the city, I will spread out my hands to the Lord. The thunder will stop, and there will be no more hail, so that you may know that the earth is the Lord’s.
+2 9 30	But as for you and your servants, I know that you do not yet fear the Lord God.”
+2 9 31	The flax and the barley were struck, for the barley was in the ear and the flax was in bloom.
+2 9 32	But the wheat and the spelt were not struck, for they had not yet come up.
+2 9 33	Moses went out of the city from Pharaoh and spread out his hands to the Lord. The thunder and hail stopped, and the rain no longer poured on the earth.
+2 9 34	When Pharaoh saw that the rain and the hail and the thunder had stopped, he sinned still more and hardened his heart, he and his servants.
+2 9 35	So the heart of Pharaoh was hardened, and he would not let the Israelites go, just as the Lord had spoken through Moses.
+2 10 1	The Lord said to Moses, “Go in to Pharaoh, for I have hardened his heart and the hearts of his servants, so that I might show these signs of mine before him,
+2 10 2	and so that you may tell in the hearing of your son and your son’s son what I have done in Egypt and the signs I have done among them, so that you may know that I am the Lord.”
+2 10 3	So Moses and Aaron came in to Pharaoh and said to him, “This is what the Lord God of the Hebrews says: ‘How long will you refuse to humble yourself before me? Let my people go, so that they may serve me.
+2 10 4	Otherwise, if you refuse to let my people go, tomorrow I will bring locusts into your territory.
+2 10 5	They will cover the face of the earth, so that no one will be able to see the ground. They will eat what is left of what escaped, what remains to you from the hail, and they will eat every tree that grows for you in the field.
+2 10 6	They will fill your houses, the houses of all your servants, and the houses of all the Egyptians, something neither your fathers nor your fathers’ fathers have seen from the day they came on the earth to this day.’” Then he turned and went out from Pharaoh.
+2 10 7	Pharaoh’s servants said to him, “How long will this man be a snare to us? Let the men go, so that they may serve the Lord their God. Do you not yet know that Egypt is ruined?”
+2 10 8	So Moses and Aaron were brought back to Pharaoh, and he said to them, “Go, serve the Lord your God. But who exactly are the ones who will go?”
+2 10 9	Moses said, “We will go with our young and our old, with our sons and our daughters. We will go with our flocks and our herds, for we must hold a feast to the Lord.”
+2 10 10	He said to them, “The Lord had better be with you if I ever let you go with your little ones! Look out, for evil is ahead of you.
+2 10 11	Not so! You men go and serve the Lord, since that is what you wanted.” And they were driven out from Pharaoh’s presence.
+2 10 12	The Lord said to Moses, “Stretch out your hand over the land of Egypt for the locusts, so that they may come up on the land of Egypt and eat every plant in the land, all that the hail has left.”
+2 10 13	So Moses stretched out his staff over the land of Egypt, and the Lord brought an east wind on the land all that day and all that night. When it was morning, the east wind had brought the locusts.
+2 10 14	The locusts went up over all the land of Egypt and settled in all the territory of Egypt. They were very severe. There had never been such locusts before them, nor will there ever be again.
+2 10 15	They covered the face of the whole land, so that the land was darkened. They ate every plant of the land and all the fruit of the trees that the hail had left. Nothing green remained on the trees or the plants of the field throughout all the land of Egypt.
+2 10 16	Then Pharaoh called for Moses and Aaron in haste and said, “I have sinned against the Lord your God and against you.
+2 10 17	So now please forgive my sin just this once, and pray to the Lord your God that he may take this death away from me.”
+2 10 18	He went out from Pharaoh and prayed to the Lord.
+2 10 19	The Lord turned a very strong west wind, which took away the locusts and drove them into the Red Sea. Not one locust remained in all the territory of Egypt.
+2 10 20	But the Lord hardened Pharaoh’s heart, and he would not let the Israelites go.
+2 10 21	The Lord said to Moses, “Stretch out your hand toward the sky, so that there may be darkness over the land of Egypt, darkness that can be felt.”
+2 10 22	Moses stretched out his hand toward the sky, and there was thick darkness in all the land of Egypt for three days.
+2 10 23	They did not see one another, and no one got up from his place for three days. But all the Israelites had light where they lived.
+2 10 24	Pharaoh called to Moses and said, “Go, serve the Lord. Only let your flocks and your herds stay behind. Your little ones may also go with you.”
+2 10 25	Moses said, “You must also give us sacrifices and burnt offerings, so that we may sacrifice to the Lord our God.
+2 10 26	Our livestock must also go with us. Not a hoof will be left behind, for we must take some of them to serve the Lord our God, and we do not know what we must serve the Lord with until we get there.”
+2 10 27	But the Lord hardened Pharaoh’s heart, and he would not let them go.
+2 10 28	Pharaoh said to him, “Get away from me! Be careful that you do not see my face again, for on the day you see my face you will die.”
+2 10 29	Moses said, “You have spoken well. I will not see your face again.”
+2 11 1	The Lord said to Moses, “I will bring one more plague on Pharaoh and on Egypt. After that he will let you go from here. When he lets you go, he will surely drive you out of here completely.
+2 11 2	Speak now in the hearing of the people, and let every man ask his neighbor, and every woman her neighbor, for jewelry of silver and jewelry of gold.”
+2 11 3	The Lord gave the people favor in the sight of the Egyptians. Moreover, the man Moses was very great in the land of Egypt, in the sight of Pharaoh’s servants and in the sight of the people.
+2 11 4	Moses said, “This is what the Lord says: ‘About midnight I will go out into the midst of Egypt.
+2 11 5	Every firstborn in the land of Egypt will die, from the firstborn of Pharaoh who sits on his throne to the firstborn of the slave girl who is behind the mill, and all the firstborn of the animals.
+2 11 6	There will be a great cry throughout all the land of Egypt, such as there has never been, nor will ever be again.
+2 11 7	But against any of the Israelites not even a dog will move its tongue, against man or beast, so that you may know that the Lord makes a distinction between the Egyptians and Israel.’
+2 11 8	All these servants of yours will come down to me and bow down to me, saying, ‘Get out, you and all the people who follow you!’ After that I will go out.” And he went out from Pharaoh in great anger.
+2 11 9	The Lord said to Moses, “Pharaoh will not listen to you, so that my wonders may be multiplied in the land of Egypt.”
+2 11 10	Moses and Aaron did all these wonders before Pharaoh, but the Lord hardened Pharaoh’s heart, and he would not let the Israelites go out of his land.
+2 12 1	The Lord spoke to Moses and Aaron in the land of Egypt, saying,
+2 12 2	“This month will be for you the beginning of months. It will be the first month of the year for you.
+2 12 3	Speak to all the congregation of Israel, saying, ‘On the tenth day of this month every man is to take a lamb for his father’s house, a lamb for each household.
+2 12 4	If the household is too small for a lamb, let him and his nearest neighbor take one according to the number of people. You are to count for the lamb according to what each person can eat.
+2 12 5	Your lamb must be without blemish, a male a year old. You may take it from the sheep or from the goats.
+2 12 6	You are to keep it until the fourteenth day of the same month, and then the whole assembly of the congregation of Israel will kill it in the evening.
+2 12 7	They will take some of the blood and put it on the two side posts and on the top of the doorframe of the houses where they eat it.
+2 12 8	They will eat the meat that night, roasted with fire, with unleavened bread and bitter herbs.
+2 12 9	Do not eat any of it raw or boiled in water, but roasted with fire, its head with its legs and its inner parts.
+2 12 10	Do not let any of it remain until morning. Whatever remains of it until morning you must burn with fire.
+2 12 11	This is how you are to eat it: with your belt fastened, your sandals on your feet, and your staff in your hand. You will eat it in haste. It is the Lord’s passover.
+2 12 12	For I will pass through the land of Egypt this night and strike every firstborn in the land of Egypt, both man and beast, and I will carry out judgment against all the gods of Egypt. I am the Lord.
+2 12 13	The blood will be a sign for you on the houses where you are. When I see the blood, I will pass over you, and no plague will be on you to destroy you when I strike the land of Egypt.
+2 12 14	This day will be a memorial for you, and you will keep it as a feast to the Lord throughout your generations. You will keep it as a feast by a lasting ordinance.
+2 12 15	For seven days you will eat unleavened bread. On the first day you must remove leaven from your houses, for whoever eats leavened bread from the first day until the seventh day, that person will be cut off from Israel.
+2 12 16	On the first day there will be a holy gathering, and on the seventh day a holy gathering for you. No work of any kind is to be done on them, except what everyone must eat. Only that may be done by you.
+2 12 17	You will observe the feast of unleavened bread, for on this very day I brought your armies out of the land of Egypt. So you will observe this day throughout your generations by a lasting ordinance.
+2 12 18	In the first month, from the evening of the fourteenth day of the month, you will eat unleavened bread until the evening of the twenty-first day of the month.
+2 12 19	For seven days no leaven is to be found in your houses, for whoever eats anything leavened, that person will be cut off from the congregation of Israel, whether he is a stranger or born in the land.
+2 12 20	You will eat nothing leavened. In all your homes you will eat unleavened bread.’”
+2 12 21	Then Moses called for all the elders of Israel and said to them, “Go and take a lamb for your families, and kill the passover.
+2 12 22	Take a bunch of hyssop, dip it in the blood that is in the basin, and touch the top of the doorframe and the two side posts with the blood that is in the basin. None of you is to go out of the door of his house until morning.
+2 12 23	For the Lord will pass through to strike the Egyptians, and when he sees the blood on the top of the doorframe and on the two side posts, the Lord will pass over the door and will not allow the destroyer to come into your houses to strike you.
+2 12 24	You will observe this as an ordinance for you and your sons forever.
+2 12 25	When you come to the land that the Lord will give you, as he has promised, you will keep this service.
+2 12 26	And when your children say to you, ‘What do you mean by this service?’
+2 12 27	you will say, ‘It is the sacrifice of the Lord’s passover, who passed over the houses of the Israelites in Egypt when he struck the Egyptians and spared our houses.’” And the people bowed their heads and worshiped.
+2 12 28	The Israelites went and did as the Lord had commanded Moses and Aaron. That is what they did.
+2 12 29	At midnight the Lord struck every firstborn in the land of Egypt, from the firstborn of Pharaoh who sat on his throne to the firstborn of the captive who was in the dungeon, and all the firstborn of the livestock.
+2 12 30	Pharaoh got up in the night, he and all his servants and all the Egyptians, and there was a great cry in Egypt, for there was not a house where there was not someone dead.
+2 12 31	He called for Moses and Aaron by night and said, “Get up, get out from among my people, both you and the Israelites. Go, serve the Lord, as you have said.
+2 12 32	Take your flocks and your herds too, as you have said, and be gone. And bless me also.”
+2 12 33	The Egyptians urged the people to hurry and send them out of the land, for they said, “We are all dead men.”
+2 12 34	So the people took their dough before it was leavened, with their kneading troughs bound up in their clothes on their shoulders.
+2 12 35	The Israelites did as Moses had said, and they asked the Egyptians for jewelry of silver and jewelry of gold, and clothing.
+2 12 36	The Lord gave the people favor in the sight of the Egyptians, so that they gave them what they asked. And they plundered the Egyptians.
+2 12 37	The Israelites journeyed from Rameses to Succoth, about six hundred thousand men on foot, besides children.
+2 12 38	A mixed multitude also went up with them, and flocks and herds, a great deal of livestock.
+2 12 39	They baked unleavened cakes from the dough they had brought out of Egypt. It was not leavened, because they were driven out of Egypt and could not wait, and they had not prepared any food for themselves.
+2 12 40	Now the time the Israelites who lived in Egypt had stayed there was 430 years.
+2 12 41	At the end of the 430 years, on that very day, all the armies of the Lord went out from the land of Egypt.
+2 12 42	It is a night to be closely observed to the Lord for bringing them out of the land of Egypt. This is that night of the Lord to be observed by all the Israelites throughout their generations.
+2 12 43	The Lord said to Moses and Aaron, “This is the ordinance of the passover: no foreigner is to eat it.
+2 12 44	But every man’s servant who is bought with money may eat it once you have circumcised him.
+2 12 45	A foreigner or a hired servant may not eat it.
+2 12 46	It must be eaten in one house. You must not carry any of the meat outside the house, and you must not break any of its bones.
+2 12 47	All the congregation of Israel will keep it.
+2 12 48	When a stranger lives with you and wants to keep the passover to the Lord, let all his males be circumcised, and then he may come near and keep it. He will be like one born in the land. But no uncircumcised person may eat it.
+2 12 49	There will be one law for the one born in the land and for the stranger who lives among you.”
+2 12 50	All the Israelites did so. As the Lord commanded Moses and Aaron, so they did.
+2 12 51	On that very day the Lord brought the Israelites out of the land of Egypt by their armies.
+2 13 1	The Lord spoke to Moses, saying,
+2 13 2	“Set apart to me every firstborn, whatever opens the womb among the Israelites, both of man and of beast. It is mine.”
+2 13 3	Moses said to the people, “Remember this day, on which you came out of Egypt, out of the house of slavery, for by strength of hand the Lord brought you out from this place. No leavened bread is to be eaten.
+2 13 4	Today you are going out, in the month Abib.
+2 13 5	When the Lord brings you into the land of the Canaanites, the Hittites, the Amorites, the Hivites, and the Jebusites, which he swore to your fathers to give you, a land flowing with milk and honey, you will keep this service in this month.
+2 13 6	For seven days you will eat unleavened bread, and on the seventh day there will be a feast to the Lord.
+2 13 7	Unleavened bread is to be eaten for seven days. No leavened bread is to be seen with you, and no leaven is to be seen with you in all your territory.
+2 13 8	On that day you will tell your son, ‘This is because of what the Lord did for me when I came out of Egypt.’
+2 13 9	It will be a sign for you on your hand and a reminder between your eyes, so that the Lord’s law may be in your mouth, for with a strong hand the Lord brought you out of Egypt.
+2 13 10	So you will keep this ordinance at its appointed time from year to year.
+2 13 11	When the Lord brings you into the land of the Canaanites, as he swore to you and to your fathers, and gives it to you,
+2 13 12	you will set apart to the Lord all that opens the womb. Every firstborn that comes from an animal you own, the males will be the Lord’s.
+2 13 13	Every firstborn of a donkey you will redeem with a lamb, and if you will not redeem it, then you will break its neck. And every firstborn of man among your sons you will redeem.
+2 13 14	When your son asks you in time to come, ‘What is this?’ you will say to him, ‘By strength of hand the Lord brought us out of Egypt, out of the house of slavery.
+2 13 15	When Pharaoh stubbornly refused to let us go, the Lord killed every firstborn in the land of Egypt, both the firstborn of man and the firstborn of beast. That is why I sacrifice to the Lord every male that opens the womb, but every firstborn of my sons I redeem.’
+2 13 16	It will be a sign on your hand and frontlets between your eyes, for by strength of hand the Lord brought us out of Egypt.”
+2 13 17	When Pharaoh had let the people go, God did not lead them by the way of the land of the Philistines, although that was near, for God said, “The people might change their minds when they see war, and return to Egypt.”
+2 13 18	So God led the people around by the way of the wilderness of the Red Sea. And the Israelites went up out of the land of Egypt armed for battle.
+2 13 19	Moses took the bones of Joseph with him, for Joseph had made the Israelites solemnly swear, saying, “God will surely visit you, and you must carry my bones up from here with you.”
+2 13 20	They set out from Succoth and camped at Etham, on the edge of the wilderness.
+2 13 21	The Lord went before them by day in a pillar of cloud to lead them on the way, and by night in a pillar of fire to give them light, so that they could travel by day and by night.
+2 13 22	He did not take away the pillar of cloud by day or the pillar of fire by night from before the people.
+2 14 1	The Lord spoke to Moses, saying,
+2 14 2	“Tell the Israelites to turn back and camp before Pi-hahiroth, between Migdol and the sea, opposite Baal-zephon. You are to camp facing it, by the sea.
+2 14 3	For Pharaoh will say of the Israelites, ‘They are wandering aimlessly in the land. The wilderness has shut them in.’
+2 14 4	I will harden Pharaoh’s heart, and he will pursue them, and I will gain honor over Pharaoh and over all his army, so that the Egyptians may know that I am the Lord.” And they did so.
+2 14 5	When the king of Egypt was told that the people had fled, the heart of Pharaoh and of his servants was turned against the people, and they said, “What have we done, letting Israel go from serving us?”
+2 14 6	So he got his chariot ready and took his people with him.
+2 14 7	He took six hundred chosen chariots, and all the chariots of Egypt, with captains over every one of them.
+2 14 8	The Lord hardened the heart of Pharaoh king of Egypt, and he pursued the Israelites. But the Israelites went out boldly.
+2 14 9	The Egyptians pursued them, all the horses and chariots of Pharaoh, his horsemen and his army, and overtook them camped by the sea, beside Pi-hahiroth, in front of Baal-zephon.
+2 14 10	As Pharaoh drew near, the Israelites looked up, and there were the Egyptians marching after them. They were terribly afraid, and the Israelites cried out to the Lord.
+2 14 11	They said to Moses, “Was it because there were no graves in Egypt that you have taken us away to die in the wilderness? Why have you done this to us, bringing us out of Egypt?
+2 14 12	Isn’t this what we told you in Egypt, saying, ‘Leave us alone, so that we may serve the Egyptians’? It would have been better for us to serve the Egyptians than to die in the wilderness.”
+2 14 13	Moses said to the people, “Do not be afraid. Stand still and see the salvation of the Lord, which he will show you today. For the Egyptians you have seen today, you will never see again.
+2 14 14	The Lord will fight for you, and you will hold your peace.”
+2 14 15	The Lord said to Moses, “Why are you crying to me? Tell the Israelites to go forward.
+2 14 16	Lift up your staff and stretch out your hand over the sea and divide it, and the Israelites will go on dry ground through the middle of the sea.
+2 14 17	And I will harden the hearts of the Egyptians, and they will follow them. I will gain honor over Pharaoh and all his army, his chariots and his horsemen.
+2 14 18	The Egyptians will know that I am the Lord when I have gained honor over Pharaoh, his chariots, and his horsemen.”
+2 14 19	The angel of God, who went before the camp of Israel, moved and went behind them, and the pillar of cloud moved from in front of them and stood behind them.
+2 14 20	It came between the camp of the Egyptians and the camp of Israel. It was a cloud and darkness to the one, but it gave light by night to the other, so that the one did not come near the other all night.
+2 14 21	Moses stretched out his hand over the sea, and the Lord drove the sea back by a strong east wind all that night and made the sea dry land, and the waters were divided.
+2 14 22	The Israelites went into the middle of the sea on dry ground, and the waters were a wall to them on their right and on their left.
+2 14 23	The Egyptians pursued and went in after them into the middle of the sea, all Pharaoh’s horses, his chariots, and his horsemen.
+2 14 24	In the morning watch the Lord looked down on the army of the Egyptians through the pillar of fire and of cloud and threw the army of the Egyptians into confusion.
+2 14 25	He took off their chariot wheels, so that they drove with difficulty. The Egyptians said, “Let us flee from Israel, for the Lord fights for them against the Egyptians.”
+2 14 26	The Lord said to Moses, “Stretch out your hand over the sea, so that the waters may come back on the Egyptians, on their chariots, and on their horsemen.”
+2 14 27	So Moses stretched out his hand over the sea, and the sea returned to its full strength when morning came. The Egyptians fled into it, and the Lord overthrew the Egyptians in the middle of the sea.
+2 14 28	The waters returned and covered the chariots and the horsemen and all the army of Pharaoh that had gone into the sea after them. Not one of them remained.
+2 14 29	But the Israelites walked on dry land in the middle of the sea, and the waters were a wall to them on their right and on their left.
+2 14 30	So the Lord saved Israel that day out of the hand of the Egyptians, and Israel saw the Egyptians dead on the seashore.
+2 14 31	Israel saw the great work the Lord had done against the Egyptians, and the people feared the Lord and believed the Lord and his servant Moses.
+2 15 1	Then Moses and the Israelites sang this song to the Lord, saying, “I will sing to the Lord, for he has triumphed gloriously. The horse and its rider he has thrown into the sea.
+2 15 2	The Lord is my strength and song, and he has become my salvation. He is my God, and I will prepare him a dwelling place, my father’s God, and I will exalt him.
+2 15 3	The Lord is a man of war. The Lord is his name.
+2 15 4	Pharaoh’s chariots and his army he has cast into the sea. His chosen captains are drowned in the Red Sea.
+2 15 5	The depths have covered them. They sank to the bottom like a stone.
+2 15 6	Your right hand, O Lord, is glorious in power. Your right hand, O Lord, has dashed the enemy to pieces.
+2 15 7	In the greatness of your majesty you have overthrown those who rose up against you. You sent out your wrath, and it consumed them like stubble.
+2 15 8	With the blast of your nostrils the waters were piled up. The floods stood upright like a heap, and the depths were congealed in the heart of the sea.
+2 15 9	The enemy said, ‘I will pursue, I will overtake, I will divide the spoil. My desire will be satisfied on them. I will draw my sword, my hand will destroy them.’
+2 15 10	You blew with your wind, and the sea covered them. They sank like lead in the mighty waters.
+2 15 11	Who is like you, O Lord, among the gods? Who is like you, glorious in holiness, fearful in praises, doing wonders?
+2 15 12	You stretched out your right hand, and the earth swallowed them.
+2 15 13	In your mercy you have led out the people you have redeemed. You have guided them in your strength to your holy dwelling.
+2 15 14	The peoples will hear and be afraid. Sorrow will take hold of the people of Philistia.
+2 15 15	Then the chiefs of Edom will be dismayed. Trembling will take hold of the mighty men of Moab. All the people of Canaan will melt away.
+2 15 16	Fear and dread will fall on them. By the greatness of your arm they will be as still as a stone, until your people pass over, O Lord, until the people pass over whom you have purchased.
+2 15 17	You will bring them in and plant them on the mountain of your inheritance, in the place, O Lord, that you have made for yourself to dwell in, in the sanctuary, O Lord, that your hands have established.
+2 15 18	The Lord will reign forever and ever.”
+2 15 19	For the horses of Pharaoh went with his chariots and his horsemen into the sea, and the Lord brought the waters of the sea back on them, but the Israelites went on dry land in the middle of the sea.
+2 15 20	Miriam the prophetess, the sister of Aaron, took a tambourine in her hand, and all the women went out after her with tambourines and with dancing.
+2 15 21	Miriam answered them, “Sing to the Lord, for he has triumphed gloriously. The horse and its rider he has thrown into the sea.”
+2 15 22	Then Moses led Israel from the Red Sea, and they went out into the wilderness of Shur. They went three days in the wilderness and found no water.
+2 15 23	When they came to Marah, they could not drink the waters of Marah, for they were bitter. That is why it was named Marah.
+2 15 24	The people grumbled against Moses, saying, “What are we to drink?”
+2 15 25	He cried to the Lord, and the Lord showed him a tree. When he threw it into the waters, the waters were made sweet. There he made a statute and an ordinance for them, and there he tested them.
+2 15 26	He said, “If you will listen carefully to the voice of the Lord your God, and do what is right in his sight, and pay attention to his commandments, and keep all his statutes, I will put none of these diseases on you that I brought on the Egyptians, for I am the Lord who heals you.”
+2 15 27	Then they came to Elim, where there were twelve wells of water and seventy palm trees, and they camped there by the waters.
+2 16 1	They set out from Elim, and all the congregation of the Israelites came to the wilderness of Sin, which is between Elim and Sinai, on the fifteenth day of the second month after they had left the land of Egypt.
+2 16 2	The whole congregation of the Israelites grumbled against Moses and Aaron in the wilderness.
+2 16 3	The Israelites said to them, “If only we had died by the hand of the Lord in the land of Egypt, when we sat by the pots of meat and ate bread until we were full! For you have brought us out into this wilderness to kill this whole assembly with hunger.”
+2 16 4	Then the Lord said to Moses, “Look, I will rain bread from heaven for you. The people will go out and gather a set amount every day, so that I may test them, whether they will walk in my law or not.
+2 16 5	On the sixth day they will prepare what they bring in, and it will be twice as much as they gather each day.”
+2 16 6	Moses and Aaron said to all the Israelites, “In the evening you will know that the Lord has brought you out of the land of Egypt,
+2 16 7	and in the morning you will see the glory of the Lord, because he hears your grumbling against the Lord. And what are we, that you grumble against us?”
+2 16 8	Moses said, “This will happen when the Lord gives you meat to eat in the evening and bread to the full in the morning, because the Lord hears your grumbling that you grumble against him. And what are we? Your grumbling is not against us, but against the Lord.”
+2 16 9	Moses said to Aaron, “Say to all the congregation of the Israelites, ‘Come near before the Lord, for he has heard your grumbling.’”
+2 16 10	As Aaron spoke to the whole congregation of the Israelites, they looked toward the wilderness, and the glory of the Lord appeared in the cloud.
+2 16 11	The Lord spoke to Moses, saying,
+2 16 12	“I have heard the grumbling of the Israelites. Speak to them, saying, ‘At evening you will eat meat, and in the morning you will be filled with bread. Then you will know that I am the Lord your God.’”
+2 16 13	In the evening quail came up and covered the camp, and in the morning dew lay all around the camp.
+2 16 14	When the dew that lay there was gone, there on the face of the wilderness lay a small round thing, as fine as frost on the ground.
+2 16 15	When the Israelites saw it, they said to one another, “It is manna,” for they did not know what it was. Moses said to them, “This is the bread the Lord has given you to eat.
+2 16 16	This is what the Lord has commanded: ‘Each man is to gather of it as much as he can eat, an omer for each person, according to the number of your people. Each man is to take for those who are in his tent.’”
+2 16 17	The Israelites did so and gathered, some more, some less.
+2 16 18	When they measured it with an omer, the one who gathered much had nothing left over, and the one who gathered little had no lack. Each man gathered as much as he could eat.
+2 16 19	Moses said, “Let no one leave any of it until morning.”
+2 16 20	But they did not listen to Moses. Some of them left part of it until morning, and it bred worms and stank. And Moses was angry with them.
+2 16 21	They gathered it every morning, each man as much as he could eat, and when the sun grew hot, it melted.
+2 16 22	On the sixth day they gathered twice as much bread, two omers for each man. All the leaders of the congregation came and told Moses.
+2 16 23	He said to them, “This is what the Lord has said: ‘Tomorrow is a rest, a holy sabbath to the Lord. Bake what you want to bake today, and boil what you want to boil, and lay up whatever is left over to be kept until morning.’”
+2 16 24	So they laid it up until morning, as Moses had said, and it did not stink, and there were no worms in it.
+2 16 25	Moses said, “Eat it today, for today is a sabbath to the Lord. Today you will not find it in the field.
+2 16 26	Six days you will gather it, but on the seventh day, which is the sabbath, there will be none.”
+2 16 27	On the seventh day some of the people went out to gather, and they found none.
+2 16 28	The Lord said to Moses, “How long will you refuse to keep my commandments and my laws?
+2 16 29	See, the Lord has given you the sabbath. That is why on the sixth day he gives you bread for two days. Let every man stay in his place. Let no one go out of his place on the seventh day.”
+2 16 30	So the people rested on the seventh day.
+2 16 31	The house of Israel named it manna. It was like coriander seed, white, and it tasted like wafers made with honey.
+2 16 32	Moses said, “This is what the Lord commands: ‘Fill an omer with it to be kept for your generations, so that they may see the bread I fed you in the wilderness when I brought you out of the land of Egypt.’”
+2 16 33	Moses said to Aaron, “Take a jar and put an omer full of manna in it, and lay it up before the Lord to be kept for your generations.”
+2 16 34	As the Lord commanded Moses, Aaron laid it up before the Testimony to be kept.
+2 16 35	The Israelites ate manna forty years, until they came to an inhabited land. They ate manna until they came to the border of the land of Canaan.
+2 16 36	Now an omer is a tenth of an ephah.
+2 17 1	All the congregation of the Israelites journeyed from the wilderness of Sin in stages, as the Lord commanded, and camped at Rephidim. But there was no water for the people to drink.
+2 17 2	So the people quarreled with Moses and said, “Give us water to drink.” Moses said to them, “Why do you quarrel with me? Why do you test the Lord?”
+2 17 3	The people were thirsty there for water, and the people grumbled against Moses and said, “Why did you bring us up out of Egypt, to kill us and our children and our livestock with thirst?”
+2 17 4	Moses cried to the Lord, saying, “What shall I do with this people? They are almost ready to stone me.”
+2 17 5	The Lord said to Moses, “Go on ahead of the people, and take some of the elders of Israel with you. Take in your hand the staff with which you struck the river, and go.
+2 17 6	I will stand before you there on the rock at Horeb. You will strike the rock, and water will come out of it, so that the people may drink.” And Moses did so in the sight of the elders of Israel.
+2 17 7	He named the place Massah and Meribah, because of the quarreling of the Israelites, and because they tested the Lord, saying, “Is the Lord among us or not?”
+2 17 8	Then Amalek came and fought with Israel at Rephidim.
+2 17 9	Moses said to Joshua, “Choose men for us, and go out and fight with Amalek. Tomorrow I will stand on the top of the hill with the staff of God in my hand.”
+2 17 10	So Joshua did as Moses had told him and fought with Amalek, and Moses, Aaron, and Hur went up to the top of the hill.
+2 17 11	Whenever Moses held up his hand, Israel prevailed, and whenever he let down his hand, Amalek prevailed.
+2 17 12	But Moses’ hands grew heavy. So they took a stone and put it under him, and he sat on it. Aaron and Hur held up his hands, one on one side and the other on the other side. So his hands were steady until the sun went down.
+2 17 13	And Joshua defeated Amalek and his people with the edge of the sword.
+2 17 14	The Lord said to Moses, “Write this as a memorial in a book, and repeat it in the hearing of Joshua: I will utterly blot out the memory of Amalek from under heaven.”
+2 17 15	Moses built an altar and named it Jehovah-nissi.
+2 17 16	For he said, “Because the Lord has sworn that the Lord will have war with Amalek from generation to generation.”
+2 18 1	Jethro, the priest of Midian, Moses’ father-in-law, heard of all that God had done for Moses and for Israel his people, and how the Lord had brought Israel out of Egypt.
+2 18 2	Then Jethro, Moses’ father-in-law, took Zipporah, Moses’ wife, after he had sent her back,
+2 18 3	and her two sons. The name of one was Gershom, for he said, “I have been a foreigner in a strange land.”
+2 18 4	The name of the other was Eliezer, for he said, “The God of my father was my help and rescued me from the sword of Pharaoh.”
+2 18 5	Jethro, Moses’ father-in-law, came with his sons and his wife to Moses in the wilderness, where he was camped at the mountain of God.
+2 18 6	He said to Moses, “I, your father-in-law Jethro, have come to you, and your wife and her two sons with her.”
+2 18 7	Moses went out to meet his father-in-law, bowed down, and kissed him. They asked each other how they were, and they went into the tent.
+2 18 8	Moses told his father-in-law all that the Lord had done to Pharaoh and to the Egyptians for Israel’s sake, all the hardship that had come on them along the way, and how the Lord had rescued them.
+2 18 9	Jethro rejoiced over all the good the Lord had done for Israel, in rescuing them from the hand of the Egyptians.
+2 18 10	Jethro said, “Blessed be the Lord, who has rescued you from the hand of the Egyptians and from the hand of Pharaoh, who has rescued the people from under the hand of the Egyptians.
+2 18 11	Now I know that the Lord is greater than all gods, for in the very thing in which they acted proudly, he was above them.”
+2 18 12	Jethro, Moses’ father-in-law, took a burnt offering and sacrifices for God, and Aaron came with all the elders of Israel to eat bread with Moses’ father-in-law before God.
+2 18 13	The next day Moses sat to judge the people, and the people stood around Moses from morning until evening.
+2 18 14	When Moses’ father-in-law saw all that he was doing for the people, he said, “What is this you are doing for the people? Why do you sit alone, while all the people stand around you from morning until evening?”
+2 18 15	Moses said to his father-in-law, “Because the people come to me to inquire of God.
+2 18 16	When they have a dispute, they come to me, and I judge between one and another, and I make known to them the statutes of God and his laws.”
+2 18 17	Moses’ father-in-law said to him, “What you are doing is not good.
+2 18 18	You will surely wear yourself out, both you and this people who are with you, for the task is too heavy for you. You cannot do it alone.
+2 18 19	Listen now to my voice. I will give you counsel, and God will be with you. You be the people’s representative before God, and bring their cases to God.
+2 18 20	Teach them the ordinances and the laws, and show them the way they must walk and the work they must do.
+2 18 21	Moreover, you are to pick out from all the people capable men who fear God, men of truth who hate greed, and set them over the people as rulers of thousands, rulers of hundreds, rulers of fifties, and rulers of tens.
+2 18 22	Let them judge the people at all times. Every great matter they will bring to you, but every small matter they will judge themselves. So it will be easier for you, and they will carry the burden with you.
+2 18 23	If you do this, and God commands you so, then you will be able to endure, and all this people also will go to their place in peace.”
+2 18 24	So Moses listened to the voice of his father-in-law and did all that he had said.
+2 18 25	Moses chose capable men out of all Israel and made them heads over the people, rulers of thousands, rulers of hundreds, rulers of fifties, and rulers of tens.
+2 18 26	They judged the people at all times. The hard cases they brought to Moses, but every small matter they judged themselves.
+2 18 27	Then Moses let his father-in-law go, and he went his way to his own land.
+2 19 1	In the third month after the Israelites had gone out of the land of Egypt, on that very day, they came into the wilderness of Sinai.
+2 19 2	They had set out from Rephidim and come to the desert of Sinai, and they camped in the wilderness. There Israel camped in front of the mountain.
+2 19 3	Moses went up to God, and the Lord called to him out of the mountain, saying, “This is what you are to say to the house of Jacob and tell the Israelites:
+2 19 4	‘You have seen what I did to the Egyptians, and how I carried you on eagles’ wings and brought you to myself.
+2 19 5	So now, if you will truly obey my voice and keep my covenant, then you will be my own special treasure above all peoples, for all the earth is mine.
+2 19 6	You will be to me a kingdom of priests and a holy nation.’ These are the words you are to speak to the Israelites.”
+2 19 7	So Moses came and called for the elders of the people and set before them all these words that the Lord had commanded him.
+2 19 8	All the people answered together and said, “All that the Lord has spoken we will do.” And Moses brought the words of the people back to the Lord.
+2 19 9	The Lord said to Moses, “Look, I am coming to you in a thick cloud, so that the people may hear when I speak with you and believe you forever.” And Moses told the words of the people to the Lord.
+2 19 10	The Lord said to Moses, “Go to the people and consecrate them today and tomorrow, and let them wash their clothes,
+2 19 11	and be ready for the third day. For on the third day the Lord will come down on Mount Sinai in the sight of all the people.
+2 19 12	Set limits for the people all around, saying, ‘Be careful not to go up the mountain or touch its edge. Whoever touches the mountain will surely be put to death.
+2 19 13	No hand is to touch him, but he will surely be stoned or shot through. Whether animal or man, he will not live.’ When the trumpet sounds long, they may come up to the mountain.”
+2 19 14	Moses went down from the mountain to the people and consecrated the people, and they washed their clothes.
+2 19 15	He said to the people, “Be ready for the third day. Do not go near a woman.”
+2 19 16	On the morning of the third day there was thunder and lightning, and a thick cloud on the mountain, and the sound of the trumpet very loud, so that all the people in the camp trembled.
+2 19 17	Moses brought the people out of the camp to meet God, and they stood at the foot of the mountain.
+2 19 18	Mount Sinai was entirely covered in smoke, because the Lord came down on it in fire. Its smoke went up like the smoke of a furnace, and the whole mountain shook greatly.
+2 19 19	When the sound of the trumpet grew longer and louder and louder, Moses spoke, and God answered him with a voice.
+2 19 20	The Lord came down on Mount Sinai, to the top of the mountain. The Lord called Moses up to the top of the mountain, and Moses went up.
+2 19 21	The Lord said to Moses, “Go down and warn the people, so that they do not break through to the Lord to gaze, and many of them perish.
+2 19 22	Let the priests also, who come near to the Lord, consecrate themselves, or the Lord will break out against them.”
+2 19 23	Moses said to the Lord, “The people cannot come up to Mount Sinai, for you warned us, saying, ‘Set limits around the mountain and consecrate it.’”
+2 19 24	The Lord said to him, “Go, get down, and then come up, you and Aaron with you. But do not let the priests and the people break through to come up to the Lord, or he will break out against them.”
+2 19 25	So Moses went down to the people and spoke to them.
+2 20 1	God spoke all these words, saying,
+2 20 2	“I am the Lord your God, who brought you out of the land of Egypt, out of the house of slavery.
+2 20 3	You shall have no other gods before me.
+2 20 4	You shall not make for yourself any carved image, or any likeness of anything that is in heaven above, or that is in the earth beneath, or that is in the water under the earth.
+2 20 5	You shall not bow down to them or serve them, for I the Lord your God am a jealous God, punishing the sins of the fathers on the children to the third and fourth generation of those who hate me,
+2 20 6	and showing mercy to thousands of those who love me and keep my commandments.
+2 20 7	You shall not take the name of the Lord your God in vain, for the Lord will not hold guiltless anyone who takes his name in vain.
+2 20 8	Remember the sabbath day, to keep it holy.
+2 20 9	Six days you shall labor and do all your work,
+2 20 10	but the seventh day is the sabbath of the Lord your God. On it you shall not do any work, you, or your son, or your daughter, your male servant, or your female servant, or your livestock, or the stranger who is within your gates.
+2 20 11	For in six days the Lord made heaven and earth, the sea, and all that is in them, and rested on the seventh day. That is why the Lord blessed the sabbath day and made it holy.
+2 20 12	Honor your father and your mother, so that your days may be long in the land the Lord your God is giving you.
+2 20 13	You shall not kill.
+2 20 14	You shall not commit adultery.
+2 20 15	You shall not steal.
+2 20 16	You shall not bear false witness against your neighbor.
+2 20 17	You shall not covet your neighbor’s house. You shall not covet your neighbor’s wife, or his male servant, or his female servant, or his ox, or his donkey, or anything that is your neighbor’s.”
+2 20 18	All the people saw the thunder and the lightning, and the sound of the trumpet, and the mountain smoking. When the people saw it, they drew back and stood far off.
+2 20 19	They said to Moses, “You speak with us, and we will listen. But do not let God speak with us, or we will die.”
+2 20 20	Moses said to the people, “Do not be afraid, for God has come to test you, and so that the fear of him may be before you, so that you do not sin.”
+2 20 21	The people stood far off, and Moses drew near to the thick darkness where God was.
+2 20 22	The Lord said to Moses: This is what you are to say to the Israelites: “You have seen that I have talked with you from heaven.
+2 20 23	You shall not make gods of silver to be with me, nor shall you make gods of gold for yourselves.
+2 20 24	You shall make an altar of earth for me and sacrifice on it your burnt offerings and your peace offerings, your sheep and your oxen. In every place where I cause my name to be remembered, I will come to you and bless you.
+2 20 25	If you make me an altar of stone, you shall not build it of cut stone, for if you use your tool on it, you have defiled it.
+2 20 26	And you shall not go up by steps to my altar, so that your nakedness is not exposed on it.”
+2 21 1	Now these are the judgments you shall set before them.
+2 21 2	If you buy a Hebrew servant, he shall serve six years, and in the seventh he shall go out free, paying nothing.
+2 21 3	If he came in by himself, he shall go out by himself. If he was married, then his wife shall go out with him.
+2 21 4	If his master has given him a wife, and she has borne him sons or daughters, the wife and her children shall be her master’s, and he shall go out by himself.
+2 21 5	But if the servant plainly says, “I love my master, my wife, and my children. I will not go out free,”
+2 21 6	then his master shall bring him to the judges. He shall bring him to the door or to the doorpost, and his master shall pierce his ear with an awl, and he shall serve him forever.
+2 21 7	If a man sells his daughter to be a female servant, she shall not go out as the male servants do.
+2 21 8	If she does not please her master, who has promised her to himself, then he shall let her be redeemed. He shall have no right to sell her to a foreign people, since he has dealt deceitfully with her.
+2 21 9	If he has promised her to his son, he shall treat her as a daughter.
+2 21 10	If he takes another wife for himself, he shall not reduce her food, her clothing, or her marriage rights.
+2 21 11	If he does not do these three things for her, then she shall go out free, without paying money.
+2 21 12	Whoever strikes a man so that he dies shall surely be put to death.
+2 21 13	But if a man did not lie in wait, but God let him fall into his hand, then I will appoint for you a place where he may flee.
+2 21 14	But if a man comes deliberately against his neighbor to kill him by cunning, you shall take him from my altar, that he may die.
+2 21 15	Whoever strikes his father or his mother shall surely be put to death.
+2 21 16	Whoever steals a man and sells him, or if he is found in his possession, shall surely be put to death.
+2 21 17	Whoever curses his father or his mother shall surely be put to death.
+2 21 18	If men quarrel, and one strikes the other with a stone or with his fist, and he does not die but is confined to bed,
+2 21 19	if he gets up again and walks around outside with his staff, then the one who struck him shall be cleared. Only he shall pay for the loss of his time and shall see that he is fully healed.
+2 21 20	If a man strikes his male or female servant with a rod, and the servant dies under his hand, he shall surely be punished.
+2 21 21	But if the servant survives a day or two, he shall not be punished, for the servant is his money.
+2 21 22	If men fight and hurt a pregnant woman, so that her child comes out, and yet no harm follows, he shall surely be punished as the woman’s husband demands of him, and he shall pay as the judges decide.
+2 21 23	But if any harm follows, then you shall give life for life,
+2 21 24	eye for eye, tooth for tooth, hand for hand, foot for foot,
+2 21 25	burn for burn, wound for wound, stripe for stripe.
+2 21 26	If a man strikes the eye of his male or female servant and destroys it, he shall let the servant go free for the sake of the eye.
+2 21 27	If he knocks out the tooth of his male or female servant, he shall let the servant go free for the sake of the tooth.
+2 21 28	If an ox gores a man or a woman to death, the ox shall surely be stoned, and its meat shall not be eaten, but the owner of the ox shall be cleared.
+2 21 29	But if the ox has been in the habit of goring in the past, and its owner has been warned but has not kept it in, and it kills a man or a woman, the ox shall be stoned, and its owner also shall be put to death.
+2 21 30	If a sum of money is set on him instead, then he shall give for the ransom of his life whatever is set on him.
+2 21 31	Whether it has gored a son or a daughter, it shall be done to him according to this same judgment.
+2 21 32	If the ox gores a male or female servant, the owner shall give their master thirty shekels of silver, and the ox shall be stoned.
+2 21 33	If a man opens a pit, or digs a pit and does not cover it, and an ox or a donkey falls into it,
+2 21 34	the owner of the pit shall make it good. He shall give money to their owner, and the dead animal shall be his.
+2 21 35	If one man’s ox hurts another’s so that it dies, then they shall sell the live ox and divide the money from it, and they shall also divide the dead ox.
+2 21 36	Or if it is known that the ox has been in the habit of goring in the past, and its owner has not kept it in, he shall surely pay ox for ox, and the dead animal shall be his own.
+2 22 1	If a man steals an ox or a sheep and kills it or sells it, he shall pay back five oxen for an ox and four sheep for a sheep.
+2 22 2	If a thief is caught breaking in and is struck so that he dies, there shall be no bloodguilt for him.
+2 22 3	If the sun has risen on him, there shall be bloodguilt for him. The thief must make full payment. If he has nothing, then he shall be sold for his theft.
+2 22 4	If the stolen animal is found alive in his possession, whether ox or donkey or sheep, he shall pay back double.
+2 22 5	If a man lets a field or vineyard be grazed over, and lets his animal loose so that it feeds in another man’s field, he shall make payment from the best of his own field and the best of his own vineyard.
+2 22 6	If fire breaks out and catches in thorns, so that the stacked grain or the standing grain or the field is burned up, the one who started the fire shall surely make payment.
+2 22 7	If a man gives his neighbor money or goods to keep, and it is stolen from the man’s house, then if the thief is found, he shall pay back double.
+2 22 8	If the thief is not found, then the owner of the house shall be brought before the judges, to see whether he has put his hand on his neighbor’s goods.
+2 22 9	In every case of wrongdoing, whether for an ox, a donkey, a sheep, clothing, or any lost thing that another claims is his, the case of both parties shall come before the judges, and the one the judges condemn shall pay back double to his neighbor.
+2 22 10	If a man gives his neighbor a donkey, an ox, a sheep, or any animal to keep, and it dies, or is hurt, or is driven away, with no one seeing it,
+2 22 11	then an oath before the Lord shall settle it between them both, that he has not put his hand on his neighbor’s goods. The owner shall accept it, and he shall not make it good.
+2 22 12	But if it was stolen from him, he shall make payment to its owner.
+2 22 13	If it was torn to pieces, let him bring it as evidence, and he shall not make good what was torn.
+2 22 14	If a man borrows anything from his neighbor, and it is hurt or dies while the owner is not with it, he shall surely make it good.
+2 22 15	But if the owner was with it, he shall not make it good. If it was hired, its hire covers the loss.
+2 22 16	If a man entices a virgin who is not engaged and lies with her, he shall surely pay the bride-price for her to be his wife.
+2 22 17	If her father absolutely refuses to give her to him, he shall pay money equal to the bride-price for virgins.
+2 22 18	You shall not allow a witch to live.
+2 22 19	Whoever lies with an animal shall surely be put to death.
+2 22 20	Whoever sacrifices to any god other than the Lord alone shall be utterly destroyed.
+2 22 21	You shall not mistreat a stranger or oppress him, for you were strangers in the land of Egypt.
+2 22 22	You shall not afflict any widow or fatherless child.
+2 22 23	If you afflict them in any way, and they cry out to me at all, I will surely hear their cry,
+2 22 24	and my wrath will burn, and I will kill you with the sword, and your wives will be widows and your children fatherless.
+2 22 25	If you lend money to any of my people who is poor among you, you shall not be like a moneylender to him, and you shall not charge him interest.
+2 22 26	If you ever take your neighbor’s cloak as a pledge, you shall give it back to him before the sun goes down,
+2 22 27	for that is his only covering. It is the cloak for his skin. What else will he sleep in? And when he cries out to me, I will hear, for I am gracious.
+2 22 28	You shall not revile the gods, or curse the ruler of your people.
+2 22 29	You shall not delay to offer the first of your ripe produce and of your juices. The firstborn of your sons you shall give to me.
+2 22 30	You shall do the same with your oxen and your sheep. It shall stay with its mother seven days. On the eighth day you shall give it to me.
+2 22 31	You shall be holy men to me. You shall not eat any meat torn by beasts in the field. You shall throw it to the dogs.
+2 23 1	You shall not spread a false report. Do not join hands with the wicked to be a dishonest witness.
+2 23 2	You shall not follow a crowd in doing evil, nor shall you testify in a case by siding with the many to twist justice.
+2 23 3	Nor shall you show favor to a poor man in his case.
+2 23 4	If you meet your enemy’s ox or his donkey going astray, you shall surely bring it back to him.
+2 23 5	If you see the donkey of one who hates you lying under its load, and you would hold back from helping him, you shall surely help him with it.
+2 23 6	You shall not twist justice for your poor in his case.
+2 23 7	Keep far away from a false matter, and do not kill the innocent and righteous, for I will not justify the wicked.
+2 23 8	You shall take no bribe, for a bribe blinds the wise and twists the words of the righteous.
+2 23 9	You shall not oppress a stranger, for you know the heart of a stranger, since you were strangers in the land of Egypt.
+2 23 10	For six years you shall sow your land and gather in its produce,
+2 23 11	but in the seventh year you shall let it rest and lie fallow, so that the poor of your people may eat, and what they leave the wild animals may eat. You shall do the same with your vineyard and your olive grove.
+2 23 12	Six days you shall do your work, and on the seventh day you shall rest, so that your ox and your donkey may rest, and the son of your female servant and the stranger may be refreshed.
+2 23 13	In all that I have said to you, be careful. Make no mention of the names of other gods, and do not let them be heard from your mouth.
+2 23 14	Three times a year you shall keep a feast to me.
+2 23 15	You shall keep the feast of unleavened bread (you shall eat unleavened bread seven days, as I commanded you, at the appointed time in the month Abib, for in it you came out of Egypt, and no one shall appear before me empty-handed),
+2 23 16	and the feast of harvest, the firstfruits of your labors, of what you sow in the field, and the feast of ingathering at the end of the year, when you gather in your labors from the field.
+2 23 17	Three times a year all your males shall appear before the Lord God.
+2 23 18	You shall not offer the blood of my sacrifice with leavened bread, nor shall the fat of my sacrifice remain until morning.
+2 23 19	The first of the firstfruits of your land you shall bring into the house of the Lord your God. You shall not boil a young goat in its mother’s milk.
+2 23 20	Look, I am sending an Angel before you to guard you on the way and to bring you into the place I have prepared.
+2 23 21	Be careful before him and obey his voice. Do not provoke him, for he will not pardon your transgressions, for my name is in him.
+2 23 22	But if you truly obey his voice and do all that I say, then I will be an enemy to your enemies and an adversary to your adversaries.
+2 23 23	For my Angel will go before you and bring you in to the Amorites, the Hittites, the Perizzites, the Canaanites, the Hivites, and the Jebusites, and I will cut them off.
+2 23 24	You shall not bow down to their gods or serve them or do as they do, but you shall utterly overthrow them and break down their images completely.
+2 23 25	You shall serve the Lord your God, and he will bless your bread and your water, and I will take sickness away from among you.
+2 23 26	No one will miscarry or be barren in your land. I will fill up the number of your days.
+2 23 27	I will send my terror before you and will throw into confusion all the people you come to, and I will make all your enemies turn their backs to you.
+2 23 28	I will send hornets before you, which will drive out the Hivite, the Canaanite, and the Hittite from before you.
+2 23 29	I will not drive them out from before you in one year, or the land would become desolate and the wild animals would multiply against you.
+2 23 30	Little by little I will drive them out from before you, until you have increased and take possession of the land.
+2 23 31	I will set your borders from the Red Sea to the sea of the Philistines, and from the desert to the river, for I will give the people of the land into your hand, and you will drive them out before you.
+2 23 32	You shall make no covenant with them or with their gods.
+2 23 33	They shall not live in your land, or they will make you sin against me. For if you serve their gods, it will surely be a snare to you.
+2 24 1	He said to Moses, “Come up to the Lord, you and Aaron, Nadab and Abihu, and seventy of the elders of Israel, and worship from a distance.
+2 24 2	Moses alone shall come near the Lord, but they shall not come near, and the people shall not go up with him.”
+2 24 3	Moses came and told the people all the words of the Lord and all the judgments. All the people answered with one voice and said, “All the words the Lord has said we will do.”
+2 24 4	Moses wrote down all the words of the Lord. He got up early in the morning and built an altar at the foot of the mountain, and twelve pillars for the twelve tribes of Israel.
+2 24 5	He sent young men of the Israelites, who offered burnt offerings and sacrificed peace offerings of oxen to the Lord.
+2 24 6	Moses took half of the blood and put it in basins, and half of the blood he sprinkled on the altar.
+2 24 7	Then he took the book of the covenant and read it in the hearing of the people. They said, “All that the Lord has said we will do, and we will obey.”
+2 24 8	Moses took the blood, sprinkled it on the people, and said, “Look, the blood of the covenant that the Lord has made with you concerning all these words.”
+2 24 9	Then Moses went up, with Aaron, Nadab and Abihu, and seventy of the elders of Israel.
+2 24 10	They saw the God of Israel. Under his feet there was something like a pavement of sapphire stone, as clear as the sky itself.
+2 24 11	He did not lay his hand on the nobles of the Israelites. They saw God, and they ate and drank.
+2 24 12	The Lord said to Moses, “Come up to me on the mountain and stay there, and I will give you tablets of stone, with the law and the commandments I have written, so that you may teach them.”
+2 24 13	So Moses got up with Joshua his assistant, and Moses went up on the mountain of God.
+2 24 14	He said to the elders, “Wait here for us until we come back to you. Aaron and Hur are with you. Whoever has a matter to settle, let him go to them.”
+2 24 15	Then Moses went up on the mountain, and a cloud covered the mountain.
+2 24 16	The glory of the Lord rested on Mount Sinai, and the cloud covered it six days. On the seventh day he called to Moses out of the middle of the cloud.
+2 24 17	The sight of the glory of the Lord was like a consuming fire on the top of the mountain in the eyes of the Israelites.
+2 24 18	Moses went into the middle of the cloud and went up the mountain. And Moses was on the mountain forty days and forty nights.
+2 25 1	The Lord spoke to Moses, saying,
+2 25 2	Tell the Israelites to bring me an offering. From every man who gives it willingly from his heart you shall take my offering.
+2 25 3	This is the offering you shall take from them: gold, silver, and bronze,
+2 25 4	blue, purple, and scarlet yarn, fine linen, and goats’ hair,
+2 25 5	rams’ skins dyed red, badgers’ skins, and shittim wood,
+2 25 6	oil for the light, spices for the anointing oil and for the sweet incense,
+2 25 7	onyx stones, and stones to be set in the ephod and in the breastplate.
+2 25 8	Let them make me a sanctuary, so that I may live among them.
+2 25 9	You shall make it exactly according to all that I show you, the pattern of the tabernacle and the pattern of all its furnishings.
+2 25 10	They shall make an ark of shittim wood. Its length shall be two and a half cubits, its width a cubit and a half, and its height a cubit and a half.
+2 25 11	You shall overlay it with pure gold, inside and out, and make a gold molding around it.
+2 25 12	You shall cast four rings of gold for it and put them on its four corners, two rings on one side of it and two rings on the other side.
+2 25 13	You shall make poles of shittim wood and overlay them with gold.
+2 25 14	You shall put the poles into the rings on the sides of the ark, to carry the ark with them.
+2 25 15	The poles shall stay in the rings of the ark. They shall not be taken out of it.
+2 25 16	You shall put into the ark the testimony that I will give you.
+2 25 17	You shall make a mercy seat of pure gold. Its length shall be two and a half cubits, and its width a cubit and a half.
+2 25 18	You shall make two cherubim of gold. You shall make them of hammered work, at the two ends of the mercy seat.
+2 25 19	Make one cherub at one end and the other cherub at the other end. You shall make the cherubim of one piece with the mercy seat, at its two ends.
+2 25 20	The cherubim shall spread out their wings above, covering the mercy seat with their wings, and their faces shall look toward one another. The faces of the cherubim shall be toward the mercy seat.
+2 25 21	You shall put the mercy seat on top of the ark, and in the ark you shall put the testimony that I will give you.
+2 25 22	There I will meet with you, and I will speak with you from above the mercy seat, from between the two cherubim that are on the ark of the testimony, about all that I will give you in commandment for the Israelites.
+2 25 23	You shall also make a table of shittim wood. Its length shall be two cubits, its width a cubit, and its height a cubit and a half.
+2 25 24	You shall overlay it with pure gold and make a gold molding around it.
+2 25 25	You shall make a rim around it a hand’s width wide, and a gold molding around the rim.
+2 25 26	You shall make four rings of gold for it and put the rings on the four corners at its four legs.
+2 25 27	The rings shall be close to the rim, as holders for the poles to carry the table.
+2 25 28	You shall make the poles of shittim wood and overlay them with gold, so that the table may be carried with them.
+2 25 29	You shall make its dishes, its spoons, its covers, and its bowls for pouring. You shall make them of pure gold.
+2 25 30	You shall set the showbread on the table before me always.
+2 25 31	You shall make a lampstand of pure gold. The lampstand shall be made of hammered work: its base, its branches, its bowls, its knobs, and its flowers shall be of one piece with it.
+2 25 32	Six branches shall come out of its sides, three branches of the lampstand out of one side and three branches of the lampstand out of the other side.
+2 25 33	There shall be three bowls made like almond blossoms, with a knob and a flower, on one branch, and three bowls made like almond blossoms on the next branch, with a knob and a flower, and so for the six branches that come out of the lampstand.
+2 25 34	On the lampstand itself shall be four bowls made like almond blossoms, with their knobs and their flowers.
+2 25 35	There shall be a knob under each pair of the six branches that come out of the lampstand.
+2 25 36	Their knobs and their branches shall be of one piece with it. All of it shall be one hammered piece of pure gold.
+2 25 37	You shall make its seven lamps, and they shall set up its lamps so that they give light in front of it.
+2 25 38	Its tongs and its trays shall be of pure gold.
+2 25 39	It shall be made, with all these utensils, from a talent of pure gold.
+2 25 40	See that you make them after the pattern that was shown to you on the mountain.
+2 26 1	You shall make the tabernacle with ten curtains of fine twisted linen, and blue, purple, and scarlet yarn. You shall make them with cherubim skillfully worked into them.
+2 26 2	The length of each curtain shall be twenty-eight cubits, and the width of each curtain four cubits. All the curtains shall be the same size.
+2 26 3	Five curtains shall be joined to one another, and the other five curtains shall be joined to one another.
+2 26 4	You shall make loops of blue on the edge of the outermost curtain in the first set, and likewise on the edge of the outermost curtain in the second set.
+2 26 5	You shall make fifty loops on the one curtain, and fifty loops on the edge of the curtain in the second set, so that the loops line up with one another.
+2 26 6	You shall make fifty clasps of gold and join the curtains to one another with the clasps, so that the tabernacle will be one whole.
+2 26 7	You shall make curtains of goats’ hair for a tent over the tabernacle. You shall make eleven curtains.
+2 26 8	The length of each curtain shall be thirty cubits, and the width of each curtain four cubits. The eleven curtains shall all be the same size.
+2 26 9	You shall join five curtains by themselves and six curtains by themselves, and you shall fold over the sixth curtain at the front of the tent.
+2 26 10	You shall make fifty loops on the edge of the outermost curtain in the one set, and fifty loops on the edge of the curtain in the second set.
+2 26 11	You shall make fifty clasps of bronze, put the clasps into the loops, and join the tent together so that it will be one.
+2 26 12	The part that is left over of the curtains of the tent, the half curtain that remains, shall hang over the back of the tabernacle.
+2 26 13	The cubit on one side and the cubit on the other side, of what remains in the length of the curtains of the tent, shall hang over the sides of the tabernacle, on this side and on that side, to cover it.
+2 26 14	You shall make a covering for the tent of rams’ skins dyed red, and a covering of badgers’ skins above that.
+2 26 15	You shall make upright boards for the tabernacle of shittim wood.
+2 26 16	The length of each board shall be ten cubits, and the width of each board a cubit and a half.
+2 26 17	Each board shall have two tenons, set parallel to one another. You shall do this for all the boards of the tabernacle.
+2 26 18	You shall make the boards for the tabernacle: twenty boards for the south side.
+2 26 19	You shall make forty bases of silver under the twenty boards, two bases under one board for its two tenons, and two bases under the next board for its two tenons.
+2 26 20	For the second side of the tabernacle, on the north side, there shall be twenty boards,
+2 26 21	with their forty bases of silver, two bases under one board and two bases under the next board.
+2 26 22	For the back of the tabernacle, westward, you shall make six boards.
+2 26 23	You shall make two boards for the corners of the tabernacle at the back.
+2 26 24	They shall be joined together at the bottom and joined together at the top to one ring. So it shall be for both of them. They shall form the two corners.
+2 26 25	There shall be eight boards with their bases of silver, sixteen bases, two bases under one board and two bases under the next board.
+2 26 26	You shall make bars of shittim wood, five for the boards of one side of the tabernacle,
+2 26 27	five bars for the boards of the other side of the tabernacle, and five bars for the boards of the back side of the tabernacle, westward.
+2 26 28	The middle bar, halfway up the boards, shall run from end to end.
+2 26 29	You shall overlay the boards with gold, and make their rings of gold as holders for the bars, and you shall overlay the bars with gold.
+2 26 30	You shall set up the tabernacle according to the plan of it that was shown to you on the mountain.
+2 26 31	You shall make a veil of blue, purple, and scarlet yarn and fine twisted linen, skillfully worked with cherubim.
+2 26 32	You shall hang it on four pillars of shittim wood overlaid with gold, with hooks of gold, set on four bases of silver.
+2 26 33	You shall hang the veil under the clasps, and bring the ark of the testimony in there, behind the veil. The veil shall separate for you the holy place from the most holy.
+2 26 34	You shall put the mercy seat on the ark of the testimony in the most holy place.
+2 26 35	You shall set the table outside the veil, and the lampstand opposite the table on the south side of the tabernacle. You shall put the table on the north side.
+2 26 36	You shall make a screen for the door of the tent, of blue, purple, and scarlet yarn and fine twisted linen, made with needlework.
+2 26 37	You shall make five pillars of shittim wood for the screen and overlay them with gold. Their hooks shall be of gold, and you shall cast five bases of bronze for them.
+2 27 1	You shall make an altar of shittim wood, five cubits long and five cubits wide. The altar shall be square, and its height shall be three cubits.
+2 27 2	You shall make horns for it on its four corners. Its horns shall be of one piece with it, and you shall overlay it with bronze.
+2 27 3	You shall make its pans for removing its ashes, its shovels, its basins, its meat forks, and its firepans. You shall make all its utensils of bronze.
+2 27 4	You shall make a grate for it, a network of bronze, and on the network you shall make four bronze rings at its four corners.
+2 27 5	You shall put it under the ledge of the altar below, so that the network reaches halfway up the altar.
+2 27 6	You shall make poles for the altar, poles of shittim wood, and overlay them with bronze.
+2 27 7	The poles shall be put through the rings, and the poles shall be on the two sides of the altar when it is carried.
+2 27 8	You shall make it hollow, with boards. As it was shown to you on the mountain, so shall they make it.
+2 27 9	You shall make the court of the tabernacle. For the south side there shall be hangings for the court of fine twisted linen, a hundred cubits long for one side,
+2 27 10	with twenty pillars and their twenty bases of bronze. The hooks of the pillars and their bands shall be of silver.
+2 27 11	Likewise for the north side there shall be hangings a hundred cubits long, with its twenty pillars and their twenty bases of bronze, and the hooks of the pillars and their bands of silver.
+2 27 12	For the width of the court on the west side there shall be hangings of fifty cubits, with ten pillars and ten bases.
+2 27 13	The width of the court on the east side, toward the sunrise, shall be fifty cubits.
+2 27 14	The hangings for one side of the gate shall be fifteen cubits, with three pillars and three bases.
+2 27 15	On the other side there shall be hangings of fifteen cubits, with three pillars and three bases.
+2 27 16	For the gate of the court there shall be a screen of twenty cubits, of blue, purple, and scarlet yarn and fine twisted linen, made with needlework. It shall have four pillars and four bases.
+2 27 17	All the pillars around the court shall be banded with silver. Their hooks shall be of silver, and their bases of bronze.
+2 27 18	The length of the court shall be a hundred cubits, the width fifty all along, and the height five cubits, of fine twisted linen, with bases of bronze.
+2 27 19	All the utensils of the tabernacle for all its service, and all its pegs, and all the pegs of the court, shall be of bronze.
+2 27 20	You shall command the Israelites to bring you pure olive oil, pressed, for the light, to keep the lamp burning always.
+2 27 21	In the tabernacle of the congregation, outside the veil that is before the testimony, Aaron and his sons shall tend it from evening to morning before the Lord. It shall be a statute forever throughout their generations on behalf of the Israelites.
+2 28 1	Bring near to you Aaron your brother, and his sons with him, from among the Israelites, so that he may serve me as priest: Aaron, Nadab and Abihu, Eleazar and Ithamar, Aaron’s sons.
+2 28 2	You shall make holy garments for Aaron your brother, for glory and for beauty.
+2 28 3	You shall speak to all who are skilled, whom I have filled with the spirit of wisdom, so that they may make Aaron’s garments to consecrate him, so that he may serve me as priest.
+2 28 4	These are the garments they shall make: a breastplate, an ephod, a robe, an embroidered tunic, a turban, and a sash. They shall make holy garments for Aaron your brother and his sons, so that he may serve me as priest.
+2 28 5	They shall use gold, blue, purple, and scarlet yarn, and fine linen.
+2 28 6	They shall make the ephod of gold, of blue, purple, and scarlet yarn, and of fine twisted linen, skillfully worked.
+2 28 7	It shall have two shoulder pieces joined at its two edges, so that it is joined together.
+2 28 8	The skillfully woven band of the ephod, which is on it, shall be of one piece with it and made the same way, of gold, of blue, purple, and scarlet yarn, and of fine twisted linen.
+2 28 9	You shall take two onyx stones and engrave on them the names of the sons of Israel,
+2 28 10	six of their names on one stone, and the names of the other six on the other stone, in the order of their birth.
+2 28 11	As an engraver of stone engraves a signet, you shall engrave the two stones with the names of the sons of Israel. You shall set them in settings of gold.
+2 28 12	You shall put the two stones on the shoulders of the ephod, as stones of remembrance for the sons of Israel. Aaron shall carry their names before the Lord on his two shoulders as a reminder.
+2 28 13	You shall make settings of gold,
+2 28 14	and two chains of pure gold, twisted like cords, and you shall fasten the twisted chains to the settings.
+2 28 15	You shall make the breastplate of judgment, skillfully worked. You shall make it like the work of the ephod, of gold, of blue, purple, and scarlet yarn, and of fine twisted linen.
+2 28 16	It shall be square when folded double, a span long and a span wide.
+2 28 17	You shall set in it settings of stones, four rows of stones. The first row shall be a sardius, a topaz, and a carbuncle. This shall be the first row.
+2 28 18	The second row shall be an emerald, a sapphire, and a diamond.
+2 28 19	The third row a ligure, an agate, and an amethyst.
+2 28 20	The fourth row a beryl, an onyx, and a jasper. They shall be set in gold in their mountings.
+2 28 21	The stones shall be for the names of the sons of Israel, twelve, according to their names, engraved like a signet, each with its name, for the twelve tribes.
+2 28 22	You shall make for the breastplate chains of pure gold, twisted like cords.
+2 28 23	You shall make two rings of gold for the breastplate and put the two rings on the two ends of the breastplate.
+2 28 24	You shall put the two twisted chains of gold in the two rings at the ends of the breastplate.
+2 28 25	The other two ends of the two twisted chains you shall fasten to the two settings, and so attach them to the shoulder pieces of the ephod at the front.
+2 28 26	You shall make two rings of gold and put them on the two ends of the breastplate, on its inside edge next to the ephod.
+2 28 27	You shall make two other rings of gold and put them on the two shoulder pieces of the ephod, low down on the front of it, close to where it is joined, above the woven band of the ephod.
+2 28 28	They shall bind the breastplate by its rings to the rings of the ephod with a blue cord, so that it may be above the woven band of the ephod, and so that the breastplate does not come loose from the ephod.
+2 28 29	Aaron shall carry the names of the sons of Israel in the breastplate of judgment over his heart when he goes into the holy place, as a reminder before the Lord continually.
+2 28 30	You shall put the Urim and the Thummim in the breastplate of judgment, and they shall be over Aaron’s heart when he goes in before the Lord. Aaron shall carry the judgment of the Israelites over his heart before the Lord continually.
+2 28 31	You shall make the robe of the ephod all of blue.
+2 28 32	There shall be an opening for the head in the middle of it. It shall have a woven binding around the opening, like the opening of a coat of mail, so that it does not tear.
+2 28 33	On its hem you shall make pomegranates of blue, purple, and scarlet yarn, all around its hem, with bells of gold between them all around,
+2 28 34	a golden bell and a pomegranate, a golden bell and a pomegranate, all around the hem of the robe.
+2 28 35	Aaron shall wear it when he ministers, and its sound shall be heard when he goes into the holy place before the Lord and when he comes out, so that he does not die.
+2 28 36	You shall make a plate of pure gold and engrave on it, like the engraving of a signet, HOLINESS TO THE LORD.
+2 28 37	You shall put it on a blue cord, and it shall be on the turban. It shall be on the front of the turban.
+2 28 38	It shall be on Aaron’s forehead, and Aaron shall bear the guilt connected with the holy things that the Israelites set apart in all their holy gifts. It shall always be on his forehead, so that they may be accepted before the Lord.
+2 28 39	You shall weave the tunic of fine linen, make the turban of fine linen, and make the sash with needlework.
+2 28 40	For Aaron’s sons you shall make tunics, sashes, and caps, for glory and for beauty.
+2 28 41	You shall put them on Aaron your brother and on his sons with him, and you shall anoint them, ordain them, and consecrate them, so that they may serve me as priests.
+2 28 42	You shall make linen undergarments for them to cover their nakedness. They shall reach from the waist to the thighs.
+2 28 43	They shall be on Aaron and on his sons when they go into the tabernacle of the congregation, or when they come near to the altar to minister in the holy place, so that they do not incur guilt and die. It shall be a statute forever for him and his descendants after him.
+2 29 1	This is what you shall do to them to consecrate them, so that they may serve me as priests: take one young bull and two rams without blemish,
+2 29 2	and unleavened bread, unleavened cakes mixed with oil, and unleavened wafers spread with oil. You shall make them of wheat flour.
+2 29 3	You shall put them in one basket and bring them in the basket, along with the bull and the two rams.
+2 29 4	You shall bring Aaron and his sons to the door of the tabernacle of the congregation and wash them with water.
+2 29 5	You shall take the garments and put on Aaron the tunic, the robe of the ephod, the ephod, and the breastplate, and fasten the woven band of the ephod around him.
+2 29 6	You shall put the turban on his head and put the holy crown on the turban.
+2 29 7	Then you shall take the anointing oil, pour it on his head, and anoint him.
+2 29 8	You shall bring his sons and put tunics on them.
+2 29 9	You shall put sashes on them, Aaron and his sons, and put the caps on them. The priesthood shall be theirs by a lasting statute. So you shall consecrate Aaron and his sons.
+2 29 10	You shall have the young bull brought before the tabernacle of the congregation, and Aaron and his sons shall put their hands on the head of the bull.
+2 29 11	You shall kill the bull before the Lord, at the door of the tabernacle of the congregation.
+2 29 12	You shall take some of the blood of the bull and put it on the horns of the altar with your finger, and pour all the rest of the blood at the base of the altar.
+2 29 13	You shall take all the fat that covers the inner parts, the covering of the liver, the two kidneys and the fat on them, and burn them on the altar.
+2 29 14	But the meat of the bull, its skin, and its dung you shall burn with fire outside the camp. It is a sin offering.
+2 29 15	You shall also take one ram, and Aaron and his sons shall put their hands on the head of the ram.
+2 29 16	You shall kill the ram, take its blood, and sprinkle it all around on the altar.
+2 29 17	You shall cut the ram into pieces, wash its inner parts and its legs, and put them with its pieces and its head.
+2 29 18	You shall burn the whole ram on the altar. It is a burnt offering to the Lord, a sweet smell, an offering made by fire to the Lord.
+2 29 19	You shall take the other ram, and Aaron and his sons shall put their hands on the head of the ram.
+2 29 20	Then you shall kill the ram, take some of its blood, and put it on the tip of Aaron’s right ear and on the tip of the right ear of his sons, on the thumbs of their right hands, and on the big toes of their right feet, and sprinkle the blood all around on the altar.
+2 29 21	You shall take some of the blood that is on the altar and some of the anointing oil, and sprinkle it on Aaron and on his garments, and on his sons and on his sons’ garments with him. So he and his garments, and his sons and his sons’ garments with him, shall be made holy.
+2 29 22	You shall also take from the ram the fat and the fat tail, the fat that covers the inner parts, the covering of the liver, the two kidneys and the fat on them, and the right shoulder, for it is a ram of consecration,
+2 29 23	and one loaf of bread, one cake of bread made with oil, and one wafer, out of the basket of unleavened bread that is before the Lord.
+2 29 24	You shall put all these in the hands of Aaron and in the hands of his sons, and wave them as a wave offering before the Lord.
+2 29 25	Then you shall take them from their hands and burn them on the altar with the burnt offering, as a sweet smell before the Lord. It is an offering made by fire to the Lord.
+2 29 26	You shall take the breast of the ram of Aaron’s consecration and wave it as a wave offering before the Lord, and it shall be your portion.
+2 29 27	You shall set apart the breast of the wave offering and the shoulder of the heave offering, which is waved and which is lifted up, from the ram of consecration, from what is for Aaron and what is for his sons.
+2 29 28	It shall be for Aaron and his sons as a lasting statute from the Israelites, for it is a heave offering. It shall be a heave offering from the Israelites from the sacrifices of their peace offerings, their heave offering to the Lord.
+2 29 29	The holy garments of Aaron shall belong to his sons after him, to be anointed and consecrated in them.
+2 29 30	The son who becomes priest in his place shall wear them seven days when he comes into the tabernacle of the congregation to minister in the holy place.
+2 29 31	You shall take the ram of consecration and boil its meat in a holy place.
+2 29 32	Aaron and his sons shall eat the meat of the ram and the bread that is in the basket at the door of the tabernacle of the congregation.
+2 29 33	They shall eat those things by which atonement was made, to consecrate and set them apart. But a stranger shall not eat of them, because they are holy.
+2 29 34	If any of the meat of the consecration or any of the bread remains until morning, then you shall burn what remains with fire. It shall not be eaten, because it is holy.
+2 29 35	So you shall do to Aaron and his sons, according to all that I have commanded you. For seven days you shall consecrate them.
+2 29 36	Every day you shall offer a young bull as a sin offering for atonement. You shall cleanse the altar when you have made atonement for it, and you shall anoint it to make it holy.
+2 29 37	For seven days you shall make atonement for the altar and make it holy, and it shall be a most holy altar. Whatever touches the altar shall be holy.
+2 29 38	Now this is what you shall offer on the altar: two lambs a year old, day by day, continually.
+2 29 39	One lamb you shall offer in the morning, and the other lamb you shall offer at evening.
+2 29 40	With the one lamb a tenth measure of flour mixed with a fourth of a hin of pressed oil, and a fourth of a hin of wine as a drink offering.
+2 29 41	The other lamb you shall offer at evening, and do with it as with the grain offering of the morning and its drink offering, for a sweet smell, an offering made by fire to the Lord.
+2 29 42	This shall be a continual burnt offering throughout your generations at the door of the tabernacle of the congregation before the Lord, where I will meet you, to speak to you there.
+2 29 43	There I will meet with the Israelites, and the tabernacle shall be made holy by my glory.
+2 29 44	I will make holy the tabernacle of the congregation and the altar. I will also make holy both Aaron and his sons, to serve me as priests.
+2 29 45	I will live among the Israelites and will be their God.
+2 29 46	They shall know that I am the Lord their God, who brought them out of the land of Egypt so that I might live among them. I am the Lord their God.
+2 30 1	You shall make an altar to burn incense on. You shall make it of shittim wood.
+2 30 2	Its length shall be a cubit and its width a cubit. It shall be square, and its height shall be two cubits. Its horns shall be of one piece with it.
+2 30 3	You shall overlay it with pure gold, its top, its sides all around, and its horns, and you shall make a gold molding around it.
+2 30 4	You shall make two gold rings for it under its molding, at its two corners, on both sides of it. They shall be holders for the poles to carry it with.
+2 30 5	You shall make the poles of shittim wood and overlay them with gold.
+2 30 6	You shall put it in front of the veil that is by the ark of the testimony, in front of the mercy seat that is over the testimony, where I will meet with you.
+2 30 7	Aaron shall burn sweet incense on it every morning. When he tends the lamps, he shall burn incense on it.
+2 30 8	When Aaron lights the lamps at evening, he shall burn incense on it, a continual incense before the Lord throughout your generations.
+2 30 9	You shall offer no strange incense on it, nor burnt offering, nor grain offering, and you shall not pour a drink offering on it.
+2 30 10	Aaron shall make atonement on its horns once a year with the blood of the sin offering of atonement. Once a year he shall make atonement on it throughout your generations. It is most holy to the Lord.
+2 30 11	The Lord spoke to Moses, saying,
+2 30 12	When you take a census of the Israelites to count them, each man shall give a ransom for his life to the Lord when you count them, so that there will be no plague among them when you count them.
+2 30 13	Everyone who passes over to those who are counted shall give this: half a shekel by the shekel of the sanctuary (a shekel is twenty gerahs). Half a shekel shall be the offering to the Lord.
+2 30 14	Everyone who passes over to those who are counted, from twenty years old and up, shall give an offering to the Lord.
+2 30 15	The rich shall not give more, and the poor shall not give less, than half a shekel when they give the offering to the Lord to make atonement for your lives.
+2 30 16	You shall take the atonement money from the Israelites and assign it to the service of the tabernacle of the congregation, so that it may be a reminder for the Israelites before the Lord, to make atonement for your lives.
+2 30 17	The Lord spoke to Moses, saying,
+2 30 18	You shall also make a basin of bronze, with its stand of bronze, for washing. You shall put it between the tabernacle of the congregation and the altar, and put water in it.
+2 30 19	Aaron and his sons shall wash their hands and their feet in it.
+2 30 20	When they go into the tabernacle of the congregation, they shall wash with water, so that they do not die, or when they come near to the altar to minister, to burn an offering made by fire to the Lord.
+2 30 21	So they shall wash their hands and their feet, so that they do not die. It shall be a statute forever for them, for him and his descendants throughout their generations.
+2 30 22	Moreover, the Lord spoke to Moses, saying,
+2 30 23	Take also the finest spices: of pure myrrh five hundred shekels, of sweet cinnamon half as much, two hundred and fifty shekels, of sweet calamus two hundred and fifty shekels,
+2 30 24	of cassia five hundred shekels, by the shekel of the sanctuary, and of olive oil a hin.
+2 30 25	You shall make of these a holy anointing oil, blended as a perfumer would blend it. It shall be a holy anointing oil.
+2 30 26	With it you shall anoint the tabernacle of the congregation, the ark of the testimony,
+2 30 27	the table and all its utensils, the lampstand and its utensils, the altar of incense,
+2 30 28	the altar of burnt offering with all its utensils, and the basin and its stand.
+2 30 29	You shall set them apart, so that they may be most holy. Whatever touches them shall be holy.
+2 30 30	You shall anoint Aaron and his sons and consecrate them, so that they may serve me as priests.
+2 30 31	You shall speak to the Israelites, saying, “This shall be a holy anointing oil to me throughout your generations.
+2 30 32	It shall not be poured on anyone’s body, and you shall not make any other like it with the same mixture. It is holy, and it shall be holy to you.
+2 30 33	Whoever blends any like it, or whoever puts any of it on a stranger, shall be cut off from his people.”
+2 30 34	The Lord said to Moses: Take sweet spices, stacte, onycha, and galbanum, these sweet spices with pure frankincense, an equal weight of each.
+2 30 35	You shall make of it an incense, a blend as a perfumer would make, salted, pure and holy.
+2 30 36	You shall beat some of it very fine and put some of it before the testimony in the tabernacle of the congregation, where I will meet with you. It shall be most holy to you.
+2 30 37	As for the incense that you shall make, you shall not make any for yourselves with the same mixture. It shall be holy to you for the Lord.
+2 30 38	Whoever makes any like it, to enjoy its smell, shall be cut off from his people.
+2 31 1	The Lord spoke to Moses, saying,
+2 31 2	See, I have called by name Bezaleel the son of Uri, the son of Hur, of the tribe of Judah.
+2 31 3	I have filled him with the spirit of God, with wisdom, understanding, and knowledge, and with all kinds of craftsmanship,
+2 31 4	to design skillful works, to work in gold, silver, and bronze,
+2 31 5	in cutting stones for setting, and in carving wood, to work in every kind of craftsmanship.
+2 31 6	And I have appointed with him Aholiab the son of Ahisamach, of the tribe of Dan. And in the hearts of all who are skilled I have put wisdom, so that they may make all that I have commanded you:
+2 31 7	the tabernacle of the congregation, the ark of the testimony, the mercy seat that is on it, and all the furnishings of the tabernacle,
+2 31 8	the table and its utensils, the pure lampstand with all its utensils, the altar of incense,
+2 31 9	the altar of burnt offering with all its utensils, the basin and its stand,
+2 31 10	the garments of service, the holy garments for Aaron the priest and the garments of his sons, for serving as priests,
+2 31 11	and the anointing oil and the sweet incense for the holy place. They shall do according to all that I have commanded you.
+2 31 12	The Lord spoke to Moses, saying,
+2 31 13	Speak also to the Israelites, saying, “Truly you shall keep my sabbaths, for it is a sign between me and you throughout your generations, so that you may know that I am the Lord who makes you holy.
+2 31 14	So you shall keep the sabbath, for it is holy to you. Everyone who defiles it shall surely be put to death. Whoever does any work on it, that person shall be cut off from among his people.
+2 31 15	Six days work may be done, but the seventh is the sabbath of rest, holy to the Lord. Whoever does any work on the sabbath day shall surely be put to death.
+2 31 16	So the Israelites shall keep the sabbath, observing the sabbath throughout their generations as a lasting covenant.
+2 31 17	It is a sign between me and the Israelites forever, for in six days the Lord made heaven and earth, and on the seventh day he rested and was refreshed.”
+2 31 18	When he had finished speaking with Moses on Mount Sinai, he gave him the two tablets of the testimony, tablets of stone, written with the finger of God.
+2 32 1	When the people saw that Moses was slow to come down from the mountain, the people gathered around Aaron and said to him, “Get up, make us gods who will go before us. As for this Moses, the man who brought us up out of the land of Egypt, we do not know what has become of him.”
+2 32 2	Aaron said to them, “Break off the gold earrings that are in the ears of your wives, your sons, and your daughters, and bring them to me.”
+2 32 3	So all the people broke off the gold earrings that were in their ears and brought them to Aaron.
+2 32 4	He took them from their hand, and after he had made it into a molten calf, he shaped it with a carving tool. And they said, “These are your gods, O Israel, who brought you up out of the land of Egypt.”
+2 32 5	When Aaron saw it, he built an altar before it. Aaron made a proclamation and said, “Tomorrow is a feast to the Lord.”
+2 32 6	They got up early the next day, offered burnt offerings, and brought peace offerings. The people sat down to eat and drink, and got up to play.
+2 32 7	The Lord said to Moses, “Go, get down, for your people, whom you brought out of the land of Egypt, have corrupted themselves.
+2 32 8	They have quickly turned aside from the way I commanded them. They have made themselves a molten calf and have worshiped it and sacrificed to it and said, ‘These are your gods, O Israel, who brought you up out of the land of Egypt.’”
+2 32 9	The Lord said to Moses, “I have seen this people, and it is a stiff-necked people.
+2 32 10	So now leave me alone, so that my wrath may burn against them and I may consume them. And I will make of you a great nation.”
+2 32 11	But Moses pleaded with the Lord his God and said, “Lord, why does your wrath burn against your people, whom you have brought out of the land of Egypt with great power and with a mighty hand?
+2 32 12	Why should the Egyptians say, ‘He brought them out to do them harm, to kill them in the mountains and to wipe them off the face of the earth’? Turn from your fierce wrath, and change your mind about this evil against your people.
+2 32 13	Remember Abraham, Isaac, and Israel, your servants, to whom you swore by your own self and said to them, ‘I will multiply your offspring as the stars of heaven, and all this land I have spoken of I will give to your offspring, and they will inherit it forever.’”
+2 32 14	And the Lord changed his mind about the evil he had thought to do to his people.
+2 32 15	Moses turned and went down from the mountain with the two tablets of the testimony in his hand. The tablets were written on both sides, on the one side and on the other.
+2 32 16	The tablets were the work of God, and the writing was the writing of God, engraved on the tablets.
+2 32 17	When Joshua heard the noise of the people as they shouted, he said to Moses, “There is a noise of war in the camp.”
+2 32 18	But he said, “It is not the sound of those who shout in victory, nor the sound of those who cry out in defeat. It is the sound of singing that I hear.”
+2 32 19	As soon as he came near the camp, he saw the calf and the dancing. Moses’ anger burned, and he threw the tablets out of his hands and broke them at the foot of the mountain.
+2 32 20	He took the calf they had made and burned it in the fire, ground it to powder, scattered it on the water, and made the Israelites drink it.
+2 32 21	Moses said to Aaron, “What did this people do to you, that you have brought so great a sin on them?”
+2 32 22	Aaron said, “Do not let the anger of my lord burn. You know the people, that they are set on evil.
+2 32 23	They said to me, ‘Make us gods who will go before us. As for this Moses, the man who brought us up out of the land of Egypt, we do not know what has become of him.’
+2 32 24	So I said to them, ‘Whoever has any gold, let him break it off.’ So they gave it to me, and I threw it into the fire, and out came this calf.”
+2 32 25	When Moses saw that the people were naked (for Aaron had made them naked to their shame among their enemies),
+2 32 26	Moses stood in the gate of the camp and said, “Who is on the Lord’s side? Let him come to me.” And all the sons of Levi gathered around him.
+2 32 27	He said to them, “This is what the Lord God of Israel says: ‘Every man put his sword at his side, and go back and forth from gate to gate throughout the camp, and each man kill his brother, his companion, and his neighbor.’”
+2 32 28	The sons of Levi did as Moses said, and about three thousand men of the people fell that day.
+2 32 29	For Moses had said, “Consecrate yourselves today to the Lord, each man against his son and against his brother, so that he may give you a blessing this day.”
+2 32 30	The next day Moses said to the people, “You have sinned a great sin. Now I will go up to the Lord. Perhaps I can make atonement for your sin.”
+2 32 31	So Moses returned to the Lord and said, “Oh, this people has sinned a great sin and has made themselves gods of gold.
+2 32 32	Yet now, if you will forgive their sin... But if not, please blot me out of your book that you have written.”
+2 32 33	The Lord said to Moses, “Whoever has sinned against me, him I will blot out of my book.
+2 32 34	So now go, lead the people to the place I have told you about. My Angel will go before you. Nevertheless, in the day when I punish, I will punish them for their sin.”
+2 32 35	And the Lord sent a plague on the people because they made the calf, which Aaron made.
+2 33 1	The Lord said to Moses, “Leave, go up from here, you and the people you have brought up out of the land of Egypt, to the land I swore to Abraham, to Isaac, and to Jacob, saying, ‘To your offspring I will give it.’
+2 33 2	I will send an angel before you, and I will drive out the Canaanite, the Amorite, the Hittite, the Perizzite, the Hivite, and the Jebusite.
+2 33 3	Go up to a land flowing with milk and honey. But I will not go up among you, for you are a stiff-necked people, or I might consume you on the way.”
+2 33 4	When the people heard this bad news, they mourned, and no one put on his ornaments.
+2 33 5	For the Lord had said to Moses, “Say to the Israelites, ‘You are a stiff-necked people. If I came up among you for one moment, I would consume you. So now take off your ornaments, so that I may know what to do with you.’”
+2 33 6	So the Israelites stripped themselves of their ornaments from Mount Horeb on.
+2 33 7	Moses took the tent and pitched it outside the camp, far off from the camp, and called it the Tabernacle of the congregation. Everyone who sought the Lord went out to the tabernacle of the congregation, which was outside the camp.
+2 33 8	Whenever Moses went out to the tabernacle, all the people got up and stood, each man at the door of his tent, and watched Moses until he had gone into the tabernacle.
+2 33 9	As Moses went into the tabernacle, the pillar of cloud came down and stood at the door of the tabernacle, and the Lord talked with Moses.
+2 33 10	When all the people saw the pillar of cloud standing at the door of the tabernacle, all the people got up and worshiped, each man at the door of his tent.
+2 33 11	The Lord spoke to Moses face to face, as a man speaks to his friend. Then Moses would return to the camp, but his servant Joshua the son of Nun, a young man, did not leave the tabernacle.
+2 33 12	Moses said to the Lord, “See, you say to me, ‘Bring up this people,’ but you have not let me know whom you will send with me. Yet you have said, ‘I know you by name, and you have also found favor in my sight.’
+2 33 13	So now, please, if I have found favor in your sight, show me your way, so that I may know you and find favor in your sight. And consider that this nation is your people.”
+2 33 14	He said, “My presence will go with you, and I will give you rest.”
+2 33 15	Moses said to him, “If your presence does not go with me, do not bring us up from here.
+2 33 16	For how will it be known here that I and your people have found favor in your sight? Is it not in your going with us? So we will be set apart, I and your people, from all the people who are on the face of the earth.”
+2 33 17	The Lord said to Moses, “I will do this thing also that you have asked, for you have found favor in my sight, and I know you by name.”
+2 33 18	Moses said, “Please show me your glory.”
+2 33 19	He said, “I will make all my goodness pass before you, and I will proclaim the name of the Lord before you. I will be gracious to whom I will be gracious, and I will show mercy on whom I will show mercy.”
+2 33 20	He said, “You cannot see my face, for no one can see me and live.”
+2 33 21	The Lord said, “Look, there is a place by me, and you will stand on a rock.
+2 33 22	While my glory passes by, I will put you in a cleft of the rock and cover you with my hand while I pass by.
+2 33 23	Then I will take away my hand, and you will see my back, but my face will not be seen.”
+2 34 1	The Lord said to Moses, “Cut two tablets of stone like the first ones, and I will write on these tablets the words that were on the first tablets, which you broke.
+2 34 2	Be ready in the morning, and come up in the morning to Mount Sinai, and present yourself there to me on the top of the mountain.
+2 34 3	No one shall come up with you, and let no one be seen anywhere on the mountain. Do not even let the flocks or herds graze in front of that mountain.”
+2 34 4	So he cut two tablets of stone like the first ones. Moses got up early in the morning and went up to Mount Sinai, as the Lord had commanded him, and took the two tablets of stone in his hand.
+2 34 5	The Lord came down in the cloud and stood with him there and proclaimed the name of the Lord.
+2 34 6	The Lord passed by before him and proclaimed, “The Lord, the Lord God, merciful and gracious, slow to anger, and abundant in goodness and truth,
+2 34 7	keeping mercy for thousands, forgiving iniquity and transgression and sin, but who will by no means clear the guilty, punishing the sins of the fathers on the children and on the children’s children, to the third and to the fourth generation.”
+2 34 8	Moses quickly bowed his head toward the earth and worshiped.
+2 34 9	He said, “If now I have found favor in your sight, O Lord, please let my Lord go among us, for it is a stiff-necked people. Pardon our iniquity and our sin, and take us as your inheritance.”
+2 34 10	He said, “Look, I am making a covenant. Before all your people I will do wonders such as have not been done in all the earth or in any nation. All the people among whom you live will see the work of the Lord, for it is an awesome thing that I will do with you.
+2 34 11	Observe what I command you today. I am driving out before you the Amorite, the Canaanite, the Hittite, the Perizzite, the Hivite, and the Jebusite.
+2 34 12	Be careful not to make a covenant with the people of the land where you are going, or it will become a snare among you.
+2 34 13	But you shall destroy their altars, break their images, and cut down their groves.
+2 34 14	For you shall worship no other god, for the Lord, whose name is Jealous, is a jealous God.
+2 34 15	Do not make a covenant with the people of the land, or when they prostitute themselves to their gods and sacrifice to their gods, someone will invite you and you will eat of his sacrifice,
+2 34 16	and you will take some of their daughters for your sons, and their daughters will prostitute themselves to their gods and make your sons prostitute themselves to their gods.
+2 34 17	You shall make for yourself no molten gods.
+2 34 18	You shall keep the feast of unleavened bread. For seven days you shall eat unleavened bread, as I commanded you, at the appointed time in the month Abib, for in the month Abib you came out of Egypt.
+2 34 19	All that opens the womb is mine, and every male firstborn among your livestock, whether ox or sheep.
+2 34 20	But the firstborn of a donkey you shall redeem with a lamb, and if you do not redeem it, then you shall break its neck. All the firstborn of your sons you shall redeem. And no one shall appear before me empty-handed.
+2 34 21	Six days you shall work, but on the seventh day you shall rest. Even in plowing time and in harvest you shall rest.
+2 34 22	You shall observe the feast of weeks, the firstfruits of the wheat harvest, and the feast of ingathering at the end of the year.
+2 34 23	Three times a year all your males shall appear before the Lord God, the God of Israel.
+2 34 24	For I will drive out the nations before you and enlarge your borders, and no one will covet your land when you go up to appear before the Lord your God three times a year.
+2 34 25	You shall not offer the blood of my sacrifice with leaven, and the sacrifice of the feast of the passover shall not be left until morning.
+2 34 26	The first of the firstfruits of your land you shall bring to the house of the Lord your God. You shall not boil a young goat in its mother’s milk.”
+2 34 27	The Lord said to Moses, “Write down these words, for in keeping with these words I have made a covenant with you and with Israel.”
+2 34 28	He was there with the Lord forty days and forty nights. He neither ate bread nor drank water. And he wrote on the tablets the words of the covenant, the ten commandments.
+2 34 29	When Moses came down from Mount Sinai with the two tablets of the testimony in his hand, as he came down from the mountain, Moses did not know that the skin of his face shone because he had been talking with him.
+2 34 30	When Aaron and all the Israelites saw Moses, the skin of his face was shining, and they were afraid to come near him.
+2 34 31	But Moses called to them, and Aaron and all the leaders of the congregation came back to him, and Moses talked with them.
+2 34 32	Afterward all the Israelites came near, and he gave them in commandment all that the Lord had spoken with him on Mount Sinai.
+2 34 33	When Moses had finished speaking with them, he put a veil on his face.
+2 34 34	But whenever Moses went in before the Lord to speak with him, he took the veil off until he came out. Then he came out and told the Israelites what he had been commanded.
+2 34 35	The Israelites saw the face of Moses, that the skin of Moses’ face shone. And Moses put the veil on his face again until he went in to speak with him.
+2 35 1	Moses gathered all the congregation of the Israelites together and said to them, “These are the things the Lord has commanded you to do.
+2 35 2	Six days work shall be done, but the seventh day shall be a holy day for you, a sabbath of rest to the Lord. Whoever does work on it shall be put to death.
+2 35 3	You shall kindle no fire in any of your homes on the sabbath day.”
+2 35 4	Moses spoke to all the congregation of the Israelites, saying, “This is what the Lord commanded:
+2 35 5	‘Take from among you an offering to the Lord. Whoever is of a willing heart, let him bring it as the Lord’s offering: gold, silver, and bronze,
+2 35 6	blue, purple, and scarlet yarn, fine linen, and goats’ hair,
+2 35 7	rams’ skins dyed red, badgers’ skins, and shittim wood,
+2 35 8	oil for the light, and spices for the anointing oil and for the sweet incense,
+2 35 9	and onyx stones and stones to be set for the ephod and for the breastplate.
+2 35 10	Let every skilled person among you come and make all that the Lord has commanded:
+2 35 11	the tabernacle, its tent and its covering, its clasps, its boards, its bars, its pillars, and its bases,
+2 35 12	the ark and its poles, the mercy seat, and the veil that screens it,
+2 35 13	the table, its poles, all its utensils, and the showbread,
+2 35 14	the lampstand for the light, its utensils, its lamps, and the oil for the light,
+2 35 15	the altar of incense and its poles, the anointing oil, the sweet incense, and the screen for the door at the entrance of the tabernacle,
+2 35 16	the altar of burnt offering with its bronze grate, its poles, and all its utensils, the basin and its stand,
+2 35 17	the hangings of the court, its pillars and their bases, and the screen for the gate of the court,
+2 35 18	the pegs of the tabernacle, the pegs of the court, and their cords,
+2 35 19	the garments of service for serving in the holy place, the holy garments for Aaron the priest, and the garments of his sons, for serving as priests.’”
+2 35 20	Then all the congregation of the Israelites went out from the presence of Moses.
+2 35 21	They came, everyone whose heart stirred him and everyone whose spirit made him willing, and they brought the Lord’s offering for the work of the tabernacle of the congregation, for all its service, and for the holy garments.
+2 35 22	They came, both men and women, as many as were willing-hearted, and brought bracelets, earrings, rings, and pendants, all kinds of gold jewelry. Every man who offered brought an offering of gold to the Lord.
+2 35 23	Every man who had blue, purple, or scarlet yarn, fine linen, goats’ hair, rams’ skins dyed red, or badgers’ skins brought them.
+2 35 24	Everyone who could make an offering of silver or bronze brought it as the Lord’s offering, and every man who had shittim wood for any work of the service brought it.
+2 35 25	All the women who were skilled spun with their hands and brought what they had spun, blue, purple, and scarlet yarn, and fine linen.
+2 35 26	All the women whose hearts stirred them with skill spun goats’ hair.
+2 35 27	The leaders brought onyx stones and stones to be set for the ephod and for the breastplate,
+2 35 28	and spice and oil for the light, for the anointing oil, and for the sweet incense.
+2 35 29	The Israelites brought a freewill offering to the Lord, every man and woman whose heart made them willing to bring something for all the work that the Lord had commanded through Moses to be done.
+2 35 30	Moses said to the Israelites, “See, the Lord has called by name Bezaleel the son of Uri, the son of Hur, of the tribe of Judah.
+2 35 31	He has filled him with the spirit of God, with wisdom, understanding, and knowledge, and with all kinds of craftsmanship,
+2 35 32	to design skillful works, to work in gold, silver, and bronze,
+2 35 33	in cutting stones for setting and in carving wood, to do every kind of skillful work.
+2 35 34	And he has put it in his heart to teach, both him and Aholiab the son of Ahisamach, of the tribe of Dan.
+2 35 35	He has filled them with skill to do every kind of work, of the engraver, of the skilled designer, and of the embroiderer in blue, purple, and scarlet yarn and fine linen, and of the weaver, doers of every kind of work and designers of skillful works.”
+2 36 1	Then Bezaleel and Aholiab worked, with every skilled man in whom the Lord had put wisdom and understanding to know how to do all the work for the service of the sanctuary, according to all that the Lord had commanded.
+2 36 2	Moses called Bezaleel and Aholiab and every skilled man in whose heart the Lord had put wisdom, everyone whose heart stirred him to come to the work and do it.
+2 36 3	They received from Moses all the offering the Israelites had brought for the work of the service of the sanctuary, to make it. And the people kept bringing him freewill offerings every morning.
+2 36 4	So all the skilled men who were doing all the work of the sanctuary came, each from the work he was doing,
+2 36 5	and they spoke to Moses, saying, “The people are bringing much more than enough for the service of the work that the Lord commanded us to do.”
+2 36 6	So Moses gave a command, and it was proclaimed throughout the camp: “Let no man or woman make anything more for the offering of the sanctuary.” So the people were held back from bringing.
+2 36 7	For the material they had was enough for all the work to be done, and more than enough.
+2 36 8	Every skilled man among those doing the work made the tabernacle with ten curtains of fine twisted linen, and blue, purple, and scarlet yarn. He made them with cherubim skillfully worked into them.
+2 36 9	The length of each curtain was twenty-eight cubits, and the width of each curtain four cubits. All the curtains were the same size.
+2 36 10	He joined five curtains to one another, and the other five curtains he joined to one another.
+2 36 11	He made loops of blue on the edge of the outermost curtain in the first set. He did the same on the edge of the outermost curtain in the second set.
+2 36 12	He made fifty loops on the one curtain, and fifty loops on the edge of the curtain in the second set. The loops lined up with one another.
+2 36 13	He made fifty clasps of gold and joined the curtains to one another with the clasps, so the tabernacle became one whole.
+2 36 14	He made curtains of goats’ hair for the tent over the tabernacle. He made eleven curtains.
+2 36 15	The length of each curtain was thirty cubits, and the width of each curtain four cubits. The eleven curtains were the same size.
+2 36 16	He joined five curtains by themselves and six curtains by themselves.
+2 36 17	He made fifty loops on the edge of the outermost curtain in the one set, and fifty loops on the edge of the curtain in the second set.
+2 36 18	He made fifty clasps of bronze to join the tent together, so that it would be one.
+2 36 19	He made a covering for the tent of rams’ skins dyed red, and a covering of badgers’ skins above that.
+2 36 20	He made upright boards for the tabernacle of shittim wood.
+2 36 21	The length of each board was ten cubits, and the width of each board a cubit and a half.
+2 36 22	Each board had two tenons, set parallel to one another. He did this for all the boards of the tabernacle.
+2 36 23	He made the boards for the tabernacle: twenty boards for the south side.
+2 36 24	He made forty bases of silver under the twenty boards, two bases under one board for its two tenons, and two bases under the next board for its two tenons.
+2 36 25	For the other side of the tabernacle, the north side, he made twenty boards,
+2 36 26	with their forty bases of silver, two bases under one board and two bases under the next board.
+2 36 27	For the back of the tabernacle, westward, he made six boards.
+2 36 28	He made two boards for the corners of the tabernacle at the back.
+2 36 29	They were joined at the bottom and joined together at the top to one ring. He did this with both of them at the two corners.
+2 36 30	There were eight boards with their bases of silver, sixteen bases, two bases under each board.
+2 36 31	He made bars of shittim wood, five for the boards of one side of the tabernacle,
+2 36 32	five bars for the boards of the other side of the tabernacle, and five bars for the boards of the back of the tabernacle, westward.
+2 36 33	He made the middle bar to run through the boards from one end to the other.
+2 36 34	He overlaid the boards with gold, made their rings of gold as holders for the bars, and overlaid the bars with gold.
+2 36 35	He made the veil of blue, purple, and scarlet yarn and fine twisted linen. He made it with cherubim skillfully worked into it.
+2 36 36	He made four pillars of shittim wood for it and overlaid them with gold. Their hooks were of gold, and he cast four bases of silver for them.
+2 36 37	He made a screen for the door of the tent, of blue, purple, and scarlet yarn and fine twisted linen, made with needlework,
+2 36 38	and its five pillars with their hooks. He overlaid their tops and their bands with gold, but their five bases were of bronze.
+2 37 1	Bezaleel made the ark of shittim wood. Its length was two and a half cubits, its width a cubit and a half, and its height a cubit and a half.
+2 37 2	He overlaid it with pure gold inside and out, and made a gold molding around it.
+2 37 3	He cast four rings of gold for it, to be set at its four corners, two rings on one side of it and two rings on the other side.
+2 37 4	He made poles of shittim wood and overlaid them with gold.
+2 37 5	He put the poles into the rings on the sides of the ark, to carry the ark.
+2 37 6	He made the mercy seat of pure gold. Its length was two and a half cubits, and its width a cubit and a half.
+2 37 7	He made two cherubim of gold. He made them of hammered work, at the two ends of the mercy seat,
+2 37 8	one cherub at the end on this side and the other cherub at the end on that side. He made the cherubim of one piece with the mercy seat, at its two ends.
+2 37 9	The cherubim spread out their wings above and covered the mercy seat with their wings, with their faces toward one another. The faces of the cherubim were toward the mercy seat.
+2 37 10	He made the table of shittim wood. Its length was two cubits, its width a cubit, and its height a cubit and a half.
+2 37 11	He overlaid it with pure gold and made a gold molding around it.
+2 37 12	He also made a rim around it a hand’s width wide, and made a gold molding around the rim.
+2 37 13	He cast four rings of gold for it and put the rings on the four corners at its four legs.
+2 37 14	The rings were close to the rim, as holders for the poles to carry the table.
+2 37 15	He made the poles of shittim wood and overlaid them with gold, to carry the table.
+2 37 16	He made the utensils that were on the table, its dishes, its spoons, its bowls, and its covers for pouring, of pure gold.
+2 37 17	He made the lampstand of pure gold. He made the lampstand of hammered work. Its base, its branches, its bowls, its knobs, and its flowers were of one piece with it.
+2 37 18	Six branches came out of its sides, three branches of the lampstand out of one side and three branches of the lampstand out of the other side.
+2 37 19	There were three bowls made like almond blossoms on one branch, with a knob and a flower, and three bowls made like almond blossoms on the next branch, with a knob and a flower, and so for the six branches coming out of the lampstand.
+2 37 20	On the lampstand itself were four bowls made like almond blossoms, with their knobs and their flowers.
+2 37 21	There was a knob under each pair of the six branches coming out of it.
+2 37 22	Their knobs and their branches were of one piece with it. All of it was one hammered piece of pure gold.
+2 37 23	He made its seven lamps, its snuffers, and its trays of pure gold.
+2 37 24	He made it and all its utensils from a talent of pure gold.
+2 37 25	He made the incense altar of shittim wood. Its length was a cubit and its width a cubit. It was square, and its height was two cubits. Its horns were of one piece with it.
+2 37 26	He overlaid it with pure gold, its top, its sides all around, and its horns, and he made a gold molding around it.
+2 37 27	He made two rings of gold for it under its molding, at its two corners, on both sides of it, as holders for the poles to carry it with.
+2 37 28	He made the poles of shittim wood and overlaid them with gold.
+2 37 29	He made the holy anointing oil and the pure incense of sweet spices, as a perfumer would make it.
+2 38 1	He made the altar of burnt offering of shittim wood. Its length was five cubits and its width five cubits. It was square, and its height was three cubits.
+2 38 2	He made its horns on its four corners. Its horns were of one piece with it, and he overlaid it with bronze.
+2 38 3	He made all the utensils of the altar, the pots, the shovels, the basins, the meat forks, and the firepans. He made all its utensils of bronze.
+2 38 4	He made for the altar a grate, a network of bronze, under its ledge, reaching halfway up.
+2 38 5	He cast four rings for the four corners of the bronze grate, as holders for the poles.
+2 38 6	He made the poles of shittim wood and overlaid them with bronze.
+2 38 7	He put the poles through the rings on the sides of the altar to carry it. He made the altar hollow, with boards.
+2 38 8	He made the basin of bronze and its stand of bronze from the mirrors of the women who served at the door of the tabernacle of the congregation.
+2 38 9	He made the court. For the south side the hangings of the court were of fine twisted linen, a hundred cubits long,
+2 38 10	with twenty pillars and twenty bronze bases. The hooks of the pillars and their bands were of silver.
+2 38 11	For the north side the hangings were a hundred cubits, with twenty pillars and twenty bronze bases. The hooks of the pillars and their bands were of silver.
+2 38 12	For the west side there were hangings of fifty cubits, with ten pillars and ten bases. The hooks of the pillars and their bands were of silver.
+2 38 13	For the east side, toward the sunrise, fifty cubits.
+2 38 14	The hangings for one side of the gate were fifteen cubits, with three pillars and three bases.
+2 38 15	For the other side of the court gate, on this side and that, there were hangings of fifteen cubits, with three pillars and three bases.
+2 38 16	All the hangings around the court were of fine twisted linen.
+2 38 17	The bases for the pillars were of bronze. The hooks of the pillars and their bands were of silver, and the overlay of their tops was of silver. All the pillars of the court were banded with silver.
+2 38 18	The screen for the gate of the court was made with needlework, of blue, purple, and scarlet yarn and fine twisted linen. It was twenty cubits long, and its height, along its width, was five cubits, matching the hangings of the court.
+2 38 19	It had four pillars and four bronze bases. Their hooks were of silver, and the overlay of their tops and their bands was of silver.
+2 38 20	All the pegs of the tabernacle and of the court all around were of bronze.
+2 38 21	This is the account of the tabernacle, the tabernacle of the testimony, as it was counted at the command of Moses, for the service of the Levites, under the direction of Ithamar the son of Aaron the priest.
+2 38 22	Bezaleel the son of Uri, the son of Hur, of the tribe of Judah, made all that the Lord commanded Moses.
+2 38 23	With him was Aholiab the son of Ahisamach, of the tribe of Dan, an engraver, a skilled designer, and an embroiderer in blue, purple, and scarlet yarn and fine linen.
+2 38 24	All the gold that was used for the work, in all the work of the holy place, the gold of the offering, was twenty-nine talents and 730 shekels, by the shekel of the sanctuary.
+2 38 25	The silver from those of the congregation who were counted was a hundred talents and 1,775 shekels, by the shekel of the sanctuary:
+2 38 26	a bekah for each man, that is, half a shekel by the shekel of the sanctuary, for everyone who went over to be counted, from twenty years old and up, for 603,550 men.
+2 38 27	From the hundred talents of silver were cast the bases of the sanctuary and the bases of the veil, a hundred bases from the hundred talents, a talent for each base.
+2 38 28	From the 1,775 shekels he made hooks for the pillars, overlaid their tops, and made bands for them.
+2 38 29	The bronze of the offering was seventy talents and 2,400 shekels.
+2 38 30	With it he made the bases for the door of the tabernacle of the congregation, the bronze altar and its bronze grate, and all the utensils of the altar,
+2 38 31	the bases of the court all around, the bases of the court gate, all the pegs of the tabernacle, and all the pegs of the court all around.
+2 39 1	From the blue, purple, and scarlet yarn they made garments of service for serving in the holy place, and they made the holy garments for Aaron, as the Lord commanded Moses.
+2 39 2	He made the ephod of gold, of blue, purple, and scarlet yarn, and of fine twisted linen.
+2 39 3	They hammered the gold into thin sheets and cut it into threads, to work it into the blue, purple, and scarlet yarn and the fine linen, skillfully worked.
+2 39 4	They made shoulder pieces for it to join it together. It was joined at its two edges.
+2 39 5	The skillfully woven band of the ephod, which was on it, was of one piece with it and made the same way, of gold, of blue, purple, and scarlet yarn, and of fine twisted linen, as the Lord commanded Moses.
+2 39 6	They worked the onyx stones, set in settings of gold, engraved as signets are engraved, with the names of the sons of Israel.
+2 39 7	He put them on the shoulders of the ephod, as stones of remembrance for the sons of Israel, as the Lord commanded Moses.
+2 39 8	He made the breastplate, skillfully worked, like the work of the ephod, of gold, of blue, purple, and scarlet yarn, and of fine twisted linen.
+2 39 9	It was square. They made the breastplate folded double, a span long and a span wide when folded.
+2 39 10	They set in it four rows of stones. The first row was a sardius, a topaz, and a carbuncle. This was the first row.
+2 39 11	The second row, an emerald, a sapphire, and a diamond.
+2 39 12	The third row, a ligure, an agate, and an amethyst.
+2 39 13	The fourth row, a beryl, an onyx, and a jasper. They were set in settings of gold in their mountings.
+2 39 14	The stones were for the names of the sons of Israel, twelve, according to their names, engraved like a signet, each with its name, for the twelve tribes.
+2 39 15	They made for the breastplate chains of pure gold, twisted like cords.
+2 39 16	They made two settings of gold and two gold rings, and put the two rings on the two ends of the breastplate.
+2 39 17	They put the two twisted chains of gold in the two rings at the ends of the breastplate.
+2 39 18	The two ends of the two twisted chains they fastened to the two settings, and so attached them to the shoulder pieces of the ephod at the front.
+2 39 19	They made two rings of gold and put them on the two ends of the breastplate, on its inside edge next to the ephod.
+2 39 20	They made two other gold rings and put them on the two shoulder pieces of the ephod, low down on the front of it, close to where it is joined, above the woven band of the ephod.
+2 39 21	They bound the breastplate by its rings to the rings of the ephod with a blue cord, so that it would be above the woven band of the ephod and the breastplate would not come loose from the ephod, as the Lord commanded Moses.
+2 39 22	He made the robe of the ephod of woven work, all of blue.
+2 39 23	There was an opening in the middle of the robe, like the opening of a coat of mail, with a binding around the opening so that it would not tear.
+2 39 24	On the hem of the robe they made pomegranates of blue, purple, and scarlet yarn and twisted linen.
+2 39 25	They made bells of pure gold and put the bells between the pomegranates on the hem of the robe, all around between the pomegranates,
+2 39 26	a bell and a pomegranate, a bell and a pomegranate, all around the hem of the robe for ministering in, as the Lord commanded Moses.
+2 39 27	They made tunics of fine linen, of woven work, for Aaron and his sons,
+2 39 28	and the turban of fine linen, the fine linen caps, and the linen undergarments of fine twisted linen,
+2 39 29	and the sash of fine twisted linen and blue, purple, and scarlet yarn, made with needlework, as the Lord commanded Moses.
+2 39 30	They made the plate of the holy crown of pure gold and wrote on it an inscription, like the engraving of a signet, HOLINESS TO THE LORD.
+2 39 31	They tied a blue cord to it to fasten it high on the turban, as the Lord commanded Moses.
+2 39 32	So all the work of the tabernacle of the tent of the congregation was finished. The Israelites did according to all that the Lord commanded Moses. That is what they did.
+2 39 33	They brought the tabernacle to Moses, the tent and all its furnishings, its clasps, its boards, its bars, its pillars, and its bases,
+2 39 34	the covering of rams’ skins dyed red, the covering of badgers’ skins, and the veil that screens,
+2 39 35	the ark of the testimony with its poles and the mercy seat,
+2 39 36	the table with all its utensils and the showbread,
+2 39 37	the pure lampstand with its lamps, the lamps set in order, and all its utensils, and the oil for the light,
+2 39 38	the golden altar, the anointing oil, the sweet incense, and the screen for the door of the tabernacle,
+2 39 39	the bronze altar with its bronze grate, its poles, and all its utensils, the basin and its stand,
+2 39 40	the hangings of the court, its pillars and its bases, the screen for the court gate, its cords and its pegs, and all the utensils for the service of the tabernacle, for the tent of the congregation,
+2 39 41	the garments of service for serving in the holy place, and the holy garments for Aaron the priest and the garments of his sons, for serving as priests.
+2 39 42	The Israelites did all the work just as the Lord had commanded Moses.
+2 39 43	Moses looked over all the work, and they had done it as the Lord had commanded. That is how they had done it. And Moses blessed them.
+2 40 1	The Lord spoke to Moses, saying,
+2 40 2	“On the first day of the first month you shall set up the tabernacle of the tent of the congregation.
+2 40 3	You shall put the ark of the testimony in it and screen the ark with the veil.
+2 40 4	You shall bring in the table and set in order the things that belong on it. You shall bring in the lampstand and light its lamps.
+2 40 5	You shall set the gold altar for incense in front of the ark of the testimony and put up the screen for the door of the tabernacle.
+2 40 6	You shall set the altar of burnt offering in front of the door of the tabernacle of the tent of the congregation.
+2 40 7	You shall set the basin between the tent of the congregation and the altar and put water in it.
+2 40 8	You shall set up the court all around and hang up the screen at the court gate.
+2 40 9	You shall take the anointing oil and anoint the tabernacle and all that is in it, and consecrate it and all its utensils, and it shall be holy.
+2 40 10	You shall anoint the altar of burnt offering and all its utensils, and consecrate the altar, and it shall be a most holy altar.
+2 40 11	You shall anoint the basin and its stand and consecrate it.
+2 40 12	You shall bring Aaron and his sons to the door of the tabernacle of the congregation and wash them with water.
+2 40 13	You shall put the holy garments on Aaron, anoint him, and consecrate him, so that he may serve me as priest.
+2 40 14	You shall bring his sons and put tunics on them.
+2 40 15	You shall anoint them as you anointed their father, so that they may serve me as priests. Their anointing shall make them a priesthood that lasts forever throughout their generations.”
+2 40 16	Moses did so. According to all that the Lord commanded him, so he did.
+2 40 17	In the first month of the second year, on the first day of the month, the tabernacle was set up.
+2 40 18	Moses set up the tabernacle. He laid its bases, set up its boards, put in its bars, and set up its pillars.
+2 40 19	He spread the tent over the tabernacle and put the covering of the tent on top of it, as the Lord commanded Moses.
+2 40 20	He took the testimony and put it into the ark, set the poles on the ark, and put the mercy seat on top of the ark.
+2 40 21	He brought the ark into the tabernacle, set up the veil that screens, and screened the ark of the testimony, as the Lord commanded Moses.
+2 40 22	He put the table in the tent of the congregation, on the north side of the tabernacle, outside the veil.
+2 40 23	He set the bread in order on it before the Lord, as the Lord had commanded Moses.
+2 40 24	He put the lampstand in the tent of the congregation, opposite the table, on the south side of the tabernacle.
+2 40 25	He lit the lamps before the Lord, as the Lord commanded Moses.
+2 40 26	He put the gold altar in the tent of the congregation in front of the veil,
+2 40 27	and he burned sweet incense on it, as the Lord commanded Moses.
+2 40 28	He set up the screen at the door of the tabernacle.
+2 40 29	He put the altar of burnt offering by the door of the tabernacle of the tent of the congregation and offered on it the burnt offering and the grain offering, as the Lord commanded Moses.
+2 40 30	He set the basin between the tent of the congregation and the altar and put water in it for washing.
+2 40 31	Moses and Aaron and his sons washed their hands and their feet in it.
+2 40 32	Whenever they went into the tent of the congregation and whenever they came near the altar, they washed, as the Lord commanded Moses.
+2 40 33	He set up the court all around the tabernacle and the altar and hung up the screen of the court gate. So Moses finished the work.
+2 40 34	Then a cloud covered the tent of the congregation, and the glory of the Lord filled the tabernacle.
+2 40 35	Moses was not able to enter the tent of the congregation, because the cloud rested on it, and the glory of the Lord filled the tabernacle.
+2 40 36	Whenever the cloud was taken up from over the tabernacle, the Israelites set out, in all their journeys.
+2 40 37	But if the cloud was not taken up, then they did not set out until the day it was taken up.
+2 40 38	For the cloud of the Lord was on the tabernacle by day, and fire was on it by night, in the sight of all the house of Israel, throughout all their journeys.
 40 1 1	This is the family record of Jesus Christ, the son of David, the son of Abraham.
 40 1 2	Abraham was the father of Isaac. Isaac was the father of Jacob. Jacob was the father of Judah and his brothers.
 40 1 3	Judah was the father of Perez and Zerah, whose mother was Tamar. Perez was the father of Hezron. Hezron was the father of Ram.
