@@ -3801,7 +3801,7 @@
 44 1 22	from John’s baptism until the day Jesus was taken up from us, must be chosen to become a witness with us of his resurrection.”
 44 1 23	So they put forward two men: Joseph called Barsabbas (also known as Justus) and Matthias.
 44 1 24	Then they prayed, “Lord, you know everyone’s heart. Show us which of these two you have chosen
-44 1 25	to take over this ministry and apostleship, which Judas turned away from to go where he belongs.”
+44 1 25	to take part in this ministry and apostleship, from which Judas fell away by his sin, so that he might go to his own place.”
 44 1 26	Then they cast lots, and the lot fell to Matthias, so he was added to the eleven apostles.
 44 2 1	When the day of Pentecost came, they were all together in one place, united in purpose.
 44 2 2	Suddenly a sound like a violent rushing wind came from heaven and filled the whole house where they were sitting.
@@ -3817,7 +3817,7 @@
 44 2 12	Amazed and puzzled, they asked one another, “What does this mean?”
 44 2 13	But others laughed at them and said, “They have had too much new wine.”
 44 2 14	Then Peter stood up with the Eleven, raised his voice, and spoke to the crowd: “Men of Judea and all of you who live in Jerusalem, let me explain this to you. Listen carefully to what I say.
-44 2 15	These men are not drunk, as you suppose. It is only nine in the morning!
+44 2 15	These men are not drunk, as you suppose. It is only the third hour of the day!
 44 2 16	No, this is what was spoken by the prophet Joel:
 44 2 17	‘In the last days, God says, I will pour out my Spirit on all people. Your sons and daughters will prophesy, your young men will see visions, and your old men will dream dreams.
 44 2 18	Even on my servants, both men and women, I will pour out my Spirit in those days, and they will prophesy.
@@ -3825,15 +3825,15 @@
 44 2 20	The sun will be turned to darkness and the moon to blood before the great and glorious day of the Lord comes.
 44 2 21	And everyone who calls on the name of the Lord will be saved.’
 44 2 22	Men of Israel, listen to this: Jesus of Nazareth was a man God showed his approval of to you by miracles, wonders and signs, which God did among you through him, as you yourselves know.
-44 2 23	He was handed over to you by God’s set plan and foreknowledge, and you, with the help of lawless men, put him to death by nailing him to a cross.
+44 2 23	He was handed over by God’s set plan and foreknowledge, and you took him, and by wicked hands crucified and killed him.
 44 2 24	But God raised him from the dead, freeing him from the agony of death, because it was impossible for death to keep its hold on him.
 44 2 25	David says about him: ‘I saw the Lord always before me. Because he is at my right hand, I will not be shaken.
 44 2 26	Therefore my heart is glad and my tongue rejoices; my body also will rest in hope,
-44 2 27	because you will not leave my soul in the grave, nor will you let your Holy One see decay.
+44 2 27	because you will not leave my soul in hell, nor will you let your Holy One see decay.
 44 2 28	You have made known to me the paths of life; you will fill me with joy in your presence.’
 44 2 29	Brothers, I can tell you plainly that the patriarch David died and was buried, and his tomb is here with us to this day.
-44 2 30	But he was a prophet, and he knew that God had promised him on oath that he would place one of his descendants on his throne.
-44 2 31	Seeing what was ahead, he spoke about the resurrection of the Christ, that his soul was not left in the grave, nor did his body see decay.
+44 2 30	But he was a prophet, and he knew that God had sworn to him with an oath that from his own descendants, as to the flesh, he would raise up the Christ to sit on his throne.
+44 2 31	Seeing what was ahead, he spoke about the resurrection of the Christ, that his soul was not left in hell, nor did his body see decay.
 44 2 32	God has raised this Jesus to life, and we are all witnesses of it.
 44 2 33	Now he has been lifted up to the right hand of God. He has received from the Father the promised Holy Spirit and has poured out what you now see and hear.
 44 2 34	For David did not go up to heaven, yet he says, ‘The Lord said to my Lord, “Sit at my right hand
@@ -3849,8 +3849,8 @@
 44 2 44	All the believers were together and shared everything they had.
 44 2 45	They sold property and possessions and gave to anyone who had need.
 44 2 46	Every day they kept meeting together in the temple. They broke bread in their homes and ate together with glad and sincere hearts,
-44 2 47	praising God and enjoying the goodwill of all the people. And the Lord added to their number day by day those who were being saved.
-44 3 1	One day Peter and John were going up to the temple at the time of prayer, at three in the afternoon.
+44 2 47	praising God and enjoying the goodwill of all the people. And the Lord added to the church daily those who should be saved.
+44 3 1	One day Peter and John were going up together to the temple at the hour of prayer, the ninth hour.
 44 3 2	A man who had been lame from birth was being carried to the temple gate called Beautiful, where he was put every day to beg from those going into the temple.
 44 3 3	When he saw Peter and John about to go in, he asked them for money.
 44 3 4	Peter looked straight at him, as did John. Then Peter said, “Look at us!”
@@ -3862,20 +3862,20 @@
 44 3 10	they recognized him as the same man who used to sit begging at the temple gate called Beautiful, and they were filled with wonder and amazement at what had happened to him.
 44 3 11	While the man held on to Peter and John, all the people were astonished and came running to them in the place called Solomon’s Porch.
 44 3 12	When Peter saw this, he said to them: “Men of Israel, why does this surprise you? Why do you stare at us as if by our own power or godliness we had made this man walk?
-44 3 13	The God of Abraham, Isaac and Jacob, the God of our fathers, has glorified his servant Jesus. You handed him over and disowned him before Pilate, though Pilate had decided to let him go.
+44 3 13	The God of Abraham, Isaac and Jacob, the God of our fathers, has glorified his Son Jesus. You handed him over and disowned him before Pilate, though Pilate had decided to let him go.
 44 3 14	You disowned the Holy and Righteous One and asked to have a murderer released to you.
-44 3 15	You killed the Author of life, but God raised him from the dead. We are witnesses of this.
-44 3 16	By faith in the name of Jesus, this man whom you see and know was made strong. It is Jesus’ name and the faith that comes through him that has given this complete healing to him, as you can all see.
+44 3 15	You killed the Prince of life, but God raised him from the dead. We are witnesses of this.
+44 3 16	His name, through faith in his name, has made this man strong, whom you see and know. Yes, the faith that comes through him has given him this complete healing in front of you all.
 44 3 17	Now, brothers, I know that you acted in ignorance, as did your leaders.
 44 3 18	But this is how God fulfilled what he had foretold through all the prophets, that his Christ would suffer.
 44 3 19	Repent, then, and turn to God, so that your sins may be wiped out, and times of refreshing may come from the presence of the Lord,
-44 3 20	and that he may send the Christ, who has been appointed for you, even Jesus.
+44 3 20	and he will send Jesus Christ, who was preached to you before.
 44 3 21	Heaven must receive him until the time comes for God to restore everything, as he promised long ago through his holy prophets.
 44 3 22	For Moses said, ‘The Lord your God will raise up for you a prophet like me from among your own people. You must listen to everything he tells you.
 44 3 23	Anyone who will not listen to that prophet will be completely cut off from among the people.’
 44 3 24	Indeed, all the prophets from Samuel on, as many as have spoken, have foretold these days.
 44 3 25	And you are heirs of the prophets and of the covenant God made with your fathers. He said to Abraham, ‘Through your offspring all peoples on earth will be blessed.’
-44 3 26	When God raised up his servant, he sent him first to you to bless you by turning each of you from your wicked ways.”
+44 3 26	God raised up his Son Jesus and sent him to you first to bless you, by turning each one of you away from your sins.”
 44 4 1	While Peter and John were speaking to the people, the priests, the captain of the temple guard and the Sadducees came up to them.
 44 4 2	They were deeply annoyed because the apostles were teaching the people and proclaiming in Jesus the resurrection of the dead.
 44 4 3	They arrested them and, since it was already evening, put them in jail until the next day.
@@ -3902,10 +3902,10 @@
 44 4 24	When they heard this, they raised their voices together to God and said, “Lord, you are God, who made heaven and earth and the sea and everything in them.
 44 4 25	You spoke through the mouth of your servant David: ‘Why do the nations rage, and the peoples plot in vain?
 44 4 26	The kings of the earth take their stand, and the rulers gather together against the Lord and against his Christ.’
-44 4 27	Indeed, Herod and Pontius Pilate met together with the Gentiles and the people of Israel in this very city against your holy servant Jesus, whom you anointed.
+44 4 27	Indeed, against your holy child Jesus, whom you anointed, both Herod and Pontius Pilate, with the Gentiles and the people of Israel, were gathered together
 44 4 28	They did what your power and your plan had already decided should happen.
 44 4 29	Now, Lord, look at their threats, and enable your servants to speak your word with great boldness.
-44 4 30	Stretch out your hand to heal, and let signs and wonders be done through the name of your holy servant Jesus.”
+44 4 30	Stretch out your hand to heal, and let signs and wonders be done through the name of your holy child Jesus.”
 44 4 31	After they prayed, the place where they were meeting was shaken. They were all filled with the Holy Spirit and spoke the word of God boldly.
 44 4 32	All the believers were one in heart and soul. No one claimed that any of his possessions was his own, but they shared everything they had.
 44 4 33	With great power the apostles kept testifying to the resurrection of the Lord Jesus, and great grace was on them all.
@@ -3936,14 +3936,14 @@
 44 5 21	At daybreak they entered the temple as they had been told and began to teach. When the high priest and his associates arrived, they called together the council, the full assembly of the elders of Israel, and sent to the jail for the apostles.
 44 5 22	But when the officers got there, they did not find them in the jail. So they went back and reported,
 44 5 23	“We found the jail locked up tight and the guards standing at the doors, but when we opened them, there was no one inside.”
-44 5 24	When the captain of the temple guard and the chief priests heard this report, they were baffled, wondering what this would lead to.
+44 5 24	When the high priest, the captain of the temple and the chief priests heard this report, they were baffled, wondering what this would lead to.
 44 5 25	Then someone came and said, “Look! The men you put in jail are standing in the temple teaching the people.”
 44 5 26	At that, the captain went with his officers and brought the apostles, though not by force, because they were afraid the people would stone them.
 44 5 27	They brought them in and made them stand before the council, and the high priest questioned them.
 44 5 28	“We gave you strict orders not to teach in this name,” he said. “Yet you have filled Jerusalem with your teaching, and you are determined to make us guilty of this man’s blood.”
 44 5 29	Peter and the other apostles replied, “We must obey God rather than people!
 44 5 30	The God of our fathers raised Jesus from the dead, whom you killed by hanging him on a tree.
-44 5 31	God has lifted him to his own right hand as Prince and Savior, to give repentance and forgiveness of sins to Israel.
+44 5 31	God has lifted him up with his right hand to be a Prince and a Savior, to give repentance to Israel and forgiveness of sins.
 44 5 32	We are witnesses of these things, and so is the Holy Spirit, whom God has given to those who obey him.”
 44 5 33	When they heard this, they were furious and wanted to put them to death.
 44 5 34	But a Pharisee named Gamaliel, a teacher of the law respected by all the people, stood up in the council and ordered that the men be put outside for a little while.
@@ -3953,11 +3953,11 @@
 44 5 38	So in the present case I advise you: leave these men alone. Let them go! For if their plan or this work is of human origin, it will fail.
 44 5 39	But if it is from God, you will not be able to stop them. You may even find yourselves fighting against God.”
 44 5 40	They were persuaded by him. They called the apostles in and had them beaten. Then they ordered them not to speak in the name of Jesus, and let them go.
-44 5 41	The apostles left the council, rejoicing because they had been counted worthy to suffer disgrace for the Name.
-44 5 42	Day after day, in the temple and from house to house, they never stopped teaching and proclaiming that Jesus is the Christ.
+44 5 41	The apostles left the council, rejoicing because they had been counted worthy to suffer disgrace for his name.
+44 5 42	Day after day, in the temple and in every house, they never stopped teaching and preaching Jesus Christ.
 44 6 1	In those days, as the number of disciples was growing, the Greek-speaking Jews among them complained against the Hebrew-speaking Jews because their widows were being overlooked in the daily distribution of food.
 44 6 2	So the Twelve gathered all the disciples together and said, “It would not be right for us to neglect the word of God in order to wait on tables.
-44 6 3	Brothers, choose seven men from among you who are known to be full of the Spirit and wisdom. We will put them in charge of this task
+44 6 3	So, brothers, choose seven men from among you who are known to be honest, full of the Holy Spirit and wisdom. We will put them in charge of this task
 44 6 4	and give our attention to prayer and the ministry of the word.”
 44 6 5	This proposal pleased the whole group. They chose Stephen, a man full of faith and of the Holy Spirit; also Philip, Procorus, Nicanor, Timon, Parmenas, and Nicolas from Antioch, a convert to Judaism.
 44 6 6	They presented these men to the apostles, who prayed and laid their hands on them.
@@ -4006,7 +4006,7 @@
 44 7 34	I have indeed seen the oppression of my people in Egypt. I have heard their groaning and have come down to rescue them. Now come, I will send you back to Egypt.’
 44 7 35	This is the same Moses they had rejected with the words, ‘Who made you ruler and judge?’ He was sent by God himself to be their ruler and deliverer, through the angel who appeared to him in the bush.
 44 7 36	He led them out of Egypt and performed wonders and signs in Egypt, at the Red Sea, and in the wilderness for forty years.
-44 7 37	This is the Moses who told the Israelites, ‘God will raise up for you a prophet like me from your own people. Listen to him.’
+44 7 37	This is the Moses who told the Israelites, ‘The Lord your God will raise up for you a prophet like me from your own people. Listen to him.’
 44 7 38	He was with the congregation in the wilderness, with the angel who spoke to him on Mount Sinai, and with our fathers. He received living words to pass on to us.
 44 7 39	But our fathers refused to obey him. Instead, they rejected him, and in their hearts they turned back to Egypt.
 44 7 40	They told Aaron, ‘Make us gods who will go before us. As for this Moses who led us out of Egypt, we don’t know what has happened to him!’
@@ -4034,7 +4034,7 @@
 44 8 2	Devout men buried Stephen and mourned deeply for him.
 44 8 3	But Saul began to destroy the church. Going from house to house, he dragged off men and women and put them in prison.
 44 8 4	Those who had been scattered went everywhere preaching the word.
-44 8 5	Philip went down to a city in Samaria and proclaimed the Christ there.
+44 8 5	Philip went down to the city of Samaria and preached Christ to them.
 44 8 6	When the crowds heard Philip and saw the signs he did, they all paid close attention to what he said.
 44 8 7	With loud cries, unclean spirits came out of many people, and many who were paralyzed or lame were healed.
 44 8 8	So there was great joy in that city.
@@ -4050,8 +4050,8 @@
 44 8 18	When Simon saw that the Spirit was given through the laying on of the apostles’ hands, he offered them money
 44 8 19	and said, “Give me this power too, so that everyone I lay my hands on may receive the Holy Spirit.”
 44 8 20	Peter answered, “May your money perish with you, because you thought you could buy the gift of God with money!
-44 8 21	You have no part or share in this ministry, because your heart is not right before God.
-44 8 22	Repent of this wickedness and pray to the Lord. Perhaps he will forgive you for having such a thought in your heart.
+44 8 21	You have no part or share in this matter, because your heart is not right before God.
+44 8 22	So repent of this wickedness of yours and pray to God. Perhaps the thought in your heart may be forgiven you.
 44 8 23	For I see that you are full of bitterness and held captive by sin.”
 44 8 24	Then Simon answered, “Pray to the Lord for me, so that nothing you have said will happen to me.”
 44 8 25	After they had testified and proclaimed the word of the Lord, Peter and John went back to Jerusalem, preaching the good news in many Samaritan villages along the way.
@@ -4089,10 +4089,10 @@
 44 9 17	Then Ananias went to the house and entered it. Placing his hands on Saul, he said, “Brother Saul, the Lord Jesus, who appeared to you on the road as you were coming here, has sent me so that you may see again and be filled with the Holy Spirit.”
 44 9 18	Immediately something like scales fell from Saul’s eyes, and he could see again. He got up and was baptized,
 44 9 19	and after eating some food, he regained his strength. Saul spent several days with the disciples in Damascus.
-44 9 20	At once he began to preach in the synagogues that Jesus is the Son of God.
+44 9 20	At once he preached Christ in the synagogues, that he is the Son of God.
 44 9 21	All those who heard him were astonished and asked, “Isn’t this the man who caused havoc in Jerusalem among those who call on this name? Didn’t he come here to take them as prisoners to the chief priests?”
 44 9 22	Yet Saul grew more and more powerful and baffled the Jews living in Damascus by proving that Jesus is the Christ.
-44 9 23	After many days had gone by, the Jewish leaders plotted to kill him,
+44 9 23	After many days had gone by, the Jews plotted to kill him,
 44 9 24	but Saul learned of their plan. Day and night they kept close watch on the city gates in order to kill him.
 44 9 25	But his followers took him by night and lowered him in a basket through an opening in the wall.
 44 9 26	When he came to Jerusalem, he tried to join the disciples, but they were all afraid of him, not believing that he really was a disciple.
@@ -4100,7 +4100,7 @@
 44 9 28	So Saul stayed with them and moved about freely in Jerusalem,
 44 9 29	speaking boldly in the name of the Lord Jesus. He talked and argued with the Greek-speaking Jews, but they tried to kill him.
 44 9 30	When the brothers learned of this, they took him down to Caesarea and sent him off to Tarsus.
-44 9 31	Then the church throughout Judea, Galilee and Samaria enjoyed a time of peace and was built up. Living in the fear of the Lord and encouraged by the Holy Spirit, it grew in numbers.
+44 9 31	Then the churches throughout all Judea, Galilee and Samaria had rest and were built up. Living in the fear of the Lord and in the comfort of the Holy Spirit, they grew in numbers.
 44 9 32	As Peter traveled around the country, he went to visit the Lord’s people who lived in Lydda.
 44 9 33	There he found a man named Aeneas, who was paralyzed and had been bedridden for eight years.
 44 9 34	“Aeneas,” Peter said to him, “Jesus Christ heals you. Get up and make your bed.” Immediately Aeneas got up.
@@ -4115,13 +4115,13 @@
 44 9 43	Peter stayed in Joppa for some time with a tanner named Simon.
 44 10 1	In Caesarea there was a man named Cornelius, a centurion in what was known as the Italian Regiment.
 44 10 2	He and all his household were devout and God-fearing. He gave generously to people in need and prayed to God regularly.
-44 10 3	One day at about three in the afternoon he had a vision. He clearly saw an angel of God come to him and say, “Cornelius!”
+44 10 3	One day at about the ninth hour he had a vision. He clearly saw an angel of God come to him and say, “Cornelius!”
 44 10 4	Cornelius stared at him in fear. “What is it, Lord?” he asked. The angel answered, “Your prayers and your gifts to the poor have gone up as an offering God remembers.
 44 10 5	Now send men to Joppa to bring back a man named Simon, who is called Peter.
 44 10 6	He is staying with Simon the tanner, whose house is by the sea. He will tell you what you ought to do.”
 44 10 7	When the angel who spoke to him had gone, Cornelius called two of his servants and a devout soldier who was one of his personal attendants.
 44 10 8	He told them everything that had happened and sent them to Joppa.
-44 10 9	About noon the next day, as they were on their way and getting near the city, Peter went up on the roof to pray.
+44 10 9	The next day, as they were on their way and getting near the city, Peter went up on the housetop to pray at about the sixth hour.
 44 10 10	He became hungry and wanted something to eat, and while the meal was being prepared, he fell into a trance.
 44 10 11	He saw heaven opened and something like a large sheet being let down to earth by its four corners.
 44 10 12	It contained all kinds of four-footed animals, as well as wild beasts, reptiles and birds.
@@ -4131,7 +4131,7 @@
 44 10 16	This happened three times, and then the sheet was taken back up to heaven.
 44 10 17	While Peter was wondering about the meaning of the vision, the men sent by Cornelius found out where Simon’s house was and stopped at the gate.
 44 10 18	They called out, asking if Simon who was known as Peter was staying there.
-44 10 19	While Peter was still thinking about the vision, the Spirit said to him, “Simon, three men are looking for you.
+44 10 19	While Peter was still thinking about the vision, the Spirit said to him, “Look, three men are looking for you.
 44 10 20	So get up and go downstairs. Do not hesitate to go with them, for I have sent them.”
 44 10 21	Peter went down and said to the men, “I am the one you are looking for. Why have you come?”
 44 10 22	They answered, “We have come from Cornelius the centurion. He is a righteous and God-fearing man, respected by all the Jewish people. A holy angel told him to invite you to his house so that he could hear what you have to say.”
@@ -4142,10 +4142,10 @@
 44 10 27	While talking with him, Peter went inside and found a large gathering of people.
 44 10 28	He said to them, “You know that it is against our law for a Jew to associate with or visit a Gentile. But God has shown me that I should not call anyone common or unclean.
 44 10 29	So when I was sent for, I came without raising any objection. May I ask why you sent for me?”
-44 10 30	Cornelius answered, “Four days ago I was fasting until this hour, and at three in the afternoon I was praying in my house. Suddenly a man in shining clothes stood before me
+44 10 30	Cornelius answered, “Four days ago I was fasting until this hour, and at the ninth hour I was praying in my house. Suddenly a man in shining clothes stood before me
 44 10 31	and said, ‘Cornelius, God has heard your prayer and remembered your gifts to the poor.
 44 10 32	Send to Joppa for Simon who is called Peter. He is a guest in the home of Simon the tanner, who lives by the sea. When he comes, he will speak to you.’
-44 10 33	So I sent for you immediately, and it was good of you to come. Now we are all here in the presence of God to listen to everything the Lord has commanded you to tell us.”
+44 10 33	So I sent for you immediately, and it was good of you to come. Now we are all here in the presence of God to listen to everything God has commanded you to tell us.”
 44 10 34	Then Peter began to speak: “I now truly understand that God does not show favoritism,
 44 10 35	but accepts people from every nation who fear him and do what is right.
 44 10 36	You know the message God sent to the people of Israel, announcing the good news of peace through Jesus Christ, who is Lord of all.
@@ -4188,13 +4188,13 @@
 44 11 25	Then Barnabas went to Tarsus to look for Saul,
 44 11 26	and when he found him, he brought him to Antioch. So for a whole year Barnabas and Saul met with the church and taught great numbers of people. The disciples were first called Christians at Antioch.
 44 11 27	During this time some prophets came down from Jerusalem to Antioch.
-44 11 28	One of them, named Agabus, stood up and through the Spirit predicted that a severe famine would spread over the entire Roman world. (This happened during the reign of Claudius Caesar.)
+44 11 28	One of them, named Agabus, stood up and through the Spirit predicted that a great famine would come over the whole world. (This happened in the days of Claudius Caesar.)
 44 11 29	The disciples, each according to his ability, decided to send help to the brothers living in Judea.
 44 11 30	This they did, sending their gift to the elders by Barnabas and Saul.
 44 12 1	About this time King Herod laid hands on some who belonged to the church, intending to harm them.
 44 12 2	He had James, the brother of John, put to death with the sword.
-44 12 3	When he saw that this pleased the Jewish leaders, he went on to arrest Peter too. This happened during the Feast of Unleavened Bread.
-44 12 4	After arresting him, he put him in prison and handed him over to four squads of four soldiers each to guard him. Herod meant to bring him out for public trial after the Passover.
+44 12 3	When he saw that this pleased the Jews, he went on to arrest Peter too. (This was during the days of unleavened bread.)
+44 12 4	After arresting him, he put him in prison and handed him over to four squads of four soldiers each to guard him. He meant to bring him out to the people after Easter.
 44 12 5	So Peter was kept in prison, but the church was praying earnestly to God for him.
 44 12 6	The night before Herod was to bring him to trial, Peter was sleeping between two soldiers, bound with two chains, and guards stood at the entrance watching the prison.
 44 12 7	Suddenly an angel of the Lord appeared, and a light shone in the cell. He struck Peter on the side and woke him up. “Quick, get up!” he said, and the chains fell off Peter’s wrists.
@@ -4231,7 +4231,7 @@
 44 13 13	From Paphos, Paul and his companions sailed to Perga in Pamphylia, where John left them to return to Jerusalem.
 44 13 14	From Perga they went on to Antioch in Pisidia. On the Sabbath they entered the synagogue and sat down.
 44 13 15	After the reading from the Law and the Prophets, the leaders of the synagogue sent word to them, saying, “Brothers, if you have a word of encouragement for the people, please speak.”
-44 13 16	Paul stood up, motioned with his hand, and said: “Men of Israel, and you Gentiles who fear God, listen to me!
+44 13 16	Paul stood up, motioned with his hand, and said: “Men of Israel, and you who fear God, listen to me!
 44 13 17	The God of the people of Israel chose our fathers. He made the people prosper during their stay in Egypt, and with mighty power he led them out of that country.
 44 13 18	For about forty years he put up with their ways in the wilderness.
 44 13 19	He overthrew seven nations in Canaan and gave their land to his people as their inheritance by lot.
@@ -4241,15 +4241,15 @@
 44 13 23	From this man’s descendants God has brought to Israel the Savior Jesus, as he promised.
 44 13 24	Before Jesus came, John preached a baptism of repentance to all the people of Israel.
 44 13 25	As John was finishing his work, he said, ‘Who do you think I am? I am not the one. But there is one coming after me whose sandals I am not worthy to untie.’
-44 13 26	Brothers, children of Abraham, and you God-fearing Gentiles, it is to us that this message of salvation has been sent.
+44 13 26	Brothers, children of Abraham’s family, and whoever among you fears God, to you this message of salvation has been sent.
 44 13 27	The people of Jerusalem and their rulers did not recognize Jesus, and yet in condemning him they fulfilled the words of the prophets that are read every Sabbath.
 44 13 28	Though they found no proper ground for a death sentence, they asked Pilate to have him executed.
 44 13 29	When they had carried out all that was written about him, they took him down from the tree and laid him in a tomb.
 44 13 30	But God raised him from the dead,
 44 13 31	and for many days he was seen by those who had traveled with him from Galilee to Jerusalem. They are now his witnesses to our people.
 44 13 32	We bring you the good news: what God promised our fathers
-44 13 33	he has fulfilled for us, their children, by raising up Jesus. As it is written in the second Psalm: ‘You are my Son; today I have become your Father.’
-44 13 34	God raised him from the dead, never again to decay. As he said, ‘I will give you the holy and sure blessings promised to David.’
+44 13 33	God has fulfilled it for us, their children, by raising up Jesus again. As it is also written in the second Psalm: ‘You are my Son; today I have begotten you.’
+44 13 34	And about his raising him from the dead, never again to return to decay, he said this: ‘I will give you the sure mercies of David.’
 44 13 35	So it says in another place, ‘You will not let your Holy One see decay.’
 44 13 36	For when David had served God’s purpose in his own generation, he fell asleep. He was buried with his fathers, and his body decayed.
 44 13 37	But the one whom God raised from the dead did not see decay.
@@ -4257,21 +4257,21 @@
 44 13 39	Through him everyone who believes is set free from everything that you could not be set free from by the law of Moses.
 44 13 40	Take care that what the prophets said does not happen to you:
 44 13 41	‘Look, you scoffers, wonder and perish, for I am going to do something in your days that you would never believe, even if someone told you.’”
-44 13 42	As Paul and Barnabas were leaving the synagogue, the Gentiles begged them to speak further about these things on the next Sabbath.
+44 13 42	When the Jews had gone out of the synagogue, the Gentiles begged that these words might be preached to them on the next Sabbath.
 44 13 43	When the congregation was dismissed, many of the Jews and devout converts to Judaism followed Paul and Barnabas, who talked with them and urged them to keep on in the grace of God.
-44 13 44	On the next Sabbath almost the whole city gathered to hear the word of the Lord.
-44 13 45	When the Jewish leaders saw the crowds, they were filled with jealousy. They began to contradict what Paul was saying and heaped abuse on him.
+44 13 44	On the next Sabbath almost the whole city gathered to hear the word of God.
+44 13 45	When the Jews saw the crowds, they were filled with envy. They spoke against what Paul was saying, contradicting him and blaspheming.
 44 13 46	Then Paul and Barnabas answered them boldly: “We had to speak the word of God to you first. Since you reject it and do not consider yourselves worthy of eternal life, we now turn to the Gentiles.
 44 13 47	For this is what the Lord has commanded us: ‘I have made you a light for the Gentiles, so that you may bring salvation to the ends of the earth.’”
 44 13 48	When the Gentiles heard this, they were glad and honored the word of the Lord, and all who were appointed for eternal life believed.
 44 13 49	The word of the Lord spread through the whole region.
-44 13 50	But the Jewish leaders stirred up the God-fearing women of high standing and the leading men of the city. They started a persecution against Paul and Barnabas and drove them out of their region.
+44 13 50	But the Jews stirred up the devout women of high standing and the leading men of the city. They started a persecution against Paul and Barnabas and drove them out of their region.
 44 13 51	So they shook the dust off their feet as a protest against them and went to Iconium.
 44 13 52	And the disciples were filled with joy and with the Holy Spirit.
 44 14 1	At Iconium, Paul and Barnabas went together into the Jewish synagogue as usual. There they spoke so well that a great number of Jews and Greeks believed.
 44 14 2	But the Jews who refused to believe stirred up the Gentiles and poisoned their minds against the brothers.
 44 14 3	So Paul and Barnabas stayed there a long time, speaking boldly for the Lord, who confirmed the message of his grace by enabling them to do signs and wonders.
-44 14 4	The people of the city were divided. Some sided with the Jewish leaders, others with the apostles.
+44 14 4	The people of the city were divided. Some sided with the Jews, others with the apostles.
 44 14 5	When the Gentiles and Jews, together with their leaders, made a move to mistreat them and stone them,
 44 14 6	the apostles found out about it and fled to the Lycaonian cities of Lystra and Derbe and the surrounding country,
 44 14 7	where they kept on preaching the good news.
@@ -4306,14 +4306,14 @@
 44 15 8	God, who knows the heart, showed that he accepted them by giving the Holy Spirit to them, just as he did to us.
 44 15 9	He made no distinction between us and them, for he cleansed their hearts by faith.
 44 15 10	Now then, why do you test God by putting on the necks of the disciples a yoke that neither we nor our fathers have been able to bear?
-44 15 11	No! We believe it is through the grace of our Lord Jesus Christ that we are saved, just as they are.”
+44 15 11	No! We believe that through the grace of the Lord Jesus Christ we will be saved, just as they will.”
 44 15 12	The whole assembly became silent as they listened to Barnabas and Paul telling about the signs and wonders God had done among the Gentiles through them.
 44 15 13	When they finished, James spoke up: “Brothers, listen to me.
 44 15 14	Simon has described how God first showed his concern by taking from the Gentiles a people for his name.
 44 15 15	The words of the prophets agree with this, as it is written:
 44 15 16	‘After this I will return and rebuild David’s fallen tent. Its ruins I will rebuild, and I will restore it,
-44 15 17	so that the rest of mankind may seek the Lord, and all the Gentiles who bear my name, says the Lord, who does these things’
-44 15 18	that have been known to God from the beginning of the world.
+44 15 17	so that the rest of mankind may seek the Lord, and all the Gentiles who are called by my name, says the Lord, who does all these things.’
+44 15 18	All his works are known to God from the beginning of the world.
 44 15 19	It is my judgment, therefore, that we should not make it difficult for the Gentiles who are turning to God.
 44 15 20	Instead we should write to them, telling them to stay away from food polluted by idols, from sexual immorality, from the meat of strangled animals and from blood.
 44 15 21	For the law of Moses has been preached in every city from the earliest times and is read in the synagogues on every Sabbath.”
@@ -4335,7 +4335,7 @@
 44 15 37	Barnabas wanted to take John, also called Mark, with them,
 44 15 38	but Paul did not think it wise to take him, because he had deserted them in Pamphylia and had not continued with them in the work.
 44 15 39	They had such a sharp disagreement that they parted company. Barnabas took Mark and sailed for Cyprus,
-44 15 40	but Paul chose Silas and left, commended by the brothers to the grace of the Lord.
+44 15 40	but Paul chose Silas and left, commended by the brothers to the grace of God.
 44 15 41	He went through Syria and Cilicia, strengthening the churches.
 44 16 1	Paul came to Derbe and then to Lystra. A disciple named Timothy lived there. His mother was a Jewish believer, but his father was a Greek.
 44 16 2	The brothers at Lystra and Iconium spoke well of him.
@@ -4346,10 +4346,10 @@
 44 16 7	When they came to the border of Mysia, they tried to enter Bithynia, but the Spirit would not allow them to.
 44 16 8	So they passed by Mysia and went down to Troas.
 44 16 9	During the night Paul had a vision of a man of Macedonia standing and begging him, “Come over to Macedonia and help us.”
-44 16 10	After Paul had seen the vision, we got ready at once to leave for Macedonia, concluding that God had called us to preach the gospel to them.
+44 16 10	After Paul had seen the vision, we got ready at once to leave for Macedonia, concluding that the Lord had called us to preach the gospel to them.
 44 16 11	From Troas we put out to sea and sailed straight for Samothrace, and the next day on to Neapolis.
 44 16 12	From there we traveled to Philippi, a Roman colony and the leading city of that district of Macedonia. We stayed there several days.
-44 16 13	On the Sabbath we went outside the city gate to the river, where we expected to find a place of prayer. We sat down and began to speak to the women who had gathered there.
+44 16 13	On the Sabbath we went outside the city to a riverside, where people usually gathered to pray. We sat down and began to speak to the women who had gathered there.
 44 16 14	One of those listening was a woman named Lydia, a dealer in purple cloth from the city of Thyatira, who was a worshiper of God. The Lord opened her heart to respond to Paul’s message.
 44 16 15	When she and the members of her household were baptized, she invited us to her home. “If you consider me a believer in the Lord,” she said, “come and stay at my house.” And she persuaded us.
 44 16 16	Once, when we were going to the place of prayer, we were met by a slave girl who had a spirit that let her foretell the future. She earned a great deal of money for her owners by fortune-telling.
@@ -4398,12 +4398,12 @@
 44 17 19	Then they took him and brought him to a meeting of the Areopagus, where they said to him, “May we know what this new teaching is that you are presenting?
 44 17 20	You are bringing some strange ideas to our ears, and we would like to know what they mean.”
 44 17 21	(All the Athenians and the foreigners who lived there spent their time doing nothing but talking about and listening to the latest ideas.)
-44 17 22	Paul then stood up in the meeting of the Areopagus and said: “Men of Athens! I see that in every way you are very religious.
-44 17 23	For as I walked around and looked carefully at the objects of your worship, I even found an altar with this inscription: TO AN UNKNOWN GOD. So you are worshiping something you do not know, and this is what I am going to proclaim to you.
+44 17 22	Paul then stood in the middle of Mars Hill and said: “Men of Athens! I see that in every way you are very superstitious.
+44 17 23	For as I walked around and looked at the objects of your worship, I found an altar with this inscription: TO THE UNKNOWN GOD. The one you worship without knowing him is the one I am proclaiming to you.
 44 17 24	The God who made the world and everything in it is the Lord of heaven and earth and does not live in temples built by human hands.
 44 17 25	He is not served by human hands, as if he needed anything. Rather, he himself gives everyone life and breath and everything else.
-44 17 26	From one man he made every nation of mankind to live on the whole face of the earth, and he marked out their appointed times in history and the boundaries of their lands.
-44 17 27	God did this so that people would seek him and perhaps reach out for him and find him, though he is not far from any one of us.
+44 17 26	From one blood he made every nation of mankind to live on the whole face of the earth, and he set their appointed times and the boundaries of where they would live.
+44 17 27	He did this so that they would seek the Lord, and perhaps reach out for him and find him, though he is not far from any one of us.
 44 17 28	‘For in him we live and move and have our being.’ As some of your own poets have said, ‘We are his offspring.’
 44 17 29	Since we are God’s offspring, we should not think that the divine being is like gold or silver or stone, an image made by human design and skill.
 44 17 30	In the past God overlooked such ignorance, but now he commands all people everywhere to repent.
@@ -4415,9 +4415,9 @@
 44 18 2	There he met a Jew named Aquila, a native of Pontus, who had recently come from Italy with his wife Priscilla, because Claudius had ordered all Jews to leave Rome. Paul went to see them,
 44 18 3	and because he was a tentmaker as they were, he stayed and worked with them.
 44 18 4	Every Sabbath he reasoned in the synagogue, trying to persuade Jews and Greeks.
-44 18 5	When Silas and Timothy came from Macedonia, Paul gave himself fully to preaching, testifying to the Jews that Jesus was the Christ.
+44 18 5	When Silas and Timothy came from Macedonia, Paul was pressed in his spirit, and he testified to the Jews that Jesus was the Christ.
 44 18 6	But when they opposed Paul and became abusive, he shook out his clothes in protest and said to them, “Your blood be on your own heads! I am innocent of it. From now on I will go to the Gentiles.”
-44 18 7	Then Paul left the synagogue and went next door to the house of Titius Justus, a worshiper of God.
+44 18 7	Then Paul left there and went into the house of a man named Justus, a worshiper of God, whose house was right next to the synagogue.
 44 18 8	Crispus, the leader of the synagogue, and his entire household believed in the Lord. And many of the Corinthians who heard Paul believed and were baptized.
 44 18 9	One night the Lord spoke to Paul in a vision: “Do not be afraid. Keep on speaking; do not be silent.
 44 18 10	For I am with you, and no one is going to attack and harm you, because I have many people in this city.”
@@ -4427,7 +4427,7 @@
 44 18 14	Just as Paul was about to speak, Gallio said to them, “If you Jews were making a complaint about some crime or serious wrongdoing, it would be reasonable for me to listen to you.
 44 18 15	But since it involves questions about words and names and your own law, settle the matter yourselves. I will not be a judge of such things.”
 44 18 16	So he had them driven away from the place of judgment.
-44 18 17	Then the crowd turned on Sosthenes, the leader of the synagogue, and beat him in front of the judgment seat. But Gallio showed no concern whatever.
+44 18 17	Then all the Greeks seized Sosthenes, the leader of the synagogue, and beat him in front of the judgment seat. But Gallio cared nothing about any of it.
 44 18 18	Paul stayed on in Corinth for some time. Then he said good-bye to the brothers and sailed for Syria, accompanied by Priscilla and Aquila. Before he sailed, he had his hair cut off at Cenchreae because of a vow he had taken.
 44 18 19	They arrived at Ephesus, where Paul left Priscilla and Aquila. He himself went into the synagogue and reasoned with the Jews.
 44 18 20	When they asked him to spend more time with them, he declined.
@@ -4435,7 +4435,7 @@
 44 18 22	When he landed at Caesarea, he went up and greeted the church and then went down to Antioch.
 44 18 23	After spending some time in Antioch, Paul set out from there and traveled from place to place throughout the region of Galatia and Phrygia, strengthening all the disciples.
 44 18 24	Meanwhile a Jew named Apollos, a native of Alexandria, came to Ephesus. He was an eloquent man, with a thorough knowledge of the Scriptures.
-44 18 25	He had been instructed in the way of the Lord, and he spoke with great fervor and taught about Jesus accurately, though he knew only the baptism of John.
+44 18 25	He had been instructed in the way of the Lord, and being fervent in spirit, he spoke and taught carefully the things of the Lord, though he knew only the baptism of John.
 44 18 26	He began to speak boldly in the synagogue. When Priscilla and Aquila heard him, they invited him to their home and explained to him the way of God more accurately.
 44 18 27	When Apollos wanted to go to Achaia, the brothers encouraged him and wrote to the disciples there to welcome him. When he arrived, he was a great help to those who by grace had believed.
 44 18 28	For he vigorously refuted the Jews in public debate, proving from the Scriptures that Jesus was the Christ.
@@ -4458,24 +4458,24 @@
 44 19 17	When this became known to the Jews and Greeks living in Ephesus, they were all seized with fear, and the name of the Lord Jesus was held in high honor.
 44 19 18	Many of those who believed now came and openly confessed what they had done.
 44 19 19	A number who had practiced magic brought their scrolls together and burned them publicly. When they calculated the value of the scrolls, the total came to fifty thousand pieces of silver.
-44 19 20	In this way the word of the Lord spread widely and grew in power.
+44 19 20	In this way the word of God grew mightily and prevailed.
 44 19 21	After all this had happened, Paul decided in his spirit to go to Jerusalem, passing through Macedonia and Achaia. “After I have been there,” he said, “I must visit Rome also.”
 44 19 22	He sent two of his helpers, Timothy and Erastus, to Macedonia, while he stayed in the province of Asia a little longer.
 44 19 23	About that time there arose a great disturbance about the Way.
-44 19 24	A silversmith named Demetrius, who made silver shrines of Artemis, brought in a lot of business for the craftsmen there.
+44 19 24	A silversmith named Demetrius, who made silver shrines for Diana, brought in a lot of business for the craftsmen there.
 44 19 25	He called them together, along with the workers in related trades, and said: “Men, you know that we get our wealth from this business.
 44 19 26	And you see and hear how this fellow Paul has convinced and led astray large numbers of people here in Ephesus and in practically the whole province of Asia. He says that gods made by human hands are no gods at all.
-44 19 27	There is danger not only that our trade will lose its good name, but also that the temple of the great goddess Artemis will be discredited, and the goddess herself, who is worshiped throughout the province of Asia and the world, will be robbed of her divine majesty.”
-44 19 28	When they heard this, they were furious and began shouting: “Great is Artemis of the Ephesians!”
+44 19 27	There is danger not only that our trade will come to nothing, but also that the temple of the great goddess Diana will be despised, and her greatness destroyed, she whom all Asia and the world worship.”
+44 19 28	When they heard this, they were furious and began shouting: “Great is Diana of the Ephesians!”
 44 19 29	Soon the whole city was in an uproar. The people seized Gaius and Aristarchus, Paul’s traveling companions from Macedonia, and all of them rushed together into the theater.
 44 19 30	Paul wanted to appear before the crowd, but the disciples would not let him.
 44 19 31	Even some of the officials of the province, friends of Paul, sent him a message begging him not to risk going into the theater.
 44 19 32	The assembly was in confusion. Some were shouting one thing, some another. Most of the people did not even know why they were there.
-44 19 33	The Jews in the crowd pushed Alexander to the front, and some of the crowd shouted instructions to him. He motioned for silence in order to make a defense before the people.
-44 19 34	But when they realized he was a Jew, they all shouted in unison for about two hours: “Great is Artemis of the Ephesians!”
-44 19 35	The city clerk quieted the crowd and said: “Men of Ephesus, doesn’t all the world know that the city of Ephesus is the guardian of the temple of the great Artemis and of her image, which fell from heaven?
+44 19 33	They pulled Alexander out of the crowd, the Jews pushing him forward. Alexander motioned with his hand, wanting to make a defense before the people.
+44 19 34	But when they realized he was a Jew, they all shouted with one voice for about two hours: “Great is Diana of the Ephesians!”
+44 19 35	The town clerk quieted the crowd and said: “Men of Ephesus, who does not know that the city of the Ephesians is a worshiper of the great goddess Diana and of the image that fell down from Jupiter?
 44 19 36	Since these facts cannot be denied, you ought to calm down and not do anything rash.
-44 19 37	You have brought these men here, though they have neither robbed temples nor blasphemed our goddess.
+44 19 37	You have brought these men here, though they have neither robbed temples nor blasphemed your goddess.
 44 19 38	If, then, Demetrius and his fellow craftsmen have a grievance against anybody, the courts are open and there are governors. They can press charges.
 44 19 39	If there is anything further you want to bring up, it must be settled in a legal assembly.
 44 19 40	As it is, we are in danger of being charged with rioting because of what happened today. There is no reason we can give to account for this commotion.”
@@ -4486,8 +4486,8 @@
 44 20 4	He was accompanied by Sopater of Berea; Aristarchus and Secundus from Thessalonica; Gaius from Derbe; Timothy; and Tychicus and Trophimus from the province of Asia.
 44 20 5	These men went on ahead and waited for us at Troas.
 44 20 6	But we sailed from Philippi after the Feast of Unleavened Bread, and five days later joined the others at Troas, where we stayed seven days.
-44 20 7	On the first day of the week we came together to break bread. Paul spoke to the people, and because he meant to leave the next day, he kept on talking until midnight.
-44 20 8	There were many lamps in the upstairs room where we were meeting.
+44 20 7	On the first day of the week, when the disciples came together to break bread, Paul preached to them, and because he meant to leave the next day, he kept on speaking until midnight.
+44 20 8	There were many lamps in the upstairs room where they were gathered.
 44 20 9	Seated in a window was a young man named Eutychus, who was sinking into a deep sleep as Paul talked on and on. When he was sound asleep, he fell from the third story to the ground and was picked up dead.
 44 20 10	Paul went down, threw himself on the young man and put his arms around him. “Don’t be alarmed,” he said. “His life is in him.”
 44 20 11	Then he went upstairs again, broke bread and ate. After talking until daylight, he left.
@@ -4504,14 +4504,14 @@
 44 20 22	And now, compelled by the Spirit, I am going to Jerusalem, not knowing what will happen to me there.
 44 20 23	I only know that in every city the Holy Spirit warns me that prison and hardships are waiting for me.
 44 20 24	But none of this moves me, nor do I consider my life precious to myself, if only I may finish my race with joy, and complete the task the Lord Jesus has given me: to testify to the good news of God’s grace.
-44 20 25	Now I know that none of you among whom I have gone about preaching the kingdom will ever see me again.
+44 20 25	Now I know that none of you among whom I have gone about preaching the kingdom of God will ever see my face again.
 44 20 26	Therefore I declare to you today that I am innocent of the blood of everyone.
 44 20 27	For I have not held back from declaring to you the whole purpose of God.
 44 20 28	Keep watch over yourselves and over all the flock of which the Holy Spirit has made you overseers. Be shepherds of the church of God, which he bought with his own blood.
 44 20 29	I know that after I leave, savage wolves will come in among you and will not spare the flock.
 44 20 30	Even from your own number men will arise and distort the truth in order to draw away disciples after them.
 44 20 31	So be on your guard! Remember that for three years I never stopped warning each of you night and day with tears.
-44 20 32	Now I commit you to God and to the word of his grace, which can build you up and give you an inheritance among all those who are made holy.
+44 20 32	Now, brothers, I commit you to God and to the word of his grace, which can build you up and give you an inheritance among all those who are made holy.
 44 20 33	I have not wanted anyone’s silver or gold or clothing.
 44 20 34	You yourselves know that these hands of mine have supplied my own needs and the needs of my companions.
 44 20 35	In everything I did, I showed you that by this kind of hard work we must help the weak, remembering the words the Lord Jesus himself said: ‘It is more blessed to give than to receive.’”
@@ -4537,12 +4537,12 @@
 44 21 17	When we arrived at Jerusalem, the brothers received us warmly.
 44 21 18	The next day Paul and the rest of us went to see James, and all the elders were present.
 44 21 19	Paul greeted them and reported in detail what God had done among the Gentiles through his ministry.
-44 21 20	When they heard this, they praised God. Then they said to Paul: “You see, brother, how many thousands of Jews have believed, and all of them are zealous for the law.
+44 21 20	When they heard this, they praised the Lord. Then they said to Paul: “You see, brother, how many thousands of Jews have believed, and all of them are zealous for the law.
 44 21 21	They have been told that you teach all the Jews who live among the Gentiles to turn away from Moses, telling them not to circumcise their children or live according to our customs.
-44 21 22	What shall we do? They will certainly hear that you have come.
+44 21 22	What should be done? The crowd is sure to gather, for they will hear that you have come.
 44 21 23	So do what we tell you. There are four men with us who have made a vow.
 44 21 24	Take these men, join in their purification rites, and pay their expenses so that they can have their heads shaved. Then everyone will know there is no truth in these reports about you, but that you yourself live in obedience to the law.
-44 21 25	As for the Gentile believers, we have written to them our decision that they should keep away from food sacrificed to idols, from blood, from the meat of strangled animals and from sexual immorality.”
+44 21 25	As for the Gentile believers, we have written our decision that they need keep no such thing, except that they keep away from things offered to idols, from blood, from what is strangled and from sexual immorality.”
 44 21 26	The next day Paul took the men and purified himself along with them. Then he went to the temple to give notice of the date when the days of purification would end and the offering would be made for each of them.
 44 21 27	When the seven days were nearly over, some Jews from the province of Asia saw Paul at the temple. They stirred up the whole crowd and seized him,
 44 21 28	shouting, “Men of Israel, help us! This is the man who teaches everyone everywhere against our people and our law and this place. And besides, he has brought Greeks into the temple and defiled this holy place.”
@@ -4573,11 +4573,11 @@
 44 22 13	He stood beside me and said, ‘Brother Saul, receive your sight!’ And at that very moment I was able to see him.
 44 22 14	Then he said: ‘The God of our fathers has chosen you to know his will and to see the Righteous One and to hear words from his mouth.
 44 22 15	You will be his witness to all people of what you have seen and heard.
-44 22 16	And now what are you waiting for? Get up, be baptized and wash your sins away, calling on his name.’
+44 22 16	And now what are you waiting for? Get up, be baptized and wash your sins away, calling on the name of the Lord.’
 44 22 17	When I returned to Jerusalem and was praying at the temple, I fell into a trance
 44 22 18	and saw the Lord speaking to me. ‘Quick!’ he said. ‘Leave Jerusalem immediately, because the people here will not accept your testimony about me.’
 44 22 19	‘Lord,’ I replied, ‘these people know that I went from one synagogue to another to imprison and beat those who believe in you.
-44 22 20	And when the blood of your witness Stephen was shed, I stood there giving my approval and guarding the clothes of those who were killing him.’
+44 22 20	And when the blood of your martyr Stephen was shed, I stood there giving my approval and guarding the clothes of those who were killing him.’
 44 22 21	Then the Lord said to me, ‘Go; I will send you far away to the Gentiles.’”
 44 22 22	The crowd listened to Paul until he said this. Then they raised their voices and shouted, “Rid the earth of him! He is not fit to live!”
 44 22 23	As they were shouting and throwing off their cloaks and flinging dust into the air,
@@ -4610,7 +4610,7 @@
 44 23 20	He said: “The Jews have agreed to ask you to bring Paul before the council tomorrow on the pretext of wanting more accurate information about him.
 44 23 21	Do not give in to them, because more than forty of them are waiting in ambush for him. They have taken an oath not to eat or drink until they have killed him. They are ready now, waiting only for your consent to their request.”
 44 23 22	The commander dismissed the young man and cautioned him, “Don’t tell anyone that you have reported this to me.”
-44 23 23	Then he called two of his centurions and ordered them, “Get ready a detachment of two hundred soldiers, seventy horsemen and two hundred spearmen to go to Caesarea at nine tonight.
+44 23 23	Then he called two of his centurions and ordered them, “Get ready two hundred soldiers to go to Caesarea, with seventy horsemen and two hundred spearmen, at the third hour of the night.
 44 23 24	Provide horses for Paul so that he may be taken safely to Governor Felix.”
 44 23 25	He wrote a letter as follows:
 44 23 26	Claudius Lysias, To His Excellency, Governor Felix: Greetings.
@@ -4640,18 +4640,18 @@
 44 24 15	and I have the same hope in God as these men themselves have: that there will be a resurrection of both the righteous and the wicked.
 44 24 16	So I always strive to keep my conscience clear before God and people.
 44 24 17	After an absence of several years, I came to Jerusalem to bring gifts for the poor of my nation and to present offerings.
-44 24 18	I was ceremonially clean when they found me in the temple doing this. There was no crowd with me, and I was not involved in any disturbance.
-44 24 19	But there are some Jews from the province of Asia who ought to be here before you and bring charges if they have anything against me.
+44 24 18	While I was doing this, some Jews from Asia found me in the temple, ceremonially clean. There was no crowd with me, and no disturbance.
+44 24 19	They ought to be here before you to bring charges, if they had anything against me.
 44 24 20	Or let these who are here state what crime they found in me when I stood before the council,
 44 24 21	unless it was this one thing I shouted as I stood in their presence: ‘It is about the resurrection of the dead that I am on trial before you today.’”
 44 24 22	Then Felix, who was well acquainted with the Way, adjourned the proceedings. “When Lysias the commander comes,” he said, “I will decide your case.”
 44 24 23	He ordered the centurion to keep Paul under guard but to give him some freedom and permit his friends to take care of his needs.
-44 24 24	Several days later Felix came with his wife Drusilla, who was Jewish. He sent for Paul and listened to him as he spoke about faith in Christ Jesus.
+44 24 24	Several days later Felix came with his wife Drusilla, who was Jewish. He sent for Paul and listened to him as he spoke about faith in Christ.
 44 24 25	As Paul talked about righteousness, self-control and the judgment to come, Felix was afraid and said, “That’s enough for now! You may leave. When I find it convenient, I will send for you.”
 44 24 26	At the same time he was hoping that Paul would offer him a bribe, so he sent for him often and talked with him.
 44 24 27	When two years had passed, Felix was succeeded by Porcius Festus. But because Felix wanted to do the Jews a favor, he left Paul in prison.
 44 25 1	Three days after arriving in the province, Festus went up from Caesarea to Jerusalem.
-44 25 2	There the chief priests and the Jewish leaders appeared before him and presented the charges against Paul.
+44 25 2	There the high priest and the leaders of the Jews brought charges against Paul and appealed to him,
 44 25 3	They urgently asked Festus, as a favor to them, to have Paul transferred to Jerusalem, for they were preparing an ambush to kill him along the way.
 44 25 4	Festus answered, “Paul is being held at Caesarea, and I myself am going there soon.
 44 25 5	Let some of your leaders come with me, and if the man has done anything wrong, they can press charges against him there.”
@@ -4692,12 +4692,12 @@
 44 26 13	About noon, King Agrippa, as I was on the road, I saw a light from heaven, brighter than the sun, blazing around me and my companions.
 44 26 14	We all fell to the ground, and I heard a voice saying to me in Hebrew, ‘Saul, Saul, why are you persecuting me? It is hard for you to kick against the goads.’
 44 26 15	Then I asked, ‘Who are you, Lord?’ ‘I am Jesus, whom you are persecuting,’ the Lord replied.
-44 26 16	‘Now get up and stand on your feet. I have appeared to you to appoint you as a servant and as a witness of what you have seen of me and what I will show you.
+44 26 16	‘Now get up and stand on your feet. I have appeared to you for this purpose, to appoint you as a servant and a witness both of the things you have seen and of the things in which I will appear to you.
 44 26 17	I will rescue you from your own people and from the Gentiles. I am sending you to them
 44 26 18	to open their eyes and turn them from darkness to light, and from the power of Satan to God, so that they may receive forgiveness of sins and a place among those who are made holy by faith in me.’
 44 26 19	So then, King Agrippa, I was not disobedient to the vision from heaven.
 44 26 20	First to those in Damascus, then to those in Jerusalem and in all Judea, and then to the Gentiles, I preached that they should repent and turn to God and show their repentance by their deeds.
-44 26 21	That is why some Jews seized me in the temple and tried to kill me.
+44 26 21	That is why the Jews seized me in the temple and tried to kill me.
 44 26 22	But God has helped me to this very day, so I stand here and testify to small and great alike. I am saying nothing beyond what the prophets and Moses said would happen:
 44 26 23	that the Christ would suffer, and as the first to rise from the dead, would bring the message of light to his own people and to the Gentiles.”
 44 26 24	At this point Festus interrupted Paul’s defense. “You are out of your mind, Paul!” he shouted. “Your great learning is driving you insane.”
@@ -4722,9 +4722,9 @@
 44 27 11	But the centurion, instead of listening to what Paul said, followed the advice of the pilot and of the owner of the ship.
 44 27 12	Since the harbor was not suitable to winter in, the majority decided that we should sail on, hoping to reach Phoenix and winter there. This was a harbor in Crete facing both southwest and northwest.
 44 27 13	When a gentle south wind began to blow, they thought they had gotten what they wanted. So they weighed anchor and sailed along the shore of Crete.
-44 27 14	Before very long, a wind of hurricane force, called the Northeaster, swept down from the island.
+44 27 14	Before very long, a stormy wind called Euroclydon rose up against it.
 44 27 15	The ship was caught by the storm and could not head into the wind, so we gave way to it and were driven along.
-44 27 16	As we passed to the sheltered side of a small island called Cauda, we were hardly able to secure the lifeboat.
+44 27 16	As we ran under the shelter of a small island called Clauda, we were hardly able to secure the lifeboat.
 44 27 17	When the men had hoisted it aboard, they passed ropes under the ship itself to hold it together. Because they were afraid they would run aground on the sandbars of Syrtis, they lowered the sails and let the ship be driven along.
 44 27 18	We took such a violent battering from the storm that the next day they began to throw the cargo overboard.
 44 27 19	On the third day, they threw the ship’s tackle overboard with their own hands.
@@ -4777,7 +4777,7 @@
 44 28 22	But we want to hear what your views are, for we know that people everywhere are talking against this sect.”
 44 28 23	They arranged to meet Paul on a certain day, and came in even larger numbers to the place where he was staying. From morning till evening he explained and declared to them the kingdom of God, and from the Law of Moses and from the Prophets he tried to persuade them about Jesus.
 44 28 24	Some were convinced by what he said, but others would not believe.
-44 28 25	They disagreed among themselves and began to leave after Paul had made this final statement: “The Holy Spirit spoke the truth to your fathers when he said through Isaiah the prophet:
+44 28 25	They disagreed among themselves and began to leave after Paul had made this one statement: “The Holy Spirit spoke well through Isaiah the prophet to our fathers,
 44 28 26	‘Go to this people and say, “You will be ever hearing but never understanding; you will be ever seeing but never perceiving.”
 44 28 27	For this people’s heart has become dull; they hardly hear with their ears, and they have closed their eyes. Otherwise they might see with their eyes, hear with their ears, understand with their hearts and turn, and I would heal them.’
 44 28 28	Therefore I want you to know that God’s salvation has been sent to the Gentiles, and they will listen!”
