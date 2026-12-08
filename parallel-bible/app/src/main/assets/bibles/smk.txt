@@ -7120,3 +7120,434 @@
 58 13 23	I want you to know that our brother Timothy has been released. If he comes soon, I will come with him to see you.
 58 13 24	Greet all your leaders and all the saints. Those from Italy send you greetings.
 58 13 25	Grace be with you all. Amen.
+59 1 1	James, a servant of God and of the Lord Jesus Christ, to the twelve tribes scattered among the nations: Greetings.
+59 1 2	My brothers, consider it pure joy whenever you face all kinds of trials,
+59 1 3	because you know that the testing of your faith produces endurance.
+59 1 4	And let endurance finish its work, so that you may be mature and complete, lacking nothing.
+59 1 5	If any of you lacks wisdom, let him ask God, who gives generously to everyone without finding fault, and it will be given to him.
+59 1 6	But he must ask in faith, without doubting. For the one who doubts is like a wave of the sea, blown and tossed by the wind.
+59 1 7	That person should not think he will receive anything from the Lord.
+59 1 8	He is a double-minded man, unstable in everything he does.
+59 1 9	Let the brother in humble circumstances take pride in being lifted up,
+59 1 10	and the rich in being brought low, because he will pass away like a wild flower.
+59 1 11	For the sun rises with its scorching heat and dries up the grass. Its flower falls, and its beauty is gone. In the same way the rich man will fade away even while he goes about his business.
+59 1 12	Blessed is the man who endures under trial, for when he has stood the test, he will receive the crown of life that the Lord has promised to those who love him.
+59 1 13	When someone is tempted, he should not say, "God is tempting me." For God cannot be tempted by evil, and he himself tempts no one.
+59 1 14	But each person is tempted when he is dragged away and lured by his own desire.
+59 1 15	Then desire, once it has conceived, gives birth to sin. And sin, when it is fully grown, gives birth to death.
+59 1 16	Do not be fooled, my dear brothers.
+59 1 17	Every good gift and every perfect gift is from above, coming down from the Father of lights, who does not change or shift like a shadow.
+59 1 18	By his own choice he gave us birth through the word of truth, so that we would be a kind of firstfruits of all he created.
+59 1 19	So, my dear brothers, let everyone be quick to listen, slow to speak, and slow to become angry,
+59 1 20	because human anger does not produce the righteousness God wants.
+59 1 21	So get rid of all filth and all the evil that is so common, and humbly receive the word planted in you, which is able to save your souls.
+59 1 22	But be doers of the word, and not hearers only, fooling yourselves.
+59 1 23	For anyone who hears the word but does not do it is like a man who looks at his own face in a mirror.
+59 1 24	He looks at himself, goes away, and immediately forgets what he looks like.
+59 1 25	But whoever looks closely into the perfect law of freedom and keeps at it, not forgetting what he has heard but doing it, will be blessed in what he does.
+59 1 26	If anyone thinks he is religious but does not keep a tight rein on his tongue, he fools himself, and his religion is worthless.
+59 1 27	Religion that God our Father accepts as pure and spotless is this: to look after orphans and widows in their trouble, and to keep oneself from being polluted by the world.
+59 2 1	My brothers, as believers in our glorious Lord Jesus Christ, do not show favoritism.
+59 2 2	Suppose a man comes into your meeting wearing a gold ring and fine clothes, and a poor man in shabby clothes also comes in.
+59 2 3	If you pay special attention to the man in fine clothes and say, "Here is a good seat for you," but say to the poor man, "Stand over there," or "Sit on the floor by my feet,"
+59 2 4	have you not made distinctions among yourselves and become judges with evil thoughts?
+59 2 5	Listen, my dear brothers: has not God chosen those who are poor in the eyes of the world to be rich in faith and to inherit the kingdom he promised to those who love him?
+59 2 6	But you have dishonored the poor. Is it not the rich who oppress you and drag you into court?
+59 2 7	Are they not the ones who insult the noble name by which you are called?
+59 2 8	If you really keep the royal law found in scripture, "Love your neighbor as yourself," you are doing well.
+59 2 9	But if you show favoritism, you sin and are convicted by the law as lawbreakers.
+59 2 10	For whoever keeps the whole law but stumbles at just one point is guilty of breaking all of it.
+59 2 11	For the one who said, "Do not commit adultery," also said, "Do not murder." If you do not commit adultery but do murder, you have become a lawbreaker.
+59 2 12	Speak and act as those who are going to be judged by the law of freedom.
+59 2 13	For judgment without mercy will be shown to anyone who has not been merciful. Mercy triumphs over judgment.
+59 2 14	What good is it, my brothers, if someone claims to have faith but has no deeds? Can that kind of faith save him?
+59 2 15	Suppose a brother or sister has no clothes and no food for the day.
+59 2 16	If one of you says to them, "Go in peace; keep warm and eat well," but does nothing about their physical needs, what good is that?
+59 2 17	In the same way, faith by itself, if it has no works, is dead.
+59 2 18	But someone will say, "You have faith; I have works." Show me your faith without works, and I will show you my faith by my works.
+59 2 19	You believe that there is one God. Good! Even the demons believe that, and they shudder.
+59 2 20	You foolish person, do you want proof that faith without works is useless?
+59 2 21	Was not our father Abraham shown to be righteous by what he did when he offered his son Isaac on the altar?
+59 2 22	You see that his faith and his actions were working together, and his faith was made complete by what he did.
+59 2 23	And the scripture was fulfilled that says, "Abraham believed God, and it was counted to him as righteousness," and he was called God's friend.
+59 2 24	You see that a person is shown to be righteous by what he does, and not by faith alone.
+59 2 25	In the same way, was not even Rahab the prostitute shown to be righteous by what she did when she welcomed the messengers and sent them off by a different road?
+59 2 26	For just as the body without the spirit is dead, so faith without works is dead.
+59 3 1	Not many of you should become teachers, my brothers, because you know that we who teach will be judged more strictly.
+59 3 2	For we all stumble in many ways. If anyone never stumbles in what he says, he is a perfect man, able to keep his whole body in check as well.
+59 3 3	When we put bits into the mouths of horses to make them obey us, we can turn the whole animal.
+59 3 4	Or take ships as an example. Though they are so large and are driven by strong winds, they are steered by a very small rudder wherever the pilot wants to go.
+59 3 5	In the same way, the tongue is a small part of the body, but it makes great boasts. Think how great a forest is set on fire by a small spark.
+59 3 6	The tongue also is a fire, a world of wickedness among the parts of the body. It stains the whole body, sets the whole course of life on fire, and is itself set on fire by hell.
+59 3 7	Every kind of animal, bird, reptile, and sea creature can be tamed and has been tamed by mankind,
+59 3 8	but no human being can tame the tongue. It is a restless evil, full of deadly poison.
+59 3 9	With it we praise our Lord and Father, and with it we curse people, who have been made in God's likeness.
+59 3 10	Out of the same mouth come praise and cursing. My brothers, this should not be.
+59 3 11	Can both fresh water and bitter water flow from the same spring?
+59 3 12	My brothers, can a fig tree bear olives, or a grapevine bear figs? Neither can a salt spring produce fresh water.
+59 3 13	Who is wise and understanding among you? Let him show it by his good life, by deeds done in the humility that comes from wisdom.
+59 3 14	But if you have bitter jealousy and selfish ambition in your hearts, do not boast about it or lie against the truth.
+59 3 15	Such wisdom does not come down from above, but is earthly, unspiritual, and demonic.
+59 3 16	For where there is jealousy and selfish ambition, there you will find disorder and every evil practice.
+59 3 17	But the wisdom from above is first of all pure, then peace-loving, gentle, willing to yield, full of mercy and good fruit, impartial and sincere.
+59 3 18	And a harvest of righteousness is sown in peace by those who make peace.
+59 4 1	What causes fights and quarrels among you? Don't they come from your desires that battle within you?
+59 4 2	You want something but do not get it. You kill and covet, but you cannot have what you want. You quarrel and fight. You do not have because you do not ask.
+59 4 3	When you ask, you do not receive, because you ask with wrong motives, so that you may spend what you get on your pleasures.
+59 4 4	You adulterous people, don't you know that friendship with the world is hostility toward God? So anyone who chooses to be a friend of the world becomes an enemy of God.
+59 4 5	Or do you think the scripture says for no reason that the spirit he made to live in us longs jealously?
+59 4 6	But he gives more grace. That is why it says, "God opposes the proud but gives grace to the humble."
+59 4 7	So submit yourselves to God. Resist the devil, and he will run from you.
+59 4 8	Come near to God, and he will come near to you. Wash your hands, you sinners, and purify your hearts, you double-minded.
+59 4 9	Grieve, mourn, and weep. Let your laughter turn to mourning and your joy to gloom.
+59 4 10	Humble yourselves before the Lord, and he will lift you up.
+59 4 11	Brothers, do not speak against one another. Anyone who speaks against his brother or judges him speaks against the law and judges it. And if you judge the law, you are not keeping it, but sitting in judgment on it.
+59 4 12	There is only one Lawgiver and Judge, the one who is able to save and destroy. But who are you to judge your neighbor?
+59 4 13	Now listen, you who say, "Today or tomorrow we will go to this or that city, spend a year there, do business, and make money."
+59 4 14	You do not even know what will happen tomorrow. What is your life? You are a mist that appears for a little while and then vanishes.
+59 4 15	Instead, you ought to say, "If the Lord wills, we will live and do this or that."
+59 4 16	As it is, you boast in your arrogance. All such boasting is evil.
+59 4 17	So whoever knows the good he ought to do and does not do it, for him it is sin.
+59 5 1	Now listen, you rich people, weep and wail because of the misery that is coming on you.
+59 5 2	Your wealth has rotted, and moths have eaten your clothes.
+59 5 3	Your gold and silver are corroded, and their corrosion will testify against you and eat your flesh like fire. You have piled up treasure in the last days.
+59 5 4	Look! The wages you failed to pay the workers who mowed your fields are crying out against you. The cries of the harvesters have reached the ears of the Lord of hosts.
+59 5 5	You have lived on earth in luxury and self-indulgence. You have fattened your hearts as if for the day of slaughter.
+59 5 6	You have condemned and murdered the innocent one, who was not opposing you.
+59 5 7	So be patient, brothers, until the Lord comes. See how the farmer waits for the precious crop from the land, being patient with it until it gets the early and late rains.
+59 5 8	You too must be patient. Strengthen your hearts, because the Lord's coming is near.
+59 5 9	Do not grumble against one another, brothers, or you will be judged. Look, the Judge is standing at the door!
+59 5 10	Brothers, as an example of patience in suffering, take the prophets who spoke in the name of the Lord.
+59 5 11	We count as blessed those who have endured. You have heard of Job's endurance and have seen how the Lord finally dealt with him. The Lord is full of compassion and mercy.
+59 5 12	Above all, my brothers, do not swear, not by heaven or by earth or by anything else. Let your "yes" be yes and your "no" be no, so that you will not fall under judgment.
+59 5 13	Is anyone among you suffering? Let him pray. Is anyone cheerful? Let him sing praises.
+59 5 14	Is anyone among you sick? Let him call the elders of the church, and let them pray over him, anointing him with oil in the name of the Lord.
+59 5 15	And the prayer offered in faith will make the sick person well, and the Lord will raise him up. If he has sinned, he will be forgiven.
+59 5 16	So confess your sins to one another and pray for one another, so that you may be healed. The earnest prayer of a righteous person has great power.
+59 5 17	Elijah was a man just like us. He prayed earnestly that it would not rain, and it did not rain on the land for three years and six months.
+59 5 18	Then he prayed again, and the sky gave rain, and the earth produced its crops.
+59 5 19	My brothers, if one of you wanders from the truth and someone brings him back,
+59 5 20	let him know that whoever turns a sinner from the error of his way will save his soul from death and cover a multitude of sins.
+60 1 1	From Peter, an apostle of Jesus Christ, to God's chosen people who live as strangers scattered throughout Pontus, Galatia, Cappadocia, Asia, and Bithynia,
+60 1 2	chosen according to the foreknowledge of God the Father, through the Spirit's work of making you holy, to obey Jesus Christ and be sprinkled with his blood: May grace and peace be yours in abundance.
+60 1 3	Blessed be the God and Father of our Lord Jesus Christ! In his great mercy he has given us new birth into a living hope through the resurrection of Jesus Christ from the dead,
+60 1 4	and into an inheritance that can never perish, spoil, or fade, kept in heaven for you.
+60 1 5	Through faith you are guarded by God's power until the coming of the salvation that is ready to be revealed in the last time.
+60 1 6	In this you greatly rejoice, though for a little while, if it must be, you are grieved by various trials.
+60 1 7	These have come so that your faith, which is worth much more than gold that perishes even though it is tested by fire, may be proved genuine and result in praise, glory, and honor when Jesus Christ is revealed.
+60 1 8	Though you have not seen him, you love him. Though you do not see him now, you believe in him and are filled with a joy that is too great for words and full of glory,
+60 1 9	because you are receiving the goal of your faith, the salvation of your souls.
+60 1 10	The prophets who spoke of the grace that was to come to you searched and studied carefully about this salvation.
+60 1 11	They tried to find out the time and circumstances the Spirit of Christ in them was pointing to when he told in advance about the sufferings of Christ and the glories that would follow.
+60 1 12	It was revealed to them that they were serving not themselves but you, in speaking of the things that have now been told to you by those who preached the gospel to you by the Holy Spirit sent from heaven. Even angels long to look into these things.
+60 1 13	So prepare your minds for action. Keep a clear head, and set your hope fully on the grace that will be brought to you when Jesus Christ is revealed.
+60 1 14	As obedient children, do not shape your lives by the desires you had when you lived in ignorance.
+60 1 15	But just as the one who called you is holy, so be holy in everything you do,
+60 1 16	for it is written, "Be holy, because I am holy."
+60 1 17	And if you call on the Father who judges each person's work without favoritism, live your time here as strangers in reverent fear.
+60 1 18	For you know that you were not bought back with things that perish, such as silver or gold, from the empty way of life handed down to you from your ancestors,
+60 1 19	but with the precious blood of Christ, like that of a lamb without blemish or spot.
+60 1 20	He was chosen before the creation of the world, but was revealed in these last times for your sake.
+60 1 21	Through him you believe in God, who raised him from the dead and gave him glory, so that your faith and hope are in God.
+60 1 22	Now that you have purified yourselves by obeying the truth through the Spirit, so that you have sincere love for your brothers, love one another deeply, from a pure heart.
+60 1 23	For you have been born again, not of seed that perishes, but of seed that cannot perish, through the living and lasting word of God.
+60 1 24	For, "All people are like grass, and all their glory like the flowers of the field. The grass withers and the flower falls,
+60 1 25	but the word of the Lord lasts forever." And this is the word that was preached to you as good news.
+60 2 1	So put away all malice and all deceit, hypocrisy, envy, and every kind of slander.
+60 2 2	Like newborn babies, long for the pure milk of the word, so that by it you may grow up in your salvation,
+60 2 3	now that you have tasted that the Lord is good.
+60 2 4	As you come to him, the living stone rejected by men but chosen by God and precious to him,
+60 2 5	you also, like living stones, are being built into a spiritual house, to be a holy priesthood, offering spiritual sacrifices acceptable to God through Jesus Christ.
+60 2 6	For it says in scripture, "See, I lay in Zion a chief cornerstone, chosen and precious, and the one who believes in him will never be put to shame."
+60 2 7	So to you who believe, he is precious. But to those who do not believe, "The stone the builders rejected has become the cornerstone,"
+60 2 8	and, "a stone that makes people stumble and a rock that makes them fall." They stumble because they disobey the word, and that is what they were destined for.
+60 2 9	But you are a chosen people, a royal priesthood, a holy nation, a people belonging to God, so that you may declare the praises of the one who called you out of darkness into his wonderful light.
+60 2 10	Once you were not a people, but now you are the people of God. Once you had not received mercy, but now you have received mercy.
+60 2 11	Dear friends, I urge you as strangers and exiles to keep away from the desires of the flesh, which wage war against your soul.
+60 2 12	Live such good lives among the Gentiles that, even though they accuse you of doing wrong, they may see your good deeds and glorify God on the day he visits us.
+60 2 13	Submit yourselves for the Lord's sake to every human authority: whether to the king as the one in highest authority,
+60 2 14	or to governors, who are sent by him to punish those who do wrong and to praise those who do right.
+60 2 15	For it is God's will that by doing good you should silence the ignorant talk of foolish people.
+60 2 16	Live as free people, but do not use your freedom as a cover-up for evil. Live as servants of God.
+60 2 17	Honor everyone. Love the family of believers. Fear God. Honor the king.
+60 2 18	Servants, submit yourselves to your masters with all respect, not only to those who are good and gentle, but also to those who are harsh.
+60 2 19	For it is commendable if someone bears up under the pain of unjust suffering because he is mindful of God.
+60 2 20	But what credit is it if you are beaten for doing wrong and you endure it? But if you suffer for doing good and you endure it, this is commendable before God.
+60 2 21	To this you were called, because Christ also suffered for you, leaving you an example, so that you would follow in his steps.
+60 2 22	"He committed no sin, and no deceit was found in his mouth."
+60 2 23	When they insulted him, he did not insult them back. When he suffered, he made no threats. Instead he entrusted himself to the one who judges justly.
+60 2 24	He himself carried our sins in his body on the cross, so that we might die to sins and live for righteousness. By his wounds you have been healed.
+60 2 25	For you were like sheep going astray, but now you have returned to the Shepherd and Overseer of your souls.
+60 3 1	In the same way, wives, submit to your own husbands, so that if any of them do not obey the word, they may be won over without words by the way their wives live,
+60 3 2	when they see the purity and reverence of your lives.
+60 3 3	Do not let your beauty come from outward things, such as braided hair, gold jewelry, or fine clothes.
+60 3 4	Instead, let it come from the hidden person of the heart, the lasting beauty of a gentle and quiet spirit, which is very precious in God's sight.
+60 3 5	For this is how the holy women of the past who hoped in God used to make themselves beautiful. They submitted to their own husbands,
+60 3 6	like Sarah, who obeyed Abraham and called him her master. You are her daughters if you do what is right and do not give way to fear.
+60 3 7	In the same way, husbands, live with your wives with understanding, showing them honor as the weaker partner and as heirs with you of the gracious gift of life, so that nothing will hinder your prayers.
+60 3 8	Finally, all of you, be like-minded, be sympathetic, love one another as brothers, be compassionate and humble.
+60 3 9	Do not repay evil with evil or insult with insult. Instead, repay with a blessing, because you were called to this so that you may inherit a blessing.
+60 3 10	For, "Whoever wants to love life and see good days must keep his tongue from evil and his lips from speaking deceit.
+60 3 11	He must turn away from evil and do good; he must seek peace and pursue it.
+60 3 12	For the eyes of the Lord are on the righteous, and his ears are open to their prayer, but the face of the Lord is against those who do evil."
+60 3 13	Who is going to harm you if you are eager to do good?
+60 3 14	But even if you should suffer for doing what is right, you are blessed. Do not be afraid of what they fear, and do not be troubled.
+60 3 15	But in your hearts honor Christ the Lord as holy. Always be ready to give an answer to anyone who asks you the reason for the hope that is in you, but do it with gentleness and respect,
+60 3 16	keeping a clear conscience, so that those who speak against your good conduct in Christ will be ashamed of their slander.
+60 3 17	For it is better, if it is God's will, to suffer for doing good than for doing evil.
+60 3 18	For Christ also suffered once for sins, the righteous for the unrighteous, to bring you to God. He was put to death in the body but made alive by the Spirit,
+60 3 19	in which he also went and preached to the spirits in prison,
+60 3 20	who had disobeyed long ago when God waited patiently in the days of Noah while the ark was being built. In it only a few people, eight in all, were brought safely through the water.
+60 3 21	And this water is a picture of baptism, which now saves you also. It is not the removal of dirt from the body, but the pledge of a good conscience toward God. It saves you by the resurrection of Jesus Christ,
+60 3 22	who has gone into heaven and is at God's right hand, with angels, authorities, and powers made subject to him.
+60 4 1	Since Christ suffered in the body, arm yourselves with the same attitude, because whoever has suffered in the body is done with sin.
+60 4 2	As a result, he does not live the rest of his earthly life for human desires, but for the will of God.
+60 4 3	For you have spent enough time in the past doing what the Gentiles like to do: living in indecency, lust, drunkenness, wild parties, drinking bouts, and disgusting idolatry.
+60 4 4	They are surprised that you no longer join them in the same flood of wild living, and they insult you.
+60 4 5	But they will have to give an account to the one who is ready to judge the living and the dead.
+60 4 6	For this is why the gospel was preached even to those who are now dead, so that though they were judged in the body as people are, they might live in the spirit as God does.
+60 4 7	The end of all things is near. So be clear-headed and self-controlled, so that you can pray.
+60 4 8	Above all, love one another deeply, because love covers a multitude of sins.
+60 4 9	Show hospitality to one another without grumbling.
+60 4 10	Each of you should use whatever gift you have received to serve others, as faithful managers of God's grace in its many forms.
+60 4 11	If anyone speaks, he should speak as one who speaks the very words of God. If anyone serves, he should do it with the strength God supplies, so that in everything God may be glorified through Jesus Christ. To him be the glory and the power forever and ever. Amen.
+60 4 12	Dear friends, do not be surprised at the fiery trial that has come on you to test you, as though something strange were happening to you.
+60 4 13	But rejoice that you share in the sufferings of Christ, so that you may be overjoyed when his glory is revealed.
+60 4 14	If you are insulted because of the name of Christ, you are blessed, for the Spirit of glory and of God rests on you. On their side he is spoken against, but on your side he is glorified.
+60 4 15	But none of you should suffer as a murderer, a thief, a wrongdoer, or a meddler in other people's affairs.
+60 4 16	But if anyone suffers as a Christian, he should not be ashamed, but should glorify God because he bears that name.
+60 4 17	For it is time for judgment to begin with the household of God. And if it begins with us, what will the outcome be for those who do not obey the gospel of God?
+60 4 18	And, "If it is hard for the righteous to be saved, what will become of the ungodly and the sinner?"
+60 4 19	So those who suffer according to God's will should entrust their souls to their faithful Creator and keep on doing good.
+60 5 1	To the elders among you I appeal as a fellow elder, a witness of the sufferings of Christ, and one who will also share in the glory to be revealed:
+60 5 2	shepherd God's flock that is among you, watching over it, not because you must, but willingly; not greedy for money, but eager to serve.
+60 5 3	Do not lord it over those entrusted to you, but be examples to the flock.
+60 5 4	And when the Chief Shepherd appears, you will receive the crown of glory that will never fade away.
+60 5 5	In the same way, you who are younger, submit to the elders. All of you, clothe yourselves with humility toward one another, because "God opposes the proud but gives grace to the humble."
+60 5 6	So humble yourselves under God's mighty hand, so that he may lift you up at the right time.
+60 5 7	Throw all your worries on him, because he cares for you.
+60 5 8	Be clear-headed and alert. Your enemy the devil prowls around like a roaring lion, looking for someone to devour.
+60 5 9	Resist him, standing firm in the faith, knowing that your brothers throughout the world are going through the same kind of sufferings.
+60 5 10	And after you have suffered for a little while, the God of all grace, who called you to his eternal glory in Christ, will himself restore you and make you strong, firm, and steady.
+60 5 11	To him be the glory and the power forever and ever. Amen.
+60 5 12	With the help of Silvanus, whom I consider a faithful brother, I have written to you briefly, to encourage you and to testify that this is the true grace of God. Stand firm in it.
+60 5 13	The church in Babylon, chosen together with you, sends you greetings, and so does my son Mark.
+60 5 14	Greet one another with a kiss of love. Peace to all of you who are in Christ. Amen.
+61 1 1	From Simon Peter, a servant and apostle of Jesus Christ, to those who through the righteousness of our God and Savior Jesus Christ have received a faith as precious as ours:
+61 1 2	May grace and peace be yours in abundance through the knowledge of God and of Jesus our Lord.
+61 1 3	His divine power has given us everything we need for life and godliness through the knowledge of the one who called us by his own glory and goodness.
+61 1 4	Through these he has given us his very great and precious promises, so that through them you may share in the divine nature, having escaped the corruption in the world caused by evil desire.
+61 1 5	For this very reason, make every effort to add goodness to your faith, and knowledge to goodness,
+61 1 6	and self-control to knowledge, and endurance to self-control, and godliness to endurance,
+61 1 7	and brotherly kindness to godliness, and love to brotherly kindness.
+61 1 8	For if you have these qualities and they keep growing, they will keep you from being useless and unfruitful in your knowledge of our Lord Jesus Christ.
+61 1 9	But whoever lacks them is blind and shortsighted, and has forgotten that he was cleansed from his past sins.
+61 1 10	So, brothers, be all the more eager to make your calling and choosing sure. For if you do these things, you will never stumble.
+61 1 11	And in this way you will be richly welcomed into the eternal kingdom of our Lord and Savior Jesus Christ.
+61 1 12	So I will always remind you of these things, even though you know them and are firmly established in the truth you now have.
+61 1 13	I think it is right, as long as I live in the tent of this body, to stir you up by reminding you,
+61 1 14	because I know that I will soon put aside this tent, as our Lord Jesus Christ has made clear to me.
+61 1 15	And I will make every effort to see that after my departure you will always be able to remember these things.
+61 1 16	For we did not follow cleverly invented stories when we told you about the power and coming of our Lord Jesus Christ. We were eyewitnesses of his majesty.
+61 1 17	For he received honor and glory from God the Father when the voice came to him from the Majestic Glory, saying, "This is my beloved Son, with whom I am well pleased."
+61 1 18	We ourselves heard this voice come from heaven when we were with him on the holy mountain.
+61 1 19	And we have the prophetic word made even more sure. You will do well to pay attention to it, as to a lamp shining in a dark place, until the day dawns and the morning star rises in your hearts.
+61 1 20	Above all, understand this: no prophecy of scripture came from the prophet's own interpretation.
+61 1 21	For prophecy never came by the will of man, but holy men of God spoke as they were carried along by the Holy Spirit.
+61 2 1	But there were also false prophets among the people, just as there will be false teachers among you. They will secretly bring in destructive heresies, even denying the Master who bought them, and so bring swift destruction on themselves.
+61 2 2	Many will follow their shameless ways, and because of them the way of truth will be spoken against.
+61 2 3	In their greed they will exploit you with made-up stories. Their judgment, pronounced long ago, is not idle, and their destruction is not asleep.
+61 2 4	For God did not spare the angels when they sinned, but threw them into hell and handed them over to chains of darkness, to be held for judgment.
+61 2 5	He did not spare the ancient world, but protected Noah, a preacher of righteousness, along with seven others, when he brought the flood on the world of the ungodly.
+61 2 6	He condemned the cities of Sodom and Gomorrah by burning them to ashes, making them an example of what is going to happen to the ungodly.
+61 2 7	And he rescued Lot, a righteous man, who was distressed by the depraved conduct of the lawless
+61 2 8	(for that righteous man, living among them day after day, was tormented in his righteous soul by the lawless deeds he saw and heard).
+61 2 9	So the Lord knows how to rescue the godly from trials and to hold the unrighteous for punishment on the day of judgment,
+61 2 10	especially those who follow the corrupt desires of the flesh and despise authority. Bold and arrogant, they are not afraid to slander glorious beings.
+61 2 11	Yet even angels, who are greater in strength and power, do not bring a slanderous accusation against them before the Lord.
+61 2 12	But these people are like unreasoning animals, creatures of instinct, born to be caught and destroyed. They slander what they do not understand, and they too will perish in their own corruption.
+61 2 13	They will be paid back with harm for the harm they have done. They think it a pleasure to carouse in broad daylight. They are stains and blemishes, reveling in their deceptions while they feast with you.
+61 2 14	Their eyes are full of adultery and never stop sinning. They lure unstable people. Their hearts are trained in greed. They are an accursed brood!
+61 2 15	They have left the straight road and wandered off to follow the way of Balaam son of Bosor, who loved the wages of wickedness.
+61 2 16	But he was rebuked for his wrongdoing by a donkey that could not speak. It spoke with a human voice and stopped the prophet's madness.
+61 2 17	These people are springs without water and mists driven by a storm. Blackest darkness is reserved for them.
+61 2 18	For they speak loud, empty boasts, and by appealing to the lustful desires of the flesh they lure those who are just escaping from people who live in error.
+61 2 19	They promise them freedom, while they themselves are slaves of corruption. For a person is a slave to whatever has mastered him.
+61 2 20	If they have escaped the corruption of the world by knowing our Lord and Savior Jesus Christ, and then are again tangled up in it and overcome, they are worse off at the end than they were at the beginning.
+61 2 21	It would have been better for them never to have known the way of righteousness than to have known it and then to turn away from the holy command passed on to them.
+61 2 22	What has happened to them shows that the proverb is true: "A dog returns to its vomit," and, "A washed pig goes back to wallowing in the mud."
+61 3 1	Dear friends, this is now my second letter to you. In both of them I have tried to stir up your sincere minds by way of reminder,
+61 3 2	so that you will remember the words spoken long ago by the holy prophets and the command of our Lord and Savior given through your apostles.
+61 3 3	First of all, you must understand that in the last days scoffers will come, mocking and following their own evil desires.
+61 3 4	They will say, "Where is this 'coming' he promised? Ever since our fathers died, everything goes on as it has since the beginning of creation."
+61 3 5	But they deliberately forget that long ago by God's word the heavens came into being, and the earth was formed out of water and by water.
+61 3 6	By water also the world of that time was flooded and destroyed.
+61 3 7	By the same word the present heavens and earth are being kept for fire, held until the day of judgment and destruction of the ungodly.
+61 3 8	But do not forget this one thing, dear friends: with the Lord one day is like a thousand years, and a thousand years are like one day.
+61 3 9	The Lord is not slow to keep his promise, as some count slowness. Instead he is patient with you, not wanting anyone to perish, but wanting everyone to come to repentance.
+61 3 10	But the day of the Lord will come like a thief. On that day the heavens will pass away with a roar, the elements will melt in the fierce heat, and the earth and everything done on it will be burned up.
+61 3 11	Since everything will be destroyed in this way, what kind of people ought you to be? You ought to live holy and godly lives,
+61 3 12	as you look forward to the day of God and hurry its coming. That day will bring the destruction of the heavens by fire, and the elements will melt in the heat.
+61 3 13	But in keeping with his promise we are looking forward to new heavens and a new earth, where righteousness lives.
+61 3 14	So, dear friends, since you are looking forward to these things, make every effort to be found by him at peace, spotless and blameless.
+61 3 15	And consider the patience of our Lord as salvation, just as our dear brother Paul also wrote to you with the wisdom God gave him.
+61 3 16	He writes the same way in all his letters, speaking of these things. His letters contain some things that are hard to understand, which ignorant and unstable people twist, as they do the other scriptures, to their own destruction.
+61 3 17	So, dear friends, since you already know this, be on your guard, so that you are not carried away by the error of the lawless and lose your own firm footing.
+61 3 18	But grow in the grace and knowledge of our Lord and Savior Jesus Christ. To him be glory both now and forever. Amen.
+62 1 1	We are writing about what was from the beginning, what we have heard, what we have seen with our own eyes, what we have looked at and touched with our hands: the Word of life.
+62 1 2	(The life was revealed, and we have seen it and testify to it. We announce to you the eternal life that was with the Father and was revealed to us.)
+62 1 3	We announce to you what we have seen and heard, so that you too may have fellowship with us. And our fellowship is with the Father and with his Son Jesus Christ.
+62 1 4	We are writing these things so that our joy may be complete.
+62 1 5	This is the message we have heard from him and announce to you: God is light, and in him there is no darkness at all.
+62 1 6	If we say we have fellowship with him while we walk in darkness, we lie and do not live by the truth.
+62 1 7	But if we walk in the light, as he is in the light, we have fellowship with one another, and the blood of Jesus Christ his Son cleanses us from all sin.
+62 1 8	If we say we have no sin, we fool ourselves, and the truth is not in us.
+62 1 9	If we confess our sins, he is faithful and just and will forgive us our sins and cleanse us from all unrighteousness.
+62 1 10	If we say we have not sinned, we make him a liar, and his word is not in us.
+62 2 1	My little children, I am writing these things to you so that you will not sin. But if anyone does sin, we have one who speaks to the Father in our defense, Jesus Christ the Righteous One.
+62 2 2	He is the atoning sacrifice for our sins, and not only for ours but also for the sins of the whole world.
+62 2 3	This is how we know that we have come to know him: if we keep his commands.
+62 2 4	Whoever says, "I know him," but does not keep his commands is a liar, and the truth is not in him.
+62 2 5	But whoever keeps his word, in him the love of God is truly made complete. This is how we know we are in him:
+62 2 6	whoever says he lives in him must walk just as Jesus walked.
+62 2 7	Brothers, I am not writing you a new command, but an old one that you have had from the beginning. This old command is the message you have heard from the beginning.
+62 2 8	Yet I am writing you a new command, and its truth is seen in him and in you, because the darkness is passing away and the true light is already shining.
+62 2 9	Whoever says he is in the light but hates his brother is still in darkness.
+62 2 10	Whoever loves his brother lives in the light, and there is nothing in him to make him stumble.
+62 2 11	But whoever hates his brother is in darkness and walks around in darkness. He does not know where he is going, because the darkness has blinded his eyes.
+62 2 12	I am writing to you, little children, because your sins have been forgiven for his name's sake.
+62 2 13	I am writing to you, fathers, because you know him who is from the beginning. I am writing to you, young men, because you have overcome the evil one. I am writing to you, little children, because you know the Father.
+62 2 14	I have written to you, fathers, because you know him who is from the beginning. I have written to you, young men, because you are strong, the word of God lives in you, and you have overcome the evil one.
+62 2 15	Do not love the world or the things in the world. If anyone loves the world, the love of the Father is not in him.
+62 2 16	For everything in the world, the cravings of the flesh, the cravings of the eyes, and the pride of life, does not come from the Father but from the world.
+62 2 17	The world and its desires are passing away, but whoever does the will of God lives forever.
+62 2 18	Little children, it is the last hour. And just as you heard that the antichrist is coming, even now many antichrists have come. This is how we know it is the last hour.
+62 2 19	They went out from us, but they did not really belong to us. If they had belonged to us, they would have stayed with us. But they went out, so that it would be plain that none of them belonged to us.
+62 2 20	But you have an anointing from the Holy One, and you all know the truth.
+62 2 21	I have not written to you because you do not know the truth, but because you do know it, and because no lie comes from the truth.
+62 2 22	Who is the liar? It is the one who denies that Jesus is the Christ. This is the antichrist: the one who denies the Father and the Son.
+62 2 23	No one who denies the Son has the Father. Whoever acknowledges the Son has the Father also.
+62 2 24	As for you, let what you heard from the beginning remain in you. If it does, you also will remain in the Son and in the Father.
+62 2 25	And this is what he has promised us: eternal life.
+62 2 26	I have written these things to you about those who are trying to lead you astray.
+62 2 27	But as for you, the anointing you received from him remains in you, and you do not need anyone to teach you. His anointing teaches you about everything, and it is true and not a lie. So just as it has taught you, remain in him.
+62 2 28	And now, little children, remain in him, so that when he appears we may be confident and not shrink away from him in shame at his coming.
+62 2 29	If you know that he is righteous, you know that everyone who does what is right has been born of him.
+62 3 1	See what great love the Father has given us, that we should be called children of God! That is why the world does not know us: because it did not know him.
+62 3 2	Dear friends, we are now children of God, and what we will be has not yet been revealed. But we know that when he appears, we will be like him, because we will see him as he is.
+62 3 3	And everyone who has this hope in him purifies himself, just as he is pure.
+62 3 4	Everyone who sins breaks the law; in fact, sin is lawlessness.
+62 3 5	You know that he appeared to take away our sins, and in him there is no sin.
+62 3 6	No one who lives in him keeps on sinning. No one who keeps on sinning has seen him or known him.
+62 3 7	Little children, do not let anyone lead you astray. The one who does what is right is righteous, just as he is righteous.
+62 3 8	The one who keeps on sinning is of the devil, because the devil has been sinning from the beginning. The reason the Son of God appeared was to destroy the works of the devil.
+62 3 9	No one born of God makes a practice of sinning, because God's seed remains in him. He cannot keep on sinning, because he has been born of God.
+62 3 10	This is how it is made plain who are the children of God and who are the children of the devil: anyone who does not do what is right is not of God, and neither is anyone who does not love his brother.
+62 3 11	For this is the message you heard from the beginning: we should love one another.
+62 3 12	Do not be like Cain, who belonged to the evil one and murdered his brother. And why did he murder him? Because his own deeds were evil and his brother's were righteous.
+62 3 13	Do not be surprised, my brothers, if the world hates you.
+62 3 14	We know that we have passed from death to life, because we love our brothers. Anyone who does not love remains in death.
+62 3 15	Everyone who hates his brother is a murderer, and you know that no murderer has eternal life living in him.
+62 3 16	This is how we know what love is: Jesus laid down his life for us. And we ought to lay down our lives for our brothers.
+62 3 17	If anyone has worldly goods and sees his brother in need, but closes his heart against him, how can the love of God be in him?
+62 3 18	Little children, let us not love with words or with talk, but with actions and in truth.
+62 3 19	This is how we know that we belong to the truth, and how we set our hearts at rest before him:
+62 3 20	whenever our hearts condemn us, God is greater than our hearts, and he knows everything.
+62 3 21	Dear friends, if our hearts do not condemn us, we have confidence before God,
+62 3 22	and we receive from him whatever we ask, because we keep his commands and do what pleases him.
+62 3 23	And this is his command: that we believe in the name of his Son Jesus Christ and love one another, just as he commanded us.
+62 3 24	The one who keeps his commands lives in God, and God in him. And this is how we know that he lives in us: by the Spirit he has given us.
+62 4 1	Dear friends, do not believe every spirit, but test the spirits to see whether they come from God, because many false prophets have gone out into the world.
+62 4 2	This is how you can recognize the Spirit of God: every spirit that confesses that Jesus Christ has come in the flesh is from God,
+62 4 3	and every spirit that does not confess Jesus is not from God. This is the spirit of the antichrist, which you have heard is coming and is already in the world.
+62 4 4	Little children, you are from God and have overcome them, because the one who is in you is greater than the one who is in the world.
+62 4 5	They are from the world, so they speak from the world's point of view, and the world listens to them.
+62 4 6	We are from God. Whoever knows God listens to us, but whoever is not from God does not listen to us. This is how we recognize the Spirit of truth and the spirit of error.
+62 4 7	Dear friends, let us love one another, because love comes from God. Everyone who loves has been born of God and knows God.
+62 4 8	Whoever does not love does not know God, because God is love.
+62 4 9	This is how God showed his love among us: he sent his only Son into the world so that we might live through him.
+62 4 10	This is love: not that we loved God, but that he loved us and sent his Son as the atoning sacrifice for our sins.
+62 4 11	Dear friends, since God loved us so much, we also ought to love one another.
+62 4 12	No one has ever seen God. But if we love one another, God lives in us and his love is made complete in us.
+62 4 13	This is how we know that we live in him and he in us: he has given us of his Spirit.
+62 4 14	And we have seen and testify that the Father has sent his Son to be the Savior of the world.
+62 4 15	If anyone confesses that Jesus is the Son of God, God lives in him and he in God.
+62 4 16	And so we know and believe the love God has for us. God is love. Whoever lives in love lives in God, and God in him.
+62 4 17	This is how love is made complete among us, so that we may have confidence on the day of judgment: because as he is, so are we in this world.
+62 4 18	There is no fear in love. Instead, perfect love drives out fear, because fear has to do with punishment. The one who fears has not been made perfect in love.
+62 4 19	We love him because he first loved us.
+62 4 20	If anyone says, "I love God," but hates his brother, he is a liar. For whoever does not love his brother, whom he has seen, cannot love God, whom he has not seen.
+62 4 21	And this is the command we have from him: whoever loves God must also love his brother.
+62 5 1	Everyone who believes that Jesus is the Christ has been born of God, and everyone who loves the Father loves his children too.
+62 5 2	This is how we know that we love the children of God: when we love God and keep his commands.
+62 5 3	For this is love for God: to keep his commands. And his commands are not a burden,
+62 5 4	because everyone born of God overcomes the world. This is the victory that has overcome the world: our faith.
+62 5 5	Who is it that overcomes the world? Only the one who believes that Jesus is the Son of God.
+62 5 6	This is the one who came by water and blood, Jesus Christ. He did not come by water only, but by water and blood. And it is the Spirit who testifies, because the Spirit is the truth.
+62 5 7	For there are three that testify in heaven: the Father, the Word, and the Holy Spirit, and these three are one.
+62 5 8	And there are three that testify on earth: the Spirit, the water, and the blood, and these three agree as one.
+62 5 9	If we accept the testimony of men, the testimony of God is greater, for this is the testimony of God that he has given about his Son.
+62 5 10	Whoever believes in the Son of God has this testimony within him. Whoever does not believe God has made him a liar, because he has not believed the testimony God has given about his Son.
+62 5 11	And this is the testimony: God has given us eternal life, and this life is in his Son.
+62 5 12	Whoever has the Son has life; whoever does not have the Son of God does not have life.
+62 5 13	I write these things to you who believe in the name of the Son of God, so that you may know that you have eternal life, and so that you may keep on believing in the name of the Son of God.
+62 5 14	This is the confidence we have in approaching him: if we ask anything according to his will, he hears us.
+62 5 15	And if we know that he hears us in whatever we ask, we know that we have what we asked of him.
+62 5 16	If anyone sees his brother commit a sin that does not lead to death, he should pray, and God will give him life. I mean those whose sin does not lead to death. There is a sin that leads to death; I am not saying he should pray about that.
+62 5 17	All wrongdoing is sin, but there is sin that does not lead to death.
+62 5 18	We know that anyone born of God does not keep on sinning. The one who was born of God keeps him safe, and the evil one cannot touch him.
+62 5 19	We know that we are from God, and that the whole world lies under the power of the evil one.
+62 5 20	And we know that the Son of God has come and has given us understanding, so that we may know him who is true. And we are in him who is true, in his Son Jesus Christ. He is the true God and eternal life.
+62 5 21	Little children, keep yourselves from idols. Amen.
+63 1 1	From the elder, to the chosen lady and her children, whom I love in the truth, and not only I, but also all who know the truth,
+63 1 2	because of the truth that lives in us and will be with us forever:
+63 1 3	Grace, mercy, and peace will be with us from God the Father and from the Lord Jesus Christ, the Father's Son, in truth and love.
+63 1 4	I was overjoyed to find some of your children walking in the truth, just as the Father commanded us.
+63 1 5	And now, dear lady, I ask you, not as though I were writing you a new command, but one we have had from the beginning: let us love one another.
+63 1 6	And this is love: that we walk by his commands. This is the command you have heard from the beginning, that you walk in love.
+63 1 7	For many deceivers have gone out into the world, who do not confess that Jesus Christ has come in the flesh. Such a person is the deceiver and the antichrist.
+63 1 8	Watch yourselves, so that you do not lose what we have worked for, but receive a full reward.
+63 1 9	Anyone who goes too far and does not remain in the teaching of Christ does not have God. Whoever remains in the teaching has both the Father and the Son.
+63 1 10	If anyone comes to you and does not bring this teaching, do not take him into your house or give him any greeting,
+63 1 11	for whoever greets him shares in his evil works.
+63 1 12	I have much to write to you, but I do not want to use paper and ink. Instead, I hope to come to you and talk face to face, so that our joy may be complete.
+63 1 13	The children of your chosen sister send you greetings. Amen.
+64 1 1	From the elder, to my dear friend Gaius, whom I love in the truth.
+64 1 2	Dear friend, I pray that you may prosper in every way and be in good health, just as your soul is prospering.
+64 1 3	It gave me great joy when some brothers came and told about your faithfulness to the truth, and how you continue to walk in the truth.
+64 1 4	I have no greater joy than to hear that my children are walking in the truth.
+64 1 5	Dear friend, you are faithful in what you do for the brothers, even though they are strangers to you.
+64 1 6	They have told the church about your love. You will do well to send them on their way in a manner worthy of God.
+64 1 7	For they went out for the sake of the Name, accepting nothing from the Gentiles.
+64 1 8	So we ought to support people like them, so that we may work together for the truth.
+64 1 9	I wrote something to the church, but Diotrephes, who loves to be first among them, will not welcome us.
+64 1 10	So if I come, I will call attention to what he is doing, spreading wicked nonsense about us. Not satisfied with that, he refuses to welcome the brothers himself. He also stops those who want to do so and puts them out of the church.
+64 1 11	Dear friend, do not imitate what is evil, but what is good. Whoever does good is from God; whoever does evil has not seen God.
+64 1 12	Everyone speaks well of Demetrius, and so does the truth itself. We also speak well of him, and you know that our testimony is true.
+64 1 13	I have much to write to you, but I do not want to write it with pen and ink.
+64 1 14	I hope to see you soon, and we will talk face to face. Peace to you. The friends here send you greetings. Greet the friends there by name.
+65 1 1	From Jude, a servant of Jesus Christ and a brother of James, to those who are called, made holy by God the Father, and kept safe for Jesus Christ:
+65 1 2	May mercy, peace, and love be yours in abundance.
+65 1 3	Dear friends, I was very eager to write to you about the salvation we share, but I felt I had to write and urge you to fight hard for the faith that was once for all entrusted to the saints.
+65 1 4	For certain people have slipped in among you unnoticed. Their condemnation was written about long ago. They are ungodly people who turn the grace of our God into an excuse for indecency, and deny our only Master and Lord, Jesus Christ.
+65 1 5	Though you already know all this, I want to remind you that the Lord, after saving his people out of Egypt, later destroyed those who did not believe.
+65 1 6	And the angels who did not keep their own position of authority, but left their proper home, he has kept in eternal chains in darkness for the judgment of the great day.
+65 1 7	In the same way, Sodom and Gomorrah and the towns around them gave themselves to sexual immorality and went after unnatural desire. They serve as an example, suffering the punishment of eternal fire.
+65 1 8	In the same way, these dreamers defile their bodies, reject authority, and slander glorious beings.
+65 1 9	But even the archangel Michael, when he was arguing with the devil about the body of Moses, did not dare to bring a slanderous judgment against him, but said, "The Lord rebuke you!"
+65 1 10	Yet these people slander whatever they do not understand. And the things they do understand by instinct, like unreasoning animals, are the very things that destroy them.
+65 1 11	Woe to them! They have taken the way of Cain. For profit they have rushed into Balaam's error. They have been destroyed in Korah's rebellion.
+65 1 12	These people are hidden reefs at your love feasts, eating with you without the slightest fear, looking after only themselves. They are clouds without rain, blown along by the wind; autumn trees without fruit, twice dead, pulled up by the roots.
+65 1 13	They are wild waves of the sea, foaming up their own shame; wandering stars, for whom the blackest darkness has been reserved forever.
+65 1 14	Enoch, the seventh from Adam, also prophesied about them: "Look, the Lord is coming with tens of thousands of his holy ones
+65 1 15	to judge everyone, and to convict all the ungodly of all the ungodly deeds they have done in an ungodly way, and of all the harsh words ungodly sinners have spoken against him."
+65 1 16	These people are grumblers and complainers, following their own desires. They speak proud, boastful words, and they flatter others to gain an advantage.
+65 1 17	But, dear friends, remember the words spoken beforehand by the apostles of our Lord Jesus Christ.
+65 1 18	They told you, "In the last time there will be mockers who follow their own ungodly desires."
+65 1 19	These are the people who cause divisions. They follow mere natural instinct and do not have the Spirit.
+65 1 20	But you, dear friends, build yourselves up in your most holy faith and pray in the Holy Spirit.
+65 1 21	Keep yourselves in the love of God as you wait for the mercy of our Lord Jesus Christ that leads to eternal life.
+65 1 22	Have mercy on some, making a distinction.
+65 1 23	Save others with fear, snatching them out of the fire, hating even the clothing stained by the flesh.
+65 1 24	Now to him who is able to keep you from stumbling and to present you blameless before his glorious presence with great joy,
+65 1 25	to the only wise God our Savior, be glory and majesty, power and authority, both now and forever. Amen.
