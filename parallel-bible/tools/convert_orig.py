@@ -77,6 +77,7 @@ for i, bk in enumerate(NT):
         m = re.match(r'(\S+) (\d+):(\d+)\t(.*)', line)
         if not m: continue
         t = re.sub('[\u2e00-\u2e0f]', '', m.group(4))   # apparatus signs
+        t = re.sub(r'(?<=\s)\d(?=\w)|^\d(?=\w)', '', t)   # stray variant-unit numbers (1 Cor 12:10, 2 Cor 7:12)
         t = re.sub(r'\s+', ' ', t).strip()
         c, v = int(m.group(2)), int(m.group(3))
         how = MOVE.get((bk, c, v))
