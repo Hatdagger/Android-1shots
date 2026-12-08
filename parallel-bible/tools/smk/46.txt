@@ -1,7 +1,7 @@
 46 1 1	From Paul, called by the will of God to be an apostle of Jesus Christ, and from our brother Sosthenes,
 46 1 2	to the church of God in Corinth, to those made holy in Christ Jesus and called to be his holy people, together with all those everywhere who call on the name of our Lord Jesus Christ, their Lord and ours:
 46 1 3	Grace and peace to you from God our Father and the Lord Jesus Christ.
-46 1 4	I always thank my God for you because of the grace he has given you in Christ Jesus.
+46 1 4	I always thank my God for you because of the grace of God given you by Jesus Christ.
 46 1 5	In him you have been made rich in every way, in all your speaking and in all your knowledge,
 46 1 6	because our testimony about Christ was confirmed in you.
 46 1 7	So you do not lack any spiritual gift as you eagerly wait for our Lord Jesus Christ to be revealed.
@@ -12,7 +12,7 @@
 46 1 12	What I mean is this: each of you says, “I follow Paul,” or “I follow Apollos,” or “I follow Cephas,” or “I follow Christ.”
 46 1 13	Is Christ divided? Was Paul crucified for you? Were you baptized in the name of Paul?
 46 1 14	I thank God that I did not baptize any of you except Crispus and Gaius,
-46 1 15	so no one can say that you were baptized in my name.
+46 1 15	so that no one can say that I baptized in my own name.
 46 1 16	(Yes, I also baptized the household of Stephanas; beyond that, I don’t remember if I baptized anyone else.)
 46 1 17	For Christ did not send me to baptize, but to preach the gospel, and not with clever words, so that the cross of Christ would not be emptied of its power.
 46 1 18	For the message of the cross is foolishness to those who are perishing, but to us who are being saved it is the power of God.
@@ -20,7 +20,7 @@
 46 1 20	Where is the wise man? Where is the scholar? Where is the debater of this age? Has not God made foolish the wisdom of the world?
 46 1 21	For since in the wisdom of God the world through its wisdom did not know him, God was pleased through the foolishness of what was preached to save those who believe.
 46 1 22	Jews ask for signs and Greeks look for wisdom,
-46 1 23	but we preach Christ crucified: a stumbling block to Jews and foolishness to Gentiles,
+46 1 23	but we preach Christ crucified: a stumbling block to the Jews and foolishness to the Greeks,
 46 1 24	but to those whom God has called, both Jews and Greeks, Christ the power of God and the wisdom of God.
 46 1 25	For the foolishness of God is wiser than human wisdom, and the weakness of God is stronger than human strength.
 46 1 26	Brothers, think of what you were when you were called. Not many of you were wise by human standards; not many were powerful; not many were of noble birth.
@@ -41,13 +41,13 @@
 46 2 10	But God has revealed it to us by his Spirit. The Spirit searches all things, even the deep things of God.
 46 2 11	For who among men knows the thoughts of a man except the man’s own spirit within him? In the same way no one knows the thoughts of God except the Spirit of God.
 46 2 12	We have not received the spirit of the world but the Spirit who is from God, so that we may understand what God has freely given us.
-46 2 13	This is what we speak, not in words taught us by human wisdom but in words taught by the Spirit, explaining spiritual things in spiritual words.
+46 2 13	This is what we speak, not in words taught us by human wisdom but in words taught by the Holy Spirit, comparing spiritual things with spiritual.
 46 2 14	The natural person does not accept the things that come from the Spirit of God, for they are foolishness to him, and he cannot understand them, because they are spiritually discerned.
 46 2 15	The spiritual person judges all things, but he himself is not subject to anyone’s judgment.
 46 2 16	“For who has known the mind of the Lord so as to instruct him?” But we have the mind of Christ.
 46 3 1	Brothers, I could not speak to you as to spiritual people but as to people of the flesh, as infants in Christ.
 46 3 2	I gave you milk, not solid food, for you were not yet ready for it. Indeed, you are still not ready.
-46 3 3	You are still worldly. For since there is jealousy and quarreling and division among you, are you not worldly? Are you not acting like ordinary men?
+46 3 3	You are still worldly. For since there is envy and strife and division among you, are you not worldly? Are you not acting like ordinary men?
 46 3 4	For when one says, “I follow Paul,” and another, “I follow Apollos,” are you not merely human?
 46 3 5	What, after all, is Apollos? And what is Paul? Only servants, through whom you came to believe, as the Lord gave to each one his task.
 46 3 6	I planted the seed, Apollos watered it, but God made it grow.
@@ -76,7 +76,7 @@
 46 4 6	Now, brothers, I have applied these things to myself and Apollos for your benefit, so that you may learn from us the meaning of the saying, “Do not go beyond what is written.” Then you will not be puffed up in favor of one man over against another.
 46 4 7	For who makes you different from anyone else? What do you have that you did not receive? And if you did receive it, why do you boast as though you did not?
 46 4 8	Already you have all you want! Already you have become rich! You have begun to reign, and that without us! How I wish that you really had begun to reign, so that we also might reign with you!
-46 4 9	For it seems to me that God has put us apostles on display at the end of the procession, like men condemned to die in the arena. We have been made a spectacle to the whole universe, to angels as well as to men.
+46 4 9	For it seems to me that God has put us apostles last, like men condemned to die. We have been made a spectacle to the world, to angels as well as to men.
 46 4 10	We are fools for Christ, but you are so wise in Christ! We are weak, but you are strong! You are honored, we are dishonored!
 46 4 11	To this very hour we go hungry and thirsty, we are in rags, we are brutally treated, we are homeless.
 46 4 12	We work hard with our own hands. When we are cursed, we bless; when we are persecuted, we endure it;
@@ -84,12 +84,12 @@
 46 4 14	I am not writing this to shame you, but to warn you as my dear children.
 46 4 15	Even though you have ten thousand guardians in Christ, you do not have many fathers, for in Christ Jesus I became your father through the gospel.
 46 4 16	Therefore I urge you to imitate me.
-46 4 17	For this reason I am sending to you Timothy, my son whom I love, who is faithful in the Lord. He will remind you of my way of life in Christ Jesus, which agrees with what I teach everywhere in every church.
+46 4 17	For this reason I have sent to you Timothy, my son whom I love, who is faithful in the Lord. He will remind you of my ways in Christ, which agree with what I teach everywhere in every church.
 46 4 18	Some of you have become arrogant, as if I were not coming to you.
 46 4 19	But I will come to you very soon, if the Lord is willing, and then I will find out not only what these arrogant people are saying, but what power they have.
 46 4 20	For the kingdom of God is not a matter of talk but of power.
 46 4 21	What do you prefer? Shall I come to you with a whip, or in love and with a gentle spirit?
-46 5 1	It is actually reported that there is sexual immorality among you, and of a kind that does not occur even among pagans: a man is living with his father’s wife.
+46 5 1	It is commonly reported that there is sexual immorality among you, and of a kind that is not even named among the Gentiles: a man has his father’s wife.
 46 5 2	And you are proud! Shouldn’t you rather have been filled with grief and have removed from your fellowship the man who did this?
 46 5 3	Even though I am not physically present, I am with you in spirit. And I have already passed judgment on the one who did this, just as if I were present.
 46 5 4	When you are assembled in the name of our Lord Jesus Christ, and I am with you in spirit, and the power of our Lord Jesus Christ is present,
@@ -110,9 +110,9 @@
 46 6 6	But instead, one brother goes to law against another, and this in front of unbelievers!
 46 6 7	The very fact that you have lawsuits among you means you have been completely defeated already. Why not rather be wronged? Why not rather be cheated?
 46 6 8	Instead, you yourselves do wrong and cheat, and you do this to your brothers.
-46 6 9	Don’t you know that the wicked will not inherit the kingdom of God? Do not be deceived: neither the sexually immoral nor idolaters nor adulterers nor men who submit to homosexual acts nor men who practice them,
+46 6 9	Don’t you know that the unrighteous will not inherit the kingdom of God? Do not be deceived: neither the sexually immoral nor idolaters nor adulterers nor the effeminate nor men who lie with men,
 46 6 10	nor thieves nor the greedy nor drunkards nor slanderers nor swindlers will inherit the kingdom of God.
-46 6 11	And that is what some of you were. But you were washed, you were made holy, you were justified in the name of the Lord Jesus Christ and by the Spirit of our God.
+46 6 11	And that is what some of you were. But you were washed, you were made holy, you were justified in the name of the Lord Jesus and by the Spirit of our God.
 46 6 12	“Everything is permissible for me,” but not everything is beneficial. “Everything is permissible for me,” but I will not be mastered by anything.
 46 6 13	“Food for the stomach and the stomach for food,” but God will destroy them both. The body is not meant for sexual immorality, but for the Lord, and the Lord for the body.
 46 6 14	By his power God raised the Lord from the dead, and he will raise us also.
@@ -154,13 +154,13 @@
 46 7 30	those who mourn, as if they did not; those who are happy, as if they were not; those who buy something, as if it were not theirs to keep;
 46 7 31	and those who use the things of the world, as if not making full use of them. For this world in its present form is passing away.
 46 7 32	I would like you to be free from concern. An unmarried man is concerned about the Lord’s affairs, how he can please the Lord.
-46 7 33	But a married man is concerned about the affairs of this world, how he can please his wife,
-46 7 34	and his interests are divided. An unmarried woman or virgin is concerned about the Lord’s affairs, so that she may be holy in both body and spirit. But a married woman is concerned about the affairs of this world, how she can please her husband.
+46 7 33	But a married man is concerned about the affairs of this world, how he can please his wife.
+46 7 34	There is a difference also between a wife and a virgin. The unmarried woman is concerned about the Lord’s affairs, so that she may be holy in both body and spirit. But a married woman is concerned about the affairs of this world, how she can please her husband.
 46 7 35	I am saying this for your own good, not to restrict you, but that you may live in a right way, in undivided devotion to the Lord.
-46 7 36	If anyone thinks he is not acting properly toward the virgin he is engaged to, and if she is getting along in years and he feels he ought to marry, he should do as he wants. He is not sinning. They should get married.
-46 7 37	But the man who has settled the matter in his own mind, who is under no compulsion but has control over his own will, and who has made up his mind not to marry the virgin, this man also does the right thing.
-46 7 38	So then, he who marries the virgin does right, but he who does not marry her does even better.
-46 7 39	A woman is bound to her husband as long as he lives. But if her husband dies, she is free to marry anyone she wishes, but he must belong to the Lord.
+46 7 36	But if any man thinks he is not acting properly toward his virgin daughter, if she is past the bloom of her youth and it needs to be so, let him do what he wants. He is not sinning. Let them marry.
+46 7 37	But the man who stands firm in his heart, who is under no necessity but has control over his own will, and has decided in his heart to keep his virgin daughter unmarried, does well.
+46 7 38	So then, he who gives her in marriage does well, but he who does not give her in marriage does better.
+46 7 39	A wife is bound by the law as long as her husband lives. But if her husband dies, she is free to marry anyone she wishes, only in the Lord.
 46 7 40	In my judgment, she is happier if she stays as she is, and I think that I too have the Spirit of God.
 46 8 1	Now about food sacrificed to idols: We know that we all have knowledge. Knowledge puffs up, but love builds up.
 46 8 2	The man who thinks he knows something does not yet know as he ought to know.
@@ -192,7 +192,7 @@
 46 9 15	But I have not used any of these rights. And I am not writing this in the hope that you will do such things for me. I would rather die than have anyone take away my reason for boasting.
 46 9 16	Yet when I preach the gospel, I cannot boast, for I am compelled to preach. Woe to me if I do not preach the gospel!
 46 9 17	If I preach willingly, I have a reward; if not willingly, I am simply carrying out a trust committed to me.
-46 9 18	What then is my reward? Just this: that in preaching the gospel I may offer it free of charge, and so not make full use of my rights in preaching it.
+46 9 18	What then is my reward? Just this: that in preaching the gospel I may offer the gospel of Christ free of charge, so that I do not misuse my rights in the gospel.
 46 9 19	Though I am free and belong to no one, I have made myself a slave to everyone, to win as many as possible.
 46 9 20	To the Jews I became like a Jew, to win the Jews. To those under the law I became like one under the law, so as to win those under the law.
 46 9 21	To those not having the law I became like one not having the law (though I am not free from God’s law but am under Christ’s law), so as to win those not having the law.
@@ -206,11 +206,11 @@
 46 10 2	They were all baptized into Moses in the cloud and in the sea.
 46 10 3	They all ate the same spiritual food
 46 10 4	and drank the same spiritual drink, for they drank from the spiritual rock that went with them, and that rock was Christ.
-46 10 5	Nevertheless, God was not pleased with most of them; their bodies were scattered over the wilderness.
+46 10 5	But with many of them God was not pleased; they were struck down in the wilderness.
 46 10 6	Now these things happened as examples for us, so that we would not set our hearts on evil things as they did.
 46 10 7	Do not be idolaters, as some of them were. As it is written: “The people sat down to eat and drink and got up to play.”
 46 10 8	We should not commit sexual immorality, as some of them did, and in one day twenty-three thousand of them died.
-46 10 9	We should not test the Lord, as some of them did, and were killed by snakes.
+46 10 9	We should not test Christ, as some of them did, and were killed by snakes.
 46 10 10	And do not grumble, as some of them did, and were killed by the destroying angel.
 46 10 11	These things happened to them as examples and were written down as warnings for us, on whom the end of the ages has come.
 46 10 12	So, if you think you are standing firm, be careful that you don’t fall!
@@ -229,7 +229,7 @@
 46 10 25	Eat anything sold in the meat market without raising questions of conscience,
 46 10 26	for “The earth is the Lord’s, and everything in it.”
 46 10 27	If some unbeliever invites you to a meal and you want to go, eat whatever is put before you without raising questions of conscience.
-46 10 28	But if anyone says to you, “This has been offered in sacrifice,” then do not eat it, both for the sake of the man who told you and for conscience’ sake, for “The earth is the Lord’s, and everything in it.”
+46 10 28	But if anyone says to you, “This has been offered in sacrifice to idols,” then do not eat it, both for the sake of the man who told you and for conscience’ sake, for “The earth is the Lord’s, and everything in it.”
 46 10 29	I mean the other man’s conscience, not yours. For why should my freedom be judged by another’s conscience?
 46 10 30	If I take part in the meal with thankfulness, why am I denounced because of something I thank God for?
 46 10 31	So whether you eat or drink or whatever you do, do it all for the glory of God.
@@ -261,9 +261,9 @@
 46 11 24	and when he had given thanks, he broke it and said, “Take and eat; this is my body, which is broken for you; do this in remembrance of me.”
 46 11 25	In the same way, after supper he took the cup, saying, “This cup is the new covenant in my blood; do this, whenever you drink it, in remembrance of me.”
 46 11 26	For whenever you eat this bread and drink this cup, you proclaim the Lord’s death until he comes.
-46 11 27	Therefore, whoever eats the bread or drinks the cup of the Lord in an unworthy manner will be guilty of sinning against the body and blood of the Lord.
+46 11 27	Therefore, whoever eats this bread and drinks this cup of the Lord in an unworthy manner will be guilty of sinning against the body and blood of the Lord.
 46 11 28	A man ought to examine himself before he eats of the bread and drinks of the cup.
-46 11 29	For anyone who eats and drinks without recognizing the body of the Lord eats and drinks judgment on himself.
+46 11 29	For anyone who eats and drinks in an unworthy manner eats and drinks judgment on himself, not recognizing the Lord’s body.
 46 11 30	That is why many among you are weak and sick, and a number of you have fallen asleep.
 46 11 31	But if we judged ourselves, we would not come under judgment.
 46 11 32	When we are judged by the Lord, we are being disciplined so that we will not be condemned with the world.
@@ -299,7 +299,7 @@
 46 12 28	And in the church God has appointed first apostles, second prophets, third teachers, then workers of miracles, also those having gifts of healing, those able to help others, those with gifts of administration, and those speaking in different kinds of tongues.
 46 12 29	Are all apostles? Are all prophets? Are all teachers? Do all work miracles?
 46 12 30	Do all have gifts of healing? Do all speak in tongues? Do all interpret?
-46 12 31	But eagerly desire the greater gifts. And now I will show you the most excellent way.
+46 12 31	But eagerly desire the best gifts. And yet I will show you a more excellent way.
 46 13 1	If I speak in the tongues of men and of angels, but do not have love, I am only a noisy gong or a clanging cymbal.
 46 13 2	If I have the gift of prophecy and can understand all mysteries and all knowledge, and if I have a faith that can move mountains, but do not have love, I am nothing.
 46 13 3	If I give all I possess to feed the poor and surrender my body to the flames, but do not have love, I gain nothing.
@@ -336,7 +336,7 @@
 46 14 21	In the Law it is written: “Through men of strange tongues and through the lips of foreigners I will speak to this people, but even then they will not listen to me, says the Lord.”
 46 14 22	Tongues, then, are a sign, not for believers but for unbelievers; prophecy, however, is for believers, not for unbelievers.
 46 14 23	So if the whole church comes together and everyone speaks in tongues, and some who do not understand or some unbelievers come in, will they not say that you are out of your mind?
-46 14 24	But if an unbeliever or someone who does not understand comes in while everybody is prophesying, he will be convinced by all that he is a sinner and will be judged by all,
+46 14 24	But if everyone prophesies, and an unbeliever or someone who does not understand comes in, he is convinced by all and judged by all,
 46 14 25	and the secrets of his heart will be laid bare. So he will fall down and worship God, exclaiming, “God is really among you!”
 46 14 26	What then shall we say, brothers? When you come together, everyone has a hymn, or a word of instruction, a tongue, a revelation or an interpretation. All of these must be done for the building up of the church.
 46 14 27	If anyone speaks in a tongue, two, or at the most three, should speak, one at a time, and someone must interpret.
@@ -350,7 +350,7 @@
 46 14 35	If they want to inquire about something, they should ask their own husbands at home, for it is disgraceful for a woman to speak in the church.
 46 14 36	Did the word of God originate with you? Or are you the only people it has reached?
 46 14 37	If anybody thinks he is a prophet or spiritually gifted, let him acknowledge that what I am writing to you is the Lord’s command.
-46 14 38	If he ignores this, he himself will be ignored.
+46 14 38	But if anyone chooses to be ignorant of this, let him be ignorant.
 46 14 39	Therefore, my brothers, be eager to prophesy, and do not forbid speaking in tongues.
 46 14 40	But everything should be done in a fitting and orderly way.
 46 15 1	Now, brothers, I want to remind you of the gospel I preached to you, which you received and on which you have taken your stand.
@@ -383,21 +383,21 @@
 46 15 28	When he has done this, then the Son himself will be made subject to him who put everything under him, so that God may be all in all.
 46 15 29	Otherwise, what will those do who are baptized for the dead? If the dead are not raised at all, why are people baptized for them?
 46 15 30	And as for us, why do we put ourselves in danger every hour?
-46 15 31	I die every day; I mean that, brothers, just as surely as I boast about you in Christ Jesus our Lord.
+46 15 31	I die every day; I declare it by the joy I have over you in Christ Jesus our Lord.
 46 15 32	If I fought wild beasts in Ephesus for merely human reasons, what have I gained? If the dead are not raised, “Let us eat and drink, for tomorrow we die.”
 46 15 33	Do not be misled: “Bad company corrupts good character.”
-46 15 34	Come back to your senses as you ought, and stop sinning; for some people have no knowledge of God. I say this to your shame.
+46 15 34	Wake up to righteousness and stop sinning; for some people have no knowledge of God. I say this to your shame.
 46 15 35	But someone may ask, “How are the dead raised? With what kind of body will they come?”
 46 15 36	How foolish! What you sow does not come to life unless it dies.
 46 15 37	When you sow, you do not plant the body that will be, but just a seed, perhaps of wheat or of something else.
 46 15 38	But God gives it a body as he has decided, and to each kind of seed he gives its own body.
-46 15 39	All flesh is not the same: people have one kind of flesh, animals have another, birds another and fish another.
+46 15 39	All flesh is not the same: people have one kind of flesh, animals have another, fish another and birds another.
 46 15 40	There are also heavenly bodies and earthly bodies; but the splendor of the heavenly bodies is one kind, and the splendor of the earthly bodies is another.
 46 15 41	The sun has one kind of splendor, the moon another and the stars another; and star differs from star in splendor.
 46 15 42	So will it be with the resurrection of the dead. The body that is sown is perishable; it is raised imperishable.
 46 15 43	It is sown in dishonor; it is raised in glory. It is sown in weakness; it is raised in power.
-46 15 44	It is sown a natural body; it is raised a spiritual body. If there is a natural body, there is also a spiritual body.
-46 15 45	So it is written: “The first man Adam became a living being”; the last Adam, a life-giving spirit.
+46 15 44	It is sown a natural body; it is raised a spiritual body. There is a natural body, and there is a spiritual body.
+46 15 45	So it is written: “The first man Adam became a living soul”; the last Adam became a life-giving spirit.
 46 15 46	The spiritual did not come first, but the natural, and after that the spiritual.
 46 15 47	The first man was of the dust of the earth; the second man is the Lord from heaven.
 46 15 48	As was the earthly man, so are those who are of the earth; and as is the man from heaven, so also are those who are of heaven.
@@ -407,7 +407,7 @@
 46 15 52	in a flash, in the twinkling of an eye, at the last trumpet. For the trumpet will sound, the dead will be raised imperishable, and we will be changed.
 46 15 53	For the perishable must clothe itself with the imperishable, and the mortal with immortality.
 46 15 54	When the perishable has been clothed with the imperishable, and the mortal with immortality, then the saying that is written will come true: “Death has been swallowed up in victory.”
-46 15 55	“Where, O death, is your sting? Where, O grave, is your victory?”
+46 15 55	“O death, where is your sting? O grave, where is your victory?”
 46 15 56	The sting of death is sin, and the power of sin is the law.
 46 15 57	But thanks be to God! He gives us the victory through our Lord Jesus Christ.
 46 15 58	Therefore, my dear brothers, stand firm. Let nothing move you. Always give yourselves fully to the work of the Lord, because you know that your labor in the Lord is not in vain.
