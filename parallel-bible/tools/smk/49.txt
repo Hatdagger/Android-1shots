@@ -71,7 +71,7 @@
 49 4 5	one Lord, one faith, one baptism,
 49 4 6	one God and Father of all, who is over all and through all and in you all.
 49 4 7	But grace was given to each one of us according to how much Christ has given.
-49 4 8	That is why it says, "When he went up on high, he led captives in his train and gave gifts to men."
+49 4 8	That is why it says, "When he went up on high, he led captivity captive and gave gifts to men."
 49 4 9	(Now what does "he went up" mean, except that he had first gone down into the lower parts of the earth?
 49 4 10	The one who came down is the same one who went up far above all the heavens, so that he might fill all things.)
 49 4 11	And he gave some to be apostles, some prophets, some evangelists, and some pastors and teachers,
@@ -116,7 +116,7 @@
 49 5 18	And do not get drunk with wine, which leads to wild living. Instead be filled with the Spirit,
 49 5 19	speaking to one another in psalms, hymns, and spiritual songs, singing and making music in your heart to the Lord,
 49 5 20	always giving thanks for everything to God the Father in the name of our Lord Jesus Christ,
-49 5 21	and submitting to one another out of reverence for God.
+49 5 21	and submitting to one another in the fear of God.
 49 5 22	Wives, submit to your own husbands as to the Lord.
 49 5 23	For the husband is the head of the wife just as Christ is the head of the church, and he is the Savior of the body.
 49 5 24	So as the church submits to Christ, let wives also submit to their own husbands in everything.
