@@ -2902,20 +2902,20 @@
 43 1 2	He was with God in the beginning.
 43 1 3	All things were made through him, and without him nothing was made that has been made.
 43 1 4	Life was in him, and that life was the light of mankind.
-43 1 5	The light shines in the darkness, and the darkness did not grasp it.
+43 1 5	The light shines in the darkness, and the darkness did not understand it.
 43 1 6	There was a man sent from God whose name was John.
 43 1 7	He came as a witness, to testify about the Light, so that everyone might believe through him.
 43 1 8	He himself was not the Light; he was sent to testify about the Light.
 43 1 9	That was the true Light, which gives light to every person who comes into the world.
 43 1 10	He was in the world, and the world was made through him, yet the world did not know him.
 43 1 11	He came to his own, and his own people did not receive him.
-43 1 12	But to all who received him, those who believe in his name, he gave the right to become children of God.
+43 1 12	But to all who received him, those who believe in his name, he gave the power to become sons of God.
 43 1 13	They were born not of blood, nor of the will of the body, nor of the will of a man, but of God.
-43 1 14	The Word became flesh and lived among us. We saw his glory, the glory of the only Son of the Father, full of grace and truth.
+43 1 14	The Word was made flesh and lived among us. We saw his glory, the glory of the only begotten of the Father, full of grace and truth.
 43 1 15	John testified about him and called out, “This is the one I was talking about when I said, ‘He who comes after me ranks above me, because he existed before me.’”
 43 1 16	From his fullness we have all received, grace upon grace.
 43 1 17	For the law was given through Moses, but grace and truth came through Jesus Christ.
-43 1 18	No one has ever seen God. The only Son, who is close to the Father’s heart, has made him known.
+43 1 18	No one has ever seen God. The only begotten Son, who is close to the Father’s heart, has made him known.
 43 1 19	This was John’s testimony when the Jewish leaders sent priests and Levites from Jerusalem to ask him, “Who are you?”
 43 1 20	He admitted it openly and did not deny it. He declared, “I am not the Christ.”
 43 1 21	They asked him, “Then who? Are you Elijah?” He said, “I am not.” “Are you the Prophet?” He answered, “No.”
@@ -2936,7 +2936,7 @@
 43 1 36	He watched Jesus walking by and said, “Look, the Lamb of God!”
 43 1 37	The two disciples heard him say this, and they followed Jesus.
 43 1 38	Jesus turned and saw them following and asked, “What are you looking for?” They said to him, “Rabbi” (which means Teacher), “where are you staying?”
-43 1 39	He said, “Come and see.” So they came and saw where he was staying and spent the rest of that day with him. It was about four in the afternoon.
+43 1 39	He said, “Come and see.” So they came and saw where he was staying and spent the rest of that day with him. It was about the tenth hour.
 43 1 40	One of the two who heard John and followed Jesus was Andrew, Simon Peter’s brother.
 43 1 41	The first thing Andrew did was find his brother Simon and tell him, “We have found the Messiah” (which means the Christ).
 43 1 42	He brought him to Jesus. Jesus looked at him and said, “You are Simon son of Jonah. You will be called Cephas” (which means a stone).
@@ -2965,7 +2965,7 @@
 43 2 14	In the temple he found people selling cattle, sheep and doves, and money changers sitting at their tables.
 43 2 15	He made a whip out of cords and drove them all out of the temple, along with the sheep and cattle. He scattered the money changers’ coins and turned over their tables.
 43 2 16	To those who sold doves he said, “Get these out of here! Stop turning my Father’s house into a marketplace!”
-43 2 17	His disciples remembered that it is written, “Zeal for your house will consume me.”
+43 2 17	His disciples remembered that it was written, “Zeal for your house has consumed me.”
 43 2 18	The Jewish leaders responded, “What sign can you show us to prove you have the right to do this?”
 43 2 19	Jesus answered them, “Destroy this temple, and in three days I will raise it up.”
 43 2 20	They said, “It has taken forty-six years to build this temple, and you will raise it up in three days?”
@@ -2989,16 +2989,16 @@
 43 3 13	No one has gone up to heaven except the one who came down from heaven, the Son of Man, who is in heaven.
 43 3 14	Just as Moses lifted up the snake in the wilderness, so the Son of Man must be lifted up,
 43 3 15	so that everyone who believes in him will not perish but have eternal life.
-43 3 16	For God loved the world so much that he gave his only Son, so that everyone who believes in him will not perish but have everlasting life.
+43 3 16	For God loved the world so much that he gave his only begotten Son, so that everyone who believes in him will not perish but have everlasting life.
 43 3 17	God did not send his Son into the world to condemn the world, but so that the world might be saved through him.
-43 3 18	Whoever believes in him is not condemned. But whoever does not believe is condemned already, because he has not believed in the name of God’s only Son.
+43 3 18	Whoever believes in him is not condemned. But whoever does not believe is condemned already, because he has not believed in the name of the only begotten Son of God.
 43 3 19	This is the verdict: light has come into the world, but people loved darkness rather than light, because their deeds were evil.
 43 3 20	Everyone who does evil hates the light and will not come to the light, for fear that his deeds will be exposed.
 43 3 21	But whoever does what is true comes to the light, so that it may be plainly seen that his deeds have been done in God.”
 43 3 22	After this, Jesus and his disciples went out into the Judean countryside. He spent time with them there and baptized.
 43 3 23	John was also baptizing at Aenon near Salim, because there was plenty of water there, and people kept coming to be baptized.
 43 3 24	(This was before John was put in prison.)
-43 3 25	An argument came up between some of John’s disciples and a certain Jew about ceremonial washing.
+43 3 25	An argument came up between some of John’s disciples and the Jews about ceremonial washing.
 43 3 26	They came to John and said, “Rabbi, the man who was with you across the Jordan, the one you testified about, is baptizing, and everyone is going to him.”
 43 3 27	John answered, “A person can receive only what is given to him from heaven.
 43 3 28	You yourselves can testify that I said, ‘I am not the Christ, but I have been sent ahead of him.’
@@ -3015,7 +3015,7 @@
 43 4 3	So he left Judea and went back once more to Galilee.
 43 4 4	He had to go through Samaria.
 43 4 5	He came to a town in Samaria called Sychar, near the piece of land Jacob had given to his son Joseph.
-43 4 6	Jacob’s well was there, and Jesus, tired out from the journey, sat down by the well. It was about noon.
+43 4 6	Jacob’s well was there, and Jesus, tired out from the journey, sat down by the well. It was about the sixth hour.
 43 4 7	A Samaritan woman came to draw water. Jesus said to her, “Give me a drink.”
 43 4 8	(His disciples had gone into town to buy food.)
 43 4 9	The Samaritan woman said to him, “How is it that you, a Jew, ask me, a Samaritan woman, for a drink?” For Jews have nothing to do with Samaritans.
@@ -3059,13 +3059,13 @@
 43 4 47	When this man heard that Jesus had come from Judea into Galilee, he went to him and begged him to come down and heal his son, who was close to death.
 43 4 48	Jesus said to him, “Unless you people see signs and wonders, you will not believe.”
 43 4 49	The official said, “Sir, come down before my child dies.”
-43 4 50	Jesus told him, “Go home; your son will live.” The man believed what Jesus said to him and set off.
+43 4 50	Jesus told him, “Go home; your son lives.” The man believed what Jesus said to him and set off.
 43 4 51	While he was still on his way down, his servants met him with the news that his boy was alive.
-43 4 52	He asked them what time his son had started to get better. They said, “Yesterday at one in the afternoon the fever left him.”
-43 4 53	The father realized that this was the exact time Jesus had said to him, “Your son will live.” So he and his whole household believed.
+43 4 52	He asked them what time his son had started to get better. They said, “Yesterday at the seventh hour the fever left him.”
+43 4 53	The father realized that this was the exact time Jesus had said to him, “Your son lives.” So he and his whole household believed.
 43 4 54	This was the second sign Jesus did after coming from Judea into Galilee.
 43 5 1	Some time later there was a Jewish feast, and Jesus went up to Jerusalem.
-43 5 2	In Jerusalem, near the Sheep Gate, there is a pool called Bethesda in Hebrew, which is surrounded by five covered porches.
+43 5 2	In Jerusalem, by the sheep market, there is a pool called Bethesda in Hebrew, which is surrounded by five covered porches.
 43 5 3	A large number of sick people used to lie there: the blind, the lame and the paralyzed, waiting for the water to move.
 43 5 4	For at certain times an angel would come down into the pool and stir up the water. The first one to step in after the water was stirred was healed of whatever disease he had.
 43 5 5	One man there had been sick for thirty-eight years.
@@ -3094,7 +3094,7 @@
 43 5 28	Do not be amazed at this, for a time is coming when all who are in the graves will hear his voice
 43 5 29	and come out. Those who have done good will rise to life, and those who have done evil will rise to be condemned.
 43 5 30	I can do nothing by myself. I judge only as I hear, and my judgment is just, because I do not seek my own will but the will of the Father who sent me.
-43 5 31	If I testify about myself, my testimony is not valid.
+43 5 31	If I testify about myself, my testimony is not true.
 43 5 32	There is another who testifies about me, and I know that his testimony about me is true.
 43 5 33	You sent messengers to John, and he testified to the truth.
 43 5 34	Not that I accept human testimony; I mention it so that you may be saved.
@@ -3102,12 +3102,12 @@
 43 5 36	But I have testimony greater than John’s. The works the Father has given me to finish, the very works I am doing, testify that the Father has sent me.
 43 5 37	And the Father who sent me has himself testified about me. You have never heard his voice or seen his form,
 43 5 38	and his word does not live in you, because you do not believe the one he sent.
-43 5 39	You search the Scriptures because you think that in them you have eternal life. These are the very Scriptures that testify about me,
+43 5 39	Search the Scriptures, for in them you think you have eternal life; and they are the ones that testify about me,
 43 5 40	yet you refuse to come to me to have life.
 43 5 41	I do not accept praise from people.
 43 5 42	But I know you. I know that you do not have the love of God in your hearts.
 43 5 43	I have come in my Father’s name, and you do not accept me. If someone else comes in his own name, you will accept him.
-43 5 44	How can you believe, when you accept praise from one another but do not look for the praise that comes from the only God?
+43 5 44	How can you believe, when you accept praise from one another but do not look for the praise that comes from God alone?
 43 5 45	Do not think I will accuse you before the Father. Your accuser is Moses, the one you have put your hope in.
 43 5 46	If you believed Moses, you would believe me, for he wrote about me.
 43 5 47	But since you do not believe what he wrote, how will you believe what I say?”
@@ -3175,13 +3175,13 @@
 43 6 62	Then what if you see the Son of Man going up to where he was before?
 43 6 63	It is the Spirit who gives life; the flesh is of no help at all. The words I have spoken to you are spirit, and they are life.
 43 6 64	Yet some of you do not believe.” For Jesus had known from the beginning which of them did not believe and who would betray him.
-43 6 65	He went on, “This is why I told you that no one can come to me unless the Father has granted it to him.”
+43 6 65	He went on, “This is why I told you that no one can come to me unless it has been granted to him by my Father.”
 43 6 66	From then on many of his disciples turned back and no longer walked with him.
 43 6 67	So Jesus asked the Twelve, “You don’t want to leave too, do you?”
 43 6 68	Simon Peter answered him, “Lord, to whom would we go? You have the words of eternal life.
 43 6 69	We believe and know for certain that you are the Christ, the Son of the living God.”
 43 6 70	Jesus answered them, “Didn’t I choose you, the Twelve? Yet one of you is a devil.”
-43 6 71	He meant Judas, the son of Simon Iscariot, for he, though one of the Twelve, was going to betray him.
+43 6 71	He meant Judas Iscariot, the son of Simon, for he, though one of the Twelve, was going to betray him.
 43 7 1	After this Jesus traveled around in Galilee. He did not want to go about in Judea, because the Jewish leaders there were looking for a way to kill him.
 43 7 2	But the Jewish Feast of Tabernacles was near,
 43 7 3	so his brothers said to him, “Leave here and go to Judea, so that your disciples there can see the works you are doing.
@@ -3207,7 +3207,7 @@
 43 7 23	If a boy can be circumcised on the Sabbath so that the law of Moses is not broken, why are you angry with me for making a man completely well on the Sabbath?
 43 7 24	Stop judging by appearances, and judge fairly.”
 43 7 25	Then some of the people of Jerusalem began to ask, “Isn’t this the man they are trying to kill?
-43 7 26	Here he is, speaking boldly, and they are not saying a word to him. Could the rulers really have decided that he is the Christ?
+43 7 26	Here he is, speaking boldly, and they are not saying a word to him. Do the rulers really know that this is truly the Christ?
 43 7 27	But we know where this man comes from. When the Christ comes, no one will know where he is from.”
 43 7 28	Then Jesus, still teaching in the temple, called out, “Yes, you know me, and you know where I am from. I have not come on my own. The one who sent me is true, and you do not know him.
 43 7 29	But I know him, because I come from him and he sent me.”
@@ -3221,7 +3221,7 @@
 43 7 37	On the last and greatest day of the feast, Jesus stood up and called out, “If anyone is thirsty, let him come to me and drink.
 43 7 38	Whoever believes in me, as the Scripture has said, rivers of living water will flow from within him.”
 43 7 39	(He said this about the Spirit, whom those who believed in him were going to receive. The Holy Spirit had not yet been given, because Jesus had not yet been glorified.)
-43 7 40	When they heard these words, some of the people said, “This really is the Prophet.”
+43 7 40	When they heard these words, many of the people said, “This really is the Prophet.”
 43 7 41	Others said, “He is the Christ.” Still others asked, “How can the Christ come from Galilee?
 43 7 42	Doesn’t the Scripture say that the Christ will come from David’s family and from Bethlehem, the town where David lived?”
 43 7 43	So the people were divided because of him.
@@ -3247,25 +3247,25 @@
 43 8 10	Jesus straightened up and, seeing no one but the woman, asked her, “Woman, where are your accusers? Has no one condemned you?”
 43 8 11	“No one, Lord,” she said. Jesus said to her, “Then neither do I condemn you. Go, and sin no more.”
 43 8 12	Jesus spoke to the people again: “I am the light of the world. Whoever follows me will never walk in darkness, but will have the light of life.”
-43 8 13	The Pharisees said to him, “You are testifying about yourself; your testimony is not valid.”
+43 8 13	The Pharisees said to him, “You are testifying about yourself; your testimony is not true.”
 43 8 14	Jesus answered them, “Even if I testify about myself, my testimony is true, because I know where I came from and where I am going. But you do not know where I come from or where I am going.
 43 8 15	You judge by human standards; I judge no one.
 43 8 16	But even if I do judge, my judgment is true, because I am not alone. It is I and the Father who sent me.
 43 8 17	In your own law it is written that the testimony of two people is true.
 43 8 18	I testify about myself, and the Father who sent me testifies about me.”
 43 8 19	Then they asked him, “Where is your father?” Jesus answered, “You know neither me nor my Father. If you knew me, you would know my Father too.”
-43 8 20	He spoke these words while teaching in the temple, near the place where the offerings were put. Yet no one seized him, because his hour had not yet come.
-43 8 21	Again Jesus said to them, “I am going away, and you will look for me, and you will die in your sin. Where I am going, you cannot come.”
+43 8 20	Jesus spoke these words in the treasury, while teaching in the temple. Yet no one seized him, because his hour had not yet come.
+43 8 21	Again Jesus said to them, “I am going away, and you will look for me, and you will die in your sins. Where I am going, you cannot come.”
 43 8 22	This made the Jewish leaders ask, “Will he kill himself? Is that why he says, ‘Where I am going, you cannot come’?”
 43 8 23	He said to them, “You are from below; I am from above. You are of this world; I am not of this world.
 43 8 24	That is why I told you that you will die in your sins. For unless you believe that I am he, you will die in your sins.”
 43 8 25	“Who are you?” they asked. Jesus replied, “Just what I have been telling you from the beginning.
 43 8 26	I have many things to say about you and to judge. But the one who sent me is true, and what I have heard from him I tell the world.”
 43 8 27	They did not understand that he was telling them about the Father.
-43 8 28	So Jesus said, “When you have lifted up the Son of Man, then you will know that I am he, and that I do nothing on my own but speak just what the Father has taught me.
-43 8 29	The one who sent me is with me. He has not left me alone, because I always do what pleases him.”
+43 8 28	So Jesus said, “When you have lifted up the Son of Man, then you will know that I am he, and that I do nothing on my own but speak just what my Father has taught me.
+43 8 29	The one who sent me is with me. The Father has not left me alone, because I always do what pleases him.”
 43 8 30	As he was saying these things, many believed in him.
-43 8 31	Jesus said to the Jews who had believed him, “If you keep to my word, you really are my disciples.
+43 8 31	Jesus said to the Jews who had believed in him, “If you keep to my word, you really are my disciples.
 43 8 32	Then you will know the truth, and the truth will set you free.”
 43 8 33	They answered him, “We are descendants of Abraham and have never been slaves to anyone. How can you say that we will be set free?”
 43 8 34	Jesus replied, “I tell you the solemn truth, everyone who commits sin is a slave to sin.
@@ -3288,7 +3288,7 @@
 43 8 51	I tell you the solemn truth, whoever keeps my word will never see death.”
 43 8 52	At this they said, “Now we know that you have a demon! Abraham died, and so did the prophets, yet you say that whoever keeps your word will never taste death.
 43 8 53	Are you greater than our father Abraham? He died, and so did the prophets. Who do you think you are?”
-43 8 54	Jesus replied, “If I glorify myself, my glory means nothing. It is my Father who glorifies me, the one you claim as your God.
+43 8 54	Jesus replied, “If I honor myself, my honor means nothing. It is my Father who honors me, the one you claim as your God.
 43 8 55	You do not know him, but I know him. If I said I did not know him, I would be a liar like you. But I do know him, and I keep his word.
 43 8 56	Your father Abraham rejoiced at the thought of seeing my day. He saw it and was glad.”
 43 8 57	The Jewish leaders said to him, “You are not yet fifty years old, and you have seen Abraham?”
@@ -3335,24 +3335,24 @@
 43 9 39	Jesus said, “I came into this world for judgment, so that those who do not see may see, and those who see may become blind.”
 43 9 40	Some Pharisees who were with him heard this and asked him, “What? Are we blind too?”
 43 9 41	Jesus said to them, “If you were blind, you would have no sin. But now that you say, ‘We see,’ your sin remains.”
-43 10 1	“I tell you the solemn truth, anyone who does not enter the sheep pen by the gate, but climbs in some other way, is a thief and a robber.
-43 10 2	The one who enters by the gate is the shepherd of the sheep.
-43 10 3	The gatekeeper opens the gate for him, and the sheep hear his voice. He calls his own sheep by name and leads them out.
-43 10 4	When he has brought out all his own, he walks ahead of them, and the sheep follow him because they know his voice.
+43 10 1	“I tell you the solemn truth, anyone who does not enter the sheepfold by the door, but climbs in some other way, is a thief and a robber.
+43 10 2	The one who enters by the door is the shepherd of the sheep.
+43 10 3	The doorkeeper opens the door for him, and the sheep hear his voice. He calls his own sheep by name and leads them out.
+43 10 4	When he puts out his own sheep, he walks ahead of them, and the sheep follow him because they know his voice.
 43 10 5	They will never follow a stranger. Instead they will run away from him, because they do not know a stranger’s voice.”
 43 10 6	Jesus used this illustration with them, but they did not understand what he was telling them.
-43 10 7	So Jesus said again, “I tell you the solemn truth, I am the gate for the sheep.
+43 10 7	So Jesus said again, “I tell you the solemn truth, I am the door of the sheep.
 43 10 8	All who came before me were thieves and robbers, but the sheep did not listen to them.
-43 10 9	I am the gate. Whoever comes in through me will be saved. He will come in and go out and find pasture.
+43 10 9	I am the door. Whoever comes in through me will be saved. He will come in and go out and find pasture.
 43 10 10	The thief comes only to steal and kill and destroy. I have come so that they may have life, and have it in full abundance.
 43 10 11	I am the good shepherd. The good shepherd lays down his life for the sheep.
 43 10 12	The hired hand is not the shepherd and does not own the sheep. When he sees the wolf coming, he leaves the sheep and runs away. Then the wolf attacks the flock and scatters it.
 43 10 13	The man runs away because he is a hired hand and does not care about the sheep.
 43 10 14	I am the good shepherd. I know my own, and my own know me,
 43 10 15	just as the Father knows me and I know the Father. And I lay down my life for the sheep.
-43 10 16	I have other sheep that are not of this pen. I must bring them too, and they will listen to my voice. Then there will be one flock and one shepherd.
-43 10 17	This is why the Father loves me: because I lay down my life so that I may take it up again.
-43 10 18	No one takes it from me; I lay it down of my own accord. I have the right to lay it down and the right to take it up again. This command I received from my Father.”
+43 10 16	I have other sheep that are not of this fold. I must bring them too, and they will listen to my voice. Then there will be one fold and one shepherd.
+43 10 17	This is why my Father loves me: because I lay down my life so that I may take it up again.
+43 10 18	No one takes it from me; I lay it down of my own accord. I have power to lay it down and power to take it up again. This command I received from my Father.”
 43 10 19	These words again divided the Jewish people.
 43 10 20	Many of them said, “He has a demon and is out of his mind. Why listen to him?”
 43 10 21	Others said, “These are not the words of a man possessed by a demon. Can a demon open the eyes of the blind?”
@@ -3364,15 +3364,15 @@
 43 10 27	My sheep listen to my voice; I know them, and they follow me.
 43 10 28	I give them eternal life, and they will never perish. No one will snatch them out of my hand.
 43 10 29	My Father, who has given them to me, is greater than all. No one can snatch them out of my Father’s hand.
-43 10 30	I and the Father are one.”
+43 10 30	I and my Father are one.”
 43 10 31	Again the Jewish leaders picked up stones to stone him.
-43 10 32	Jesus said to them, “I have shown you many good works from the Father. For which of these are you stoning me?”
+43 10 32	Jesus said to them, “I have shown you many good works from my Father. For which of these are you stoning me?”
 43 10 33	They answered, “We are not stoning you for any good work, but for blasphemy, because you, a mere man, claim to be God.”
 43 10 34	Jesus answered them, “Isn’t it written in your law, ‘I said, you are gods’?
 43 10 35	If he called them ‘gods,’ those to whom the word of God came, and the Scripture cannot be set aside,
 43 10 36	then what about the one whom the Father set apart and sent into the world? Why do you accuse me of blasphemy because I said, ‘I am the Son of God’?
 43 10 37	If I am not doing the works of my Father, then do not believe me.
-43 10 38	But if I am doing them, even though you do not believe me, believe the works, so that you may know and understand that the Father is in me, and I am in the Father.”
+43 10 38	But if I am doing them, even though you do not believe me, believe the works, so that you may know and believe that the Father is in me, and I in him.”
 43 10 39	Again they tried to seize him, but he slipped out of their grasp.
 43 10 40	Then he went back across the Jordan to the place where John had baptized at first, and he stayed there.
 43 10 41	Many people came to him. They said, “John never did a sign, but everything John said about this man was true.”
@@ -3417,14 +3417,14 @@
 43 11 38	Jesus, once more deeply moved, came to the tomb. It was a cave with a stone laid across the entrance.
 43 11 39	“Take away the stone,” he said. Martha, the dead man’s sister, said, “But Lord, by now there will be a bad smell. He has been dead four days.”
 43 11 40	Jesus said to her, “Didn’t I tell you that if you believe, you will see the glory of God?”
-43 11 41	So they took away the stone. Then Jesus looked up and said, “Father, I thank you that you have heard me.
+43 11 41	So they took away the stone from the place where the dead man was laid. Then Jesus looked up and said, “Father, I thank you that you have heard me.
 43 11 42	I knew that you always hear me, but I said this for the sake of the people standing here, so that they may believe that you sent me.”
 43 11 43	When he had said this, Jesus called in a loud voice, “Lazarus, come out!”
 43 11 44	The dead man came out, his hands and feet wrapped with strips of burial cloth, and a cloth around his face. Jesus said to them, “Unwrap him and let him go.”
 43 11 45	Many of the Jews who had come to visit Mary, and had seen what Jesus did, believed in him.
 43 11 46	But some of them went to the Pharisees and told them what Jesus had done.
 43 11 47	Then the chief priests and the Pharisees called a meeting of the council. “What are we doing?” they asked. “This man is performing many signs.
-43 11 48	If we let him go on like this, everyone will believe in him, and then the Romans will come and take away both our temple and our nation.”
+43 11 48	If we let him go on like this, everyone will believe in him, and then the Romans will come and take away both our place and our nation.”
 43 11 49	Then one of them, named Caiaphas, who was high priest that year, spoke up: “You know nothing at all!
 43 11 50	You do not realize that it is better for you that one man die for the people than that the whole nation perish.”
 43 11 51	He did not say this on his own. As high priest that year he prophesied that Jesus would die for the nation,
@@ -3436,7 +3436,7 @@
 43 11 57	But the chief priests and the Pharisees had given orders that anyone who found out where Jesus was should report it, so that they could arrest him.
 43 12 1	Six days before the Passover, Jesus came to Bethany, where Lazarus lived, the man Jesus had raised from the dead.
 43 12 2	They gave a dinner there in his honor. Martha served, and Lazarus was among those at the table with him.
-43 12 3	Then Mary took about a pint of pure nard, a very expensive perfume, and poured it on Jesus’ feet and wiped his feet with her hair. The whole house was filled with the fragrance of the perfume.
+43 12 3	Then Mary took a pound of very expensive perfume made of spikenard, poured it on Jesus’ feet, and wiped his feet with her hair. The whole house was filled with the fragrance of the perfume.
 43 12 4	But one of his disciples, Judas Iscariot, Simon’s son, who was going to betray him, objected,
 43 12 5	“Why wasn’t this perfume sold for three hundred days’ wages and the money given to the poor?”
 43 12 6	He did not say this because he cared about the poor, but because he was a thief. He kept the money bag and used to help himself to what was put into it.
@@ -3474,18 +3474,18 @@
 43 12 38	This was to fulfill what the prophet Isaiah said: “Lord, who has believed our message, and to whom has the arm of the Lord been revealed?”
 43 12 39	For this reason they could not believe, because, as Isaiah says elsewhere,
 43 12 40	“He has blinded their eyes and hardened their hearts, so that they cannot see with their eyes, nor understand with their hearts, nor turn, and I would heal them.”
-43 12 41	Isaiah said these things because he saw Jesus’ glory and spoke about him.
+43 12 41	Isaiah said these things when he saw his glory and spoke about him.
 43 12 42	Yet even among the leaders many believed in him. But because of the Pharisees they would not openly admit it, for fear they would be put out of the synagogue.
 43 12 43	For they loved praise from people more than praise from God.
-43 12 44	Then Jesus called out, “Whoever believes in me does not believe in me only, but in the one who sent me.
+43 12 44	Then Jesus called out, “Whoever believes in me does not believe in me, but in the one who sent me.
 43 12 45	Whoever sees me sees the one who sent me.
 43 12 46	I have come into the world as a light, so that no one who believes in me should stay in darkness.
-43 12 47	If anyone hears my words but does not keep them, I do not judge him. For I did not come to judge the world, but to save the world.
+43 12 47	If anyone hears my words but does not believe, I do not judge him. For I did not come to judge the world, but to save the world.
 43 12 48	There is a judge for the one who rejects me and does not accept my words: the very word I have spoken will judge him on the last day.
 43 12 49	For I did not speak on my own. The Father who sent me commanded me what to say and how to say it.
-43 12 50	I know that his command leads to everlasting life. So whatever I say is just what the Father has told me to say.”
+43 12 50	I know that his command is everlasting life. So whatever I say is just what the Father has told me to say.”
 43 13 1	It was just before the Feast of Passover. Jesus knew that the hour had come for him to leave this world and go to the Father. Having loved his own who were in the world, he loved them to the very end.
-43 13 2	The evening meal was in progress, and the devil had already put it into the heart of Judas Iscariot, son of Simon, to betray Jesus.
+43 13 2	When supper was over, the devil had already put it into the heart of Judas Iscariot, son of Simon, to betray Jesus.
 43 13 3	Jesus knew that the Father had put all things under his power, and that he had come from God and was going back to God.
 43 13 4	So he got up from the meal, took off his outer clothing, and wrapped a towel around his waist.
 43 13 5	Then he poured water into a basin and began to wash his disciples’ feet, drying them with the towel wrapped around him.
@@ -3533,10 +3533,10 @@
 43 14 9	Jesus answered, “Have I been with you all this time, Philip, and you still do not know me? Anyone who has seen me has seen the Father. How can you say, ‘Show us the Father’?
 43 14 10	Don’t you believe that I am in the Father, and the Father is in me? The words I say to you I do not speak on my own. It is the Father, living in me, who is doing his works.
 43 14 11	Believe me when I say that I am in the Father and the Father is in me. Or at least believe because of the works themselves.
-43 14 12	I tell you the solemn truth, whoever believes in me will also do the works I do, and he will do even greater works than these, because I am going to the Father.
+43 14 12	I tell you the solemn truth, whoever believes in me will also do the works I do, and he will do even greater works than these, because I am going to my Father.
 43 14 13	And I will do whatever you ask in my name, so that the Father may be glorified in the Son.
 43 14 14	If you ask anything in my name, I will do it.
-43 14 15	If you love me, you will keep my commandments.
+43 14 15	If you love me, keep my commandments.
 43 14 16	And I will ask the Father, and he will give you another Comforter to be with you forever,
 43 14 17	the Spirit of truth. The world cannot accept him, because it neither sees him nor knows him. But you know him, because he lives with you and will be in you.
 43 14 18	I will not leave you as orphans; I will come to you.
@@ -3549,7 +3549,7 @@
 43 14 25	I have told you these things while I am still with you.
 43 14 26	But the Comforter, the Holy Spirit, whom the Father will send in my name, will teach you all things and will remind you of everything I have said to you.
 43 14 27	Peace I leave with you; my peace I give you. I do not give to you the way the world gives. Do not let your hearts be troubled, and do not be afraid.
-43 14 28	You heard me say, ‘I am going away and I am coming back to you.’ If you loved me, you would be glad that I am going to the Father, for the Father is greater than I.
+43 14 28	You heard me say, ‘I am going away and I am coming back to you.’ If you loved me, you would be glad, because I said, ‘I am going to the Father,’ for my Father is greater than I.
 43 14 29	I have told you now, before it happens, so that when it does happen you will believe.
 43 14 30	I will not say much more to you, for the ruler of this world is coming. He has no hold on me,
 43 14 31	but I do as the Father has commanded me, so that the world may learn that I love the Father. Get up, let us go from here.
@@ -3563,7 +3563,7 @@
 43 15 8	My Father is glorified when you bear much fruit, and so you show that you are my disciples.
 43 15 9	As the Father has loved me, so have I loved you. Remain in my love.
 43 15 10	If you keep my commandments, you will remain in my love, just as I have kept my Father’s commandments and remain in his love.
-43 15 11	I have told you these things so that my joy may be in you and your joy may be complete.
+43 15 11	I have told you these things so that my joy may remain in you and your joy may be complete.
 43 15 12	This is my commandment: love one another as I have loved you.
 43 15 13	No one has greater love than this: to lay down his life for his friends.
 43 15 14	You are my friends if you do what I command you.
@@ -3579,7 +3579,7 @@
 43 15 24	If I had not done among them the works no one else did, they would not be guilty of sin. But now they have seen, and yet they have hated both me and my Father.
 43 15 25	But this has happened to fulfill what is written in their law: ‘They hated me for no reason.’
 43 15 26	When the Comforter comes, whom I will send to you from the Father, the Spirit of truth who comes from the Father, he will testify about me.
-43 15 27	And you also must testify, because you have been with me from the beginning.
+43 15 27	And you also will testify, because you have been with me from the beginning.
 43 16 1	“I have told you all this so that you will not fall away.
 43 16 2	They will put you out of the synagogues. In fact, the time is coming when anyone who kills you will think he is offering a service to God.
 43 16 3	They will do these things because they have not known the Father or me.
@@ -3589,7 +3589,7 @@
 43 16 7	But I am telling you the truth: it is for your good that I am going away. Unless I go away, the Comforter will not come to you. But if I go, I will send him to you.
 43 16 8	When he comes, he will convict the world about sin, about righteousness, and about judgment:
 43 16 9	about sin, because people do not believe in me;
-43 16 10	about righteousness, because I am going to the Father, and you will see me no longer;
+43 16 10	about righteousness, because I am going to my Father, and you will see me no longer;
 43 16 11	and about judgment, because the ruler of this world has been judged.
 43 16 12	I have much more to tell you, but it is more than you can bear now.
 43 16 13	But when he, the Spirit of truth, comes, he will guide you into all truth. He will not speak on his own; he will speak only what he hears, and he will tell you what is still to come.
@@ -3611,7 +3611,7 @@
 43 16 29	Then his disciples said, “Now you are speaking plainly and not in figures of speech.
 43 16 30	Now we can see that you know all things and that no one needs to ask you questions. This makes us believe that you came from God.”
 43 16 31	Jesus answered them, “Do you now believe?
-43 16 32	A time is coming, and in fact has come, when you will be scattered, each to his own home. You will leave me all alone. Yet I am not alone, for my Father is with me.
+43 16 32	A time is coming, and in fact has come, when you will be scattered, each to his own home. You will leave me all alone. Yet I am not alone, for the Father is with me.
 43 16 33	I have told you these things so that in me you may have peace. In this world you will have trouble. But take heart! I have overcome the world.”
 43 17 1	After Jesus said this, he looked up to heaven and prayed: “Father, the hour has come. Glorify your Son, so that your Son may glorify you.
 43 17 2	For you have given him authority over all people, so that he may give eternal life to all those you have given him.
@@ -3623,7 +3623,7 @@
 43 17 8	For I gave them the words you gave me, and they accepted them. They knew for certain that I came from you, and they believed that you sent me.
 43 17 9	I am praying for them. I am not praying for the world, but for those you have given me, for they are yours.
 43 17 10	All I have is yours, and all you have is mine, and I am glorified in them.
-43 17 11	I will remain in the world no longer, but they are still in the world, and I am coming to you. Holy Father, keep them safe by the power of your name, the name you gave me, so that they may be one as we are one.
+43 17 11	I will remain in the world no longer, but they are still in the world, and I am coming to you. Holy Father, keep through your own name those whom you have given me, so that they may be one as we are one.
 43 17 12	While I was with them in the world, I kept them safe in your name. I guarded those you gave me, and not one of them was lost except the one doomed to destruction, so that the Scripture would be fulfilled.
 43 17 13	But now I am coming to you, and I say these things while I am still in the world, so that they may have my joy made full in themselves.
 43 17 14	I have given them your word, and the world has hated them, for they do not belong to the world any more than I belong to it.
@@ -3633,7 +3633,7 @@
 43 17 18	Just as you sent me into the world, I have sent them into the world.
 43 17 19	For their sake I set myself apart, so that they too may be made holy by the truth.
 43 17 20	I am not praying for these alone, but also for those who will believe in me through their message,
-43 17 21	that all of them may be one, Father, just as you are in me and I am in you. May they also be in us, so that the world may believe that you have sent me.
+43 17 21	that all of them may be one, Father, just as you are in me and I am in you. May they also be one in us, so that the world may believe that you have sent me.
 43 17 22	I have given them the glory that you gave me, so that they may be one as we are one:
 43 17 23	I in them and you in me, so that they may be brought to complete unity. Then the world will know that you sent me and have loved them just as you have loved me.
 43 17 24	Father, I want those you have given me to be with me where I am, so that they may see my glory, the glory you have given me because you loved me before the world was made.
@@ -3649,7 +3649,7 @@
 43 18 8	Jesus answered, “I told you that I am he. If you are looking for me, then let these men go.”
 43 18 9	This happened so that the words he had spoken would be fulfilled: “I have not lost one of those you gave me.”
 43 18 10	Then Simon Peter, who had a sword, drew it and struck the high priest’s servant, cutting off his right ear. The servant’s name was Malchus.
-43 18 11	Jesus said to Peter, “Put your sword back in its sheath! Shall I not drink the cup the Father has given me?”
+43 18 11	Jesus said to Peter, “Put your sword back in its sheath! Shall I not drink the cup my Father has given me?”
 43 18 12	Then the detachment of soldiers with its commander and the Jewish officers arrested Jesus. They tied him up
 43 18 13	and brought him first to Annas, the father-in-law of Caiaphas, who was high priest that year.
 43 18 14	Caiaphas was the one who had advised the Jewish leaders that it would be good for one man to die for the people.
@@ -3662,7 +3662,7 @@
 43 18 21	Why question me? Ask those who heard me what I said to them. They know what I said.”
 43 18 22	When Jesus said this, one of the officers standing nearby slapped him in the face. “Is this the way you answer the high priest?” he demanded.
 43 18 23	Jesus replied, “If I said something wrong, testify to what was wrong. But if I spoke the truth, why did you strike me?”
-43 18 24	Then Annas sent him, still tied up, to Caiaphas the high priest.
+43 18 24	Now Annas had sent him, still tied up, to Caiaphas the high priest.
 43 18 25	Meanwhile, Simon Peter was still standing there warming himself. So they asked him, “You aren’t one of his disciples too, are you?” He denied it, saying, “I am not.”
 43 18 26	One of the high priest’s servants, a relative of the man whose ear Peter had cut off, challenged him, “Didn’t I see you with him in the garden?”
 43 18 27	Again Peter denied it, and at that moment a rooster began to crow.
@@ -3681,7 +3681,7 @@
 43 18 40	They shouted back, “No, not him! Give us Barabbas!” Now Barabbas was a robber.
 43 19 1	Then Pilate took Jesus and had him whipped.
 43 19 2	The soldiers twisted together a crown of thorns and put it on his head. They dressed him in a purple robe
-43 19 3	and kept coming up to him, saying, “Hail, King of the Jews!” And they struck him in the face.
+43 19 3	and said, “Hail, King of the Jews!” And they struck him with their hands.
 43 19 4	Once more Pilate came out and said to them, “Look, I am bringing him out to you to let you know that I find no guilt in him.”
 43 19 5	So Jesus came out wearing the crown of thorns and the purple robe. Pilate said to them, “Here is the man!”
 43 19 6	When the chief priests and their officers saw him, they shouted, “Crucify him! Crucify him!” Pilate answered, “You take him and crucify him. As for me, I find no guilt in him.”
@@ -3692,7 +3692,7 @@
 43 19 11	Jesus answered, “You would have no power over me at all if it had not been given to you from above. That is why the one who handed me over to you is guilty of a greater sin.”
 43 19 12	From then on, Pilate tried to set Jesus free, but the Jewish leaders kept shouting, “If you let this man go, you are no friend of Caesar. Anyone who claims to be a king is opposing Caesar.”
 43 19 13	When Pilate heard this, he brought Jesus out and sat down on the judge’s seat at a place known as the Stone Pavement, which in Hebrew is Gabbatha.
-43 19 14	It was the day of Preparation for the Passover, about noon. Pilate said to the Jews, “Here is your King!”
+43 19 14	It was the day of Preparation for the Passover, about the sixth hour. Pilate said to the Jews, “Here is your King!”
 43 19 15	But they shouted, “Take him away! Take him away! Crucify him!” “Shall I crucify your King?” Pilate asked. “We have no king but Caesar,” the chief priests answered.
 43 19 16	Finally Pilate handed him over to them to be crucified. So they took Jesus and led him away.
 43 19 17	Carrying his own cross, he went out to the place called the Place of the Skull, which in Hebrew is called Golgotha.
@@ -3717,7 +3717,7 @@
 43 19 36	These things happened so that the Scripture would be fulfilled: “Not one of his bones will be broken.”
 43 19 37	And another Scripture says, “They will look on the one they have pierced.”
 43 19 38	Later, Joseph of Arimathea asked Pilate for the body of Jesus. Joseph was a disciple of Jesus, but secretly, because he feared the Jewish leaders. With Pilate’s permission, he came and took the body away.
-43 19 39	Nicodemus, the man who had earlier visited Jesus at night, came with him, bringing a mixture of myrrh and aloes weighing about seventy-five pounds.
+43 19 39	Nicodemus, the man who had earlier visited Jesus at night, came with him, bringing a mixture of myrrh and aloes weighing about a hundred pounds.
 43 19 40	Taking Jesus’ body, the two of them wrapped it with the spices in strips of linen cloth, as was the Jewish custom of burial.
 43 19 41	At the place where Jesus was crucified there was a garden, and in the garden a new tomb in which no one had ever been laid.
 43 19 42	Because it was the Jewish day of Preparation and the tomb was close by, they laid Jesus there.
@@ -3737,11 +3737,11 @@
 43 20 14	When she had said this, she turned around and saw Jesus standing there, but she did not know it was Jesus.
 43 20 15	Jesus asked her, “Woman, why are you crying? Who are you looking for?” Thinking he was the gardener, she said, “Sir, if you have carried him away, tell me where you have put him, and I will take him away.”
 43 20 16	Jesus said to her, “Mary.” She turned toward him and cried out, “Rabboni!” (which means Teacher).
-43 20 17	Jesus said, “Do not hold on to me, for I have not yet gone up to the Father. Go instead to my brothers and tell them, ‘I am going up to my Father and your Father, to my God and your God.’”
+43 20 17	Jesus said, “Do not touch me, for I have not yet gone up to my Father. Go instead to my brothers and tell them, ‘I am going up to my Father and your Father, to my God and your God.’”
 43 20 18	Mary Magdalene went to the disciples with the news: “I have seen the Lord!” And she told them what he had said to her.
 43 20 19	On the evening of that first day of the week, the disciples were together with the doors locked for fear of the Jewish leaders. Jesus came and stood among them and said, “Peace be with you!”
 43 20 20	After he said this, he showed them his hands and his side. The disciples were overjoyed when they saw the Lord.
-43 20 21	Again Jesus said, “Peace be with you! As the Father has sent me, so I am sending you.”
+43 20 21	Again Jesus said, “Peace be with you! As my Father has sent me, so I am sending you.”
 43 20 22	And with that he breathed on them and said, “Receive the Holy Spirit.
 43 20 23	If you forgive anyone’s sins, they are forgiven. If you do not forgive them, they are not forgiven.”
 43 20 24	Now Thomas, one of the Twelve, called the Twin, was not with the disciples when Jesus came.
@@ -3751,10 +3751,10 @@
 43 20 28	Thomas said to him, “My Lord and my God!”
 43 20 29	Jesus told him, “Thomas, because you have seen me, you have believed. Blessed are those who have not seen and yet have believed.”
 43 20 30	Jesus did many other signs in the presence of his disciples, which are not written in this book.
-43 20 31	But these are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name.
+43 20 31	But these are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life through his name.
 43 21 1	Afterward Jesus appeared again to his disciples, by the Sea of Tiberias. It happened this way:
 43 21 2	Simon Peter, Thomas (called the Twin), Nathanael from Cana in Galilee, the sons of Zebedee, and two other disciples were together.
-43 21 3	Simon Peter told them, “I am going fishing.” They said, “We will go with you.” So they went out and got into the boat, but that night they caught nothing.
+43 21 3	Simon Peter told them, “I am going fishing.” They said, “We will go with you.” So they went out and got into the boat right away, but that night they caught nothing.
 43 21 4	Early in the morning, Jesus stood on the shore, but the disciples did not realize that it was Jesus.
 43 21 5	He called out to them, “Children, do you have any fish?” “No,” they answered.
 43 21 6	He said, “Throw your net on the right side of the boat and you will find some.” When they did, they were unable to haul the net in because of the great number of fish.
@@ -3767,7 +3767,7 @@
 43 21 13	Jesus came, took the bread and gave it to them, and did the same with the fish.
 43 21 14	This was now the third time Jesus appeared to his disciples after he was raised from the dead.
 43 21 15	When they had finished eating, Jesus said to Simon Peter, “Simon son of Jonah, do you love me more than these?” “Yes, Lord,” he said, “you know that I love you.” Jesus said, “Feed my lambs.”
-43 21 16	Again Jesus said, “Simon son of Jonah, do you love me?” He answered, “Yes, Lord, you know that I love you.” Jesus said, “Take care of my sheep.”
+43 21 16	Again Jesus said, “Simon son of Jonah, do you love me?” He answered, “Yes, Lord, you know that I love you.” Jesus said, “Feed my sheep.”
 43 21 17	The third time he said to him, “Simon son of Jonah, do you love me?” Peter was hurt because Jesus asked him the third time, “Do you love me?” He said, “Lord, you know all things; you know that I love you.” Jesus said, “Feed my sheep.
 43 21 18	I tell you the solemn truth, when you were younger you dressed yourself and went wherever you wanted. But when you are old you will stretch out your hands, and someone else will dress you and lead you where you do not want to go.”
 43 21 19	Jesus said this to indicate the kind of death by which Peter would glorify God. Then he said to him, “Follow me!”
