@@ -1747,7 +1747,7 @@
 41 16 18	they will pick up snakes with their hands; and if they drink deadly poison, it will not hurt them at all; they will place their hands on sick people, and they will get well.”
 41 16 19	After the Lord Jesus had spoken to them, he was taken up into heaven, and he sat at the right hand of God.
 41 16 20	Then the disciples went out and preached everywhere, and the Lord worked with them and confirmed his word by the signs that went with it. Amen.
-42 1 1	Many people have set out to write an orderly account of the things that have been fulfilled among us,
+42 1 1	Many people have set out to write an orderly account of the things that are most surely believed among us,
 42 1 2	just as they were handed down to us by those who saw them from the beginning and served the word.
 42 1 3	So it seemed good to me as well, since I have carefully looked into everything from the start, to write an orderly account for you, most excellent Theophilus,
 42 1 4	so that you may know for certain that the things you have been taught are true.
@@ -1848,7 +1848,7 @@
 42 2 19	But Mary treasured up all these things and thought about them in her heart.
 42 2 20	The shepherds went back, giving glory and praise to God for all the things they had heard and seen, which were just as they had been told.
 42 2 21	On the eighth day, when it was time to circumcise the child, he was named Jesus, the name the angel had given him before he was conceived.
-42 2 22	When the time came for their purification under the law of Moses, Joseph and Mary took him to Jerusalem to present him to the Lord
+42 2 22	When the days of her purification under the law of Moses were over, Joseph and Mary took him to Jerusalem to present him to the Lord
 42 2 23	(as it is written in the law of the Lord, “Every firstborn male is to be set apart as holy to the Lord”),
 42 2 24	and to offer a sacrifice as the law of the Lord says: “a pair of doves or two young pigeons.”
 42 2 25	Now there was a man in Jerusalem named Simeon, who was good and devout. He was waiting for God to comfort Israel, and the Holy Spirit was on him.
@@ -1859,17 +1859,17 @@
 42 2 30	For my eyes have seen your salvation,
 42 2 31	which you have prepared in the sight of all people,
 42 2 32	a light to show the way to the Gentiles, and the glory of your people Israel.”
-42 2 33	The child’s father and mother were amazed at what was said about him.
+42 2 33	Joseph and his mother were amazed at what was said about him.
 42 2 34	Then Simeon blessed them and said to Mary, his mother, “This child is destined to cause the falling and rising of many in Israel, and to be a sign that many will speak against,
 42 2 35	so that the thoughts of many hearts will be revealed. And a sword will pierce your own soul too.”
 42 2 36	There was also a prophet, Anna, the daughter of Penuel, of the tribe of Asher. She was very old. She had lived with her husband seven years after her marriage,
 42 2 37	and then was a widow until she was eighty-four. She never left the temple but worshiped night and day, fasting and praying.
-42 2 38	Coming up to them at that very moment, she gave thanks to God and spoke about the child to all who were looking forward to the redemption of Jerusalem.
+42 2 38	Coming up to them at that very moment, she also gave thanks to the Lord and spoke about the child to all who were looking forward to redemption in Jerusalem.
 42 2 39	When Joseph and Mary had done everything required by the law of the Lord, they returned to Galilee, to their own town of Nazareth.
-42 2 40	And the child grew and became strong. He was filled with wisdom, and the grace of God was on him.
+42 2 40	And the child grew and became strong in spirit. He was filled with wisdom, and the grace of God was on him.
 42 2 41	Every year Jesus’ parents went to Jerusalem for the Passover feast.
 42 2 42	When he was twelve years old, they went up to the feast as usual.
-42 2 43	After the feast was over, while his parents were returning home, the boy Jesus stayed behind in Jerusalem, but they did not know it.
+42 2 43	After the feast was over, while they were returning home, the boy Jesus stayed behind in Jerusalem, but Joseph and his mother did not know it.
 42 2 44	Thinking he was somewhere in their group of travelers, they traveled for a day. Then they began looking for him among their relatives and friends.
 42 2 45	When they did not find him, they went back to Jerusalem to look for him.
 42 2 46	After three days they found him in the temple courts, sitting among the teachers, listening to them and asking them questions.
@@ -1897,7 +1897,7 @@
 42 3 16	John answered them all, “I baptize you with water. But one more powerful than I am is coming, whose sandal straps I am not good enough to untie. He will baptize you with the Holy Spirit and with fire.
 42 3 17	His winnowing fork is in his hand to clear his threshing floor and to gather the wheat into his barn, but he will burn up the chaff with a fire that never goes out.”
 42 3 18	And with many other words John urged the people and preached the good news to them.
-42 3 19	But when John criticized Herod the ruler because of his marriage to Herodias, his brother’s wife, and all the other evil things he had done,
+42 3 19	But when John criticized Herod the ruler because of Herodias, the wife of his brother Philip, and because of all the other evil things he had done,
 42 3 20	Herod added this to them all: he locked John up in prison.
 42 3 21	When all the people were being baptized, Jesus was baptized too. And as he was praying, heaven was opened,
 42 3 22	and the Holy Spirit came down on him in bodily form like a dove. And a voice came from heaven: “You are my Son, whom I love. I am very pleased with you.”
@@ -1921,7 +1921,7 @@
 42 4 2	where for forty days he was tempted by the devil. He ate nothing during those days, and at the end of them he was hungry.
 42 4 3	The devil said to him, “If you are the Son of God, tell this stone to become bread.”
 42 4 4	Jesus answered, “It is written: ‘People do not live on bread alone, but on every word of God.’”
-42 4 5	Then the devil led him up to a high place and showed him in an instant all the kingdoms of the world.
+42 4 5	Then the devil took him up onto a high mountain and showed him in an instant all the kingdoms of the world.
 42 4 6	And he said to him, “I will give you all their power and splendor. It has been handed over to me, and I can give it to anyone I want.
 42 4 7	So if you worship me, it will all be yours.”
 42 4 8	Jesus answered, “Get behind me, Satan! It is written: ‘Worship the Lord your God, and serve only him.’”
@@ -2000,11 +2000,11 @@
 42 5 37	And no one pours new wine into old wineskins. If he does, the new wine will burst the skins, the wine will run out, and the wineskins will be ruined.
 42 5 38	No, new wine must be poured into new wineskins, and both are kept safe.
 42 5 39	And no one who has been drinking old wine wants the new right away, because he says, ‘The old is better.’”
-42 6 1	One Sabbath Jesus was going through the grain fields, and his disciples began to pick some heads of grain, rub them in their hands, and eat them.
+42 6 1	On the second Sabbath after the first, Jesus was going through the grain fields, and his disciples were picking heads of grain, rubbing them in their hands, and eating them.
 42 6 2	Some of the Pharisees asked, “Why are you doing what is not allowed on the Sabbath?”
 42 6 3	Jesus answered them, “Haven’t you ever read what David did when he and his companions were hungry?
 42 6 4	He went into the house of God, took the holy bread, ate it, and gave some to his companions. Yet only priests are allowed to eat it.”
-42 6 5	Then Jesus said to them, “The Son of Man is Lord of the Sabbath.”
+42 6 5	Then Jesus said to them, “The Son of Man is Lord of the Sabbath too.”
 42 6 6	On another Sabbath he went into the synagogue and was teaching, and a man was there whose right hand was shriveled.
 42 6 7	The teachers of the law and the Pharisees watched him closely to see if he would heal on the Sabbath, so they could find a reason to accuse him.
 42 6 8	But Jesus knew what they were thinking and said to the man with the shriveled hand, “Get up and stand in front of everyone.” So he got up and stood there.
@@ -2101,7 +2101,7 @@
 42 7 50	Jesus said to the woman, “Your faith has saved you. Go in peace.”
 42 8 1	After this, Jesus traveled from one town and village to another, preaching and announcing the good news of the kingdom of God. The Twelve were with him,
 42 8 2	and so were some women who had been healed of evil spirits and diseases: Mary (called Magdalene), from whom seven demons had come out;
-42 8 3	Joanna the wife of Chuza, the manager of Herod’s household; Susanna; and many others. These women were helping to support them out of their own money.
+42 8 3	Joanna the wife of Chuza, the manager of Herod’s household; Susanna; and many others. These women were helping to support him out of their own money.
 42 8 4	While a large crowd was gathering and people were coming to Jesus from town after town, he told this story:
 42 8 5	“A farmer went out to plant his seed. As he was scattering the seed, some fell along the path. It was stepped on, and the birds ate it up.
 42 8 6	Some fell on rock, and when it came up, the plants dried up because they had no moisture.
@@ -2149,10 +2149,10 @@
 42 8 48	Then he said to her, “Daughter, take comfort. Your faith has healed you. Go in peace.”
 42 8 49	While Jesus was still speaking, someone came from the house of Jairus, the synagogue leader. “Your daughter is dead,” he said. “Don’t bother the teacher anymore.”
 42 8 50	Hearing this, Jesus said to Jairus, “Don’t be afraid. Just believe, and she will be healed.”
-42 8 51	When he arrived at the house of Jairus, he did not let anyone go in with him except Peter, John, James, and the child’s father and mother.
+42 8 51	When he arrived at the house of Jairus, he did not let anyone go in except Peter, James, John, and the child’s father and mother.
 42 8 52	Meanwhile, all the people were crying and mourning for her. “Stop crying,” Jesus said. “She is not dead but asleep.”
 42 8 53	They laughed at him, knowing that she was dead.
-42 8 54	But he took her by the hand and said, “My child, get up!”
+42 8 54	But he sent them all out, took her by the hand, and called, “My child, get up!”
 42 8 55	Her spirit returned, and right away she stood up. Then Jesus told them to give her something to eat.
 42 8 56	Her parents were amazed, but he ordered them not to tell anyone what had happened.
 42 9 1	Jesus called the Twelve together and gave them power and authority to drive out all demons and to cure diseases.
@@ -2231,13 +2231,13 @@
 42 10 12	I tell you, on that day it will be easier for Sodom than for that town.
 42 10 13	How terrible it will be for you, Chorazin! How terrible for you, Bethsaida! If the miracles done in you had been done in Tyre and Sidon, they would have turned from their sins long ago, sitting in sackcloth and ashes.
 42 10 14	But it will be easier for Tyre and Sidon at the judgment than for you.
-42 10 15	And you, Capernaum, will you be lifted up to heaven? No, you will be thrown down to hell.
+42 10 15	And you, Capernaum, who are lifted up to heaven, will be thrown down to hell.
 42 10 16	Whoever listens to you listens to me. Whoever rejects you rejects me. And whoever rejects me rejects the one who sent me.”
 42 10 17	The seventy came back full of joy and said, “Lord, even the demons obey us when we use your name.”
 42 10 18	He replied, “I saw Satan fall like lightning from heaven.
 42 10 19	I have given you authority to walk on snakes and scorpions and to overcome all the power of the enemy. Nothing will hurt you.
 42 10 20	But don’t be glad that the spirits obey you. Be glad instead that your names are written in heaven.”
-42 10 21	At that time Jesus, full of joy in the Spirit, said, “I praise you, Father, Lord of heaven and earth, because you have hidden these things from the wise and clever and shown them to little children. Yes, Father, this is what pleased you.
+42 10 21	At that time Jesus rejoiced in spirit and said, “I praise you, Father, Lord of heaven and earth, because you have hidden these things from the wise and clever and shown them to little children. Yes, Father, this is what pleased you.
 42 10 22	My Father has given me everything. No one knows who the Son is except the Father, and no one knows who the Father is except the Son and anyone the Son chooses to show him to.”
 42 10 23	Then he turned to his disciples and said privately, “Blessed are the eyes that see what you see.
 42 10 24	For I tell you that many prophets and kings wanted to see what you see but did not see it, and to hear what you hear but did not hear it.”
@@ -2251,13 +2251,13 @@
 42 10 32	In the same way a Levite came to the place, saw him, and passed by on the other side.
 42 10 33	But a Samaritan, as he traveled, came to where the man was. When he saw him, he felt sorry for him.
 42 10 34	He went to him and bandaged his wounds, pouring on oil and wine. Then he put the man on his own donkey, brought him to an inn, and took care of him.
-42 10 35	The next day he took out two silver coins and gave them to the innkeeper. ‘Look after him,’ he said, ‘and when I come back, I will pay you back for any extra you spend.’
+42 10 35	The next day, as he was leaving, he took out two silver coins and gave them to the innkeeper. ‘Look after him,’ he said, ‘and when I come back, I will pay you back for any extra you spend.’
 42 10 36	Which of these three do you think was a neighbor to the man who was attacked by robbers?”
 42 10 37	The expert in the law replied, “The one who showed him mercy.” Jesus told him, “Go and do the same.”
 42 10 38	As Jesus and his disciples went on their way, he came to a village where a woman named Martha welcomed him into her home.
-42 10 39	She had a sister called Mary, who sat at the Lord’s feet listening to what he said.
+42 10 39	She had a sister called Mary, who sat at Jesus’ feet listening to what he said.
 42 10 40	But Martha was distracted by all the work that had to be done. She came to him and asked, “Lord, don’t you care that my sister has left me to do the work by myself? Tell her to help me!”
-42 10 41	“Martha, Martha,” the Lord answered, “you are worried and upset about many things,
+42 10 41	“Martha, Martha,” Jesus answered, “you are worried and upset about many things,
 42 10 42	but only one thing is needed. Mary has chosen what is better, and it will not be taken away from her.”
 42 11 1	One day Jesus was praying in a certain place. When he finished, one of his disciples said to him, “Lord, teach us to pray, just as John taught his disciples.”
 42 11 2	He said to them, “When you pray, say: ‘Our Father in heaven, may your name be kept holy. May your kingdom come. May your will be done on earth as it is in heaven.
@@ -2287,7 +2287,7 @@
 42 11 26	Then it goes and takes seven other spirits more evil than itself, and they go in and live there. And that person ends up worse off than before.”
 42 11 27	As Jesus was saying these things, a woman in the crowd called out, “Blessed is the mother who gave birth to you and nursed you.”
 42 11 28	He replied, “Even more blessed are those who hear the word of God and obey it.”
-42 11 29	As the crowds grew larger, Jesus said, “This is an evil generation. It asks for a sign, but none will be given to it except the sign of Jonah.
+42 11 29	As the crowds grew larger, Jesus said, “This is an evil generation. It asks for a sign, but none will be given to it except the sign of Jonah the prophet.
 42 11 30	For as Jonah was a sign to the people of Nineveh, so the Son of Man will be a sign to this generation.
 42 11 31	The Queen of the South will stand up at the judgment with the people of this generation and condemn them, because she came from the ends of the earth to listen to Solomon’s wisdom. And now something greater than Solomon is here.
 42 11 32	The people of Nineveh will stand up at the judgment with this generation and condemn it, because they turned from their sins when Jonah preached. And now something greater than Jonah is here.
@@ -2311,7 +2311,7 @@
 42 11 50	So this generation will be held responsible for the blood of all the prophets that has been spilled since the beginning of the world,
 42 11 51	from the blood of Abel to the blood of Zechariah, who was killed between the altar and the temple. Yes, I tell you, this generation will be held responsible for it all.
 42 11 52	How terrible it will be for you experts in the law! You have taken away the key to knowledge. You yourselves have not gone in, and you have blocked the way for those who were trying to go in.”
-42 11 53	When Jesus went outside, the teachers of the law and the Pharisees began to oppose him fiercely and to fire questions at him about many things,
+42 11 53	As he was saying these things to them, the teachers of the law and the Pharisees began to oppose him fiercely and to fire questions at him about many things,
 42 11 54	waiting to catch him in something he might say so they could accuse him.
 42 12 1	Meanwhile, a crowd of many thousands had gathered, so that they were stepping on one another. Jesus began to speak first to his disciples: “Watch out for the yeast of the Pharisees, which is hypocrisy.
 42 12 2	There is nothing covered up that will not be uncovered, or hidden that will not be made known.
@@ -2343,7 +2343,7 @@
 42 12 28	If that is how God clothes the grass of the field, which is here today and thrown into the fire tomorrow, how much more will he clothe you! You have so little faith!
 42 12 29	And don’t set your heart on what you will eat or drink. Don’t worry about it.
 42 12 30	For the people of the world chase after all these things, and your Father knows that you need them.
-42 12 31	Instead, look for his kingdom, and these things will be given to you as well.
+42 12 31	Instead, seek the kingdom of God, and all these things will be given to you as well.
 42 12 32	Don’t be afraid, little flock, because your Father has been pleased to give you the kingdom.
 42 12 33	Sell what you own and give to the poor. Get yourselves money bags that will not wear out, a treasure in heaven that will never run out, where no thief comes near and no moth destroys.
 42 12 34	Wherever your treasure is, that is where your heart will be too.
@@ -2386,17 +2386,17 @@
 42 13 12	When Jesus saw her, he called her forward and said to her, “Woman, you are set free from your sickness.”
 42 13 13	Then he put his hands on her, and right away she stood up straight and praised God.
 42 13 14	But the synagogue leader was angry because Jesus had healed on the Sabbath. He said to the people, “There are six days for work. So come and be healed on those days, not on the Sabbath.”
-42 13 15	The Lord answered him, “You hypocrites! Doesn’t each of you untie his ox or donkey from the stall on the Sabbath and lead it out to give it water?
+42 13 15	The Lord answered him, “You hypocrite! Doesn’t each of you untie his ox or donkey from the stall on the Sabbath and lead it out to give it water?
 42 13 16	Then shouldn’t this woman, a daughter of Abraham whom Satan has kept bound for eighteen long years, be set free on the Sabbath day from what bound her?”
 42 13 17	When he said this, all his opponents were ashamed, but the people were delighted with all the wonderful things he was doing.
 42 13 18	Then Jesus asked, “What is the kingdom of God like? What can I compare it to?
-42 13 19	It is like a mustard seed that a man took and planted in his garden. It grew and became a tree, and the birds rested in its branches.”
+42 13 19	It is like a mustard seed that a man took and planted in his garden. It grew and became a great tree, and the birds rested in its branches.”
 42 13 20	Again he asked, “What can I compare the kingdom of God to?
 42 13 21	It is like yeast that a woman took and mixed into a large amount of flour until it worked all through the dough.”
 42 13 22	Then Jesus went through the towns and villages, teaching as he made his way to Jerusalem.
 42 13 23	Someone asked him, “Lord, are only a few people going to be saved?” He said to them,
 42 13 24	“Work hard to go in through the narrow door, because many, I tell you, will try to go in and will not be able to.
-42 13 25	Once the owner of the house gets up and closes the door, you will stand outside knocking and saying, ‘Lord, open the door for us.’ But he will answer, ‘I don’t know you or where you come from.’
+42 13 25	Once the owner of the house gets up and closes the door, you will stand outside knocking and saying, ‘Lord, Lord, open the door for us.’ But he will answer, ‘I don’t know you or where you come from.’
 42 13 26	Then you will say, ‘We ate and drank with you, and you taught in our streets.’
 42 13 27	But he will reply, ‘I tell you, I don’t know you or where you come from. Get away from me, all you who do evil!’
 42 13 28	There will be crying and grinding of teeth there, when you see Abraham, Isaac, Jacob, and all the prophets in the kingdom of God, but you yourselves thrown out.
@@ -2409,7 +2409,7 @@
 42 13 35	Look, your house is left to you empty. I tell you, you will not see me again until the time comes when you say, ‘Blessed is he who comes in the name of the Lord.’”
 42 14 1	One Sabbath, when Jesus went to eat in the house of a leading Pharisee, he was being carefully watched.
 42 14 2	There in front of him was a man whose body was badly swollen with fluid.
-42 14 3	Jesus asked the experts in the law and the Pharisees, “Is it lawful to heal on the Sabbath or not?”
+42 14 3	Jesus asked the experts in the law and the Pharisees, “Is it lawful to heal on the Sabbath?”
 42 14 4	But they stayed silent. So he took hold of the man, healed him, and sent him on his way.
 42 14 5	Then he asked them, “If one of you has a donkey or an ox that falls into a pit on the Sabbath, won’t you pull it out right away?”
 42 14 6	And they had nothing to say.
@@ -2463,14 +2463,14 @@
 42 15 19	I am no longer worthy to be called your son. Make me like one of your hired workers.’
 42 15 20	So he got up and went to his father. But while he was still a long way off, his father saw him and was filled with compassion for him. He ran to his son, threw his arms around him, and kissed him.
 42 15 21	The son said to him, ‘Father, I have sinned against heaven and against you. I am no longer worthy to be called your son.’
-42 15 22	But the father said to his servants, ‘Quick! Bring the best robe and put it on him. Put a ring on his finger and sandals on his feet.
+42 15 22	But the father said to his servants, ‘Bring out the best robe and put it on him. Put a ring on his finger and sandals on his feet.
 42 15 23	Bring the fattened calf and butcher it. Let’s have a feast and celebrate.
 42 15 24	For this son of mine was dead and is alive again. He was lost and is found.’ So they began to celebrate.
 42 15 25	Meanwhile, the older son was in the field. When he came near the house, he heard music and dancing.
 42 15 26	So he called one of the servants and asked him what was going on.
 42 15 27	‘Your brother has come home,’ he replied, ‘and your father has butchered the fattened calf because he has him back safe and sound.’
 42 15 28	The older brother became angry and refused to go in. So his father went out and begged him.
-42 15 29	But he answered his father, ‘Look! All these years I’ve been working for you like a slave and never disobeyed your orders. Yet you never gave me even a young goat so I could celebrate with my friends.
+42 15 29	But he answered his father, ‘Look! All these years I’ve been serving you and never disobeyed your orders. Yet you never gave me even a young goat so I could celebrate with my friends.
 42 15 30	But when this son of yours, who has wasted your money on prostitutes, comes home, you butcher the fattened calf for him!’
 42 15 31	‘My son,’ the father said, ‘you are always with me, and everything I have is yours.
 42 15 32	But we had to celebrate and be glad, because this brother of yours was dead and is alive again. He was lost and is found.’”
@@ -2482,7 +2482,7 @@
 42 16 6	‘A hundred jars of olive oil,’ he replied. The manager told him, ‘Take your bill, sit down quickly, and make it fifty.’
 42 16 7	Then he asked the second, ‘And how much do you owe?’ ‘A hundred measures of wheat,’ he replied. He told him, ‘Take your bill and make it eighty.’
 42 16 8	The master praised the dishonest manager because he had acted shrewdly. For the people of this world are more shrewd in dealing with their own kind than are the people of the light.
-42 16 9	I tell you, use worldly wealth to make friends for yourselves, so that when it is gone, you will be welcomed into eternal homes.
+42 16 9	I tell you, use worldly wealth to make friends for yourselves, so that when you fail, they will welcome you into eternal homes.
 42 16 10	Whoever can be trusted with very little can also be trusted with much, and whoever is dishonest with very little will also be dishonest with much.
 42 16 11	So if you have not been trustworthy in handling worldly wealth, who will trust you with true riches?
 42 16 12	And if you have not been trustworthy with someone else’s property, who will give you property of your own?
@@ -2494,11 +2494,11 @@
 42 16 18	Anyone who divorces his wife and marries another woman commits adultery, and the man who marries a divorced woman commits adultery.
 42 16 19	There was a rich man who was dressed in purple and fine linen and lived in luxury every day.
 42 16 20	At his gate lay a beggar named Lazarus, covered with sores,
-42 16 21	who longed to eat what fell from the rich man’s table. Even the dogs came and licked his sores.
+42 16 21	who longed to be fed with the crumbs that fell from the rich man’s table. Even the dogs came and licked his sores.
 42 16 22	The time came when the beggar died, and the angels carried him to Abraham’s side. The rich man also died and was buried.
 42 16 23	In hell, where he was in torment, he looked up and saw Abraham far away, with Lazarus by his side.
 42 16 24	So he called to him, ‘Father Abraham, have pity on me and send Lazarus to dip the tip of his finger in water and cool my tongue, because I am in agony in this fire.’
-42 16 25	But Abraham replied, ‘Son, remember that in your lifetime you received your good things, while Lazarus received bad things. Now he is comforted here, and you are in agony.
+42 16 25	But Abraham replied, ‘Son, remember that in your lifetime you received your good things, while Lazarus received bad things. But now he is comforted, and you are in agony.
 42 16 26	And besides all this, between us and you a great chasm has been fixed, so that those who want to go from here to you cannot, and no one can cross over from there to us.’
 42 16 27	He answered, ‘Then I beg you, father, send Lazarus to my father’s house,
 42 16 28	because I have five brothers. Let him warn them, so that they will not also come to this place of torment.’
@@ -2515,7 +2515,7 @@
 42 17 8	No, you tell him, ‘Fix my supper, get dressed to serve, and wait on me while I eat and drink. You can eat and drink afterward.’
 42 17 9	Does the master thank the servant for doing what he was ordered to do? Hardly.
 42 17 10	It is the same for you. When you have done all you were commanded, say, ‘We are servants who deserve no credit; we only did what we ought to do.’”
-42 17 11	On his way to Jerusalem, Jesus traveled along the border between Samaria and Galilee.
+42 17 11	On his way to Jerusalem, Jesus passed through the middle of Samaria and Galilee.
 42 17 12	As he was going into a village, ten men with leprosy met him. They stood at a distance
 42 17 13	and called out in a loud voice, “Jesus, Master, have mercy on us!”
 42 17 14	When he saw them, he said, “Go, show yourselves to the priests.” And as they went, they were cleansed.
@@ -2541,7 +2541,7 @@
 42 17 34	I tell you, on that night two people will be in one bed; one will be taken and the other left.
 42 17 35	Two women will be grinding grain together; one will be taken and the other left.
 42 17 36	Two men will be in the field; one will be taken and the other left.”
-42 17 37	“Where, Lord?” they asked. He replied, “Where there is a dead body, there the vultures will gather.”
+42 17 37	“Where, Lord?” they asked. He replied, “Wherever the body is, there the eagles will gather.”
 42 18 1	Jesus told them a parable to teach them that they ought to keep on praying and not lose heart.
 42 18 2	“In one city,” he said, “there was a judge who had no fear of God and no respect for people.
 42 18 3	A widow in that city kept coming to him and saying, ‘Defend my rights against the man who wrongs me.’
@@ -2583,7 +2583,7 @@
 42 18 39	Those who led the way scolded him and told him to be quiet, but he shouted all the more, “Son of David, have mercy on me!”
 42 18 40	Jesus stopped and ordered the man to be brought to him. When he came near, Jesus asked him,
 42 18 41	“What do you want me to do for you?” “Lord, I want to see,” he replied.
-42 18 42	Jesus said to him, “Receive your sight; your faith has healed you.”
+42 18 42	Jesus said to him, “Receive your sight; your faith has saved you.”
 42 18 43	Immediately he received his sight and followed Jesus, praising God. When all the people saw it, they also praised God.
 42 19 1	Jesus entered Jericho and was passing through the town.
 42 19 2	A man named Zacchaeus lived there. He was a chief tax collector, and he was rich.
@@ -2675,7 +2675,7 @@
 42 20 40	And after that no one dared to ask him any more questions.
 42 20 41	Then Jesus said to them, “How can people say that the Christ is the son of David?
 42 20 42	David himself says in the book of Psalms, ‘The Lord said to my Lord, “Sit at my right hand
-42 20 43	until I make your enemies a footstool for your feet.”’
+42 20 43	until I make your enemies your footstool.”’
 42 20 44	David calls him ‘Lord.’ So how can he be his son?”
 42 20 45	While all the people were listening, Jesus said to his disciples,
 42 20 46	“Watch out for the scribes. They like to walk around in long robes and love to be greeted with respect in the marketplaces. They want the best seats in the synagogues and the places of honor at banquets.
@@ -2683,7 +2683,7 @@
 42 21 1	Jesus looked up and saw rich people putting their gifts into the temple offering box.
 42 21 2	He also saw a poor widow put in two tiny copper coins.
 42 21 3	He said, “I tell you the truth, this poor widow has put in more than all the others.
-42 21 4	They all gave out of what they had left over, but she, out of her poverty, put in everything she had to live on.”
+42 21 4	They all gave to God’s offerings out of what they had left over, but she, out of her poverty, put in everything she had to live on.”
 42 21 5	Some of the disciples were talking about the temple, how it was decorated with beautiful stones and gifts given to God. But Jesus said,
 42 21 6	“As for all this you are looking at, the time is coming when not one stone will be left on another. Every one of them will be torn down.”
 42 21 7	“Teacher,” they asked, “when will these things happen? And what will be the sign that they are about to take place?”
@@ -2731,14 +2731,14 @@
 42 22 11	and say to the owner of the house, ‘The Teacher asks you: Where is the guest room where I may eat the Passover with my disciples?’
 42 22 12	He will show you a large upstairs room, all furnished. Get things ready there.”
 42 22 13	They went and found everything just as Jesus had told them, and they prepared the Passover.
-42 22 14	When the hour came, Jesus took his place at the table, and the apostles with him.
+42 22 14	When the hour came, Jesus took his place at the table, and the twelve apostles with him.
 42 22 15	He said to them, “I have longed with all my heart to eat this Passover with you before I suffer.
 42 22 16	For I tell you, I will not eat it again until it finds its fulfillment in the kingdom of God.”
 42 22 17	He took a cup, gave thanks, and said, “Take this and share it among yourselves.
 42 22 18	For I tell you, I will not drink again from the fruit of the vine until the kingdom of God comes.”
 42 22 19	Then he took bread, gave thanks, broke it, and gave it to them, saying, “This is my body, given for you. Do this in remembrance of me.”
 42 22 20	In the same way, after the supper he took the cup, saying, “This cup is the new covenant in my blood, which is poured out for you.
-42 22 21	But look, the hand of the one who is betraying me is with mine on the table.
+42 22 21	But look, the hand of the one who is betraying me is with me on the table.
 42 22 22	The Son of Man will go as it has been decided, but woe to that man who betrays him!”
 42 22 23	They began to ask one another which of them could be the one who would do this.
 42 22 24	An argument also broke out among them about which of them was to be thought of as the greatest.
@@ -2748,7 +2748,7 @@
 42 22 28	You are the ones who have stood by me in my trials.
 42 22 29	And just as my Father gave me a kingdom, I give one to you,
 42 22 30	so that you may eat and drink at my table in my kingdom and sit on thrones judging the twelve tribes of Israel.
-42 22 31	Simon, Simon, listen! Satan has asked to have all of you, to sift you like wheat.
+42 22 31	And the Lord said, “Simon, Simon, listen! Satan has asked to have all of you, to sift you like wheat.
 42 22 32	But I have prayed for you, Simon, that your faith will not fail. And when you have turned back, strengthen your brothers.”
 42 22 33	Peter replied, “Lord, I am ready to go with you to prison and to death.”
 42 22 34	Jesus answered, “I tell you, Peter, before the rooster crows today, you will deny three times that you know me.”
@@ -2786,7 +2786,7 @@
 42 22 66	At daybreak the council of the elders of the people, both the chief priests and the scribes, met together, and Jesus was led before them.
 42 22 67	“If you are the Christ,” they said, “tell us.” Jesus answered, “If I tell you, you will not believe me,
 42 22 68	and if I ask you, you will not answer me or let me go.
-42 22 69	But from now on, the Son of Man will be seated at the right hand of the mighty God.”
+42 22 69	From now on, the Son of Man will sit at the right hand of the power of God.”
 42 22 70	They all asked, “Are you the Son of God, then?” He replied, “You say that I am.”
 42 22 71	Then they said, “Why do we need any more testimony? We have heard it ourselves from his own lips.”
 42 23 1	Then the whole assembly got up and took Jesus to Pilate.
@@ -2803,7 +2803,7 @@
 42 23 12	That day Herod and Pilate became friends; before this they had been enemies.
 42 23 13	Pilate called together the chief priests, the rulers and the people,
 42 23 14	and said to them, “You brought this man to me as someone who was leading the people astray. I have examined him in front of you and found no basis for your charges against him.
-42 23 15	Neither has Herod, for he sent him back to us. As you can see, he has done nothing that deserves death.
+42 23 15	Neither has Herod, for I sent you to him, and as you can see, nothing he has done deserves death.
 42 23 16	So I will have him whipped and then let him go.”
 42 23 17	(He was required to release one prisoner to them at the feast.)
 42 23 18	But the whole crowd shouted together, “Away with this man! Release Barabbas to us!”
@@ -2832,7 +2832,7 @@
 42 23 41	We are being punished fairly, for we are getting what our deeds deserve. But this man has done nothing wrong.”
 42 23 42	Then he said to Jesus, “Lord, remember me when you come into your kingdom.”
 42 23 43	Jesus answered him, “I tell you the truth, today you will be with me in paradise.”
-42 23 44	It was now about noon, and darkness came over the whole land until three in the afternoon.
+42 23 44	It was now about noon, and darkness came over the whole earth until three in the afternoon.
 42 23 45	The sun was darkened, and the curtain of the temple was torn down the middle.
 42 23 46	Jesus called out with a loud voice, “Father, into your hands I entrust my spirit.” And when he had said this, he breathed his last.
 42 23 47	When the centurion saw what had happened, he praised God and said, “Surely this was a righteous man.”
