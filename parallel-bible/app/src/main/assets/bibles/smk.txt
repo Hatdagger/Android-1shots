@@ -5850,6 +5850,664 @@
 5 34 10	Since then no prophet has arisen in Israel like Moses, whom the Lord knew face to face,
 5 34 11	in all the signs and wonders the Lord sent him to do in the land of Egypt, to Pharaoh, to all his servants, and to all his land,
 5 34 12	and in all the mighty power and all the great terror that Moses displayed in the sight of all Israel.
+6 1 1	After the death of Moses the servant of the Lord, the Lord spoke to Joshua son of Nun, Moses’ assistant, and said,
+6 1 2	“Moses my servant is dead. Now get up and cross this Jordan, you and all this people, into the land I am giving to them, to the Israelites.
+6 1 3	I have given you every place the sole of your foot walks on, as I told Moses.
+6 1 4	From the wilderness and this Lebanon to the great river, the river Euphrates, all the land of the Hittites, and to the great sea toward the sunset, will be your territory.
+6 1 5	No one will be able to stand against you all the days of your life. As I was with Moses, so I will be with you. I will not fail you or abandon you.
+6 1 6	Be strong and take courage, for you will divide to this people as an inheritance the land I swore to their fathers to give them.
+6 1 7	Only be strong and very courageous, and be careful to do everything in the law that Moses my servant commanded you. Do not turn from it to the right or to the left, so that you may prosper wherever you go.
+6 1 8	This book of the law must not leave your mouth. Think about it day and night, so that you will be careful to do everything written in it. Then you will make your way prosperous, and then you will have good success.
+6 1 9	Have I not commanded you? Be strong and take courage. Do not be afraid or dismayed, for the Lord your God is with you wherever you go.”
+6 1 10	Then Joshua commanded the officers of the people,
+6 1 11	“Go through the camp and command the people, ‘Get your food ready, for within three days you will cross this Jordan to go in and take the land the Lord your God is giving you to possess.’”
+6 1 12	To the Reubenites, the Gadites, and the half tribe of Manasseh, Joshua said,
+6 1 13	“Remember what Moses the servant of the Lord commanded you: ‘The Lord your God has given you rest and has given you this land.’
+6 1 14	Your wives, your little ones, and your livestock will stay in the land Moses gave you on this side of the Jordan. But all your strong, brave men are to cross over armed ahead of your brothers and help them,
+6 1 15	until the Lord has given your brothers rest, as he has given you, and they too have taken the land the Lord your God is giving them. Then you may return to the land that is yours and enjoy it, the land Moses the Lord’s servant gave you on this side of the Jordan toward the sunrise.”
+6 1 16	They answered Joshua, “Everything you command us we will do, and wherever you send us we will go.
+6 1 17	Just as we listened to Moses in everything, so we will listen to you. Only may the Lord your God be with you as he was with Moses.
+6 1 18	Whoever rebels against your command and does not listen to your words in everything you command him will be put to death. Only be strong and take courage.”
+6 2 1	Joshua son of Nun secretly sent two men from Shittim as spies. He said, “Go and look over the land, especially Jericho.” So they went and came to the house of a harlot named Rahab, and stayed there.
+6 2 2	The king of Jericho was told, “Some men of the Israelites have come here tonight to search out the country.”
+6 2 3	So the king of Jericho sent word to Rahab: “Bring out the men who came to you and entered your house, for they have come to search out the whole country.”
+6 2 4	But the woman had taken the two men and hidden them. She said, “Yes, the men came to me, but I did not know where they were from.
+6 2 5	At about the time the gate was to be shut, when it was dark, the men went out. I do not know where they went. Chase after them quickly, and you will catch them.”
+6 2 6	But she had brought them up to the roof and hidden them under the stalks of flax she had laid out on the roof.
+6 2 7	So the men chased after them on the road to the Jordan, as far as the fords. As soon as the pursuers had gone out, the gate was shut.
+6 2 8	Before the spies lay down, she came up to them on the roof
+6 2 9	and said to the men, “I know that the Lord has given you the land, that the terror of you has fallen on us, and that all the people of the land are melting in fear because of you.
+6 2 10	For we have heard how the Lord dried up the water of the Red Sea for you when you came out of Egypt, and what you did to the two kings of the Amorites across the Jordan, Sihon and Og, whom you utterly destroyed.
+6 2 11	As soon as we heard it, our hearts melted, and no one had any courage left because of you. For the Lord your God is God in heaven above and on earth below.
+6 2 12	Now please swear to me by the Lord that, since I have shown you kindness, you will also show kindness to my father’s house. Give me a sure sign
+6 2 13	that you will spare the lives of my father and mother, my brothers and sisters, and all they have, and save us from death.”
+6 2 14	The men answered her, “Our lives for yours, if you do not tell about our business. When the Lord gives us the land, we will deal kindly and faithfully with you.”
+6 2 15	Then she let them down by a rope through the window, for her house was built into the town wall, and she lived on the wall.
+6 2 16	She said to them, “Go to the hill country, so the pursuers do not find you. Hide there three days until the pursuers have come back. After that you can go on your way.”
+6 2 17	The men said to her, “We will be free from this oath you have made us swear,
+6 2 18	unless, when we come into the land, you tie this cord of scarlet thread in the window you let us down through, and bring your father and mother, your brothers, and all your father’s household into your house.
+6 2 19	If anyone goes out of the doors of your house into the street, his blood will be on his own head, and we will be guiltless. But if a hand is laid on anyone who is with you in the house, his blood will be on our head.
+6 2 20	And if you tell about our business, then we will be free from the oath you have made us swear.”
+6 2 21	She said, “Let it be as you say.” So she sent them away, and they left. And she tied the scarlet cord in the window.
+6 2 22	They went into the hill country and stayed there three days, until the pursuers had returned. The pursuers searched for them all along the road but did not find them.
+6 2 23	Then the two men came back down from the hill country, crossed over, and came to Joshua son of Nun, and told him everything that had happened to them.
+6 2 24	They said to Joshua, “Truly the Lord has handed the whole land over to us. All the people of the country are melting in fear because of us.”
+6 3 1	Joshua got up early in the morning, and he and all the Israelites set out from Shittim and came to the Jordan. They camped there before crossing over.
+6 3 2	After three days the officers went through the camp
+6 3 3	and commanded the people, “When you see the ark of the covenant of the Lord your God, with the priests, the Levites, carrying it, then set out from your place and follow it.
+6 3 4	But keep a distance between you and it of about two thousand cubits by measure. Do not come near it, so that you may know the way you must go, for you have not been this way before.”
+6 3 5	Joshua said to the people, “Make yourselves holy, for tomorrow the Lord will do wonders among you.”
+6 3 6	Joshua told the priests, “Take up the ark of the covenant and cross over ahead of the people.” So they took up the ark of the covenant and went ahead of the people.
+6 3 7	The Lord said to Joshua, “Today I will begin to make you great in the sight of all Israel, so that they may know that as I was with Moses, so I will be with you.
+6 3 8	Command the priests who carry the ark of the covenant, ‘When you come to the edge of the water of the Jordan, stand still in the Jordan.’”
+6 3 9	Joshua said to the Israelites, “Come here and hear the words of the Lord your God.”
+6 3 10	Joshua said, “This is how you will know that the living God is among you, and that he will surely drive out ahead of you the Canaanites, Hittites, Hivites, Perizzites, Girgashites, Amorites, and Jebusites.
+6 3 11	See, the ark of the covenant of the Lord of all the earth is crossing ahead of you into the Jordan.
+6 3 12	Now take twelve men from the tribes of Israel, one man from each tribe.
+6 3 13	As soon as the soles of the feet of the priests who carry the ark of the Lord, the Lord of all the earth, rest in the waters of the Jordan, the waters of the Jordan will be cut off. The water coming down from upstream will stand up in a heap.”
+6 3 14	So when the people set out from their tents to cross the Jordan, with the priests carrying the ark of the covenant ahead of the people,
+6 3 15	and as those carrying the ark came to the Jordan and the feet of the priests carrying the ark dipped into the edge of the water (the Jordan overflows all its banks throughout the time of harvest),
+6 3 16	the water coming down from upstream stood still and rose up in a heap a great way off, at the city of Adam, beside Zaretan. And the water flowing down toward the sea of the plain, the Salt Sea, was completely cut off. So the people crossed over opposite Jericho.
+6 3 17	The priests who carried the ark of the covenant of the Lord stood firm on dry ground in the middle of the Jordan, while all Israel crossed over on dry ground, until the whole nation had finished crossing the Jordan.
+6 4 1	When the whole nation had finished crossing the Jordan, the Lord said to Joshua,
+6 4 2	“Take twelve men from the people, one man from each tribe,
+6 4 3	and command them, ‘Take up twelve stones from here, out of the middle of the Jordan, from the place where the priests’ feet stood firm. Carry them over with you and set them down at the place where you camp tonight.’”
+6 4 4	So Joshua called the twelve men he had appointed from the Israelites, one man from each tribe.
+6 4 5	Joshua said to them, “Cross over ahead of the ark of the Lord your God into the middle of the Jordan, and each of you lift a stone onto his shoulder, one for each tribe of the Israelites,
+6 4 6	so that this may be a sign among you. In time to come, when your children ask their fathers, ‘What do these stones mean to you?’
+6 4 7	tell them that the waters of the Jordan were cut off before the ark of the covenant of the Lord. When it crossed the Jordan, the waters of the Jordan were cut off. These stones will be a memorial for the Israelites forever.”
+6 4 8	The Israelites did as Joshua commanded. They took up twelve stones from the middle of the Jordan, as the Lord had told Joshua, one for each tribe of the Israelites, and they carried them over with them to the place where they camped and set them down there.
+6 4 9	Joshua also set up twelve stones in the middle of the Jordan, where the feet of the priests who carried the ark of the covenant had stood, and they are there to this day.
+6 4 10	For the priests who carried the ark stood in the middle of the Jordan until everything was finished that the Lord commanded Joshua to tell the people, just as Moses had commanded Joshua. And the people hurried and crossed over.
+6 4 11	When all the people had finished crossing, the ark of the Lord and the priests crossed over in the presence of the people.
+6 4 12	The Reubenites, the Gadites, and the half tribe of Manasseh crossed over armed ahead of the Israelites, as Moses had told them.
+6 4 13	About forty thousand men ready for war crossed over before the Lord to battle, to the plains of Jericho.
+6 4 14	That day the Lord made Joshua great in the sight of all Israel, and they feared him all the days of his life, as they had feared Moses.
+6 4 15	Then the Lord said to Joshua,
+6 4 16	“Command the priests who carry the ark of the testimony to come up out of the Jordan.”
+6 4 17	So Joshua commanded the priests, “Come up out of the Jordan.”
+6 4 18	When the priests who carried the ark of the covenant of the Lord came up out of the middle of the Jordan, and the soles of their feet were lifted up onto dry land, the waters of the Jordan returned to their place and overflowed all its banks as before.
+6 4 19	The people came up out of the Jordan on the tenth day of the first month and camped at Gilgal, on the eastern border of Jericho.
+6 4 20	Joshua set up in Gilgal those twelve stones they had taken out of the Jordan.
+6 4 21	He said to the Israelites, “In time to come, when your children ask their fathers, ‘What do these stones mean?’
+6 4 22	let your children know, ‘Israel crossed this Jordan on dry land.’
+6 4 23	For the Lord your God dried up the waters of the Jordan before you until you had crossed over, just as the Lord your God did to the Red Sea, which he dried up before us until we had crossed over,
+6 4 24	so that all the peoples of the earth may know that the hand of the Lord is mighty, and so that you may fear the Lord your God forever.”
+6 5 1	When all the kings of the Amorites west of the Jordan and all the kings of the Canaanites by the sea heard that the Lord had dried up the waters of the Jordan before the Israelites until we had crossed over, their hearts melted, and there was no spirit left in them because of the Israelites.
+6 5 2	At that time the Lord said to Joshua, “Make yourself sharp knives and circumcise the Israelites again, a second time.”
+6 5 3	So Joshua made himself sharp knives and circumcised the Israelites at the hill of the foreskins.
+6 5 4	This is the reason Joshua circumcised them: all the males who came out of Egypt, all the fighting men, had died in the wilderness along the way after they came out of Egypt.
+6 5 5	All the people who came out had been circumcised, but none of the people born in the wilderness along the way after they came out of Egypt had been circumcised.
+6 5 6	For the Israelites walked forty years in the wilderness until all the fighting men who came out of Egypt had died off, because they did not obey the voice of the Lord. The Lord swore to them that he would not let them see the land he had sworn to their fathers to give us, a land flowing with milk and honey.
+6 5 7	So it was their children, whom he raised up in their place, that Joshua circumcised. They were uncircumcised, because no one had circumcised them along the way.
+6 5 8	When they had finished circumcising the whole nation, they stayed in their places in the camp until they were healed.
+6 5 9	Then the Lord said to Joshua, “Today I have rolled away the shame of Egypt from you.” So the place has been called Gilgal to this day.
+6 5 10	The Israelites camped at Gilgal, and they kept the passover on the evening of the fourteenth day of the month in the plains of Jericho.
+6 5 11	On the day after the passover they ate some of the stored grain of the land, unleavened cakes and roasted grain, that very day.
+6 5 12	The manna stopped on the day after they ate from the stored grain of the land. The Israelites had no more manna, but that year they ate the produce of the land of Canaan.
+6 5 13	When Joshua was near Jericho, he looked up and saw a man standing in front of him with his sword drawn in his hand. Joshua went up to him and asked, “Are you for us or for our enemies?”
+6 5 14	He said, “No, but I have come now as captain of the army of the Lord.” Then Joshua fell face down to the ground and worshiped, and said to him, “What does my lord say to his servant?”
+6 5 15	The captain of the Lord’s army said to Joshua, “Take your sandal off your foot, for the place where you are standing is holy.” And Joshua did so.
+6 6 1	Now Jericho was tightly shut up because of the Israelites. No one went out and no one came in.
+6 6 2	The Lord said to Joshua, “See, I have handed Jericho over to you, with its king and its strong, brave men.
+6 6 3	All you fighting men are to march around the city, going around it once. Do this for six days.
+6 6 4	Seven priests are to carry seven trumpets of rams’ horns ahead of the ark. On the seventh day you are to march around the city seven times, and the priests are to blow the trumpets.
+6 6 5	When they make a long blast with the ram’s horn, and you hear the sound of the trumpet, all the people are to give a great shout. Then the wall of the city will fall down flat, and the people will go up, every man straight ahead.”
+6 6 6	So Joshua son of Nun called the priests and said to them, “Take up the ark of the covenant, and let seven priests carry seven trumpets of rams’ horns ahead of the ark of the Lord.”
+6 6 7	He said to the people, “Go forward and march around the city, and let the armed men go ahead of the ark of the Lord.”
+6 6 8	When Joshua had spoken to the people, the seven priests carrying the seven trumpets of rams’ horns went forward before the Lord, blowing the trumpets, and the ark of the covenant of the Lord followed them.
+6 6 9	The armed men went ahead of the priests who blew the trumpets, and the rear guard came after the ark, while the priests kept going and blowing the trumpets.
+6 6 10	Joshua had commanded the people, “Do not shout or make any noise with your voices. Do not let a word come out of your mouths until the day I tell you to shout. Then you shall shout.”
+6 6 11	So he had the ark of the Lord carried around the city, going around it once. Then they came back into the camp and spent the night in the camp.
+6 6 12	Joshua got up early in the morning, and the priests took up the ark of the Lord.
+6 6 13	The seven priests carrying seven trumpets of rams’ horns went on ahead of the ark of the Lord, blowing the trumpets as they went. The armed men went ahead of them, and the rear guard came after the ark of the Lord, while the priests kept going and blowing the trumpets.
+6 6 14	On the second day they marched around the city once and returned to the camp. They did this for six days.
+6 6 15	On the seventh day they got up early, at dawn, and marched around the city in the same way seven times. Only on that day did they march around the city seven times.
+6 6 16	The seventh time, when the priests blew the trumpets, Joshua said to the people, “Shout! For the Lord has given you the city.
+6 6 17	The city and everything in it are to be devoted to the Lord for destruction. Only Rahab the harlot will live, she and all who are with her in the house, because she hid the messengers we sent.
+6 6 18	But you, keep away from the things devoted to destruction, or you will bring destruction on yourselves by taking any of them, and you will make the camp of Israel a cursed thing and bring trouble on it.
+6 6 19	All the silver and gold, and the articles of bronze and iron, are holy to the Lord. They are to go into the treasury of the Lord.”
+6 6 20	So the people shouted when the priests blew the trumpets. When the people heard the sound of the trumpet and gave a great shout, the wall fell down flat, and the people went up into the city, every man straight ahead, and they took the city.
+6 6 21	They utterly destroyed everything in the city, man and woman, young and old, ox, sheep, and donkey, with the edge of the sword.
+6 6 22	But Joshua said to the two men who had spied out the country, “Go into the harlot’s house and bring out the woman and all she has, as you swore to her.”
+6 6 23	So the young men who had been spies went in and brought out Rahab, her father and mother, her brothers, and all she had. They brought out all her relatives and put them outside the camp of Israel.
+6 6 24	Then they burned the city with fire, and everything in it. Only the silver and gold and the articles of bronze and iron they put into the treasury of the house of the Lord.
+6 6 25	But Joshua spared the life of Rahab the harlot, with her father’s household and all she had, and she has lived in Israel to this day, because she hid the messengers Joshua sent to spy out Jericho.
+6 6 26	At that time Joshua made them take an oath: “Cursed before the Lord is the man who rises up and rebuilds this city of Jericho. He will lay its foundation at the cost of his firstborn, and set up its gates at the cost of his youngest son.”
+6 6 27	So the Lord was with Joshua, and his fame spread throughout all the land.
+6 7 1	But the Israelites broke faith over the things devoted to destruction. Achan son of Carmi, son of Zabdi, son of Zerah, of the tribe of Judah, took some of the devoted things, and the anger of the Lord burned against the Israelites.
+6 7 2	Joshua sent men from Jericho to Ai, which is near Beth-aven, east of Bethel, and told them, “Go up and look over the country.” So the men went up and looked over Ai.
+6 7 3	They came back to Joshua and said to him, “Do not let all the people go up. Let about two or three thousand men go up and strike Ai. Do not make all the people toil up there, for the men there are few.”
+6 7 4	So about three thousand men from the people went up there, but they fled before the men of Ai.
+6 7 5	The men of Ai struck down about thirty-six of them. They chased them from the gate as far as Shebarim and struck them down on the slope. Then the hearts of the people melted and became like water.
+6 7 6	Joshua tore his clothes and fell face down on the ground before the ark of the Lord until evening, he and the elders of Israel, and they put dust on their heads.
+6 7 7	Joshua said, “Oh, Lord God, why did you ever bring this people across the Jordan, only to hand us over to the Amorites to destroy us? If only we had been content to stay on the other side of the Jordan!
+6 7 8	O Lord, what can I say, now that Israel has turned their backs before their enemies?
+6 7 9	The Canaanites and all the people of the land will hear of it. They will surround us and wipe our name off the earth. And what will you do for your great name?”
+6 7 10	The Lord said to Joshua, “Get up! Why are you lying on your face like this?
+6 7 11	Israel has sinned. They have broken my covenant that I commanded them. They have taken some of the devoted things. They have stolen, they have lied, and they have put them among their own belongings.
+6 7 12	That is why the Israelites could not stand against their enemies. They turned their backs before their enemies because they have become devoted to destruction themselves. I will not be with you any longer unless you destroy the devoted things from among you.
+6 7 13	Get up, make the people holy, and say, ‘Make yourselves holy for tomorrow, for this is what the Lord God of Israel says: There are devoted things among you, Israel. You cannot stand against your enemies until you remove the devoted things from among you.
+6 7 14	In the morning you are to come forward tribe by tribe. The tribe the Lord takes is to come forward family by family. The family the Lord takes is to come forward household by household. And the household the Lord takes is to come forward man by man.
+6 7 15	The one who is taken with the devoted things will be burned with fire, he and all he has, because he has broken the covenant of the Lord and has done a disgraceful thing in Israel.’”
+6 7 16	So Joshua got up early in the morning and brought Israel forward tribe by tribe, and the tribe of Judah was taken.
+6 7 17	He brought forward the families of Judah, and the family of the Zarhites was taken. He brought forward the family of the Zarhites man by man, and Zabdi was taken.
+6 7 18	He brought forward his household man by man, and Achan son of Carmi, son of Zabdi, son of Zerah, of the tribe of Judah, was taken.
+6 7 19	Then Joshua said to Achan, “My son, please give glory to the Lord God of Israel and confess to him. Tell me now what you have done. Do not hide it from me.”
+6 7 20	Achan answered Joshua, “It is true. I have sinned against the Lord God of Israel. This is what I did.
+6 7 21	Among the spoil I saw a fine robe from Babylon, two hundred shekels of silver, and a bar of gold weighing fifty shekels. I wanted them, and I took them. They are hidden in the ground inside my tent, with the silver underneath.”
+6 7 22	So Joshua sent messengers, and they ran to the tent, and there it was, hidden in his tent, with the silver underneath.
+6 7 23	They took the things out of the tent and brought them to Joshua and all the Israelites, and they laid them out before the Lord.
+6 7 24	Then Joshua, and all Israel with him, took Achan son of Zerah, the silver, the robe, the bar of gold, his sons and daughters, his oxen, donkeys, and sheep, his tent, and all that he had, and brought them to the valley of Achor.
+6 7 25	Joshua said, “Why have you brought trouble on us? The Lord will bring trouble on you today.” And all Israel stoned him with stones. They burned them with fire after they had stoned them with stones.
+6 7 26	They raised over him a great heap of stones that is there to this day. Then the Lord turned from his fierce anger. That is why the place has been called the valley of Achor to this day.
+6 8 1	The Lord said to Joshua, “Do not be afraid or dismayed. Take all the fighting men with you and go up to Ai. See, I have handed over to you the king of Ai, his people, his city, and his land.
+6 8 2	Do to Ai and its king as you did to Jericho and its king, except that you may take its spoil and its livestock as plunder for yourselves. Set an ambush behind the city.”
+6 8 3	So Joshua and all the fighting men set out to go up against Ai. Joshua chose thirty thousand strong, brave men and sent them out by night.
+6 8 4	He commanded them, “Listen. You are to lie in wait against the city, behind it. Do not go very far from the city, but all of you be ready.
+6 8 5	I and all the people with me will approach the city. When they come out against us as they did the first time, we will run from them.
+6 8 6	They will come out after us until we have drawn them away from the city, for they will say, ‘They are running from us as they did the first time.’ So we will run from them.
+6 8 7	Then you will rise up from the ambush and seize the city, for the Lord your God will hand it over to you.
+6 8 8	When you have taken the city, set it on fire. Do as the Lord has commanded. See, I have given you your orders.”
+6 8 9	So Joshua sent them out, and they went to the place of ambush and waited between Bethel and Ai, west of Ai. But Joshua spent that night among the people.
+6 8 10	Joshua got up early in the morning and mustered the people, and he and the elders of Israel went up ahead of the people to Ai.
+6 8 11	All the fighting men who were with him went up and came near, arriving in front of the city. They camped on the north side of Ai, with a valley between them and Ai.
+6 8 12	He took about five thousand men and set them in ambush between Bethel and Ai, west of the city.
+6 8 13	So they stationed the people, the whole army north of the city and the ambush west of the city. That night Joshua went into the middle of the valley.
+6 8 14	When the king of Ai saw this, the men of the city hurried and got up early and went out to fight Israel, the king and all his people, at the appointed place facing the plain. But he did not know there was an ambush against him behind the city.
+6 8 15	Joshua and all Israel pretended to be beaten by them and fled by the road to the wilderness.
+6 8 16	All the people in Ai were called together to chase them, and they chased Joshua and were drawn away from the city.
+6 8 17	Not a man was left in Ai or Bethel who did not go out after Israel. They left the city open and chased Israel.
+6 8 18	Then the Lord said to Joshua, “Stretch out the spear in your hand toward Ai, for I will hand it over to you.” So Joshua stretched out the spear in his hand toward the city.
+6 8 19	As soon as he stretched out his hand, the men in ambush rose quickly from their place and ran. They entered the city, captured it, and quickly set it on fire.
+6 8 20	When the men of Ai looked back, they saw the smoke of the city rising up to the sky. They had no way to flee in any direction, and the people who had fled toward the wilderness turned back against their pursuers.
+6 8 21	When Joshua and all Israel saw that the ambush had taken the city and that the smoke of the city was rising, they turned back and struck down the men of Ai.
+6 8 22	The others came out of the city against them, so they were caught in the middle of Israel, some on one side and some on the other. Israel struck them down until not one of them was left or escaped.
+6 8 23	But they took the king of Ai alive and brought him to Joshua.
+6 8 24	When Israel had finished killing all the people of Ai in the open field and in the wilderness where they had chased them, and all of them had fallen by the edge of the sword until they were wiped out, all Israel returned to Ai and struck it with the edge of the sword.
+6 8 25	All who fell that day, men and women, were twelve thousand, all the people of Ai.
+6 8 26	For Joshua did not draw back the hand with which he stretched out the spear until he had utterly destroyed all the people of Ai.
+6 8 27	Israel took only the livestock and the spoil of that city as plunder for themselves, according to the word the Lord commanded Joshua.
+6 8 28	So Joshua burned Ai and made it a heap forever, a ruin to this day.
+6 8 29	He hanged the king of Ai on a tree until evening. At sunset Joshua commanded that they take his body down from the tree and throw it down at the entrance of the city gate, and they raised over it a great heap of stones that is there to this day.
+6 8 30	Then Joshua built an altar to the Lord God of Israel on Mount Ebal,
+6 8 31	as Moses the servant of the Lord had commanded the Israelites, as it is written in the book of the law of Moses: an altar of uncut stones, on which no one had used an iron tool. On it they offered burnt offerings to the Lord and sacrificed peace offerings.
+6 8 32	There, in the presence of the Israelites, he wrote on the stones a copy of the law of Moses, which Moses had written.
+6 8 33	All Israel, with their elders, officers, and judges, stood on both sides of the ark in front of the priests, the Levites, who carried the ark of the covenant of the Lord, foreigners as well as native-born. Half of them stood in front of Mount Gerizim and half in front of Mount Ebal, as Moses the servant of the Lord had commanded before, so that they should bless the people of Israel.
+6 8 34	Afterward he read all the words of the law, the blessings and the curses, according to all that is written in the book of the law.
+6 8 35	There was not a word of all that Moses commanded that Joshua did not read before the whole congregation of Israel, including the women, the little ones, and the foreigners living among them.
+6 9 1	When all the kings on this side of the Jordan heard about this, those in the hill country, in the lowlands, and along all the coast of the great sea toward Lebanon, the Hittites, Amorites, Canaanites, Perizzites, Hivites, and Jebusites,
+6 9 2	they gathered together with one purpose to fight Joshua and Israel.
+6 9 3	But when the people of Gibeon heard what Joshua had done to Jericho and Ai,
+6 9 4	they acted with cunning. They went and pretended to be envoys. They put worn-out sacks on their donkeys, and old wineskins that were cracked and tied up,
+6 9 5	worn-out, patched sandals on their feet, and old clothes on their bodies. All the bread they had packed was dry and moldy.
+6 9 6	They went to Joshua at the camp at Gilgal and said to him and to the men of Israel, “We have come from a far country. Now make a treaty with us.”
+6 9 7	The men of Israel said to the Hivites, “Perhaps you live among us. Then how could we make a treaty with you?”
+6 9 8	They said to Joshua, “We are your servants.” Joshua asked them, “Who are you, and where do you come from?”
+6 9 9	They told him, “Your servants have come from a very far country because of the name of the Lord your God. We have heard the report of him and all he did in Egypt,
+6 9 10	and all he did to the two kings of the Amorites beyond the Jordan, to Sihon king of Heshbon and to Og king of Bashan, who was at Ashtaroth.
+6 9 11	So our elders and all the people of our country told us, ‘Take food with you for the journey, go to meet them, and say to them, “We are your servants. Now make a treaty with us.”’
+6 9 12	This bread of ours was hot when we packed it in our houses on the day we left to come to you. But now look, it is dry and moldy.
+6 9 13	These wineskins were new when we filled them, and look, they are cracked. And these clothes and sandals of ours have worn out from the very long journey.”
+6 9 14	The men took some of their food, but they did not ask counsel from the Lord.
+6 9 15	Joshua made peace with them and made a treaty with them to let them live, and the leaders of the congregation swore an oath to them.
+6 9 16	Three days after they made the treaty with them, they heard that they were their neighbors and lived among them.
+6 9 17	The Israelites set out and reached their cities on the third day. Their cities were Gibeon, Chephirah, Beeroth, and Kirjath-jearim.
+6 9 18	But the Israelites did not attack them, because the leaders of the congregation had sworn to them by the Lord God of Israel. And the whole congregation grumbled against the leaders.
+6 9 19	But all the leaders said to the whole congregation, “We have sworn to them by the Lord God of Israel, so now we cannot touch them.
+6 9 20	This is what we will do to them: we will let them live, so that wrath does not come on us because of the oath we swore to them.”
+6 9 21	The leaders said, “Let them live.” So they became woodcutters and water carriers for the whole congregation, as the leaders had told them.
+6 9 22	Joshua called for them and said to them, “Why did you deceive us by saying, ‘We are very far from you,’ when you live among us?
+6 9 23	Now you are cursed. Some of you will always be slaves, woodcutters and water carriers for the house of my God.”
+6 9 24	They answered Joshua, “Your servants were told for certain that the Lord your God commanded his servant Moses to give you the whole land and to destroy all its people before you. So we were terribly afraid for our lives because of you, and we did this.
+6 9 25	Now we are in your hands. Do to us whatever seems good and right to you.”
+6 9 26	So he did that for them. He rescued them from the hand of the Israelites, and they did not kill them.
+6 9 27	That day Joshua made them woodcutters and water carriers for the congregation and for the altar of the Lord, in the place he would choose, as they are to this day.
+6 10 1	Adoni-zedek king of Jerusalem heard that Joshua had taken Ai and utterly destroyed it, doing to Ai and its king as he had done to Jericho and its king, and that the people of Gibeon had made peace with Israel and were living among them.
+6 10 2	They were greatly afraid, because Gibeon was a great city, like one of the royal cities. It was larger than Ai, and all its men were strong.
+6 10 3	So Adoni-zedek king of Jerusalem sent word to Hoham king of Hebron, Piram king of Jarmuth, Japhia king of Lachish, and Debir king of Eglon:
+6 10 4	“Come up to me and help me, so we can attack Gibeon, for it has made peace with Joshua and the Israelites.”
+6 10 5	So the five kings of the Amorites, the kings of Jerusalem, Hebron, Jarmuth, Lachish, and Eglon, gathered together and went up with all their armies. They camped against Gibeon and made war on it.
+6 10 6	The men of Gibeon sent word to Joshua at the camp at Gilgal: “Do not hold back your hand from your servants. Come up to us quickly, save us, and help us, for all the kings of the Amorites who live in the hill country have gathered against us.”
+6 10 7	So Joshua went up from Gilgal, he and all the fighting men with him, all the strong, brave men.
+6 10 8	The Lord said to Joshua, “Do not fear them, for I have handed them over to you. Not one of them will be able to stand against you.”
+6 10 9	So Joshua came on them suddenly, after marching up from Gilgal all night.
+6 10 10	The Lord threw them into confusion before Israel, and Israel struck them down in a great slaughter at Gibeon. They chased them along the road that goes up to Beth-horon and struck them down as far as Azekah and Makkedah.
+6 10 11	As they fled from Israel down the slope of Beth-horon, the Lord threw down great stones from heaven on them as far as Azekah, and they died. More died from the hailstones than the Israelites killed with the sword.
+6 10 12	On the day the Lord gave the Amorites over to the Israelites, Joshua spoke to the Lord, and he said in the sight of Israel, “Sun, stand still over Gibeon, and you, Moon, over the valley of Ajalon.”
+6 10 13	So the sun stood still, and the moon stopped, until the people had taken vengeance on their enemies. Is this not written in the book of Jasher? The sun stood still in the middle of the sky and did not hurry to go down for about a whole day.
+6 10 14	There has been no day like it before or since, when the Lord listened to the voice of a man, for the Lord fought for Israel.
+6 10 15	Then Joshua returned, and all Israel with him, to the camp at Gilgal.
+6 10 16	But these five kings had fled and hidden in a cave at Makkedah.
+6 10 17	Joshua was told, “The five kings have been found hiding in a cave at Makkedah.”
+6 10 18	Joshua said, “Roll large stones against the mouth of the cave, and post men there to guard them.
+6 10 19	But do not stay there yourselves. Chase your enemies and strike them from behind. Do not let them get into their cities, for the Lord your God has handed them over to you.”
+6 10 20	When Joshua and the Israelites had finished striking them down in a very great slaughter until they were wiped out, and those who were left had escaped into fortified cities,
+6 10 21	all the people returned safely to Joshua at the camp at Makkedah. No one dared say a word against any of the Israelites.
+6 10 22	Then Joshua said, “Open the mouth of the cave and bring those five kings out to me.”
+6 10 23	They did so, and brought those five kings out of the cave to him: the kings of Jerusalem, Hebron, Jarmuth, Lachish, and Eglon.
+6 10 24	When they brought those kings out to Joshua, Joshua called all the men of Israel and said to the commanders of the fighting men who had gone with him, “Come here and put your feet on the necks of these kings.” So they came and put their feet on their necks.
+6 10 25	Joshua said to them, “Do not be afraid or dismayed. Be strong and take courage, for this is what the Lord will do to all the enemies you fight.”
+6 10 26	Afterward Joshua struck them down and killed them, and hanged them on five trees, and they hung on the trees until evening.
+6 10 27	At sunset Joshua gave the command, and they took them down from the trees and threw them into the cave where they had hidden. They put large stones at the mouth of the cave, and they are there to this very day.
+6 10 28	That day Joshua took Makkedah and struck it with the edge of the sword, with its king. He utterly destroyed them and every person in it. He left no one. He did to the king of Makkedah as he had done to the king of Jericho.
+6 10 29	Then Joshua and all Israel with him went on from Makkedah to Libnah and fought against Libnah.
+6 10 30	The Lord handed it and its king over to Israel as well. He struck it and every person in it with the edge of the sword. He left no one in it, and he did to its king as he had done to the king of Jericho.
+6 10 31	Then Joshua and all Israel with him went on from Libnah to Lachish. They camped against it and fought against it.
+6 10 32	The Lord handed Lachish over to Israel, and they took it on the second day. They struck it and every person in it with the edge of the sword, just as they had done to Libnah.
+6 10 33	Then Horam king of Gezer came up to help Lachish, and Joshua struck him and his people until none of them was left.
+6 10 34	From Lachish Joshua and all Israel with him went on to Eglon. They camped against it and fought against it.
+6 10 35	They took it that same day and struck it with the edge of the sword, and he utterly destroyed every person in it that day, just as he had done to Lachish.
+6 10 36	Then Joshua and all Israel with him went up from Eglon to Hebron and fought against it.
+6 10 37	They took it and struck it with the edge of the sword, with its king, all its towns, and every person in it. He left no one, just as he had done to Eglon. He utterly destroyed it and every person in it.
+6 10 38	Then Joshua and all Israel with him turned back to Debir and fought against it.
+6 10 39	He took it, with its king and all its towns. They struck them with the edge of the sword and utterly destroyed every person in it. He left no one. As he had done to Hebron and to Libnah and its king, so he did to Debir and its king.
+6 10 40	So Joshua struck the whole land, the hill country, the south, the lowland, and the slopes, with all their kings. He left no one, but utterly destroyed everything that breathed, as the Lord God of Israel commanded.
+6 10 41	Joshua struck them from Kadesh-barnea to Gaza, and all the country of Goshen as far as Gibeon.
+6 10 42	Joshua took all these kings and their land at one time, because the Lord God of Israel fought for Israel.
+6 10 43	Then Joshua returned, and all Israel with him, to the camp at Gilgal.
+6 11 1	When Jabin king of Hazor heard about these things, he sent word to Jobab king of Madon, to the king of Shimron, to the king of Achshaph,
+6 11 2	to the kings in the northern hill country, in the plain south of Chinneroth, in the lowland, and in the heights of Dor on the west,
+6 11 3	to the Canaanites in the east and the west, to the Amorites, Hittites, Perizzites, and Jebusites in the hill country, and to the Hivites below Hermon in the land of Mizpeh.
+6 11 4	They came out with all their armies, a huge army, as many as the sand on the seashore, with a great many horses and chariots.
+6 11 5	All these kings met together and came and camped together at the waters of Merom to fight against Israel.
+6 11 6	The Lord said to Joshua, “Do not be afraid of them, for tomorrow at this time I will hand all of them over to Israel, slain. You are to hamstring their horses and burn their chariots with fire.”
+6 11 7	So Joshua and all his fighting men came against them suddenly at the waters of Merom and fell on them.
+6 11 8	The Lord handed them over to Israel, and they struck them and chased them as far as great Zidon, Misrephoth-maim, and the valley of Mizpeh to the east. They struck them down until none of them was left.
+6 11 9	Joshua did to them as the Lord had told him. He hamstrung their horses and burned their chariots with fire.
+6 11 10	At that time Joshua turned back and took Hazor and struck its king with the sword. Hazor had formerly been the head of all those kingdoms.
+6 11 11	They struck every person in it with the edge of the sword, utterly destroying them. Not one was left breathing. And he burned Hazor with fire.
+6 11 12	Joshua took all the cities of those kings, and all their kings, and struck them with the edge of the sword. He utterly destroyed them, as Moses the servant of the Lord had commanded.
+6 11 13	But Israel did not burn any of the cities that stood on their mounds, except Hazor alone. Joshua burned that one.
+6 11 14	The Israelites took all the spoil of these cities and the livestock as plunder for themselves, but they struck every man with the edge of the sword until they had destroyed them. They left no one breathing.
+6 11 15	As the Lord commanded his servant Moses, so Moses commanded Joshua, and so Joshua did. He left nothing undone of all the Lord commanded Moses.
+6 11 16	So Joshua took all that land: the hill country, all the south, all the land of Goshen, the lowland, the plain, and the hill country of Israel with its lowland,
+6 11 17	from Mount Halak, which rises toward Seir, as far as Baal-gad in the valley of Lebanon below Mount Hermon. He captured all their kings and struck them down and killed them.
+6 11 18	Joshua made war a long time with all those kings.
+6 11 19	There was not a city that made peace with the Israelites except the Hivites who lived in Gibeon. They took all the others in battle.
+6 11 20	For it was the Lord’s doing to harden their hearts to come against Israel in battle, so that he might utterly destroy them and they would receive no mercy, but that he might destroy them, as the Lord commanded Moses.
+6 11 21	At that time Joshua came and cut off the Anakim from the hill country, from Hebron, Debir, and Anab, and from all the hill country of Judah and of Israel. Joshua utterly destroyed them with their cities.
+6 11 22	No Anakim were left in the land of the Israelites. Only in Gaza, Gath, and Ashdod did some remain.
+6 11 23	So Joshua took the whole land, just as the Lord had told Moses, and Joshua gave it as an inheritance to Israel by their tribal divisions. And the land had rest from war.
+6 12 1	These are the kings of the land whom the Israelites struck down, and whose land they took, on the other side of the Jordan toward the sunrise, from the river Arnon to Mount Hermon, with all the plain to the east:
+6 12 2	Sihon king of the Amorites, who lived in Heshbon. He ruled from Aroer on the bank of the river Arnon, from the middle of the river, and half of Gilead, as far as the river Jabbok, the border of the Ammonites,
+6 12 3	and the plain to the sea of Chinneroth on the east, and to the sea of the plain, the Salt Sea, on the east, toward Beth-jeshimoth, and on the south below the slopes of Pisgah.
+6 12 4	And the territory of Og king of Bashan, one of the last of the giants, who lived at Ashtaroth and at Edrei.
+6 12 5	He ruled over Mount Hermon, Salcah, and all Bashan, to the border of the Geshurites and the Maachathites, and half of Gilead, to the border of Sihon king of Heshbon.
+6 12 6	Moses the servant of the Lord and the Israelites struck them down, and Moses the servant of the Lord gave their land as a possession to the Reubenites, the Gadites, and the half tribe of Manasseh.
+6 12 7	These are the kings of the land whom Joshua and the Israelites struck down on this side of the Jordan to the west, from Baal-gad in the valley of Lebanon to Mount Halak, which rises toward Seir. Joshua gave their land to the tribes of Israel as a possession by their divisions,
+6 12 8	in the hill country, the lowland, the plain, the slopes, the wilderness, and the south: the land of the Hittites, Amorites, Canaanites, Perizzites, Hivites, and Jebusites.
+6 12 9	The king of Jericho, one; the king of Ai, which is beside Bethel, one;
+6 12 10	the king of Jerusalem, one; the king of Hebron, one;
+6 12 11	the king of Jarmuth, one; the king of Lachish, one;
+6 12 12	the king of Eglon, one; the king of Gezer, one;
+6 12 13	the king of Debir, one; the king of Geder, one;
+6 12 14	the king of Hormah, one; the king of Arad, one;
+6 12 15	the king of Libnah, one; the king of Adullam, one;
+6 12 16	the king of Makkedah, one; the king of Bethel, one;
+6 12 17	the king of Tappuah, one; the king of Hepher, one;
+6 12 18	the king of Aphek, one; the king of Lasharon, one;
+6 12 19	the king of Madon, one; the king of Hazor, one;
+6 12 20	the king of Shimron-meron, one; the king of Achshaph, one;
+6 12 21	the king of Taanach, one; the king of Megiddo, one;
+6 12 22	the king of Kedesh, one; the king of Jokneam in Carmel, one;
+6 12 23	the king of Dor on the heights of Dor, one; the king of the nations of Gilgal, one;
+6 12 24	the king of Tirzah, one. In all, thirty-one kings.
+6 13 1	Joshua was now old and advanced in years, and the Lord said to him, “You are old and advanced in years, and very much land is still left to be taken.
+6 13 2	This is the land that remains: all the regions of the Philistines and all of Geshuri,
+6 13 3	from Sihor, which is east of Egypt, north to the border of Ekron, which is counted as Canaanite; the five lords of the Philistines, those of Gaza, Ashdod, Ashkelon, Gath, and Ekron; and the Avites;
+6 13 4	in the south, all the land of the Canaanites, and Mearah, which belongs to the Sidonians, as far as Aphek, to the border of the Amorites;
+6 13 5	the land of the Giblites, and all Lebanon toward the sunrise, from Baal-gad below Mount Hermon to the entrance of Hamath.
+6 13 6	All the people of the hill country from Lebanon to Misrephoth-maim, all the Sidonians, I will drive them out before the Israelites. Only divide it by lot to Israel as an inheritance, as I have commanded you.
+6 13 7	So now divide this land as an inheritance to the nine tribes and the half tribe of Manasseh.”
+6 13 8	With the other half of Manasseh, the Reubenites and the Gadites had received their inheritance, which Moses gave them beyond the Jordan to the east, just as Moses the servant of the Lord gave it to them,
+6 13 9	from Aroer on the bank of the river Arnon, and the city in the middle of the river valley, and all the plain of Medeba as far as Dibon,
+6 13 10	and all the cities of Sihon king of the Amorites, who reigned in Heshbon, as far as the border of the Ammonites,
+6 13 11	and Gilead, the territory of the Geshurites and Maachathites, all Mount Hermon, and all Bashan as far as Salcah,
+6 13 12	all the kingdom of Og in Bashan, who reigned in Ashtaroth and Edrei. He was one of the last of the giants. Moses had struck these kings down and driven them out.
+6 13 13	But the Israelites did not drive out the Geshurites or the Maachathites, and the Geshurites and Maachathites live among the Israelites to this day.
+6 13 14	Only to the tribe of Levi he gave no inheritance. The offerings made by fire to the Lord God of Israel are their inheritance, as he told them.
+6 13 15	Moses gave an inheritance to the tribe of Reuben by their families.
+6 13 16	Their territory was from Aroer on the bank of the river Arnon, and the city in the middle of the river valley, and all the plain by Medeba,
+6 13 17	Heshbon and all its towns in the plain, Dibon, Bamoth-baal, Beth-baal-meon,
+6 13 18	Jahazah, Kedemoth, Mephaath,
+6 13 19	Kirjathaim, Sibmah, Zareth-shahar on the hill in the valley,
+6 13 20	Beth-peor, the slopes of Pisgah, Beth-jeshimoth,
+6 13 21	all the cities of the plain, and all the kingdom of Sihon king of the Amorites, who reigned in Heshbon. Moses struck him down along with the leaders of Midian, Evi, Rekem, Zur, Hur, and Reba, the princes of Sihon who lived in the land.
+6 13 22	The Israelites also killed with the sword Balaam son of Beor, the soothsayer, among the others they killed.
+6 13 23	The border of the Reubenites was the Jordan and its bank. This was the inheritance of the Reubenites by their families, the cities and their villages.
+6 13 24	Moses gave an inheritance to the tribe of Gad, to the Gadites by their families.
+6 13 25	Their territory was Jazer, all the cities of Gilead, and half the land of the Ammonites as far as Aroer, which is east of Rabbah,
+6 13 26	and from Heshbon to Ramath-mizpeh and Betonim, and from Mahanaim to the border of Debir,
+6 13 27	and in the valley, Beth-aram, Beth-nimrah, Succoth, and Zaphon, the rest of the kingdom of Sihon king of Heshbon, with the Jordan as its border, as far as the end of the sea of Chinnereth, on the east side of the Jordan.
+6 13 28	This is the inheritance of the Gadites by their families, the cities and their villages.
+6 13 29	Moses gave an inheritance to the half tribe of Manasseh. This was the possession of the half tribe of Manasseh by their families.
+6 13 30	Their territory was from Mahanaim, all Bashan, all the kingdom of Og king of Bashan, and all the towns of Jair in Bashan, sixty cities,
+6 13 31	and half of Gilead, with Ashtaroth and Edrei, cities of Og’s kingdom in Bashan. These went to the descendants of Machir son of Manasseh, to half of the descendants of Machir by their families.
+6 13 32	These are the lands Moses divided as inheritances in the plains of Moab, on the other side of the Jordan, east of Jericho.
+6 13 33	But to the tribe of Levi Moses gave no inheritance. The Lord God of Israel is their inheritance, as he told them.
+6 14 1	These are the lands the Israelites received as an inheritance in the land of Canaan, which Eleazar the priest, Joshua son of Nun, and the heads of the fathers’ houses of the tribes of Israel divided among them.
+6 14 2	Their inheritance was by lot, as the Lord had commanded through Moses, for the nine and a half tribes.
+6 14 3	For Moses had given the inheritance of two and a half tribes on the other side of the Jordan, but to the Levites he gave no inheritance among them.
+6 14 4	The descendants of Joseph were two tribes, Manasseh and Ephraim. The Levites were given no share in the land, only towns to live in, with their pasturelands for their livestock and possessions.
+6 14 5	The Israelites did as the Lord had commanded Moses, and they divided the land.
+6 14 6	Then the people of Judah came to Joshua at Gilgal, and Caleb son of Jephunneh the Kenezite said to him, “You know what the Lord said to Moses the man of God about you and me at Kadesh-barnea.
+6 14 7	I was forty years old when Moses the servant of the Lord sent me from Kadesh-barnea to spy out the land, and I brought him back a report as it was in my heart.
+6 14 8	But my brothers who went up with me made the hearts of the people melt. Yet I followed the Lord my God completely.
+6 14 9	On that day Moses swore, ‘Surely the land your feet have walked on will be an inheritance for you and your children forever, because you have followed the Lord my God completely.’
+6 14 10	And now, see, the Lord has kept me alive, as he said, these forty-five years since the Lord spoke this word to Moses, while Israel wandered in the wilderness. And now here I am today, eighty-five years old.
+6 14 11	I am still as strong today as I was the day Moses sent me. My strength now is just what it was then, for war and for going out and coming in.
+6 14 12	So now give me this hill country the Lord spoke about that day. You heard that day that the Anakim were there, with large, fortified cities. If the Lord will be with me, I will drive them out, as the Lord said.”
+6 14 13	Joshua blessed him and gave Hebron to Caleb son of Jephunneh as his inheritance.
+6 14 14	So Hebron has belonged to Caleb son of Jephunneh the Kenezite as an inheritance to this day, because he followed the Lord God of Israel completely.
+6 14 15	Hebron was formerly called Kirjath-arba. Arba was the greatest man among the Anakim. And the land had rest from war.
+6 15 1	This was the lot for the tribe of Judah by their families. It reached to the border of Edom, with the wilderness of Zin at the far south.
+6 15 2	Their southern border ran from the shore of the Salt Sea, from the bay that faces south.
+6 15 3	It went out to the south side of Maaleh-acrabbim, passed along to Zin, went up on the south side to Kadesh-barnea, passed along to Hezron, went up to Adar, and turned around to Karkaa.
+6 15 4	From there it passed to Azmon and went out to the river of Egypt, and the border ended at the sea. This will be your southern border.
+6 15 5	The eastern border was the Salt Sea, as far as the mouth of the Jordan. The border on the north side ran from the bay of the sea at the mouth of the Jordan.
+6 15 6	The border went up to Beth-hogla and passed along north of Beth-arabah, and the border went up to the stone of Bohan son of Reuben.
+6 15 7	Then the border went up to Debir from the valley of Achor, and so north, turning toward Gilgal, which is opposite the ascent of Adummim, south of the stream. The border passed on to the waters of En-shemesh and ended at En-rogel.
+6 15 8	Then the border went up by the valley of the son of Hinnom along the south side of the Jebusite city, that is, Jerusalem. The border went up to the top of the mountain that lies west of the valley of Hinnom, at the north end of the valley of the giants.
+6 15 9	From the top of the hill the border was drawn to the spring of the waters of Nephtoah, went out to the cities of Mount Ephron, and was drawn to Baalah, which is Kirjath-jearim.
+6 15 10	From Baalah the border turned west to Mount Seir, passed along the north side of Mount Jearim, which is Chesalon, went down to Beth-shemesh, and passed on to Timnah.
+6 15 11	The border went out to the north side of Ekron, was drawn to Shicron, passed along to Mount Baalah, and went out to Jabneel. The border ended at the sea.
+6 15 12	The western border was the great sea and its coast. This is the border all around the people of Judah by their families.
+6 15 13	To Caleb son of Jephunneh Joshua gave a portion among the people of Judah, as the Lord commanded Joshua: the city of Arba, the father of Anak, that is, Hebron.
+6 15 14	Caleb drove out from there the three sons of Anak: Sheshai, Ahiman, and Talmai, the descendants of Anak.
+6 15 15	From there he went up against the people of Debir. Debir was formerly called Kirjath-sepher.
+6 15 16	Caleb said, “Whoever attacks Kirjath-sepher and takes it, I will give him my daughter Achsah as his wife.”
+6 15 17	Othniel son of Kenaz, Caleb’s brother, took it, and Caleb gave him his daughter Achsah as his wife.
+6 15 18	When she came to him, she urged him to ask her father for a field. She got down from her donkey, and Caleb said to her, “What do you want?”
+6 15 19	She answered, “Give me a blessing. Since you have given me land in the south, give me springs of water too.” So he gave her the upper springs and the lower springs.
+6 15 20	This is the inheritance of the tribe of Judah by their families.
+6 15 21	The towns at the far end of the tribe of Judah, toward the border of Edom in the south, were Kabzeel, Eder, Jagur,
+6 15 22	Kinah, Dimonah, Adadah,
+6 15 23	Kedesh, Hazor, Ithnan,
+6 15 24	Ziph, Telem, Bealoth,
+6 15 25	Hazor, Hadattah, Kerioth, Hezron (which is Hazor),
+6 15 26	Amam, Shema, Moladah,
+6 15 27	Hazar-gaddah, Heshmon, Beth-palet,
+6 15 28	Hazar-shual, Beer-sheba, Bizjothjah,
+6 15 29	Baalah, Iim, Azem,
+6 15 30	Eltolad, Chesil, Hormah,
+6 15 31	Ziklag, Madmannah, Sansannah,
+6 15 32	Lebaoth, Shilhim, Ain, and Rimmon. In all, twenty-nine cities with their villages.
+6 15 33	In the lowland: Eshtaol, Zoreah, Ashnah,
+6 15 34	Zanoah, En-gannim, Tappuah, Enam,
+6 15 35	Jarmuth, Adullam, Socoh, Azekah,
+6 15 36	Sharaim, Adithaim, Gederah, and Gederothaim. Fourteen cities with their villages.
+6 15 37	Zenan, Hadashah, Migdal-gad,
+6 15 38	Dilean, Mizpeh, Joktheel,
+6 15 39	Lachish, Bozkath, Eglon,
+6 15 40	Cabbon, Lahmam, Kithlish,
+6 15 41	Gederoth, Beth-dagon, Naamah, and Makkedah. Sixteen cities with their villages.
+6 15 42	Libnah, Ether, Ashan,
+6 15 43	Jiphtah, Ashnah, Nezib,
+6 15 44	Keilah, Achzib, and Mareshah. Nine cities with their villages.
+6 15 45	Ekron, with its towns and villages;
+6 15 46	from Ekron to the sea, all that lay near Ashdod, with their villages;
+6 15 47	Ashdod with its towns and villages, and Gaza with its towns and villages, as far as the river of Egypt and the coast of the great sea.
+6 15 48	In the hill country: Shamir, Jattir, Socoh,
+6 15 49	Dannah, Kirjath-sannah (which is Debir),
+6 15 50	Anab, Eshtemoh, Anim,
+6 15 51	Goshen, Holon, and Giloh. Eleven cities with their villages.
+6 15 52	Arab, Dumah, Eshean,
+6 15 53	Janum, Beth-tappuah, Aphekah,
+6 15 54	Humtah, Kirjath-arba (which is Hebron), and Zior. Nine cities with their villages.
+6 15 55	Maon, Carmel, Ziph, Juttah,
+6 15 56	Jezreel, Jokdeam, Zanoah,
+6 15 57	Cain, Gibeah, and Timnah. Ten cities with their villages.
+6 15 58	Halhul, Beth-zur, Gedor,
+6 15 59	Maarath, Beth-anoth, and Eltekon. Six cities with their villages.
+6 15 60	Kirjath-baal (which is Kirjath-jearim) and Rabbah. Two cities with their villages.
+6 15 61	In the wilderness: Beth-arabah, Middin, Secacah,
+6 15 62	Nibshan, the city of Salt, and En-gedi. Six cities with their villages.
+6 15 63	As for the Jebusites who lived in Jerusalem, the people of Judah could not drive them out. The Jebusites live with the people of Judah in Jerusalem to this day.
+6 16 1	The lot for the descendants of Joseph went from the Jordan by Jericho, east of the waters of Jericho, into the wilderness that goes up from Jericho through the hill country to Bethel.
+6 16 2	It went out from Bethel to Luz and passed along to the territory of the Archites at Ataroth.
+6 16 3	It went down west to the territory of the Japhletites, as far as the territory of lower Beth-horon and Gezer, and it ended at the sea.
+6 16 4	So the descendants of Joseph, Manasseh and Ephraim, received their inheritance.
+6 16 5	This was the territory of the people of Ephraim by their families. The border of their inheritance on the east was Ataroth-addar as far as upper Beth-horon.
+6 16 6	The border went out toward the sea at Michmethah on the north. On the east the border turned around to Taanath-shiloh and passed by it east of Janohah.
+6 16 7	It went down from Janohah to Ataroth and Naarath, reached Jericho, and went out at the Jordan.
+6 16 8	From Tappuah the border went west to the brook Kanah and ended at the sea. This is the inheritance of the tribe of Ephraim by their families,
+6 16 9	together with the towns set apart for the people of Ephraim within the inheritance of the people of Manasseh, all those towns with their villages.
+6 16 10	But they did not drive out the Canaanites who lived in Gezer. The Canaanites live among the Ephraimites to this day and serve as forced laborers.
+6 17 1	There was also a lot for the tribe of Manasseh, for he was Joseph’s firstborn. Machir, Manasseh’s firstborn, the father of Gilead, received Gilead and Bashan, because he was a man of war.
+6 17 2	So the lot was for the rest of the descendants of Manasseh by their families: for the sons of Abiezer, Helek, Asriel, Shechem, Hepher, and Shemida. These were the male descendants of Manasseh son of Joseph by their families.
+6 17 3	But Zelophehad son of Hepher, son of Gilead, son of Machir, son of Manasseh, had no sons, only daughters. These are the names of his daughters: Mahlah, Noah, Hoglah, Milcah, and Tirzah.
+6 17 4	They came before Eleazar the priest, Joshua son of Nun, and the leaders, and said, “The Lord commanded Moses to give us an inheritance among our brothers.” So according to the Lord’s command he gave them an inheritance among their father’s brothers.
+6 17 5	Ten portions fell to Manasseh, besides the land of Gilead and Bashan on the other side of the Jordan,
+6 17 6	because the daughters of Manasseh received an inheritance among his sons. The land of Gilead belonged to the rest of Manasseh’s sons.
+6 17 7	The territory of Manasseh went from Asher to Michmethah, which is east of Shechem. The border went south to the people of En-tappuah.
+6 17 8	The land of Tappuah belonged to Manasseh, but the town of Tappuah on Manasseh’s border belonged to the people of Ephraim.
+6 17 9	The border went down to the brook Kanah, south of the brook. These towns of Ephraim lay among the towns of Manasseh. The border of Manasseh was on the north side of the brook and ended at the sea.
+6 17 10	The land to the south belonged to Ephraim and the land to the north to Manasseh, with the sea as its border. They reached Asher on the north and Issachar on the east.
+6 17 11	In Issachar and Asher, Manasseh had Beth-shean and its towns, Ibleam and its towns, the people of Dor and its towns, the people of Endor and its towns, the people of Taanach and its towns, and the people of Megiddo and its towns, three regions.
+6 17 12	But the people of Manasseh could not drive out the inhabitants of those towns, for the Canaanites were determined to live in that land.
+6 17 13	When the Israelites grew strong, they put the Canaanites to forced labor, but they did not drive them out completely.
+6 17 14	The descendants of Joseph said to Joshua, “Why have you given me only one lot and one portion as an inheritance, since I am a great people and the Lord has blessed me so far?”
+6 17 15	Joshua answered them, “If you are a great people, go up to the forest and clear land for yourself there in the land of the Perizzites and the giants, since the hill country of Ephraim is too small for you.”
+6 17 16	The descendants of Joseph said, “The hill country is not enough for us, and all the Canaanites who live in the valley land have chariots of iron, both those in Beth-shean and its towns and those in the valley of Jezreel.”
+6 17 17	Joshua said to the house of Joseph, to Ephraim and Manasseh, “You are a great people and have great power. You will not have only one lot.
+6 17 18	The hill country will be yours. It is a forest, and you will clear it, and its farthest reaches will be yours. For you will drive out the Canaanites, even though they have iron chariots and are strong.”
+6 18 1	The whole congregation of Israel gathered together at Shiloh and set up the tabernacle of the congregation there. The land was under their control.
+6 18 2	But there were still seven tribes among the Israelites that had not yet received their inheritance.
+6 18 3	So Joshua said to the Israelites, “How long will you put off going in to take the land the Lord God of your fathers has given you?
+6 18 4	Choose three men from each tribe, and I will send them out. They will go through the land and write a description of it according to their inheritance, and then come back to me.
+6 18 5	They are to divide it into seven parts. Judah will stay in its territory in the south, and the house of Joseph will stay in its territory in the north.
+6 18 6	Write a description of the land in seven parts and bring it here to me, and I will cast lots for you here before the Lord our God.
+6 18 7	The Levites have no share among you, for the priesthood of the Lord is their inheritance. And Gad, Reuben, and the half tribe of Manasseh have received their inheritance beyond the Jordan to the east, which Moses the servant of the Lord gave them.”
+6 18 8	So the men got up and went. Joshua charged those who went to describe the land: “Go and walk through the land and describe it, then come back to me, and I will cast lots for you here before the Lord in Shiloh.”
+6 18 9	The men went through the land and described it in a book, town by town, in seven parts. Then they came back to Joshua at the camp at Shiloh.
+6 18 10	Joshua cast lots for them in Shiloh before the Lord, and there Joshua divided the land among the Israelites by their divisions.
+6 18 11	The lot for the tribe of Benjamin came up by their families. The territory of their lot lay between the people of Judah and the people of Joseph.
+6 18 12	On the north side their border started at the Jordan. The border went up along the north side of Jericho, then up through the hill country westward, and ended at the wilderness of Beth-aven.
+6 18 13	From there the border passed over toward Luz, along the south side of Luz, which is Bethel. The border went down to Ataroth-adar, near the hill south of lower Beth-horon.
+6 18 14	From there the border was drawn and turned around the western side southward, from the hill facing Beth-horon on the south, and it ended at Kirjath-baal, which is Kirjath-jearim, a town of the people of Judah. This was the western side.
+6 18 15	The southern side began at the edge of Kirjath-jearim. The border went out westward and went out to the spring of the waters of Nephtoah.
+6 18 16	The border went down to the edge of the mountain that faces the valley of the son of Hinnom, at the north end of the valley of the giants. It went down the valley of Hinnom, along the south side of the Jebusite city, and down to En-rogel.
+6 18 17	Then it was drawn northward and went out to En-shemesh, and on to Geliloth, which is opposite the ascent of Adummim, and down to the stone of Bohan son of Reuben.
+6 18 18	It passed along the north side of the slope facing the Arabah and went down into the Arabah.
+6 18 19	The border passed along the north side of Beth-hoglah and ended at the north bay of the Salt Sea, at the south end of the Jordan. This was the southern border.
+6 18 20	The Jordan was its border on the east side. This was the inheritance of the people of Benjamin, by its borders all around, by their families.
+6 18 21	The towns of the tribe of Benjamin by their families were Jericho, Beth-hoglah, the valley of Keziz,
+6 18 22	Beth-arabah, Zemaraim, Bethel,
+6 18 23	Avim, Parah, Ophrah,
+6 18 24	Chephar-haammonai, Ophni, and Gaba. Twelve cities with their villages.
+6 18 25	Gibeon, Ramah, Beeroth,
+6 18 26	Mizpeh, Chephirah, Mozah,
+6 18 27	Rekem, Irpeel, Taralah,
+6 18 28	Zelah, Eleph, Jebusi (which is Jerusalem), Gibeath, and Kirjath. Fourteen cities with their villages. This is the inheritance of the people of Benjamin by their families.
+6 19 1	The second lot came out for Simeon, for the tribe of Simeon by their families. Their inheritance was inside the inheritance of the people of Judah.
+6 19 2	In their inheritance they had Beer-sheba, Sheba, Moladah,
+6 19 3	Hazar-shual, Balah, Azem,
+6 19 4	Eltolad, Bethul, Hormah,
+6 19 5	Ziklag, Beth-marcaboth, Hazar-susah,
+6 19 6	Beth-lebaoth, and Sharuhen. Thirteen cities with their villages.
+6 19 7	Ain, Remmon, Ether, and Ashan. Four cities with their villages.
+6 19 8	And all the villages around these towns as far as Baalath-beer, Ramah of the south. This is the inheritance of the tribe of Simeon by their families.
+6 19 9	The inheritance of the people of Simeon came out of the share of the people of Judah, because Judah’s share was too large for them. So the people of Simeon received their inheritance inside Judah’s inheritance.
+6 19 10	The third lot came up for the people of Zebulun by their families. The border of their inheritance reached Sarid.
+6 19 11	Their border went up westward to Maralah, touched Dabbasheth, and reached the brook east of Jokneam.
+6 19 12	From Sarid it turned east toward the sunrise to the border of Chisloth-tabor, went out to Daberath, and went up to Japhia.
+6 19 13	From there it passed east to Gittah-hepher and Ittah-kazin, went out to Remmon-methoar, and turned to Neah.
+6 19 14	On the north the border turned around to Hannathon and ended in the valley of Jiphthah-el.
+6 19 15	Also Kattath, Nahallal, Shimron, Idalah, and Bethlehem. Twelve cities with their villages.
+6 19 16	This is the inheritance of the people of Zebulun by their families, these towns with their villages.
+6 19 17	The fourth lot came out for Issachar, for the people of Issachar by their families.
+6 19 18	Their territory included Jezreel, Chesulloth, Shunem,
+6 19 19	Hapharaim, Shion, Anaharath,
+6 19 20	Rabbith, Kishion, Abez,
+6 19 21	Remeth, En-gannim, En-haddah, and Beth-pazzez.
+6 19 22	The border reached Tabor, Shahazimah, and Beth-shemesh, and their border ended at the Jordan. Sixteen cities with their villages.
+6 19 23	This is the inheritance of the tribe of Issachar by their families, the towns and their villages.
+6 19 24	The fifth lot came out for the tribe of Asher by their families.
+6 19 25	Their territory included Helkath, Hali, Beten, Achshaph,
+6 19 26	Alammelech, Amad, and Misheal. On the west it reached Carmel and Shihor-libnath.
+6 19 27	It turned east toward Beth-dagon, reached Zebulun and the valley of Jiphthah-el, north to Beth-emek and Neiel, and went out to Cabul on the left,
+6 19 28	and to Hebron, Rehob, Hammon, and Kanah, as far as great Zidon.
+6 19 29	Then the border turned to Ramah and the fortified city of Tyre. The border turned to Hosah and ended at the sea in the region of Achzib.
+6 19 30	Also Ummah, Aphek, and Rehob. Twenty-two cities with their villages.
+6 19 31	This is the inheritance of the tribe of Asher by their families, these towns with their villages.
+6 19 32	The sixth lot came out for the people of Naphtali, for the people of Naphtali by their families.
+6 19 33	Their border ran from Heleph, from Allon to Zaanannim, and Adami, Nekeb, and Jabneel, as far as Lakum, and it ended at the Jordan.
+6 19 34	Then the border turned west to Aznoth-tabor and went out from there to Hukkok. It reached Zebulun on the south, Asher on the west, and Judah at the Jordan toward the sunrise.
+6 19 35	The fortified cities were Ziddim, Zer, Hammath, Rakkath, Chinnereth,
+6 19 36	Adamah, Ramah, Hazor,
+6 19 37	Kedesh, Edrei, En-hazor,
+6 19 38	Iron, Migdal-el, Horem, Beth-anath, and Beth-shemesh. Nineteen cities with their villages.
+6 19 39	This is the inheritance of the tribe of Naphtali by their families, the towns and their villages.
+6 19 40	The seventh lot came out for the tribe of Dan by their families.
+6 19 41	The territory of their inheritance included Zorah, Eshtaol, Ir-shemesh,
+6 19 42	Shaalabbin, Ajalon, Jethlah,
+6 19 43	Elon, Thimnathah, Ekron,
+6 19 44	Eltekeh, Gibbethon, Baalath,
+6 19 45	Jehud, Bene-berak, Gath-rimmon,
+6 19 46	Me-jarkon, and Rakkon, with the territory facing Joppa.
+6 19 47	But the territory of the people of Dan proved too small for them. So the people of Dan went up and fought against Leshem. They took it and struck it with the edge of the sword, took possession of it, and settled there. They called Leshem Dan, after the name of Dan their father.
+6 19 48	This is the inheritance of the tribe of Dan by their families, these towns with their villages.
+6 19 49	When they had finished dividing the land as an inheritance by its borders, the Israelites gave Joshua son of Nun an inheritance among them.
+6 19 50	As the Lord had commanded, they gave him the town he asked for, Timnath-serah in the hill country of Ephraim. He built up the town and lived there.
+6 19 51	These are the inheritances that Eleazar the priest, Joshua son of Nun, and the heads of the fathers’ houses of the tribes of Israel divided by lot in Shiloh before the Lord, at the door of the tabernacle of the congregation. So they finished dividing the land.
+6 20 1	The Lord also spoke to Joshua and said,
+6 20 2	“Tell the Israelites, ‘Set apart for yourselves the cities of refuge I spoke to you about through Moses,
+6 20 3	so that anyone who kills a person by accident, without meaning to, may flee there. They will be your refuge from the avenger of blood.
+6 20 4	When someone flees to one of those cities, he is to stand at the entrance of the city gate and explain his case to the elders of that city. They are to take him into the city and give him a place to live among them.
+6 20 5	If the avenger of blood chases him, they must not hand the killer over to him, because he struck his neighbor without meaning to and had not hated him before.
+6 20 6	He is to live in that city until he stands trial before the congregation, and until the death of the high priest serving at that time. Then the killer may return to his own town and his own house, the town he fled from.’”
+6 20 7	So they set apart Kedesh in Galilee in the hill country of Naphtali, Shechem in the hill country of Ephraim, and Kirjath-arba, which is Hebron, in the hill country of Judah.
+6 20 8	On the other side of the Jordan, east of Jericho, they assigned Bezer in the wilderness on the plain from the tribe of Reuben, Ramoth in Gilead from the tribe of Gad, and Golan in Bashan from the tribe of Manasseh.
+6 20 9	These were the cities set apart for all the Israelites and for the foreigners living among them, so that anyone who killed a person by accident could flee there and not die at the hand of the avenger of blood before he stood trial before the congregation.
+6 21 1	Then the heads of the fathers’ houses of the Levites came to Eleazar the priest, Joshua son of Nun, and the heads of the fathers’ houses of the tribes of Israel.
+6 21 2	They spoke to them at Shiloh in the land of Canaan and said, “The Lord commanded through Moses that we be given towns to live in, with their pasturelands for our livestock.”
+6 21 3	So at the Lord’s command the Israelites gave the Levites these towns and their pasturelands out of their own inheritance.
+6 21 4	The lot came out for the families of the Kohathites. The descendants of Aaron the priest, who were Levites, received by lot thirteen towns from the tribes of Judah, Simeon, and Benjamin.
+6 21 5	The rest of the Kohathites received by lot ten towns from the families of the tribe of Ephraim, the tribe of Dan, and the half tribe of Manasseh.
+6 21 6	The Gershonites received by lot thirteen towns from the families of the tribe of Issachar, the tribe of Asher, the tribe of Naphtali, and the half tribe of Manasseh in Bashan.
+6 21 7	The Merarites by their families received twelve towns from the tribe of Reuben, the tribe of Gad, and the tribe of Zebulun.
+6 21 8	So the Israelites gave the Levites by lot these towns with their pasturelands, as the Lord had commanded through Moses.
+6 21 9	From the tribe of Judah and the tribe of Simeon they gave these towns named here.
+6 21 10	They went to the descendants of Aaron, who were of the families of the Kohathites, of the Levites, for the first lot was theirs.
+6 21 11	They gave them the city of Arba, the father of Anak, that is, Hebron, in the hill country of Judah, with the pasturelands around it.
+6 21 12	But the fields of the city and its villages they gave to Caleb son of Jephunneh as his possession.
+6 21 13	So to the descendants of Aaron the priest they gave Hebron with its pasturelands, a city of refuge for the killer, and Libnah with its pasturelands,
+6 21 14	Jattir with its pasturelands, Eshtemoa with its pasturelands,
+6 21 15	Holon with its pasturelands, Debir with its pasturelands,
+6 21 16	Ain with its pasturelands, Juttah with its pasturelands, and Beth-shemesh with its pasturelands: nine towns from those two tribes.
+6 21 17	From the tribe of Benjamin: Gibeon with its pasturelands, Geba with its pasturelands,
+6 21 18	Anathoth with its pasturelands, and Almon with its pasturelands: four towns.
+6 21 19	All the towns of the descendants of Aaron, the priests, were thirteen towns with their pasturelands.
+6 21 20	The rest of the families of the Kohathites, the Levites, received towns by lot from the tribe of Ephraim.
+6 21 21	They gave them Shechem with its pasturelands in the hill country of Ephraim, a city of refuge for the killer, and Gezer with its pasturelands,
+6 21 22	Kibzaim with its pasturelands, and Beth-horon with its pasturelands: four towns.
+6 21 23	From the tribe of Dan: Eltekeh with its pasturelands, Gibbethon with its pasturelands,
+6 21 24	Aijalon with its pasturelands, and Gath-rimmon with its pasturelands: four towns.
+6 21 25	From the half tribe of Manasseh: Tanach with its pasturelands and Gath-rimmon with its pasturelands: two towns.
+6 21 26	In all, ten towns with their pasturelands for the rest of the families of the Kohathites.
+6 21 27	To the Gershonites, of the families of the Levites, they gave from the other half tribe of Manasseh Golan in Bashan with its pasturelands, a city of refuge for the killer, and Beesh-terah with its pasturelands: two towns.
+6 21 28	From the tribe of Issachar: Kishon with its pasturelands, Dabareh with its pasturelands,
+6 21 29	Jarmuth with its pasturelands, and En-gannim with its pasturelands: four towns.
+6 21 30	From the tribe of Asher: Mishal with its pasturelands, Abdon with its pasturelands,
+6 21 31	Helkath with its pasturelands, and Rehob with its pasturelands: four towns.
+6 21 32	From the tribe of Naphtali: Kedesh in Galilee with its pasturelands, a city of refuge for the killer, Hammoth-dor with its pasturelands, and Kartan with its pasturelands: three towns.
+6 21 33	All the towns of the Gershonites by their families were thirteen towns with their pasturelands.
+6 21 34	To the families of the Merarites, the rest of the Levites, they gave from the tribe of Zebulun: Jokneam with its pasturelands, Kartah with its pasturelands,
+6 21 35	Dimnah with its pasturelands, and Nahalal with its pasturelands: four towns.
+6 21 36	From the tribe of Reuben: Bezer with its pasturelands, Jahazah with its pasturelands,
+6 21 37	Kedemoth with its pasturelands, and Mephaath with its pasturelands: four towns.
+6 21 38	From the tribe of Gad: Ramoth in Gilead with its pasturelands, a city of refuge for the killer, Mahanaim with its pasturelands,
+6 21 39	Heshbon with its pasturelands, and Jazer with its pasturelands: four towns in all.
+6 21 40	So all the towns given by lot to the Merarites by their families, the rest of the families of the Levites, were twelve towns.
+6 21 41	All the towns of the Levites within the possession of the Israelites were forty-eight towns with their pasturelands.
+6 21 42	Each of these towns had its pasturelands around it. So it was with all these towns.
+6 21 43	So the Lord gave Israel all the land he swore to give to their fathers, and they took possession of it and settled there.
+6 21 44	The Lord gave them rest on every side, just as he had sworn to their fathers. Not one of all their enemies could stand against them. The Lord handed all their enemies over to them.
+6 21 45	Not one of all the good things the Lord had spoken to the house of Israel failed. Everything came to pass.
+6 22 1	Then Joshua called the Reubenites, the Gadites, and the half tribe of Manasseh
+6 22 2	and said to them, “You have kept everything Moses the servant of the Lord commanded you, and you have obeyed my voice in everything I commanded you.
+6 22 3	You have not left your brothers all this long time, to this day, but you have kept the charge of the commandment of the Lord your God.
+6 22 4	Now the Lord your God has given your brothers rest, as he promised them. So now go back to your tents, to the land that is yours, which Moses the servant of the Lord gave you on the other side of the Jordan.
+6 22 5	But be very careful to keep the commandment and the law that Moses the servant of the Lord gave you: to love the Lord your God, to walk in all his ways, to keep his commandments, to hold fast to him, and to serve him with all your heart and with all your soul.”
+6 22 6	So Joshua blessed them and sent them away, and they went to their tents.
+6 22 7	(To one half of the tribe of Manasseh Moses had given a possession in Bashan, but to the other half Joshua gave land among their brothers on this side of the Jordan to the west.) When Joshua sent them away to their tents, he blessed them
+6 22 8	and said to them, “Go back to your tents with great wealth, with a great many livestock, with silver, gold, bronze, and iron, and with a great deal of clothing. Divide the spoil of your enemies with your brothers.”
+6 22 9	So the Reubenites, the Gadites, and the half tribe of Manasseh left the Israelites at Shiloh in the land of Canaan and went back to the land of Gilead, the land they owned, which they had received at the Lord’s command through Moses.
+6 22 10	When they came to the region of the Jordan in the land of Canaan, the Reubenites, the Gadites, and the half tribe of Manasseh built an altar there by the Jordan, a great altar to look at.
+6 22 11	The Israelites heard it said, “Look, the Reubenites, the Gadites, and the half tribe of Manasseh have built an altar at the edge of the land of Canaan, in the region of the Jordan, on the Israelites’ side.”
+6 22 12	When the Israelites heard it, the whole congregation of Israel gathered at Shiloh to go up to war against them.
+6 22 13	The Israelites sent Phinehas son of Eleazar the priest to the Reubenites, the Gadites, and the half tribe of Manasseh in the land of Gilead,
+6 22 14	and with him ten leaders, one from each chief house of all the tribes of Israel. Each was the head of his father’s house among the thousands of Israel.
+6 22 15	They came to the Reubenites, the Gadites, and the half tribe of Manasseh in the land of Gilead and said to them,
+6 22 16	“This is what the whole congregation of the Lord says: What is this breach of faith you have committed against the God of Israel, turning away today from following the Lord by building yourselves an altar to rebel against the Lord today?
+6 22 17	Was the sin of Peor not enough for us? We have not cleansed ourselves of it to this day, even though a plague came on the congregation of the Lord.
+6 22 18	And now you must turn away today from following the Lord? If you rebel against the Lord today, tomorrow he will be angry with the whole congregation of Israel.
+6 22 19	But if the land you own is unclean, then cross over into the Lord’s own land, where the Lord’s tabernacle stands, and take a possession among us. Only do not rebel against the Lord or against us by building yourselves an altar other than the altar of the Lord our God.
+6 22 20	Did not Achan son of Zerah break faith over the devoted things, and wrath fell on the whole congregation of Israel? And he was not the only one who died for his sin.”
+6 22 21	Then the Reubenites, the Gadites, and the half tribe of Manasseh answered the heads of the thousands of Israel,
+6 22 22	“The Lord, God of gods! The Lord, God of gods! He knows, and let Israel know! If this was in rebellion or in breach of faith against the Lord, do not spare us today.
+6 22 23	If we built ourselves an altar to turn away from following the Lord, or to offer burnt offerings or grain offerings on it, or to offer peace offerings on it, let the Lord himself call us to account.
+6 22 24	No, we did it out of fear that in time to come your children might say to our children, ‘What do you have to do with the Lord God of Israel?
+6 22 25	The Lord has made the Jordan a border between us and you, you Reubenites and Gadites. You have no share in the Lord.’ So your children might make our children stop fearing the Lord.
+6 22 26	That is why we said, ‘Let us now build ourselves an altar, not for burnt offering or for sacrifice,
+6 22 27	but to be a witness between us and you and our generations after us, that we may serve the Lord before him with our burnt offerings, sacrifices, and peace offerings, so that your children will not say to our children in time to come, “You have no share in the Lord.”’
+6 22 28	So we said, ‘If they should say this to us or to our descendants in time to come, we can answer, “Look at the copy of the altar of the Lord that our fathers made, not for burnt offerings or sacrifices, but as a witness between us and you.”’
+6 22 29	Far be it from us to rebel against the Lord and turn away today from following the Lord by building an altar for burnt offerings, grain offerings, or sacrifices, other than the altar of the Lord our God that stands before his tabernacle.”
+6 22 30	When Phinehas the priest and the leaders of the congregation, the heads of the thousands of Israel who were with him, heard what the Reubenites, Gadites, and Manassites said, they were pleased.
+6 22 31	Phinehas son of Eleazar the priest said to the Reubenites, Gadites, and Manassites, “Today we know that the Lord is among us, because you have not committed this breach of faith against the Lord. Now you have rescued the Israelites from the hand of the Lord.”
+6 22 32	Then Phinehas son of Eleazar the priest and the leaders returned from the Reubenites and Gadites in the land of Gilead to the land of Canaan, to the Israelites, and brought back word to them.
+6 22 33	The report pleased the Israelites, and they blessed God. They spoke no more of going up to war against them to destroy the land where the Reubenites and Gadites lived.
+6 22 34	The Reubenites and Gadites named the altar Ed, “for it is a witness between us that the Lord is God.”
+6 23 1	A long time after the Lord had given Israel rest from all their enemies around them, Joshua grew old and advanced in years.
+6 23 2	Joshua called all Israel, their elders, heads, judges, and officers, and said to them, “I am old and advanced in years.
+6 23 3	You have seen everything the Lord your God has done to all these nations because of you, for the Lord your God is the one who has fought for you.
+6 23 4	See, I have divided to you by lot these nations that remain, as an inheritance for your tribes, along with all the nations I have cut off, from the Jordan to the great sea in the west.
+6 23 5	The Lord your God will push them out before you and drive them out of your sight, and you will take their land, as the Lord your God promised you.
+6 23 6	So be very courageous to keep and do everything written in the book of the law of Moses, and do not turn aside from it to the right or to the left.
+6 23 7	Do not mix with these nations that remain among you. Do not mention the names of their gods or swear by them, and do not serve them or bow down to them.
+6 23 8	But hold fast to the Lord your God, as you have done to this day.
+6 23 9	For the Lord has driven out great and strong nations before you, and to this day no one has been able to stand against you.
+6 23 10	One of you will chase a thousand, for the Lord your God is the one who fights for you, as he promised you.
+6 23 11	So be very careful to love the Lord your God.
+6 23 12	But if you turn back in any way and hold on to what is left of these nations that remain among you, and intermarry with them, and you go in to them and they to you,
+6 23 13	know for certain that the Lord your God will no longer drive out these nations before you. They will be snares and traps for you, whips on your sides and thorns in your eyes, until you perish from this good land the Lord your God has given you.
+6 23 14	Now, today I am going the way of all the earth. You know with all your heart and all your soul that not one of all the good things the Lord your God promised you has failed. All have come to pass for you. Not one has failed.
+6 23 15	But just as every good thing the Lord your God promised you has come to you, so the Lord will bring on you every evil thing until he has destroyed you from this good land the Lord your God has given you,
+6 23 16	if you break the covenant of the Lord your God, which he commanded you, and go and serve other gods and bow down to them. Then the anger of the Lord will burn against you, and you will quickly perish from the good land he has given you.”
+6 24 1	Joshua gathered all the tribes of Israel at Shechem. He called for the elders of Israel, their heads, judges, and officers, and they presented themselves before God.
+6 24 2	Joshua said to all the people, “This is what the Lord God of Israel says: Long ago your fathers, Terah the father of Abraham and of Nahor, lived on the other side of the River, and they served other gods.
+6 24 3	I took your father Abraham from the other side of the River and led him through all the land of Canaan. I multiplied his descendants and gave him Isaac.
+6 24 4	To Isaac I gave Jacob and Esau. I gave Esau Mount Seir as his own, but Jacob and his children went down to Egypt.
+6 24 5	I sent Moses and Aaron, and I struck Egypt with plagues by what I did among them. Afterward I brought you out.
+6 24 6	I brought your fathers out of Egypt, and you came to the sea. The Egyptians chased your fathers with chariots and horsemen as far as the Red Sea.
+6 24 7	When they cried out to the Lord, he put darkness between you and the Egyptians, and brought the sea over them and covered them. Your own eyes saw what I did in Egypt. Then you lived in the wilderness a long time.
+6 24 8	I brought you into the land of the Amorites, who lived on the other side of the Jordan. They fought against you, but I handed them over to you, and you took their land, and I destroyed them before you.
+6 24 9	Then Balak son of Zippor, king of Moab, rose up and fought against Israel. He sent for Balaam son of Beor to curse you.
+6 24 10	But I would not listen to Balaam. So he blessed you again and again, and I rescued you from his hand.
+6 24 11	You crossed the Jordan and came to Jericho. The men of Jericho fought against you, as did the Amorites, Perizzites, Canaanites, Hittites, Girgashites, Hivites, and Jebusites, and I handed them over to you.
+6 24 12	I sent the hornet ahead of you, and it drove them out before you, the two kings of the Amorites. It was not by your sword or by your bow.
+6 24 13	I gave you a land you did not work for, and cities you did not build, and you live in them. You eat from vineyards and olive groves you did not plant.
+6 24 14	Now fear the Lord and serve him sincerely and faithfully. Put away the gods your fathers served on the other side of the River and in Egypt, and serve the Lord.
+6 24 15	If it seems wrong to you to serve the Lord, choose today whom you will serve, whether the gods your fathers served on the other side of the River, or the gods of the Amorites in whose land you live. But as for me and my house, we will serve the Lord.”
+6 24 16	The people answered, “Far be it from us to forsake the Lord to serve other gods!
+6 24 17	For the Lord our God is the one who brought us and our fathers up out of the land of Egypt, out of the house of slavery, who did those great signs before our eyes, and kept us safe all along the way we went and among all the peoples we passed through.
+6 24 18	The Lord drove out before us all the peoples, the Amorites who lived in the land. So we too will serve the Lord, for he is our God.”
+6 24 19	Joshua said to the people, “You cannot serve the Lord, for he is a holy God. He is a jealous God. He will not forgive your transgressions or your sins.
+6 24 20	If you forsake the Lord and serve foreign gods, he will turn and do you harm and destroy you, after having done you good.”
+6 24 21	The people said to Joshua, “No, we will serve the Lord.”
+6 24 22	Joshua said to the people, “You are witnesses against yourselves that you have chosen the Lord, to serve him.” They said, “We are witnesses.”
+6 24 23	“Then put away the foreign gods that are among you,” he said, “and turn your hearts to the Lord God of Israel.”
+6 24 24	The people said to Joshua, “We will serve the Lord our God, and we will obey his voice.”
+6 24 25	So Joshua made a covenant with the people that day, and he set up a statute and a rule for them at Shechem.
+6 24 26	Joshua wrote these words in the book of the law of God. He took a large stone and set it up there under the oak by the sanctuary of the Lord.
+6 24 27	Joshua said to all the people, “See, this stone will be a witness against us, for it has heard all the words the Lord spoke to us. So it will be a witness against you, in case you deny your God.”
+6 24 28	Then Joshua sent the people away, each to his own inheritance.
+6 24 29	After these things Joshua son of Nun, the servant of the Lord, died at the age of a hundred and ten.
+6 24 30	They buried him within the border of his inheritance at Timnath-serah, in the hill country of Ephraim, north of the hill of Gaash.
+6 24 31	Israel served the Lord all the days of Joshua, and all the days of the elders who outlived Joshua and had known all the works the Lord had done for Israel.
+6 24 32	The bones of Joseph, which the Israelites had brought up out of Egypt, they buried at Shechem, in the piece of ground Jacob had bought from the sons of Hamor the father of Shechem for a hundred pieces of silver. It became an inheritance of the descendants of Joseph.
+6 24 33	And Eleazar son of Aaron died. They buried him on the hill belonging to his son Phinehas, which had been given to him in the hill country of Ephraim.
 40 1 1	This is the family record of Jesus Christ, the son of David, the son of Abraham.
 40 1 2	Abraham was the father of Isaac. Isaac was the father of Jacob. Jacob was the father of Judah and his brothers.
 40 1 3	Judah was the father of Perez and Zerah, whose mother was Tamar. Perez was the father of Hezron. Hezron was the father of Ram.
