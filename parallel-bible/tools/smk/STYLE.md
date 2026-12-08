@@ -9,3 +9,6 @@ Rules kept throughout:
 - Names in their usual modern spelling (Elijah for Elias, Isaiah for Esaias, Noah for Noe).
 - Keep well-known terms where a plain word would lose meaning: Christ, Son of Man, grace, the kingdom of heaven, baptize.
 - Curly quotes for speech; quotations from the Old Testament are quoted plainly.
+
+## Own wording
+Work from the KJV only. Keep close to the KJV's sentence order and plainly modernize it; do not borrow phrasing from modern copyrighted translations (NIV, ESV, NLT and so on).
