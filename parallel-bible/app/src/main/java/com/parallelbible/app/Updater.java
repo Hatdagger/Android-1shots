@@ -118,8 +118,22 @@ public final class Updater {
     }
 
     private static void install(final Context c, final String url) {
-        Toast.makeText(c, "Downloading update…", Toast.LENGTH_SHORT).show();
         final Handler ui = new Handler(Looper.getMainLooper());
+        // a progress bar, so a slow download doesn't look like nothing is happening
+        final android.widget.ProgressBar bar = new android.widget.ProgressBar(c, null, android.R.attr.progressBarStyleHorizontal);
+        bar.setIndeterminate(true);
+        bar.setMax(100);
+        final android.widget.TextView pct = new android.widget.TextView(c);
+        pct.setText("Starting…");
+        android.widget.LinearLayout box = new android.widget.LinearLayout(c);
+        box.setOrientation(android.widget.LinearLayout.VERTICAL);
+        int pad = (int) (20 * c.getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(bar);
+        box.addView(pct);
+        final android.app.AlertDialog dlg = new android.app.AlertDialog.Builder(c)
+                .setTitle("Downloading update").setView(box).setCancelable(false).create();
+        dlg.show();
         new Thread(new Runnable() { @Override public void run() {
             try {
                 PackageInstaller pi = c.getPackageManager().getPackageInstaller();
@@ -131,11 +145,25 @@ public final class Updater {
                     h.setInstanceFollowRedirects(true);
                     h.setConnectTimeout(15000);
                     h.setReadTimeout(60000);
-                    try (InputStream in = h.getInputStream(); OutputStream out = s.openWrite("update.apk", 0, -1)) {
-                        byte[] buf = new byte[65536]; int n;
-                        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                    final long total = h.getContentLength();
+                    try (InputStream in = h.getInputStream(); OutputStream out = s.openWrite("update.apk", 0, total > 0 ? total : -1)) {
+                        byte[] buf = new byte[65536]; int n; long got = 0; int shown = -1;
+                        while ((n = in.read(buf)) > 0) {
+                            out.write(buf, 0, n);
+                            got += n;
+                            final int p = total > 0 ? (int) (got * 100 / total) : -1;
+                            final long mb10 = got * 10 / (1024 * 1024);
+                            if (p != shown) {
+                                shown = p;
+                                ui.post(new Runnable() { @Override public void run() {
+                                    if (p >= 0) { bar.setIndeterminate(false); bar.setProgress(p); pct.setText(p + "%"); }
+                                    else pct.setText((mb10 / 10.0) + " MB");
+                                } });
+                            }
+                        }
                         s.fsync(out);
                     }
+                    ui.post(new Runnable() { @Override public void run() { dismiss(dlg); } });
                     Intent done = new Intent(c, InstallResult.class);
                     int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
                     PendingIntent p = PendingIntent.getBroadcast(c, id, done, flags);
@@ -143,10 +171,15 @@ public final class Updater {
                 }
             } catch (final Exception e) {
                 ui.post(new Runnable() { @Override public void run() {
+                    dismiss(dlg);
                     Toast.makeText(c, "Update failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
                 } });
             }
         } }).start();
+    }
+
+    private static void dismiss(android.app.Dialog d) {
+        try { if (d.isShowing()) d.dismiss(); } catch (Exception ignored) { }
     }
 
     /** Android asks the person to confirm the install; this shows that screen and reports errors. */
