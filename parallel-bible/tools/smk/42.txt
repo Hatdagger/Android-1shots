@@ -482,7 +482,7 @@
 42 10 12	I tell you, on that day it will be easier for Sodom than for that town.
 42 10 13	How terrible it will be for you, Chorazin! How terrible for you, Bethsaida! If the miracles done in you had been done in Tyre and Sidon, they would have turned from their sins long ago, sitting in sackcloth and ashes.
 42 10 14	But it will be easier for Tyre and Sidon at the judgment than for you.
-42 10 15	And you, Capernaum, will you be lifted up to heaven? No, you will be thrown down to the world of the dead.
+42 10 15	And you, Capernaum, will you be lifted up to heaven? No, you will be thrown down to hell.
 42 10 16	Whoever listens to you listens to me. Whoever rejects you rejects me. And whoever rejects me rejects the one who sent me.”
 42 10 17	The seventy came back full of joy and said, “Lord, even the demons obey us when we use your name.”
 42 10 18	He replied, “I saw Satan fall like lightning from heaven.
@@ -747,7 +747,7 @@
 42 16 20	At his gate lay a beggar named Lazarus, covered with sores,
 42 16 21	who longed to eat what fell from the rich man’s table. Even the dogs came and licked his sores.
 42 16 22	The time came when the beggar died, and the angels carried him to Abraham’s side. The rich man also died and was buried.
-42 16 23	In the world of the dead, where he was in torment, he looked up and saw Abraham far away, with Lazarus by his side.
+42 16 23	In hell, where he was in torment, he looked up and saw Abraham far away, with Lazarus by his side.
 42 16 24	So he called to him, ‘Father Abraham, have pity on me and send Lazarus to dip the tip of his finger in water and cool my tongue, because I am in agony in this fire.’
 42 16 25	But Abraham replied, ‘Son, remember that in your lifetime you received your good things, while Lazarus received bad things. Now he is comforted here, and you are in agony.
 42 16 26	And besides all this, between us and you a great chasm has been fixed, so that those who want to go from here to you cannot, and no one can cross over from there to us.’

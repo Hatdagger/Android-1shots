@@ -335,7 +335,7 @@
 40 11 20	Then Jesus began to criticize the towns where most of his miracles had been done, because they had not turned from their sins.
 40 11 21	“How terrible it will be for you, Chorazin! How terrible for you, Bethsaida! If the miracles done in you had been done in Tyre and Sidon, they would have turned from their sins long ago, wearing sackcloth and sitting in ashes.
 40 11 22	But I tell you, on the day of judgment it will be easier for Tyre and Sidon than for you.
-40 11 23	And you, Capernaum, will you be lifted up to heaven? No, you will be brought down to the world of the dead. If the miracles done in you had been done in Sodom, it would still be here today.
+40 11 23	And you, Capernaum, will you be lifted up to heaven? No, you will be brought down to hell. If the miracles done in you had been done in Sodom, it would still be here today.
 40 11 24	But I tell you that on the day of judgment it will be easier for the land of Sodom than for you.”
 40 11 25	At that time Jesus said, “I thank you, Father, Lord of heaven and earth, because you have hidden these things from the wise and clever and have shown them to little children.
 40 11 26	Yes, Father, this is what pleased you.
@@ -543,7 +543,7 @@
 40 16 15	“But what about you?” he asked. “Who do you say I am?”
 40 16 16	Simon Peter answered, “You are the Christ, the Son of the living God.”
 40 16 17	Jesus replied, “You are blessed, Simon son of Jonah, because no human being showed you this. My Father in heaven showed it to you.
-40 16 18	And I tell you that you are Peter, and on this rock I will build my church, and the gates of the world of the dead will not overpower it.
+40 16 18	And I tell you that you are Peter, and on this rock I will build my church, and the gates of hell will not overpower it.
 40 16 19	I will give you the keys of the kingdom of heaven. Whatever you bind on earth will be bound in heaven, and whatever you set free on earth will be set free in heaven.”
 40 16 20	Then he ordered his disciples not to tell anyone that he was Jesus the Christ.
 40 16 21	From then on Jesus began to explain to his disciples that he had to go to Jerusalem and suffer many things from the elders, the chief priests, and the teachers of the law, and that he must be killed and on the third day be raised to life.
@@ -1067,5 +1067,5 @@
 40 28 16	Then the eleven disciples went to Galilee, to the mountain where Jesus had told them to go.
 40 28 17	When they saw him, they worshiped him, but some had doubts.
 40 28 18	Then Jesus came to them and said, “All authority in heaven and on earth has been given to me.
-40 28 19	So go and make disciples of people of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit,
+40 28 19	So go and teach people of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit,
 40 28 20	and teaching them to obey everything I have commanded you. And remember, I am with you always, to the very end of the age. Amen.”
