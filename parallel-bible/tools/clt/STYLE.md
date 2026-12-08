@@ -23,3 +23,6 @@ Old Testament (from the WLC):
 - Keep "and" at the start of narrative clauses moderately; keep Hebrew idioms that are clear in English ("lifted up his eyes", "found favor in the eyes of").
 - Names in their common English forms (Eve, Noah, Isaac, Jacob).
 - WLC verse numbers are already shifted to the English numbering in wlc.txt; follow them.
+- Psalms: the superscription is part of verse 1 ("For the director. A psalm of David."). Keep "Selah". Ecclesiastes: קֹהֶלֶת → "Qoheleth", הֶבֶל → "vapor".
+- Prophets: the oracles themselves are not put in quotation marks (they are the book's own voice, often switching between the prophet and God). Quote only speech reported inside them ("Come, let us go up…", "Thus says Yahweh" inside narrative such as Isa 36–39, Jer narratives).
+- Ketiv/qere: follow the qere.
