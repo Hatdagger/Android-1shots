@@ -1,0 +1,17 @@
+# CLT — Claude's Literal Translation
+
+A fresh English translation made by Claude (Anthropic's AI) directly from the original-language texts:
+- New Testament: the SBL Greek New Testament (CC BY 4.0), as bundled in the app (`sblgnt.txt`).
+- Old Testament: the Westminster Leningrad Codex (public domain), as bundled (`wlc.txt`).
+
+Aim: accuracy first, then readability. It is literal-leaning, not word-for-word gibberish.
+
+Rules:
+- Translate the source text as bundled. A verse the source does not have is left out (the app shows a dash), e.g. Matt 17:21, Acts 8:37. Words the SBLGNT prints in [brackets] are translated in brackets.
+- Keep the source's meaning, sentence structure and emphasis where English allows. Don't smooth over hard or ambiguous wording, and don't explain it either.
+- Same Greek/Hebrew word → same English word where the sense is the same (e.g. δικαιοσύνη "righteousness", σάρξ "flesh", πίστις "faith", κόσμος "world", ψυχή "soul/life" as context requires).
+- Keep "and" chains and "behold" (ἰδού → "look") moderately; keep Semitic idioms if they're understandable ("answered and said").
+- Χριστός → "Christ" (or "the Christ" where the article marks the title); κύριος → "Lord"/"lord"/"master" by context.
+- Modern English pronouns; no thee/thou.
+- Own wording, made from the source text. Do not copy phrasing from copyrighted translations.
+- One verse per line, KJV numbering: `book chapter verse<TAB>text`.

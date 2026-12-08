@@ -12,3 +12,6 @@ Rules kept throughout:
 
 ## Own wording
 Work from the KJV only. Keep close to the KJV's sentence order and plainly modernize it; do not borrow phrasing from modern copyrighted translations (NIV, ESV, NLT and so on).
+
+## Accuracy pass (requested 2026-12-08)
+SMK stays KJV-based (same verses, KJV-only verses kept), but every verse is checked against the Greek (and, for the Old Testament, the Hebrew). Where the plain modern wording, or the KJV's own English read today, gives the wrong sense, the wording is corrected to the meaning of the original, while staying plain to read.

@@ -579,6 +579,7 @@ public class MainActivity extends Activity {
         s.append("Translations (all stored in the app, no internet needed):\n");
         for (String[] t : Bible.TRANSLATIONS) s.append("\u2022 ").append(t[1]).append(" \u2013 ").append(t[2]).append('\n');
         s.append("\nAll are public domain except SMK, a plain modern-English rewording of the KJV New Testament written by Claude (an AI) for this app. It is a paraphrase of the KJV's English, not a new translation from the Greek.\n");
+        s.append("\nCLT (Claude's Literal Translation) is a new, word-for-word-leaning English translation that Claude (an AI) is making for this app straight from the Greek above and, later, the Hebrew. It follows that Greek text, so verses the Greek leaves out show a dash. It is still being written: books not done yet show dashes too.\n");
         s.append("\nGreek: The SBL Greek New Testament, copyright 2010 Society of Biblical Literature and Logos Bible Software, used under the Creative Commons Attribution 4.0 license (creativecommons.org/licenses/by/4.0). Text-critical signs were removed. It has no Old Testament.\n");
         s.append("\nHebrew: The Westminster Leningrad Codex (public domain), from the Open Scriptures Hebrew Bible project. Its verse numbers are shifted to match the English (for example, psalm titles join verse 1). It has no New Testament.\n");
         s.append("\nThis is build 1." + Updater.currentVersion(this) + ". Use Check for updates in the menu to get the newest one.\n");

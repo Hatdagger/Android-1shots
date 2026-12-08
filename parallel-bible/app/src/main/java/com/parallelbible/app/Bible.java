@@ -17,7 +17,7 @@ import java.util.Map;
  */
 final class Bible {
 
-    /** id, short name, full name. All public domain except SMK (Claude wrote it for this app) and the SBL Greek (CC BY 4.0). */
+    /** id, short name, full name. All public domain except SMK and CLT (Claude wrote them for this app) and the SBL Greek (CC BY 4.0). */
     static final String[][] TRANSLATIONS = {
             {"kjv", "KJV", "King James Version (1769)"},
             {"web", "WEB", "World English Bible"},
@@ -28,6 +28,7 @@ final class Bible {
             {"darby", "Darby", "Darby Bible (1890)"},
             {"webster", "Webster", "Webster Bible (1833)"},
             {"smk", "SMK", "Simple Modern KJV, New Testament (Claude's paraphrase)"},
+            {"clt", "CLT", "Claude's Literal Translation (from the Greek and Hebrew, in progress)"},
             {"sblgnt", "Greek", "SBL Greek New Testament (original Greek)"},
             {"wlc", "Hebrew", "Westminster Leningrad Codex (original Hebrew Old Testament)"},
     };

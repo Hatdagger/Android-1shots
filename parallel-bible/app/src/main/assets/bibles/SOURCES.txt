@@ -12,3 +12,5 @@ wlc: Westminster Leningrad Codex (public domain), from the Open Scriptures Hebre
   (https://github.com/openscriptures/morphhb). Verses renumbered to the KJV's using its KJV notes.
 
 Converted with parallel-bible/tools/convert.py and tools/convert_orig.py.
+
+clt.txt: CLT, Claude's Literal Translation. A new English translation written by Claude (an AI) for this app, straight from sblgnt.txt (and later wlc.txt). Source files are in tools/clt/, one per book. In progress.

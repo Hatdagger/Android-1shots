@@ -90,7 +90,7 @@
 40 4 25	Huge crowds followed him from Galilee, the Ten Towns, Jerusalem, Judea, and the area beyond the Jordan.
 40 5 1	When Jesus saw the crowds, he went up on a mountainside and sat down. His disciples came to him,
 40 5 2	and he began to teach them. He said:
-40 5 3	“Blessed are those who know they are poor in spirit, because the kingdom of heaven belongs to them.
+40 5 3	Blessed are the poor in spirit, because the kingdom of heaven belongs to them.
 40 5 4	Blessed are those who mourn, because they will be comforted.
 40 5 5	Blessed are the gentle, because they will inherit the earth.
 40 5 6	Blessed are those who are hungry and thirsty to do what is right, because they will be filled.
@@ -335,7 +335,7 @@
 40 11 20	Then Jesus began to criticize the towns where most of his miracles had been done, because they had not turned from their sins.
 40 11 21	“How terrible it will be for you, Chorazin! How terrible for you, Bethsaida! If the miracles done in you had been done in Tyre and Sidon, they would have turned from their sins long ago, wearing sackcloth and sitting in ashes.
 40 11 22	But I tell you, on the day of judgment it will be easier for Tyre and Sidon than for you.
-40 11 23	And you, Capernaum, will you be lifted up to heaven? No, you will be brought down to hell. If the miracles done in you had been done in Sodom, it would still be here today.
+40 11 23	And you, Capernaum, will you be lifted up to heaven? No, you will be brought down to the world of the dead. If the miracles done in you had been done in Sodom, it would still be here today.
 40 11 24	But I tell you that on the day of judgment it will be easier for the land of Sodom than for you.”
 40 11 25	At that time Jesus said, “I thank you, Father, Lord of heaven and earth, because you have hidden these things from the wise and clever and have shown them to little children.
 40 11 26	Yes, Father, this is what pleased you.
@@ -513,7 +513,7 @@
 40 15 24	He answered, “I was sent only to the lost sheep of Israel.”
 40 15 25	The woman came and knelt in front of him. “Lord, help me!” she said.
 40 15 26	He replied, “It isn’t right to take the children’s bread and throw it to the dogs.”
-40 15 27	“Yes it is, Lord,” she said. “Even the dogs eat the crumbs that fall from their masters’ table.”
+40 15 27	“Yes, Lord,” she said, “but even the dogs eat the crumbs that fall from their masters’ table.”
 40 15 28	Then Jesus said to her, “Woman, you have great faith! What you want will be done for you.” And her daughter was healed at that very moment.
 40 15 29	Jesus left there and went along the Sea of Galilee. Then he went up on a mountainside and sat down.
 40 15 30	Large crowds came to him, bringing the lame, the blind, the crippled, those who could not speak, and many others. They laid them at his feet, and he healed them.
@@ -543,7 +543,7 @@
 40 16 15	“But what about you?” he asked. “Who do you say I am?”
 40 16 16	Simon Peter answered, “You are the Christ, the Son of the living God.”
 40 16 17	Jesus replied, “You are blessed, Simon son of Jonah, because no human being showed you this. My Father in heaven showed it to you.
-40 16 18	And I tell you that you are Peter, and on this rock I will build my church, and the gates of hell will not overpower it.
+40 16 18	And I tell you that you are Peter, and on this rock I will build my church, and the gates of the world of the dead will not overpower it.
 40 16 19	I will give you the keys of the kingdom of heaven. Whatever you bind on earth will be bound in heaven, and whatever you set free on earth will be set free in heaven.”
 40 16 20	Then he ordered his disciples not to tell anyone that he was Jesus the Christ.
 40 16 21	From then on Jesus began to explain to his disciples that he had to go to Jerusalem and suffer many things from the elders, the chief priests, and the teachers of the law, and that he must be killed and on the third day be raised to life.
@@ -1045,8 +1045,8 @@
 40 27 60	and placed it in his own new tomb that he had cut out of the rock. He rolled a large stone in front of the entrance to the tomb and went away.
 40 27 61	Mary Magdalene and the other Mary were sitting there across from the tomb.
 40 27 62	The next day, the one after Preparation Day, the chief priests and the Pharisees went to Pilate together.
-40 27 63	“Sir,” they said, “we remember that while that liar was still alive he said, ‘After three days I will rise again.’
-40 27 64	So give the order for the tomb to be made secure until the third day. Otherwise his disciples may come and steal the body and tell the people that he has been raised from the dead. This last lie would be worse than the first.”
+40 27 63	“Sir,” they said, “we remember that while that deceiver was still alive he said, ‘After three days I will rise again.’
+40 27 64	So give the order for the tomb to be made secure until the third day. Otherwise his disciples may come and steal the body and tell the people that he has been raised from the dead. This last deception would be worse than the first.”
 40 27 65	“You have a guard,” Pilate answered. “Go and make the tomb as secure as you know how.”
 40 27 66	So they went and made the tomb secure by sealing the stone and posting the guard.
 40 28 1	After the Sabbath, as the first day of the week was dawning, Mary Magdalene and the other Mary went to look at the tomb.
@@ -1067,7 +1067,7 @@
 40 28 16	Then the eleven disciples went to Galilee, to the mountain where Jesus had told them to go.
 40 28 17	When they saw him, they worshiped him, but some had doubts.
 40 28 18	Then Jesus came to them and said, “All authority in heaven and on earth has been given to me.
-40 28 19	So go and teach people of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit,
+40 28 19	So go and make disciples of people of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit,
 40 28 20	and teaching them to obey everything I have commanded you. And remember, I am with you always, to the very end of the age. Amen.”
 41 1 1	This is the beginning of the good news about Jesus Christ, the Son of God.
 41 1 2	It is written in the prophets: “Look, I am sending my messenger ahead of you. He will prepare your way.
@@ -2231,7 +2231,7 @@
 42 10 12	I tell you, on that day it will be easier for Sodom than for that town.
 42 10 13	How terrible it will be for you, Chorazin! How terrible for you, Bethsaida! If the miracles done in you had been done in Tyre and Sidon, they would have turned from their sins long ago, sitting in sackcloth and ashes.
 42 10 14	But it will be easier for Tyre and Sidon at the judgment than for you.
-42 10 15	And you, Capernaum, will you be lifted up to heaven? No, you will be thrown down to hell.
+42 10 15	And you, Capernaum, will you be lifted up to heaven? No, you will be thrown down to the world of the dead.
 42 10 16	Whoever listens to you listens to me. Whoever rejects you rejects me. And whoever rejects me rejects the one who sent me.”
 42 10 17	The seventy came back full of joy and said, “Lord, even the demons obey us when we use your name.”
 42 10 18	He replied, “I saw Satan fall like lightning from heaven.
@@ -2496,7 +2496,7 @@
 42 16 20	At his gate lay a beggar named Lazarus, covered with sores,
 42 16 21	who longed to eat what fell from the rich man’s table. Even the dogs came and licked his sores.
 42 16 22	The time came when the beggar died, and the angels carried him to Abraham’s side. The rich man also died and was buried.
-42 16 23	In hell, where he was in torment, he looked up and saw Abraham far away, with Lazarus by his side.
+42 16 23	In the world of the dead, where he was in torment, he looked up and saw Abraham far away, with Lazarus by his side.
 42 16 24	So he called to him, ‘Father Abraham, have pity on me and send Lazarus to dip the tip of his finger in water and cool my tongue, because I am in agony in this fire.’
 42 16 25	But Abraham replied, ‘Son, remember that in your lifetime you received your good things, while Lazarus received bad things. Now he is comforted here, and you are in agony.
 42 16 26	And besides all this, between us and you a great chasm has been fixed, so that those who want to go from here to you cannot, and no one can cross over from there to us.’
