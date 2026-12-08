@@ -10251,6 +10251,948 @@
 12 25 28	And he spoke good things to him and set his throne above the throne of the kings who were with him in Babylon.
 12 25 29	And he changed his prison garments. And he ate bread before him continually all the days of his life.
 12 25 30	And for his allowance, a continual allowance was given him by the king, a day's portion for each day, all the days of his life.
+13 1 1	Adam, Seth, Enosh,
+13 1 2	Kenan, Mahalalel, Jared,
+13 1 3	Enoch, Methuselah, Lamech,
+13 1 4	Noah, Shem, Ham, and Japheth.
+13 1 5	The sons of Japheth: Gomer, Magog, Madai, Javan, Tubal, Meshech, and Tiras.
+13 1 6	And the sons of Gomer: Ashkenaz, Diphath, and Togarmah.
+13 1 7	And the sons of Javan: Elishah, Tarshishah, Kittim, and Rodanim.
+13 1 8	The sons of Ham: Cush, Mizraim, Put, and Canaan.
+13 1 9	And the sons of Cush: Seba, Havilah, Sabta, Raama, and Sabteca. And the sons of Raama: Sheba and Dedan.
+13 1 10	And Cush fathered Nimrod. He began to be a mighty one in the earth.
+13 1 11	And Mizraim fathered the Ludim, the Anamim, the Lehabim, the Naphtuhim,
+13 1 12	the Pathrusim, the Casluhim, from whom the Philistines came out, and the Caphtorim.
+13 1 13	And Canaan fathered Sidon his firstborn, and Heth,
+13 1 14	and the Jebusite, the Amorite, the Girgashite,
+13 1 15	the Hivite, the Arkite, the Sinite,
+13 1 16	the Arvadite, the Zemarite, and the Hamathite.
+13 1 17	The sons of Shem: Elam, Asshur, Arpachshad, Lud, Aram, Uz, Hul, Gether, and Meshech.
+13 1 18	And Arpachshad fathered Shelah, and Shelah fathered Eber.
+13 1 19	And to Eber were born two sons. The name of the one was Peleg, for in his days the earth was divided, and his brother's name was Joktan.
+13 1 20	And Joktan fathered Almodad, Sheleph, Hazarmaveth, Jerah,
+13 1 21	Hadoram, Uzal, Diklah,
+13 1 22	Ebal, Abimael, Sheba,
+13 1 23	Ophir, Havilah, and Jobab. All these were the sons of Joktan.
+13 1 24	Shem, Arpachshad, Shelah,
+13 1 25	Eber, Peleg, Reu,
+13 1 26	Serug, Nahor, Terah,
+13 1 27	Abram, that is, Abraham.
+13 1 28	The sons of Abraham: Isaac and Ishmael.
+13 1 29	These are their generations: the firstborn of Ishmael, Nebaioth, and Kedar, Adbeel, Mibsam,
+13 1 30	Mishma, Dumah, Massa, Hadad, Tema,
+13 1 31	Jetur, Naphish, and Kedemah. These are the sons of Ishmael.
+13 1 32	And the sons of Keturah, Abraham's concubine: she bore Zimran, Jokshan, Medan, Midian, Ishbak, and Shuah. And the sons of Jokshan: Sheba and Dedan.
+13 1 33	And the sons of Midian: Ephah, Epher, Hanoch, Abida, and Eldaah. All these were the sons of Keturah.
+13 1 34	And Abraham fathered Isaac. The sons of Isaac: Esau and Israel.
+13 1 35	The sons of Esau: Eliphaz, Reuel, Jeush, Jalam, and Korah.
+13 1 36	The sons of Eliphaz: Teman, Omar, Zephi, Gatam, Kenaz, and Timna, and Amalek.
+13 1 37	The sons of Reuel: Nahath, Zerah, Shammah, and Mizzah.
+13 1 38	And the sons of Seir: Lotan, Shobal, Zibeon, Anah, Dishon, Ezer, and Dishan.
+13 1 39	And the sons of Lotan: Hori and Homam. And Lotan's sister was Timna.
+13 1 40	The sons of Shobal: Alian, Manahath, Ebal, Shephi, and Onam. And the sons of Zibeon: Aiah and Anah.
+13 1 41	The sons of Anah: Dishon. And the sons of Dishon: Hamran, Eshban, Ithran, and Cheran.
+13 1 42	The sons of Ezer: Bilhan, Zaavan, Jaakan. The sons of Dishan: Uz and Aran.
+13 1 43	And these are the kings who reigned in the land of Edom before a king reigned over the sons of Israel: Bela the son of Beor, and the name of his city was Dinhabah.
+13 1 44	And Bela died, and Jobab the son of Zerah of Bozrah reigned in his place.
+13 1 45	And Jobab died, and Husham of the land of the Temanites reigned in his place.
+13 1 46	And Husham died, and Hadad the son of Bedad, who struck down Midian in the field of Moab, reigned in his place. And the name of his city was Avith.
+13 1 47	And Hadad died, and Samlah of Masrekah reigned in his place.
+13 1 48	And Samlah died, and Shaul of Rehoboth of the River reigned in his place.
+13 1 49	And Shaul died, and Baal-hanan the son of Achbor reigned in his place.
+13 1 50	And Baal-hanan died, and Hadad reigned in his place. And the name of his city was Pai, and his wife's name was Mehetabel the daughter of Matred, the daughter of Mezahab.
+13 1 51	And Hadad died. And the chiefs of Edom were: chief Timna, chief Alvah, chief Jetheth,
+13 1 52	chief Oholibamah, chief Elah, chief Pinon,
+13 1 53	chief Kenaz, chief Teman, chief Mibzar,
+13 1 54	chief Magdiel, chief Iram. These are the chiefs of Edom.
+13 2 1	These are the sons of Israel: Reuben, Simeon, Levi, and Judah, Issachar, and Zebulun,
+13 2 2	Dan, Joseph, and Benjamin, Naphtali, Gad, and Asher.
+13 2 3	The sons of Judah: Er, Onan, and Shelah; these three were born to him by the daughter of Shua the Canaanite. And Er, the firstborn of Judah, was evil in the eyes of Yahweh, and he put him to death.
+13 2 4	And Tamar his daughter-in-law bore him Perez and Zerah. All the sons of Judah were five.
+13 2 5	The sons of Perez: Hezron and Hamul.
+13 2 6	And the sons of Zerah: Zimri, Ethan, Heman, Calcol, and Dara, five in all.
+13 2 7	And the sons of Carmi: Achar, the troubler of Israel, who acted unfaithfully in the devoted thing.
+13 2 8	And the sons of Ethan: Azariah.
+13 2 9	And the sons of Hezron that were born to him: Jerahmeel, Ram, and Chelubai.
+13 2 10	And Ram fathered Amminadab, and Amminadab fathered Nahshon, prince of the sons of Judah.
+13 2 11	And Nahshon fathered Salma, and Salma fathered Boaz.
+13 2 12	And Boaz fathered Obed, and Obed fathered Jesse.
+13 2 13	And Jesse fathered his firstborn Eliab, and Abinadab the second, and Shimea the third,
+13 2 14	Nethanel the fourth, Raddai the fifth,
+13 2 15	Ozem the sixth, David the seventh.
+13 2 16	And their sisters were Zeruiah and Abigail. And the sons of Zeruiah: Abishai, Joab, and Asahel, three.
+13 2 17	And Abigail bore Amasa, and the father of Amasa was Jether the Ishmaelite.
+13 2 18	And Caleb the son of Hezron fathered children by Azubah his wife, and by Jerioth; and these were her sons: Jesher, Shobab, and Ardon.
+13 2 19	And Azubah died, and Caleb took for himself Ephrath, and she bore him Hur.
+13 2 20	And Hur fathered Uri, and Uri fathered Bezalel.
+13 2 21	And afterward Hezron went in to the daughter of Machir the father of Gilead, and he took her when he was a son of sixty years, and she bore him Segub.
+13 2 22	And Segub fathered Jair, and he had twenty-three cities in the land of Gilead.
+13 2 23	And Geshur and Aram took from them Havvoth-jair, with Kenath and its daughters, sixty cities. All these were the sons of Machir the father of Gilead.
+13 2 24	And after the death of Hezron in Caleb-ephrathah, Abijah, Hezron's wife, bore him Ashhur, the father of Tekoa.
+13 2 25	And the sons of Jerahmeel, the firstborn of Hezron, were: Ram the firstborn, and Bunah, Oren, Ozem, and Ahijah.
+13 2 26	And Jerahmeel had another wife, whose name was Atarah; she was the mother of Onam.
+13 2 27	And the sons of Ram, the firstborn of Jerahmeel, were: Maaz, Jamin, and Eker.
+13 2 28	And the sons of Onam were: Shammai and Jada. And the sons of Shammai: Nadab and Abishur.
+13 2 29	And the name of Abishur's wife was Abihail, and she bore him Ahban and Molid.
+13 2 30	And the sons of Nadab: Seled and Appaim. And Seled died without sons.
+13 2 31	And the sons of Appaim: Ishi. And the sons of Ishi: Sheshan. And the sons of Sheshan: Ahlai.
+13 2 32	And the sons of Jada, Shammai's brother: Jether and Jonathan. And Jether died without sons.
+13 2 33	And the sons of Jonathan: Peleth and Zaza. These were the sons of Jerahmeel.
+13 2 34	And Sheshan had no sons, only daughters. And Sheshan had an Egyptian servant whose name was Jarha.
+13 2 35	And Sheshan gave his daughter to Jarha his servant for a wife, and she bore him Attai.
+13 2 36	And Attai fathered Nathan, and Nathan fathered Zabad.
+13 2 37	And Zabad fathered Ephlal, and Ephlal fathered Obed.
+13 2 38	And Obed fathered Jehu, and Jehu fathered Azariah.
+13 2 39	And Azariah fathered Helez, and Helez fathered Eleasah.
+13 2 40	And Eleasah fathered Sismai, and Sismai fathered Shallum.
+13 2 41	And Shallum fathered Jekamiah, and Jekamiah fathered Elishama.
+13 2 42	And the sons of Caleb, the brother of Jerahmeel: Mesha his firstborn, who was the father of Ziph. And the sons of Mareshah, the father of Hebron.
+13 2 43	And the sons of Hebron: Korah, Tappuah, Rekem, and Shema.
+13 2 44	And Shema fathered Raham, the father of Jorkeam, and Rekem fathered Shammai.
+13 2 45	And the son of Shammai: Maon, and Maon was the father of Beth-zur.
+13 2 46	And Ephah, Caleb's concubine, bore Haran, Moza, and Gazez. And Haran fathered Gazez.
+13 2 47	And the sons of Jahdai: Regem, Jotham, Geshan, Pelet, Ephah, and Shaaph.
+13 2 48	Maacah, Caleb's concubine, bore Sheber and Tirhanah.
+13 2 49	And she bore Shaaph the father of Madmannah, Sheva the father of Machbenah and the father of Gibea. And the daughter of Caleb was Achsah.
+13 2 50	These were the sons of Caleb. The sons of Hur the firstborn of Ephrathah: Shobal the father of Kiriath-jearim,
+13 2 51	Salma the father of Bethlehem, Hareph the father of Beth-gader.
+13 2 52	And Shobal the father of Kiriath-jearim had sons: Haroeh, half of the Menuhoth.
+13 2 53	And the clans of Kiriath-jearim: the Ithrites, the Puthites, the Shumathites, and the Mishraites. From these came the Zorathites and the Eshtaolites.
+13 2 54	The sons of Salma: Bethlehem, the Netophathites, Atroth-beth-joab, and half of the Manahathites, the Zorites.
+13 2 55	And the clans of the scribes who dwelt at Jabez: the Tirathites, the Shimeathites, the Sucathites. These are the Kenites who came from Hammath, the father of the house of Rechab.
+13 3 1	And these were the sons of David who were born to him in Hebron: the firstborn Amnon, by Ahinoam the Jezreelite; the second Daniel, by Abigail the Carmelite;
+13 3 2	the third Absalom, the son of Maacah the daughter of Talmai king of Geshur; the fourth Adonijah, the son of Haggith;
+13 3 3	the fifth Shephatiah, by Abital; the sixth Ithream, by Eglah his wife.
+13 3 4	Six were born to him in Hebron, and he reigned there seven years and six months. And thirty-three years he reigned in Jerusalem.
+13 3 5	And these were born to him in Jerusalem: Shimea, Shobab, Nathan, and Solomon, four by Bath-shua the daughter of Ammiel;
+13 3 6	and Ibhar, Elishama, Eliphelet,
+13 3 7	Nogah, Nepheg, Japhia,
+13 3 8	Elishama, Eliada, and Eliphelet, nine.
+13 3 9	All these were the sons of David, besides the sons of the concubines. And Tamar was their sister.
+13 3 10	And the son of Solomon was Rehoboam, Abijah his son, Asa his son, Jehoshaphat his son,
+13 3 11	Joram his son, Ahaziah his son, Joash his son,
+13 3 12	Amaziah his son, Azariah his son, Jotham his son,
+13 3 13	Ahaz his son, Hezekiah his son, Manasseh his son,
+13 3 14	Amon his son, Josiah his son.
+13 3 15	And the sons of Josiah: the firstborn Johanan, the second Jehoiakim, the third Zedekiah, the fourth Shallum.
+13 3 16	And the sons of Jehoiakim: Jeconiah his son, Zedekiah his son.
+13 3 17	And the sons of Jeconiah, the captive: Shealtiel his son,
+13 3 18	and Malchiram, Pedaiah, Shenazzar, Jekamiah, Hoshama, and Nedabiah.
+13 3 19	And the sons of Pedaiah: Zerubbabel and Shimei. And the sons of Zerubbabel: Meshullam and Hananiah, and Shelomith was their sister;
+13 3 20	and Hashubah, Ohel, Berechiah, Hasadiah, and Jushab-hesed, five.
+13 3 21	And the sons of Hananiah: Pelatiah and Jeshaiah, the sons of Rephaiah, the sons of Arnan, the sons of Obadiah, the sons of Shecaniah.
+13 3 22	And the sons of Shecaniah: Shemaiah. And the sons of Shemaiah: Hattush, Igal, Bariah, Neariah, and Shaphat, six.
+13 3 23	And the sons of Neariah: Elioenai, Hizkiah, and Azrikam, three.
+13 3 24	And the sons of Elioenai: Hodaviah, Eliashib, Pelaiah, Akkub, Johanan, Delaiah, and Anani, seven.
+13 4 1	The sons of Judah: Perez, Hezron, Carmi, Hur, and Shobal.
+13 4 2	And Reaiah the son of Shobal fathered Jahath, and Jahath fathered Ahumai and Lahad. These were the clans of the Zorathites.
+13 4 3	And these were the father of Etam: Jezreel, Ishma, and Idbash; and the name of their sister was Hazzelelponi;
+13 4 4	and Penuel the father of Gedor, and Ezer the father of Hushah. These were the sons of Hur, the firstborn of Ephrathah, the father of Bethlehem.
+13 4 5	And Ashhur the father of Tekoa had two wives, Helah and Naarah.
+13 4 6	And Naarah bore him Ahuzzam, Hepher, Temeni, and Haahashtari. These were the sons of Naarah.
+13 4 7	And the sons of Helah: Zereth, Izhar, and Ethnan.
+13 4 8	And Koz fathered Anub and Zobebah, and the clans of Aharhel the son of Harum.
+13 4 9	And Jabez was more honored than his brothers. And his mother called his name Jabez, saying, "Because I bore him in pain."
+13 4 10	And Jabez called on the God of Israel, saying, "Oh that you would bless me indeed and enlarge my border, and that your hand might be with me, and that you would keep me from evil, so that it might not pain me!" And God brought about what he asked.
+13 4 11	And Chelub the brother of Shuhah fathered Mehir, who was the father of Eshton.
+13 4 12	And Eshton fathered Beth-rapha, Paseah, and Tehinnah the father of Ir-nahash. These are the men of Recah.
+13 4 13	And the sons of Kenaz: Othniel and Seraiah. And the sons of Othniel: Hathath.
+13 4 14	And Meonothai fathered Ophrah. And Seraiah fathered Joab, the father of Ge-harashim, for they were craftsmen.
+13 4 15	And the sons of Caleb the son of Jephunneh: Iru, Elah, and Naam. And the sons of Elah: Kenaz.
+13 4 16	And the sons of Jehallelel: Ziph, Ziphah, Tiria, and Asarel.
+13 4 17	And the sons of Ezrah: Jether, Mered, Epher, and Jalon. And she conceived Miriam, Shammai, and Ishbah, the father of Eshtemoa.
+13 4 18	And his Judean wife bore Jered the father of Gedor, Heber the father of Soco, and Jekuthiel the father of Zanoah. And these are the sons of Bithiah the daughter of Pharaoh, whom Mered took.
+13 4 19	And the sons of the wife of Hodiah, the sister of Naham, were the father of Keilah the Garmite and Eshtemoa the Maacathite.
+13 4 20	And the sons of Shimon: Amnon, Rinnah, Ben-hanan, and Tilon. And the sons of Ishi: Zoheth and Ben-zoheth.
+13 4 21	The sons of Shelah the son of Judah: Er the father of Lecah, Laadah the father of Mareshah, and the clans of the house of linen workers at Beth-ashbea,
+13 4 22	and Jokim, and the men of Cozeba, and Joash, and Saraph, who ruled in Moab, and Jashubi-lehem. And the records are ancient.
+13 4 23	These were the potters and the inhabitants of Netaim and Gederah. They dwelt there with the king for his work.
+13 4 24	The sons of Simeon: Nemuel, Jamin, Jarib, Zerah, Shaul;
+13 4 25	Shallum his son, Mibsam his son, Mishma his son.
+13 4 26	And the sons of Mishma: Hammuel his son, Zaccur his son, Shimei his son.
+13 4 27	And Shimei had sixteen sons and six daughters, but his brothers did not have many sons, and all their clan did not multiply like the sons of Judah.
+13 4 28	And they dwelt in Beersheba, Moladah, Hazar-shual,
+13 4 29	Bilhah, Ezem, Tolad,
+13 4 30	Bethuel, Hormah, Ziklag,
+13 4 31	Beth-marcaboth, Hazar-susim, Beth-biri, and Shaaraim. These were their cities until David reigned.
+13 4 32	And their villages were Etam, Ain, Rimmon, Tochen, and Ashan, five cities,
+13 4 33	along with all their villages that were around these cities as far as Baal. These were their dwelling places, and they had their own genealogical record.
+13 4 34	And Meshobab, Jamlech, Joshah the son of Amaziah,
+13 4 35	Joel, Jehu the son of Joshibiah, son of Seraiah, son of Asiel,
+13 4 36	Elioenai, Jaakobah, Jeshohaiah, Asaiah, Adiel, Jesimiel, Benaiah,
+13 4 37	Ziza the son of Shiphi, son of Allon, son of Jedaiah, son of Shimri, son of Shemaiah:
+13 4 38	these, mentioned by name, were princes in their clans, and their fathers' houses broke out greatly.
+13 4 39	And they went to the entrance of Gedor, to the east side of the valley, to seek pasture for their flocks.
+13 4 40	And they found rich, good pasture, and the land was broad of hands, quiet, and at ease, for those who dwelt there before were of Ham.
+13 4 41	And these, written by name, came in the days of Hezekiah king of Judah and struck down their tents and the Meunites who were found there, and devoted them to destruction to this day, and dwelt in their place, because there was pasture there for their flocks.
+13 4 42	And some of them, of the sons of Simeon, five hundred men, went to Mount Seir, with Pelatiah, Neariah, Rephaiah, and Uzziel, the sons of Ishi, at their head.
+13 4 43	And they struck down the remnant of the survivors of Amalek, and they have dwelt there to this day.
+13 5 1	And the sons of Reuben the firstborn of Israel (for he was the firstborn, but because he defiled his father's couch, his birthright was given to the sons of Joseph the son of Israel, so that he is not enrolled in the genealogy according to the birthright;
+13 5 2	for Judah prevailed among his brothers, and a leader came from him, but the birthright was Joseph's),
+13 5 3	the sons of Reuben the firstborn of Israel: Hanoch, Pallu, Hezron, and Carmi.
+13 5 4	The sons of Joel: Shemaiah his son, Gog his son, Shimei his son,
+13 5 5	Micah his son, Reaiah his son, Baal his son,
+13 5 6	Beerah his son, whom Tilgath-pilneser king of Assyria carried into exile; he was a prince of the Reubenites.
+13 5 7	And his brothers by their clans, when the genealogy of their generations was recorded: the chief, Jeiel, and Zechariah,
+13 5 8	and Bela the son of Azaz, son of Shema, son of Joel, who dwelt in Aroer, as far as Nebo and Baal-meon.
+13 5 9	And to the east he dwelt as far as the entrance of the wilderness this side of the river Euphrates, because their livestock had multiplied in the land of Gilead.
+13 5 10	And in the days of Saul they made war with the Hagrites, who fell into their hand. And they dwelt in their tents throughout all the region east of Gilead.
+13 5 11	And the sons of Gad dwelt opposite them in the land of Bashan as far as Salecah:
+13 5 12	Joel the chief, Shapham the second, Janai, and Shaphat in Bashan.
+13 5 13	And their brothers by their fathers' houses: Michael, Meshullam, Sheba, Jorai, Jacan, Zia, and Eber, seven.
+13 5 14	These were the sons of Abihail the son of Huri, son of Jaroah, son of Gilead, son of Michael, son of Jeshishai, son of Jahdo, son of Buz.
+13 5 15	Ahi the son of Abdiel, son of Guni, was chief of their fathers' house.
+13 5 16	And they dwelt in Gilead, in Bashan and in its daughters, and in all the pasturelands of Sharon to their limits.
+13 5 17	All of them were enrolled by genealogies in the days of Jotham king of Judah and in the days of Jeroboam king of Israel.
+13 5 18	The sons of Reuben and the Gadites and the half tribe of Manasseh, of the sons of valor, men who carried shield and sword and drew the bow, trained in war, were forty-four thousand seven hundred and sixty, going out to the army.
+13 5 19	And they made war with the Hagrites, Jetur, Naphish, and Nodab.
+13 5 20	And they were helped against them, and the Hagrites and all who were with them were given into their hand, for they cried out to God in the battle, and he let himself be entreated by them, because they trusted in him.
+13 5 21	And they carried off their livestock: fifty thousand of their camels, two hundred and fifty thousand sheep, two thousand donkeys, and a hundred thousand human souls.
+13 5 22	For many fell slain, because the war was of God. And they dwelt in their place until the exile.
+13 5 23	And the sons of the half tribe of Manasseh dwelt in the land. They were numerous from Bashan to Baal-hermon, Senir, and Mount Hermon.
+13 5 24	And these were the heads of their fathers' houses: Epher, Ishi, Eliel, Azriel, Jeremiah, Hodaviah, and Jahdiel, mighty men of valor, men of name, heads of their fathers' houses.
+13 5 25	But they acted unfaithfully against the God of their fathers and went whoring after the gods of the peoples of the land, whom God had destroyed before them.
+13 5 26	And the God of Israel stirred up the spirit of Pul king of Assyria and the spirit of Tilgath-pilneser king of Assyria, and he carried them into exile, the Reubenites, the Gadites, and the half tribe of Manasseh, and brought them to Halah, Habor, Hara, and the river Gozan, to this day.
+13 6 1	The sons of Levi: Gershon, Kohath, and Merari.
+13 6 2	And the sons of Kohath: Amram, Izhar, Hebron, and Uzziel.
+13 6 3	And the children of Amram: Aaron, Moses, and Miriam. And the sons of Aaron: Nadab, Abihu, Eleazar, and Ithamar.
+13 6 4	Eleazar fathered Phinehas, Phinehas fathered Abishua,
+13 6 5	and Abishua fathered Bukki, and Bukki fathered Uzzi,
+13 6 6	and Uzzi fathered Zerahiah, and Zerahiah fathered Meraioth,
+13 6 7	Meraioth fathered Amariah, and Amariah fathered Ahitub,
+13 6 8	and Ahitub fathered Zadok, and Zadok fathered Ahimaaz,
+13 6 9	and Ahimaaz fathered Azariah, and Azariah fathered Johanan,
+13 6 10	and Johanan fathered Azariah (it was he who served as priest in the house that Solomon built in Jerusalem),
+13 6 11	and Azariah fathered Amariah, and Amariah fathered Ahitub,
+13 6 12	and Ahitub fathered Zadok, and Zadok fathered Shallum,
+13 6 13	and Shallum fathered Hilkiah, and Hilkiah fathered Azariah,
+13 6 14	and Azariah fathered Seraiah, and Seraiah fathered Jehozadak,
+13 6 15	and Jehozadak went into exile when Yahweh carried Judah and Jerusalem into exile by the hand of Nebuchadnezzar.
+13 6 16	The sons of Levi: Gershom, Kohath, and Merari.
+13 6 17	And these are the names of the sons of Gershom: Libni and Shimei.
+13 6 18	And the sons of Kohath: Amram, Izhar, Hebron, and Uzziel.
+13 6 19	The sons of Merari: Mahli and Mushi. And these are the clans of the Levites according to their fathers.
+13 6 20	Of Gershom: Libni his son, Jahath his son, Zimmah his son,
+13 6 21	Joah his son, Iddo his son, Zerah his son, Jeatherai his son.
+13 6 22	The sons of Kohath: Amminadab his son, Korah his son, Assir his son,
+13 6 23	Elkanah his son, Ebiasaph his son, Assir his son,
+13 6 24	Tahath his son, Uriel his son, Uzziah his son, and Shaul his son.
+13 6 25	And the sons of Elkanah: Amasai and Ahimoth,
+13 6 26	Elkanah his son, Zophai his son, Nahath his son,
+13 6 27	Eliab his son, Jeroham his son, Elkanah his son.
+13 6 28	And the sons of Samuel: the firstborn Vashni, and Abijah.
+13 6 29	The sons of Merari: Mahli, Libni his son, Shimei his son, Uzzah his son,
+13 6 30	Shimea his son, Haggiah his son, Asaiah his son.
+13 6 31	And these are the ones whom David set over the service of song in the house of Yahweh after the ark rested there.
+13 6 32	And they ministered with song before the tabernacle of the tent of meeting until Solomon built the house of Yahweh in Jerusalem, and they stood at their service according to their ordinance.
+13 6 33	And these are the ones who stood, with their sons. Of the sons of the Kohathites: Heman the singer, the son of Joel, son of Samuel,
+13 6 34	son of Elkanah, son of Jeroham, son of Eliel, son of Toah,
+13 6 35	son of Zuph, son of Elkanah, son of Mahath, son of Amasai,
+13 6 36	son of Elkanah, son of Joel, son of Azariah, son of Zephaniah,
+13 6 37	son of Tahath, son of Assir, son of Ebiasaph, son of Korah,
+13 6 38	son of Izhar, son of Kohath, son of Levi, son of Israel.
+13 6 39	And his brother Asaph, who stood on his right hand: Asaph the son of Berechiah, son of Shimea,
+13 6 40	son of Michael, son of Baaseiah, son of Malchijah,
+13 6 41	son of Ethni, son of Zerah, son of Adaiah,
+13 6 42	son of Ethan, son of Zimmah, son of Shimei,
+13 6 43	son of Jahath, son of Gershom, son of Levi.
+13 6 44	And their brothers, the sons of Merari, on the left hand: Ethan the son of Kishi, son of Abdi, son of Malluch,
+13 6 45	son of Hashabiah, son of Amaziah, son of Hilkiah,
+13 6 46	son of Amzi, son of Bani, son of Shemer,
+13 6 47	son of Mahli, son of Mushi, son of Merari, son of Levi.
+13 6 48	And their brothers the Levites were given for all the service of the tabernacle of the house of God.
+13 6 49	And Aaron and his sons made offerings on the altar of burnt offering and on the altar of incense, for all the work of the holy of holies, and to make atonement for Israel, according to all that Moses the servant of God had commanded.
+13 6 50	And these are the sons of Aaron: Eleazar his son, Phinehas his son, Abishua his son,
+13 6 51	Bukki his son, Uzzi his son, Zerahiah his son,
+13 6 52	Meraioth his son, Amariah his son, Ahitub his son,
+13 6 53	Zadok his son, Ahimaaz his son.
+13 6 54	And these are their dwelling places according to their encampments within their borders: to the sons of Aaron, of the clan of the Kohathites, for theirs was the lot,
+13 6 55	they gave Hebron in the land of Judah and its pasturelands around it.
+13 6 56	But the fields of the city and its villages they gave to Caleb the son of Jephunneh.
+13 6 57	And to the sons of Aaron they gave the cities of refuge: Hebron; and Libnah with its pasturelands, and Jattir, and Eshtemoa with its pasturelands,
+13 6 58	and Hilen with its pasturelands, Debir with its pasturelands,
+13 6 59	and Ashan with its pasturelands, and Beth-shemesh with its pasturelands.
+13 6 60	And from the tribe of Benjamin, Geba with its pasturelands, Alemeth with its pasturelands, and Anathoth with its pasturelands. All their cities throughout their clans were thirteen cities.
+13 6 61	And to the rest of the sons of Kohath were given by lot, from the clan of the tribe, from the half tribe, the half of Manasseh, ten cities.
+13 6 62	And to the sons of Gershom according to their clans were given thirteen cities from the tribe of Issachar, the tribe of Asher, the tribe of Naphtali, and the tribe of Manasseh in Bashan.
+13 6 63	To the sons of Merari according to their clans were given by lot twelve cities from the tribe of Reuben, the tribe of Gad, and the tribe of Zebulun.
+13 6 64	So the sons of Israel gave the Levites the cities with their pasturelands.
+13 6 65	And they gave by lot from the tribe of the sons of Judah, the tribe of the sons of Simeon, and the tribe of the sons of Benjamin these cities that are called by name.
+13 6 66	And some of the clans of the sons of Kohath had cities of their territory from the tribe of Ephraim.
+13 6 67	And they gave them the cities of refuge: Shechem with its pasturelands in the hill country of Ephraim, Gezer with its pasturelands,
+13 6 68	Jokmeam with its pasturelands, Beth-horon with its pasturelands,
+13 6 69	Aijalon with its pasturelands, Gath-rimmon with its pasturelands,
+13 6 70	and from the half tribe of Manasseh, Aner with its pasturelands and Bileam with its pasturelands, for the clan of the rest of the sons of Kohath.
+13 6 71	To the sons of Gershom were given from the clan of the half tribe of Manasseh: Golan in Bashan with its pasturelands and Ashtaroth with its pasturelands;
+13 6 72	and from the tribe of Issachar: Kedesh with its pasturelands, Daberath with its pasturelands,
+13 6 73	Ramoth with its pasturelands, and Anem with its pasturelands;
+13 6 74	and from the tribe of Asher: Mashal with its pasturelands, Abdon with its pasturelands,
+13 6 75	Hukok with its pasturelands, and Rehob with its pasturelands;
+13 6 76	and from the tribe of Naphtali: Kedesh in Galilee with its pasturelands, Hammon with its pasturelands, and Kiriathaim with its pasturelands.
+13 6 77	To the rest of the sons of Merari were given from the tribe of Zebulun: Rimmono with its pasturelands, Tabor with its pasturelands;
+13 6 78	and beyond the Jordan at Jericho, on the east side of the Jordan, from the tribe of Reuben: Bezer in the wilderness with its pasturelands, Jahzah with its pasturelands,
+13 6 79	Kedemoth with its pasturelands, and Mephaath with its pasturelands;
+13 6 80	and from the tribe of Gad: Ramoth in Gilead with its pasturelands, Mahanaim with its pasturelands,
+13 6 81	Heshbon with its pasturelands, and Jazer with its pasturelands.
+13 7 1	And of the sons of Issachar: Tola, Puah, Jashub, and Shimron, four.
+13 7 2	And the sons of Tola: Uzzi, Rephaiah, Jeriel, Jahmai, Ibsam, and Shemuel, heads of their fathers' houses, of Tola, mighty men of valor in their generations. Their number in the days of David was twenty-two thousand six hundred.
+13 7 3	And the sons of Uzzi: Izrahiah. And the sons of Izrahiah: Michael, Obadiah, Joel, and Isshiah, five, all of them heads.
+13 7 4	And with them, by their generations, according to their fathers' houses, were bands of the army for war, thirty-six thousand, for they had many wives and sons.
+13 7 5	And their brothers among all the clans of Issachar were mighty men of valor, eighty-seven thousand, enrolled by genealogy, all of them.
+13 7 6	Benjamin: Bela, Becher, and Jediael, three.
+13 7 7	And the sons of Bela: Ezbon, Uzzi, Uzziel, Jerimoth, and Iri, five, heads of fathers' houses, mighty men of valor. And their enrollment by genealogy was twenty-two thousand and thirty-four.
+13 7 8	And the sons of Becher: Zemirah, Joash, Eliezer, Elioenai, Omri, Jeremoth, Abijah, Anathoth, and Alemeth. All these were the sons of Becher.
+13 7 9	And their enrollment by genealogy, according to their generations, as heads of their fathers' houses, mighty men of valor, was twenty thousand two hundred.
+13 7 10	And the sons of Jediael: Bilhan. And the sons of Bilhan: Jeush, Benjamin, Ehud, Chenaanah, Zethan, Tarshish, and Ahishahar.
+13 7 11	All these were the sons of Jediael, according to the heads of the fathers, mighty men of valor, seventeen thousand two hundred, going out in the army for war.
+13 7 12	And Shuppim and Huppim were the sons of Ir, Hushim the sons of Aher.
+13 7 13	The sons of Naphtali: Jahziel, Guni, Jezer, and Shallum, the sons of Bilhah.
+13 7 14	The sons of Manasseh: Asriel, whom his Aramean concubine bore; she bore Machir the father of Gilead.
+13 7 15	And Machir took a wife for Huppim and for Shuppim, and the name of his sister was Maacah. And the name of the second was Zelophehad, and Zelophehad had daughters.
+13 7 16	And Maacah the wife of Machir bore a son, and she called his name Peresh. And the name of his brother was Sheresh, and his sons were Ulam and Rakem.
+13 7 17	And the sons of Ulam: Bedan. These were the sons of Gilead the son of Machir, son of Manasseh.
+13 7 18	And his sister Hammolecheth bore Ishhod, Abiezer, and Mahlah.
+13 7 19	And the sons of Shemida were Ahian, Shechem, Likhi, and Aniam.
+13 7 20	And the sons of Ephraim: Shuthelah, and Bered his son, Tahath his son, Eleadah his son, Tahath his son,
+13 7 21	Zabad his son, Shuthelah his son, and Ezer and Elead, whom the men of Gath who were born in the land killed, because they came down to take their livestock.
+13 7 22	And Ephraim their father mourned many days, and his brothers came to comfort him.
+13 7 23	And he went in to his wife, and she conceived and bore a son. And he called his name Beriah, because evil had come on his house.
+13 7 24	And his daughter was Sheerah, who built Lower and Upper Beth-horon and Uzzen-sheerah.
+13 7 25	And Rephah was his son, and Resheph, and Telah his son, Tahan his son,
+13 7 26	Ladan his son, Ammihud his son, Elishama his son,
+13 7 27	Nun his son, Joshua his son.
+13 7 28	And their possessions and dwelling places were Bethel and its daughters, and to the east Naaran, and to the west Gezer and its daughters, and Shechem and its daughters, as far as Ayyah and its daughters;
+13 7 29	and alongside the sons of Manasseh, Beth-shean and its daughters, Taanach and its daughters, Megiddo and its daughters, Dor and its daughters. In these dwelt the sons of Joseph the son of Israel.
+13 7 30	The sons of Asher: Imnah, Ishvah, Ishvi, and Beriah, and Serah their sister.
+13 7 31	And the sons of Beriah: Heber and Malchiel, who was the father of Birzaith.
+13 7 32	And Heber fathered Japhlet, Shomer, Hotham, and Shua their sister.
+13 7 33	And the sons of Japhlet: Pasach, Bimhal, and Ashvath. These were the sons of Japhlet.
+13 7 34	And the sons of Shemer: Ahi, Rohgah, Jehubbah, and Aram.
+13 7 35	And the son of Helem his brother: Zophah, Imna, Shelesh, and Amal.
+13 7 36	The sons of Zophah: Suah, Harnepher, Shual, Beri, Imrah,
+13 7 37	Bezer, Hod, Shamma, Shilshah, Ithran, and Beera.
+13 7 38	And the sons of Jether: Jephunneh, Pispa, and Ara.
+13 7 39	And the sons of Ulla: Arah, Hanniel, and Rizia.
+13 7 40	All these were the sons of Asher, heads of fathers' houses, chosen, mighty men of valor, heads of the princes. And their enrollment by genealogy in the army for war, their number, was twenty-six thousand men.
+13 8 1	And Benjamin fathered Bela his firstborn, Ashbel the second, Aharah the third,
+13 8 2	Nohah the fourth, and Rapha the fifth.
+13 8 3	And Bela had sons: Addar, Gera, Abihud,
+13 8 4	Abishua, Naaman, Ahoah,
+13 8 5	Gera, Shephuphan, and Huram.
+13 8 6	And these are the sons of Ehud (these are the heads of fathers' houses of the inhabitants of Geba, and they carried them into exile to Manahath):
+13 8 7	Naaman, Ahijah, and Gera; he carried them into exile. And he fathered Uzza and Ahihud.
+13 8 8	And Shaharaim fathered sons in the field of Moab after he had sent them away; Hushim and Baara were his wives.
+13 8 9	And he fathered by Hodesh his wife: Jobab, Zibia, Mesha, Malcam,
+13 8 10	Jeuz, Sachia, and Mirmah. These were his sons, heads of fathers' houses.
+13 8 11	And by Hushim he fathered Abitub and Elpaal.
+13 8 12	And the sons of Elpaal: Eber, Misham, and Shemed, who built Ono and Lod with its daughters,
+13 8 13	and Beriah and Shema (they were heads of fathers' houses of the inhabitants of Aijalon, who put to flight the inhabitants of Gath);
+13 8 14	and Ahio, Shashak, and Jeremoth.
+13 8 15	And Zebadiah, Arad, Eder,
+13 8 16	Michael, Ishpah, and Joha were the sons of Beriah.
+13 8 17	And Zebadiah, Meshullam, Hizki, Heber,
+13 8 18	Ishmerai, Izliah, and Jobab were the sons of Elpaal.
+13 8 19	And Jakim, Zichri, Zabdi,
+13 8 20	Elienai, Zillethai, Eliel,
+13 8 21	Adaiah, Beraiah, and Shimrath were the sons of Shimei.
+13 8 22	And Ishpan, Eber, Eliel,
+13 8 23	Abdon, Zichri, Hanan,
+13 8 24	Hananiah, Elam, Anthothijah,
+13 8 25	Iphdeiah, and Penuel were the sons of Shashak.
+13 8 26	And Shamsherai, Shehariah, Athaliah,
+13 8 27	Jaareshiah, Elijah, and Zichri were the sons of Jeroham.
+13 8 28	These were heads of fathers' houses according to their generations, heads. These dwelt in Jerusalem.
+13 8 29	And in Gibeon dwelt the father of Gibeon, and the name of his wife was Maacah.
+13 8 30	And his firstborn son was Abdon, then Zur, Kish, Baal, Nadab,
+13 8 31	Gedor, Ahio, and Zecher.
+13 8 32	And Mikloth fathered Shimeah. And they also dwelt opposite their brothers in Jerusalem, with their brothers.
+13 8 33	And Ner fathered Kish, and Kish fathered Saul, and Saul fathered Jonathan, Malchi-shua, Abinadab, and Eshbaal.
+13 8 34	And the son of Jonathan was Merib-baal, and Merib-baal fathered Micah.
+13 8 35	And the sons of Micah: Pithon, Melech, Tarea, and Ahaz.
+13 8 36	And Ahaz fathered Jehoaddah, and Jehoaddah fathered Alemeth, Azmaveth, and Zimri. And Zimri fathered Moza.
+13 8 37	And Moza fathered Binea; Raphah was his son, Eleasah his son, Azel his son.
+13 8 38	And Azel had six sons, and these are their names: Azrikam, his firstborn, Ishmael, Sheariah, Obadiah, and Hanan. All these were the sons of Azel.
+13 8 39	And the sons of Eshek his brother: Ulam his firstborn, Jeush the second, and Eliphelet the third.
+13 8 40	And the sons of Ulam were men who were mighty men of valor, who drew the bow, with many sons and sons' sons, a hundred and fifty. All these were of the sons of Benjamin.
+13 9 1	So all Israel was enrolled by genealogies, and look, they are written in the book of the kings of Israel. And Judah was carried into exile to Babylon because of their unfaithfulness.
+13 9 2	And the first inhabitants who were in their possessions in their cities were Israel, the priests, the Levites, and the temple servants.
+13 9 3	And in Jerusalem dwelt some of the sons of Judah, some of the sons of Benjamin, and some of the sons of Ephraim and Manasseh:
+13 9 4	Uthai the son of Ammihud, son of Omri, son of Imri, son of Bani, of the sons of Perez the son of Judah.
+13 9 5	And of the Shilonites: Asaiah the firstborn, and his sons.
+13 9 6	And of the sons of Zerah: Jeuel, and their brothers, six hundred and ninety.
+13 9 7	And of the sons of Benjamin: Sallu the son of Meshullam, son of Hodaviah, son of Hassenuah,
+13 9 8	and Ibneiah the son of Jeroham, and Elah the son of Uzzi, son of Michri, and Meshullam the son of Shephatiah, son of Reuel, son of Ibnijah,
+13 9 9	and their brothers according to their generations, nine hundred and fifty-six. All these men were heads of fathers in their fathers' houses.
+13 9 10	And of the priests: Jedaiah, Jehoiarib, Jachin,
+13 9 11	and Azariah the son of Hilkiah, son of Meshullam, son of Zadok, son of Meraioth, son of Ahitub, the leader of the house of God;
+13 9 12	and Adaiah the son of Jeroham, son of Pashhur, son of Malchijah, and Maasai the son of Adiel, son of Jahzerah, son of Meshullam, son of Meshillemith, son of Immer;
+13 9 13	and their brothers, heads of their fathers' houses, one thousand seven hundred and sixty, mighty men of valor for the work of the service of the house of God.
+13 9 14	And of the Levites: Shemaiah the son of Hasshub, son of Azrikam, son of Hashabiah, of the sons of Merari;
+13 9 15	and Bakbakkar, Heresh, Galal, and Mattaniah the son of Mica, son of Zichri, son of Asaph;
+13 9 16	and Obadiah the son of Shemaiah, son of Galal, son of Jeduthun, and Berechiah the son of Asa, son of Elkanah, who dwelt in the villages of the Netophathites.
+13 9 17	And the gatekeepers: Shallum, Akkub, Talmon, Ahiman, and their brothers; Shallum was the chief,
+13 9 18	until now in the king's gate on the east. These were the gatekeepers of the camps of the sons of Levi.
+13 9 19	And Shallum the son of Kore, son of Ebiasaph, son of Korah, and his brothers of his father's house, the Korahites, were over the work of the service, keepers of the thresholds of the tent, as their fathers had been over the camp of Yahweh, keepers of the entrance.
+13 9 20	And Phinehas the son of Eleazar was the leader over them in time past; Yahweh was with him.
+13 9 21	Zechariah the son of Meshelemiah was gatekeeper at the entrance of the tent of meeting.
+13 9 22	All these, who were chosen as gatekeepers at the thresholds, were two hundred and twelve. They were enrolled by genealogy in their villages. David and Samuel the seer established them in their office of trust.
+13 9 23	So they and their sons were over the gates of the house of Yahweh, the house of the tent, as guards.
+13 9 24	The gatekeepers were on the four sides, east, west, north, and south.
+13 9 25	And their brothers who were in their villages were to come in every seven days, from time to time, to be with these;
+13 9 26	for the four chief gatekeepers, who were Levites, were in an office of trust and were over the chambers and the treasuries of the house of God.
+13 9 27	And they lodged around the house of God, for on them lay the duty of guarding, and they were over the key, morning by morning.
+13 9 28	And some of them were over the vessels of service, for they brought them in by number and took them out by number.
+13 9 29	And some of them were appointed over the furniture and over all the holy vessels, and over the fine flour, the wine, the oil, the frankincense, and the spices.
+13 9 30	And some of the sons of the priests mixed the ointment of the spices.
+13 9 31	And Mattithiah, one of the Levites, who was the firstborn of Shallum the Korahite, was in the office of trust over the things made in pans.
+13 9 32	And some of the sons of the Kohathites, of their brothers, were over the bread of the row, to prepare it Sabbath by Sabbath.
+13 9 33	And these are the singers, heads of fathers' houses of the Levites, in the chambers, free from other service, for they were on duty day and night.
+13 9 34	These were heads of fathers' houses of the Levites according to their generations, heads. These dwelt in Jerusalem.
+13 9 35	And in Gibeon dwelt the father of Gibeon, Jeiel, and the name of his wife was Maacah.
+13 9 36	And his firstborn son was Abdon, then Zur, Kish, Baal, Ner, Nadab,
+13 9 37	Gedor, Ahio, Zechariah, and Mikloth.
+13 9 38	And Mikloth fathered Shimeam. And they also dwelt opposite their brothers in Jerusalem, with their brothers.
+13 9 39	And Ner fathered Kish, and Kish fathered Saul, and Saul fathered Jonathan, Malchi-shua, Abinadab, and Eshbaal.
+13 9 40	And the son of Jonathan was Merib-baal, and Meri-baal fathered Micah.
+13 9 41	And the sons of Micah: Pithon, Melech, and Tahrea.
+13 9 42	And Ahaz fathered Jarah, and Jarah fathered Alemeth, Azmaveth, and Zimri. And Zimri fathered Moza.
+13 9 43	And Moza fathered Binea, and Rephaiah was his son, Eleasah his son, Azel his son.
+13 9 44	And Azel had six sons, and these are their names: Azrikam, his firstborn, Ishmael, Sheariah, Obadiah, and Hanan. These were the sons of Azel.
+13 10 1	And the Philistines fought against Israel, and the men of Israel fled before the Philistines and fell slain on Mount Gilboa.
+13 10 2	And the Philistines overtook Saul and his sons, and the Philistines struck down Jonathan and Abinadab and Malchi-shua, the sons of Saul.
+13 10 3	And the battle pressed hard against Saul, and the archers found him, and he was wounded by the archers.
+13 10 4	And Saul said to his armor-bearer, "Draw your sword and thrust me through with it, lest these uncircumcised come and abuse me." But his armor-bearer would not, for he was greatly afraid. And Saul took the sword and fell on it.
+13 10 5	And when his armor-bearer saw that Saul was dead, he also fell on the sword and died.
+13 10 6	So Saul died, and his three sons, and all his house; they died together.
+13 10 7	And when all the men of Israel who were in the valley saw that they had fled and that Saul and his sons were dead, they abandoned their cities and fled, and the Philistines came and dwelt in them.
+13 10 8	And on the next day, when the Philistines came to strip the slain, they found Saul and his sons fallen on Mount Gilboa.
+13 10 9	And they stripped him and took his head and his armor and sent them throughout the land of the Philistines all around, to carry the good news to their idols and to the people.
+13 10 10	And they put his armor in the house of their gods and fastened his skull in the house of Dagon.
+13 10 11	And all Jabesh-gilead heard all that the Philistines had done to Saul.
+13 10 12	And all the men of valor arose and took away the body of Saul and the bodies of his sons and brought them to Jabesh. And they buried their bones under the oak in Jabesh and fasted seven days.
+13 10 13	So Saul died for his unfaithfulness with which he acted unfaithfully against Yahweh, concerning the word of Yahweh, which he did not keep, and also for asking a medium, to inquire of her,
+13 10 14	and he did not inquire of Yahweh. Therefore he put him to death and turned the kingdom over to David the son of Jesse.
+13 11 1	And all Israel gathered to David at Hebron, saying, "Look, we are your bone and your flesh.
+13 11 2	Even yesterday and the day before, even when Saul was king, it was you who led Israel out and brought them in. And Yahweh your God said to you, 'You shall shepherd my people Israel, and you shall be leader over my people Israel.'"
+13 11 3	And all the elders of Israel came to the king at Hebron, and David cut a covenant with them at Hebron before Yahweh. And they anointed David king over Israel, according to the word of Yahweh by the hand of Samuel.
+13 11 4	And David and all Israel went to Jerusalem, that is, Jebus, where the Jebusites were, the inhabitants of the land.
+13 11 5	And the inhabitants of Jebus said to David, "You shall not come in here." But David took the stronghold of Zion, that is, the city of David.
+13 11 6	And David said, "Whoever strikes the Jebusites first shall be head and commander." And Joab the son of Zeruiah went up first, and he became head.
+13 11 7	And David dwelt in the stronghold; therefore they called it the city of David.
+13 11 8	And he built the city all around, from the Millo to the surrounding area, and Joab revived the rest of the city.
+13 11 9	And David went on, growing greater and greater, and Yahweh of hosts was with him.
+13 11 10	And these are the heads of the mighty men whom David had, who showed themselves strong with him in his kingdom, together with all Israel, to make him king, according to the word of Yahweh concerning Israel.
+13 11 11	And this is the number of the mighty men whom David had: Jashobeam, a son of a Hachmonite, chief of the three. He wielded his spear against three hundred slain at one time.
+13 11 12	And after him was Eleazar the son of Dodo, the Ahohite. He was among the three mighty men.
+13 11 13	He was with David at Pas-dammim when the Philistines were gathered there for battle. And there was a portion of the field full of barley, and the people fled before the Philistines.
+13 11 14	And they took their stand in the midst of the portion and delivered it and struck down the Philistines. And Yahweh saved them with a great salvation.
+13 11 15	And three of the thirty chiefs went down to the rock to David at the cave of Adullam, while the army of the Philistines was encamped in the Valley of Rephaim.
+13 11 16	And David was then in the stronghold, and the garrison of the Philistines was then at Bethlehem.
+13 11 17	And David longed and said, "Oh that someone would give me water to drink from the well of Bethlehem that is by the gate!"
+13 11 18	And the three broke through the camp of the Philistines and drew water from the well of Bethlehem that was by the gate, and carried it and brought it to David. But David would not drink it, and he poured it out to Yahweh.
+13 11 19	And he said, "Far be it from me before my God that I should do this. Shall I drink the blood of these men with their souls? For with their souls they brought it." And he would not drink it. These things the three mighty men did.
+13 11 20	And Abishai the brother of Joab was chief of the three. And he wielded his spear against three hundred slain, and he had a name among the three.
+13 11 21	Of the three, he was more honored than the two, and he became their commander, but he did not attain to the three.
+13 11 22	Benaiah the son of Jehoiada was a son of a man of valor, great in deeds, from Kabzeel. He struck down the two Ariels of Moab. And he went down and struck down a lion in the midst of a pit on a day of snow.
+13 11 23	And he struck down the Egyptian, a man of stature, five cubits tall. And in the Egyptian's hand was a spear like a weaver's beam, but he went down to him with a staff and snatched the spear out of the Egyptian's hand and killed him with his own spear.
+13 11 24	These things Benaiah the son of Jehoiada did, and he had a name among the three mighty men.
+13 11 25	Look, he was more honored than the thirty, but he did not attain to the three. And David set him over his bodyguard.
+13 11 26	And the mighty men of the armies were Asahel the brother of Joab, Elhanan the son of Dodo of Bethlehem,
+13 11 27	Shammoth the Harorite, Helez the Pelonite,
+13 11 28	Ira the son of Ikkesh of Tekoa, Abiezer of Anathoth,
+13 11 29	Sibbecai the Hushathite, Ilai the Ahohite,
+13 11 30	Maharai of Netophah, Heled the son of Baanah of Netophah,
+13 11 31	Ithai the son of Ribai of Gibeah of the sons of Benjamin, Benaiah of Pirathon,
+13 11 32	Hurai of the brooks of Gaash, Abiel the Arbathite,
+13 11 33	Azmaveth of Baharum, Eliahba the Shaalbonite,
+13 11 34	the sons of Hashem the Gizonite, Jonathan the son of Shagee the Hararite,
+13 11 35	Ahiam the son of Sachar the Hararite, Eliphal the son of Ur,
+13 11 36	Hepher the Mecherathite, Ahijah the Pelonite,
+13 11 37	Hezro of Carmel, Naarai the son of Ezbai,
+13 11 38	Joel the brother of Nathan, Mibhar the son of Hagri,
+13 11 39	Zelek the Ammonite, Naharai of Beeroth, the armor-bearer of Joab the son of Zeruiah,
+13 11 40	Ira the Ithrite, Gareb the Ithrite,
+13 11 41	Uriah the Hittite, Zabad the son of Ahlai,
+13 11 42	Adina the son of Shiza the Reubenite, a chief of the Reubenites, and thirty with him,
+13 11 43	Hanan the son of Maacah, and Joshaphat the Mithnite,
+13 11 44	Uzzia the Ashterathite, Shama and Jeiel the sons of Hotham the Aroerite,
+13 11 45	Jediael the son of Shimri, and Joha his brother, the Tizite,
+13 11 46	Eliel the Mahavite, and Jeribai and Joshaviah, the sons of Elnaam, and Ithmah the Moabite,
+13 11 47	Eliel, and Obed, and Jaasiel the Mezobaite.
+13 12 1	And these are the ones who came to David at Ziklag while he was still restrained because of Saul the son of Kish. And they were among the mighty men, helpers in war.
+13 12 2	They were armed with the bow, using the right hand and the left in slinging stones and shooting arrows with the bow; they were of Saul's brothers, of Benjamin.
+13 12 3	The chief was Ahiezer, then Joash, the sons of Shemaah of Gibeah; and Jeziel and Pelet, the sons of Azmaveth; and Beracah, and Jehu of Anathoth,
+13 12 4	and Ishmaiah of Gibeon, a mighty man among the thirty and over the thirty; and Jeremiah, Jahaziel, Johanan, and Jozabad of Gederah,
+13 12 5	Eluzai, Jerimoth, Bealiah, Shemariah, and Shephatiah the Haruphite,
+13 12 6	Elkanah, Isshiah, Azarel, Joezer, and Jashobeam, the Korahites,
+13 12 7	and Joelah and Zebadiah, the sons of Jeroham of Gedor.
+13 12 8	And from the Gadites there separated themselves to David at the stronghold in the wilderness mighty men of valor, men of the army for war, ready with shield and spear, whose faces were the faces of lions, and they were as swift as gazelles on the mountains:
+13 12 9	Ezer the chief, Obadiah the second, Eliab the third,
+13 12 10	Mishmannah the fourth, Jeremiah the fifth,
+13 12 11	Attai the sixth, Eliel the seventh,
+13 12 12	Johanan the eighth, Elzabad the ninth,
+13 12 13	Jeremiah the tenth, Machbannai the eleventh.
+13 12 14	These were of the sons of Gad, heads of the army; the least was over a hundred, and the greatest over a thousand.
+13 12 15	These are the ones who crossed the Jordan in the first month, when it was overflowing all its banks, and put to flight all those in the valleys, to the east and to the west.
+13 12 16	And some of the sons of Benjamin and Judah came to the stronghold to David.
+13 12 17	And David went out to meet them and answered and said to them, "If you have come to me in peace to help me, my heart shall be joined to you; but if to betray me to my adversaries, though there is no violence in my palms, may the God of our fathers see and rebuke it."
+13 12 18	And the Spirit clothed Amasai, chief of the thirty: "Yours are we, David, and with you, son of Jesse! Peace, peace to you, and peace to your helpers! For your God helps you." And David received them and made them heads of the band.
+13 12 19	And some from Manasseh deserted to David when he came with the Philistines for the battle against Saul. But he did not help them, for the lords of the Philistines took counsel and sent him away, saying, "At the cost of our heads he will desert to his master Saul."
+13 12 20	As he went to Ziklag, these from Manasseh deserted to him: Adnah, Jozabad, Jediael, Michael, Jozabad, Elihu, and Zillethai, heads of thousands who were of Manasseh.
+13 12 21	And they helped David against the band, for they were all mighty men of valor, and they were commanders in the army.
+13 12 22	For from day to day men kept coming to David to help him, until there was a great camp, like the camp of God.
+13 12 23	And these are the numbers of the heads of those armed for the army who came to David at Hebron to turn the kingdom of Saul over to him, according to the mouth of Yahweh.
+13 12 24	The sons of Judah bearing shield and spear were six thousand eight hundred, armed for the army.
+13 12 25	Of the sons of Simeon, mighty men of valor for the army, seven thousand one hundred.
+13 12 26	Of the sons of Levi, four thousand six hundred.
+13 12 27	And Jehoiada was the leader of the house of Aaron, and with him three thousand seven hundred.
+13 12 28	And Zadok, a young man, a mighty man of valor, and his father's house, twenty-two commanders.
+13 12 29	And of the sons of Benjamin, the brothers of Saul, three thousand, for until then the greater part of them had kept their allegiance to the house of Saul.
+13 12 30	And of the sons of Ephraim, twenty thousand eight hundred, mighty men of valor, men of name in their fathers' houses.
+13 12 31	And of the half tribe of Manasseh, eighteen thousand, who were designated by name to come and make David king.
+13 12 32	And of the sons of Issachar, men who had understanding of the times, to know what Israel ought to do, their heads were two hundred, and all their brothers were at their command.
+13 12 33	Of Zebulun, those going out in the army, arrayed for battle with all the weapons of war, fifty thousand, to help, without a double heart.
+13 12 34	And of Naphtali, a thousand commanders, and with them with shield and spear thirty-seven thousand.
+13 12 35	And of the Danites, arrayed for battle, twenty-eight thousand six hundred.
+13 12 36	And of Asher, those going out in the army to array for battle, forty thousand.
+13 12 37	And from beyond the Jordan, of the Reubenites and the Gadites and the half tribe of Manasseh, with all the weapons of the army for war, a hundred and twenty thousand.
+13 12 38	All these men of war, arraying the battle line, came to Hebron with a whole heart to make David king over all Israel. And all the rest of Israel also were of one heart to make David king.
+13 12 39	And they were there with David three days, eating and drinking, for their brothers had prepared for them.
+13 12 40	And also those who were near to them, as far as Issachar and Zebulun and Naphtali, were bringing bread on donkeys and on camels and on mules and on oxen, food of flour, cakes of figs, and raisins, and wine and oil, and oxen and sheep in abundance, for there was joy in Israel.
+13 13 1	And David took counsel with the commanders of thousands and of hundreds, with every leader.
+13 13 2	And David said to all the assembly of Israel, "If it is good to you, and if it is from Yahweh our God, let us send abroad to our brothers who remain in all the lands of Israel, and with them to the priests and Levites in the cities of their pasturelands, that they may be gathered to us.
+13 13 3	And let us bring around the ark of our God to us, for we did not seek it in the days of Saul."
+13 13 4	And all the assembly said to do so, for the thing was right in the eyes of all the people.
+13 13 5	And David assembled all Israel, from the Shihor of Egypt to Lebo-hamath, to bring the ark of God from Kiriath-jearim.
+13 13 6	And David and all Israel went up to Baalah, to Kiriath-jearim, which belongs to Judah, to bring up from there the ark of God, Yahweh who sits enthroned on the cherubim, which is called by the name.
+13 13 7	And they carried the ark of God on a new cart from the house of Abinadab, and Uzza and Ahio were driving the cart.
+13 13 8	And David and all Israel were celebrating before God with all their might, with songs and lyres and harps and tambourines and cymbals and trumpets.
+13 13 9	And when they came to the threshing floor of Chidon, Uzza put out his hand to take hold of the ark, for the oxen stumbled.
+13 13 10	And the anger of Yahweh burned against Uzza, and he struck him down because he put out his hand to the ark, and he died there before God.
+13 13 11	And David was angry because Yahweh had broken out against Uzza. And that place is called Perez-uzza to this day.
+13 13 12	And David was afraid of God that day, saying, "How can I bring the ark of God home to me?"
+13 13 13	So David did not take the ark home into the city of David, but turned it aside to the house of Obed-edom the Gittite.
+13 13 14	And the ark of God remained with the household of Obed-edom in his house three months. And Yahweh blessed the household of Obed-edom and all that he had.
+13 14 1	And Hiram king of Tyre sent messengers to David, and cedar trees, and masons and carpenters, to build a house for him.
+13 14 2	And David knew that Yahweh had established him as king over Israel, for his kingdom was highly exalted for the sake of his people Israel.
+13 14 3	And David took more wives in Jerusalem, and David fathered more sons and daughters.
+13 14 4	And these are the names of the children whom he had in Jerusalem: Shammua, Shobab, Nathan, Solomon,
+13 14 5	Ibhar, Elishua, Elpelet,
+13 14 6	Nogah, Nepheg, Japhia,
+13 14 7	Elishama, Beeliada, and Eliphelet.
+13 14 8	And when the Philistines heard that David had been anointed king over all Israel, all the Philistines went up to seek David. And David heard of it and went out before them.
+13 14 9	And the Philistines had come and made a raid in the Valley of Rephaim.
+13 14 10	And David inquired of God, saying, "Shall I go up against the Philistines? And will you give them into my hand?" And Yahweh said to him, "Go up, and I will give them into your hand."
+13 14 11	And they went up to Baal-perazim, and David struck them down there. And David said, "God has broken through my enemies by my hand, like a breaking through of waters." Therefore they called the name of that place Baal-perazim.
+13 14 12	And they left their gods there, and David gave command, and they were burned with fire.
+13 14 13	And the Philistines yet again made a raid in the valley.
+13 14 14	And David again inquired of God, and God said to him, "You shall not go up after them. Go around from them and come against them opposite the balsam trees.
+13 14 15	And when you hear the sound of marching in the tops of the balsam trees, then go out to battle, for God has gone out before you to strike down the army of the Philistines."
+13 14 16	And David did as God commanded him, and they struck down the army of the Philistines from Gibeon to Gezer.
+13 14 17	And the name of David went out into all the lands, and Yahweh put the dread of him on all nations.
+13 15 1	And he made houses for himself in the city of David, and he prepared a place for the ark of God and pitched a tent for it.
+13 15 2	Then David said, "No one is to carry the ark of God but the Levites, for Yahweh chose them to carry the ark of Yahweh and to minister to him forever."
+13 15 3	And David assembled all Israel at Jerusalem to bring up the ark of Yahweh to its place, which he had prepared for it.
+13 15 4	And David gathered the sons of Aaron and the Levites:
+13 15 5	of the sons of Kohath, Uriel the chief, and his brothers, a hundred and twenty;
+13 15 6	of the sons of Merari, Asaiah the chief, and his brothers, two hundred and twenty;
+13 15 7	of the sons of Gershom, Joel the chief, and his brothers, a hundred and thirty;
+13 15 8	of the sons of Elizaphan, Shemaiah the chief, and his brothers, two hundred;
+13 15 9	of the sons of Hebron, Eliel the chief, and his brothers, eighty;
+13 15 10	of the sons of Uzziel, Amminadab the chief, and his brothers, a hundred and twelve.
+13 15 11	And David called for Zadok and Abiathar the priests, and for the Levites Uriel, Asaiah, Joel, Shemaiah, Eliel, and Amminadab,
+13 15 12	and said to them, "You are the heads of the fathers' houses of the Levites. Sanctify yourselves, you and your brothers, and bring up the ark of Yahweh, the God of Israel, to the place that I have prepared for it.
+13 15 13	Because you did not carry it the first time, Yahweh our God broke out against us, for we did not seek him according to the ordinance."
+13 15 14	And the priests and the Levites sanctified themselves to bring up the ark of Yahweh, the God of Israel.
+13 15 15	And the sons of the Levites carried the ark of God on their shoulders with the poles on them, as Moses had commanded according to the word of Yahweh.
+13 15 16	And David told the chiefs of the Levites to appoint their brothers the singers, with instruments of song, harps and lyres and cymbals, to make a sound, raising the voice with joy.
+13 15 17	And the Levites appointed Heman the son of Joel; and of his brothers, Asaph the son of Berechiah; and of the sons of Merari, their brothers, Ethan the son of Kushaiah;
+13 15 18	and with them their brothers of the second order: Zechariah, Ben, Jaaziel, Shemiramoth, Jehiel, Unni, Eliab, Benaiah, Maaseiah, Mattithiah, Eliphelehu, Mikneiah, and Obed-edom and Jeiel, the gatekeepers.
+13 15 19	And the singers, Heman, Asaph, and Ethan, were to sound with cymbals of bronze;
+13 15 20	and Zechariah, Aziel, Shemiramoth, Jehiel, Unni, Eliab, Maaseiah, and Benaiah with harps according to Alamoth;
+13 15 21	and Mattithiah, Eliphelehu, Mikneiah, Obed-edom, Jeiel, and Azaziah with lyres according to the Sheminith, to lead.
+13 15 22	And Chenaniah, chief of the Levites in the carrying, directed the carrying, for he understood it.
+13 15 23	And Berechiah and Elkanah were gatekeepers for the ark.
+13 15 24	And Shebaniah, Joshaphat, Nethanel, Amasai, Zechariah, Benaiah, and Eliezer, the priests, were blowing the trumpets before the ark of God. And Obed-edom and Jehiah were gatekeepers for the ark.
+13 15 25	So David and the elders of Israel and the commanders of thousands went to bring up the ark of the covenant of Yahweh from the house of Obed-edom with joy.
+13 15 26	And when God helped the Levites who were carrying the ark of the covenant of Yahweh, they sacrificed seven bulls and seven rams.
+13 15 27	And David was clothed with a robe of fine linen, as also were all the Levites who were carrying the ark, and the singers, and Chenaniah the chief of the carrying of the singers. And David wore a linen ephod.
+13 15 28	And all Israel brought up the ark of the covenant of Yahweh with shouting, and with the sound of the shofar, and with trumpets and with cymbals, making a sound with harps and lyres.
+13 15 29	And as the ark of the covenant of Yahweh came to the city of David, Michal the daughter of Saul looked down through the window and saw King David dancing and celebrating, and she despised him in her heart.
+13 16 1	And they brought in the ark of God and set it in the midst of the tent that David had pitched for it. And they offered burnt offerings and peace offerings before God.
+13 16 2	And when David had finished offering the burnt offerings and the peace offerings, he blessed the people in the name of Yahweh.
+13 16 3	And he distributed to every one of Israel, both man and woman, to each a loaf of bread, a portion of meat, and a cake of raisins.
+13 16 4	And he appointed some of the Levites as ministers before the ark of Yahweh, to bring to remembrance, to give thanks, and to praise Yahweh, the God of Israel:
+13 16 5	Asaph the chief, and second to him Zechariah, Jeiel, Shemiramoth, Jehiel, Mattithiah, Eliab, Benaiah, Obed-edom, and Jeiel, with harps and lyres; and Asaph was to sound the cymbals;
+13 16 6	and Benaiah and Jahaziel the priests were to blow trumpets continually before the ark of the covenant of God.
+13 16 7	On that day David first appointed that thanks be given to Yahweh by the hand of Asaph and his brothers:
+13 16 8	"Give thanks to Yahweh; call on his name; make known his deeds among the peoples.
+13 16 9	Sing to him; sing praises to him; muse on all his wonders.
+13 16 10	Glory in his holy name; let the heart of those who seek Yahweh rejoice.
+13 16 11	Seek Yahweh and his strength; seek his face continually.
+13 16 12	Remember his wonders that he has done, his signs and the judgments of his mouth,
+13 16 13	O seed of Israel his servant, sons of Jacob, his chosen ones.
+13 16 14	He is Yahweh our God; his judgments are in all the earth.
+13 16 15	Remember his covenant forever, the word that he commanded to a thousand generations,
+13 16 16	which he cut with Abraham, and his oath to Isaac,
+13 16 17	and he established it to Jacob as a statute, to Israel as an everlasting covenant,
+13 16 18	saying, 'To you I will give the land of Canaan, the measured portion of your inheritance,'
+13 16 19	when you were men of number, few, and sojourners in it,
+13 16 20	and they went about from nation to nation, from kingdom to another people.
+13 16 21	He let no man oppress them, and he rebuked kings on their account:
+13 16 22	'Do not touch my anointed ones, and to my prophets do no evil.'
+13 16 23	Sing to Yahweh, all the earth; tell the good news of his salvation from day to day.
+13 16 24	Recount his glory among the nations, his wonders among all the peoples.
+13 16 25	For great is Yahweh and greatly to be praised, and he is to be feared above all gods.
+13 16 26	For all the gods of the peoples are worthless idols, but Yahweh made the heavens.
+13 16 27	Splendor and majesty are before him; strength and joy are in his place.
+13 16 28	Ascribe to Yahweh, O clans of the peoples, ascribe to Yahweh glory and strength.
+13 16 29	Ascribe to Yahweh the glory of his name; bring an offering and come before him. Bow down to Yahweh in the splendor of holiness.
+13 16 30	Tremble before him, all the earth; yes, the world is established; it shall not be moved.
+13 16 31	Let the heavens be glad, and let the earth rejoice, and let them say among the nations, 'Yahweh reigns!'
+13 16 32	Let the sea roar, and its fullness; let the field exult, and all that is in it.
+13 16 33	Then the trees of the forest shall sing for joy before Yahweh, for he comes to judge the earth.
+13 16 34	Give thanks to Yahweh, for he is good, for his steadfast love is forever.
+13 16 35	And say, 'Save us, O God of our salvation, and gather us and deliver us from the nations, to give thanks to your holy name and to glory in your praise.
+13 16 36	Blessed be Yahweh, the God of Israel, from everlasting to everlasting!'" And all the people said, "Amen!" and praised Yahweh.
+13 16 37	And he left there, before the ark of the covenant of Yahweh, Asaph and his brothers to minister before the ark continually, as each day's matter required,
+13 16 38	and Obed-edom and their brothers, sixty-eight; and Obed-edom the son of Jeduthun, and Hosah, as gatekeepers.
+13 16 39	And he left Zadok the priest and his brothers the priests before the tabernacle of Yahweh at the high place that was at Gibeon,
+13 16 40	to offer burnt offerings to Yahweh on the altar of burnt offering continually, morning and evening, according to all that is written in the law of Yahweh that he commanded Israel.
+13 16 41	And with them were Heman and Jeduthun and the rest of those chosen, who were designated by name, to give thanks to Yahweh, for his steadfast love is forever.
+13 16 42	And with them were Heman and Jeduthun, with trumpets and cymbals for those who sounded, and instruments for the song of God. And the sons of Jeduthun were at the gate.
+13 16 43	And all the people went each to his house, and David turned to bless his household.
+13 17 1	And when David dwelt in his house, David said to Nathan the prophet, "Look, I am dwelling in a house of cedar, but the ark of the covenant of Yahweh is under curtains."
+13 17 2	And Nathan said to David, "Do all that is in your heart, for God is with you."
+13 17 3	And that night the word of God came to Nathan, saying,
+13 17 4	"Go and say to David my servant, 'Thus says Yahweh: It is not you who will build me the house to dwell in.
+13 17 5	For I have not dwelt in a house from the day that I brought up Israel to this day, but I have gone from tent to tent and from tabernacle.
+13 17 6	In all the places where I have walked with all Israel, did I speak a word with any of the judges of Israel, whom I commanded to shepherd my people, saying, "Why have you not built me a house of cedar?"'
+13 17 7	And now, thus you shall say to my servant David: 'Thus says Yahweh of hosts: I took you from the pasture, from following the sheep, to be leader over my people Israel.
+13 17 8	And I have been with you wherever you went and have cut off all your enemies from before you. And I will make for you a name like the name of the great ones who are in the earth.
+13 17 9	And I will appoint a place for my people Israel and will plant them, and they shall dwell in their own place and be troubled no more. And sons of injustice shall no more wear them out, as at the first,
+13 17 10	and from the days when I commanded judges to be over my people Israel. And I will subdue all your enemies. And I declare to you that Yahweh will build you a house.
+13 17 11	And when your days are fulfilled to go to be with your fathers, I will raise up your seed after you, one of your own sons, and I will establish his kingdom.
+13 17 12	He shall build a house for me, and I will establish his throne forever.
+13 17 13	I will be to him a father, and he shall be to me a son. And my steadfast love I will not take from him, as I took it from him who was before you.
+13 17 14	And I will make him stand in my house and in my kingdom forever, and his throne shall be established forever.'"
+13 17 15	According to all these words and according to all this vision, so Nathan spoke to David.
+13 17 16	And King David went in and sat before Yahweh and said, "Who am I, Yahweh God, and what is my house, that you have brought me this far?
+13 17 17	And this was a small thing in your eyes, O God. And you have spoken of your servant's house for a great while to come, and have looked on me according to the manner of a man of high degree, Yahweh God.
+13 17 18	What more can David say to you for the honor of your servant? For you know your servant.
+13 17 19	Yahweh, for your servant's sake and according to your own heart, you have done all this greatness, to make known all the great things.
+13 17 20	Yahweh, there is none like you, and there is no God besides you, according to all that we have heard with our ears.
+13 17 21	And who is like your people Israel, one nation in the earth whom God went to redeem to be his people, to make for yourself a name of great and fearsome things, by driving out nations from before your people whom you redeemed from Egypt?
+13 17 22	And you made your people Israel to be your people forever, and you, Yahweh, became their God.
+13 17 23	And now, Yahweh, let the word that you have spoken concerning your servant and concerning his house be confirmed forever, and do as you have spoken.
+13 17 24	And let it be confirmed, and let your name be great forever, saying, 'Yahweh of hosts, the God of Israel, is God to Israel,' and the house of David your servant will be established before you.
+13 17 25	For you, my God, have uncovered the ear of your servant, to build him a house. Therefore your servant has found courage to pray before you.
+13 17 26	And now, Yahweh, you are God, and you have spoken this good thing concerning your servant.
+13 17 27	And now you have been pleased to bless the house of your servant, that it may be before you forever. For you, Yahweh, have blessed, and it is blessed forever."
+13 18 1	And after this David struck down the Philistines and subdued them, and he took Gath and its daughters out of the hand of the Philistines.
+13 18 2	And he struck down Moab, and the Moabites became servants to David and brought tribute.
+13 18 3	And David struck down Hadadezer king of Zobah, toward Hamath, as he went to set up his monument at the river Euphrates.
+13 18 4	And David took from him a thousand chariots, seven thousand horsemen, and twenty thousand foot soldiers. And David hamstrung all the chariot horses, but left of them enough for a hundred chariots.
+13 18 5	And the Arameans of Damascus came to help Hadadezer king of Zobah, and David struck down of the Arameans twenty-two thousand men.
+13 18 6	And David put garrisons in Aram of Damascus, and the Arameans became servants to David and brought tribute. And Yahweh saved David wherever he went.
+13 18 7	And David took the shields of gold that were on the servants of Hadadezer and brought them to Jerusalem.
+13 18 8	And from Tibhath and from Cun, cities of Hadadezer, David took very much bronze. With it Solomon made the bronze sea and the pillars and the vessels of bronze.
+13 18 9	And when Tou king of Hamath heard that David had struck down all the army of Hadadezer king of Zobah,
+13 18 10	he sent Hadoram his son to King David to ask him of his welfare and to bless him, because he had fought against Hadadezer and struck him down, for Hadadezer had been a man of wars with Tou. And he sent all sorts of vessels of gold and silver and bronze.
+13 18 11	These also King David dedicated to Yahweh, together with the silver and the gold that he had carried off from all the nations, from Edom, from Moab, from the sons of Ammon, from the Philistines, and from Amalek.
+13 18 12	And Abishai the son of Zeruiah struck down Edom in the Valley of Salt, eighteen thousand.
+13 18 13	And he put garrisons in Edom, and all the Edomites became servants to David. And Yahweh saved David wherever he went.
+13 18 14	And David reigned over all Israel, and he was doing judgment and righteousness for all his people.
+13 18 15	And Joab the son of Zeruiah was over the army, and Jehoshaphat the son of Ahilud was recorder,
+13 18 16	and Zadok the son of Ahitub and Abimelech the son of Abiathar were priests, and Shavsha was scribe,
+13 18 17	and Benaiah the son of Jehoiada was over the Cherethites and the Pelethites, and the sons of David were the chief ones at the king's hand.
+13 19 1	And after this Nahash the king of the sons of Ammon died, and his son reigned in his place.
+13 19 2	And David said, "I will show steadfast love to Hanun the son of Nahash, for his father showed steadfast love to me." So David sent messengers to comfort him concerning his father. And the servants of David came to the land of the sons of Ammon to Hanun to comfort him.
+13 19 3	But the princes of the sons of Ammon said to Hanun, "Is David honoring your father in your eyes, because he has sent comforters to you? Have not his servants come to you to search and to overthrow and to spy out the land?"
+13 19 4	So Hanun took David's servants and shaved them and cut off their garments in the middle, as far as the buttocks, and sent them away.
+13 19 5	And some went and told David about the men, and he sent to meet them, for the men were greatly ashamed. And the king said, "Stay at Jericho until your beards have grown, and then return."
+13 19 6	And the sons of Ammon saw that they had made themselves a stench to David, and Hanun and the sons of Ammon sent a thousand talents of silver to hire for themselves chariots and horsemen from Aram-naharaim, from Aram-maacah, and from Zobah.
+13 19 7	And they hired for themselves thirty-two thousand chariots and the king of Maacah with his people, who came and encamped before Medeba. And the sons of Ammon were gathered from their cities and came to battle.
+13 19 8	And when David heard of it, he sent Joab and all the army of the mighty men.
+13 19 9	And the sons of Ammon came out and arrayed for battle at the entrance of the city, and the kings who had come were by themselves in the field.
+13 19 10	And Joab saw that the battle was set against him in front and behind, and he chose some of all the choice men of Israel and arrayed them against the Arameans.
+13 19 11	And the rest of the people he put into the hand of Abishai his brother, and they arrayed themselves against the sons of Ammon.
+13 19 12	And he said, "If the Arameans are too strong for me, then you shall be salvation for me; but if the sons of Ammon are too strong for you, then I will save you.
+13 19 13	Be strong, and let us show ourselves strong for our people and for the cities of our God, and may Yahweh do what is good in his eyes."
+13 19 14	And Joab and the people who were with him drew near before the Arameans for battle, and they fled before him.
+13 19 15	And when the sons of Ammon saw that the Arameans had fled, they likewise fled before Abishai his brother and entered the city. Then Joab came to Jerusalem.
+13 19 16	And when the Arameans saw that they had been struck down before Israel, they sent messengers and brought out the Arameans who were beyond the River, with Shophach the commander of the army of Hadadezer at their head.
+13 19 17	And it was told David, and he gathered all Israel and crossed the Jordan and came to them and arrayed against them. And when David had arrayed for battle against the Arameans, they fought with him.
+13 19 18	And the Arameans fled before Israel, and David killed of the Arameans the men of seven thousand chariots and forty thousand foot soldiers, and put to death Shophach the commander of the army.
+13 19 19	And when the servants of Hadadezer saw that they had been struck down before Israel, they made peace with David and served him. And the Arameans were not willing to save the sons of Ammon anymore.
+13 20 1	And at the time of the return of the year, the time when kings go out, Joab led out the force of the army and ravaged the land of the sons of Ammon and came and besieged Rabbah. But David stayed in Jerusalem. And Joab struck Rabbah and overthrew it.
+13 20 2	And David took the crown of their king from his head and found that it weighed a talent of gold, and in it was a precious stone. And it was placed on David's head. And he brought out the spoil of the city, very much.
+13 20 3	And he brought out the people who were in it and sawed them with saws and iron picks and axes. And so David did to all the cities of the sons of Ammon. And David and all the people returned to Jerusalem.
+13 20 4	And after this there arose war with the Philistines at Gezer. Then Sibbecai the Hushathite struck down Sippai, one of the descendants of the Rephaim, and they were subdued.
+13 20 5	And there was again war with the Philistines, and Elhanan the son of Jair struck down Lahmi the brother of Goliath the Gittite, the shaft of whose spear was like a weaver's beam.
+13 20 6	And there was again war at Gath, where there was a man of great stature, who had six fingers and six toes, twenty-four, and he also was descended from the Rapha.
+13 20 7	And when he taunted Israel, Jonathan the son of Shimea, David's brother, struck him down.
+13 20 8	These were descended from the Rapha in Gath, and they fell by the hand of David and by the hand of his servants.
+13 21 1	And Satan stood up against Israel and incited David to number Israel.
+13 21 2	And David said to Joab and to the commanders of the people, "Go, count Israel, from Beersheba to Dan, and bring me word, that I may know their number."
+13 21 3	And Joab said, "May Yahweh add to his people a hundred times as many as they are! Are they not, my lord the king, all of them my lord's servants? Why then does my lord seek this? Why should it become guilt for Israel?"
+13 21 4	But the king's word prevailed against Joab. And Joab went out and went throughout all Israel and came to Jerusalem.
+13 21 5	And Joab gave the number of the census of the people to David. And all Israel was a million one hundred thousand men who drew the sword, and Judah was four hundred and seventy thousand men who drew the sword.
+13 21 6	But Levi and Benjamin he did not count among them, for the king's word was abhorrent to Joab.
+13 21 7	And it was evil in the eyes of God because of this thing, and he struck Israel.
+13 21 8	And David said to God, "I have sinned greatly in that I have done this thing. And now, please, take away the iniquity of your servant, for I have acted very foolishly."
+13 21 9	And Yahweh spoke to Gad, David's seer, saying,
+13 21 10	"Go and speak to David, saying, 'Thus says Yahweh: Three things I hold out to you; choose for yourself one of them, that I may do it to you.'"
+13 21 11	And Gad came to David and said to him, "Thus says Yahweh: 'Take for yourself
+13 21 12	either three years of famine, or three months of being swept away before your adversaries while the sword of your enemies overtakes you, or else three days of the sword of Yahweh, pestilence in the land, and the angel of Yahweh destroying throughout all the territory of Israel.' And now see what answer I shall return to him who sent me."
+13 21 13	And David said to Gad, "I am in great distress. Let me fall, please, into the hand of Yahweh, for his compassions are very many; but let me not fall into the hand of man."
+13 21 14	So Yahweh sent a pestilence on Israel, and seventy thousand men of Israel fell.
+13 21 15	And God sent an angel to Jerusalem to destroy it. But as he was destroying, Yahweh saw, and he relented concerning the evil, and said to the angel who was destroying, "It is enough; now stay your hand." And the angel of Yahweh was standing by the threshing floor of Ornan the Jebusite.
+13 21 16	And David lifted up his eyes and saw the angel of Yahweh standing between earth and the heavens, with his sword drawn in his hand stretched out over Jerusalem. And David and the elders, covered in sackcloth, fell on their faces.
+13 21 17	And David said to God, "Was it not I who said to number the people? It is I who have sinned and done great evil. But these sheep, what have they done? Yahweh my God, please let your hand be against me and against my father's house, but not against your people, that they should be plagued."
+13 21 18	And the angel of Yahweh commanded Gad to say to David that David should go up and raise an altar to Yahweh on the threshing floor of Ornan the Jebusite.
+13 21 19	And David went up at the word of Gad, which he had spoken in the name of Yahweh.
+13 21 20	And Ornan turned and saw the angel, and his four sons who were with him hid themselves. And Ornan was threshing wheat.
+13 21 21	And David came to Ornan, and Ornan looked and saw David and went out from the threshing floor and bowed down to David with his face to the ground.
+13 21 22	And David said to Ornan, "Give me the place of the threshing floor, that I may build on it an altar to Yahweh. Give it to me for the full price, that the plague may be held back from the people."
+13 21 23	And Ornan said to David, "Take it for yourself, and let my lord the king do what is good in his eyes. See, I give the oxen for burnt offerings and the threshing sledges for the wood and the wheat for the grain offering; I give it all."
+13 21 24	And King David said to Ornan, "No, but I will surely buy it for the full price. For I will not take for Yahweh what is yours, nor offer burnt offerings that cost nothing."
+13 21 25	So David gave Ornan for the place six hundred shekels of gold by weight.
+13 21 26	And David built there an altar to Yahweh and offered burnt offerings and peace offerings and called on Yahweh, and he answered him with fire from the heavens on the altar of burnt offering.
+13 21 27	And Yahweh spoke to the angel, and he put his sword back into its sheath.
+13 21 28	At that time, when David saw that Yahweh had answered him at the threshing floor of Ornan the Jebusite, he sacrificed there.
+13 21 29	For the tabernacle of Yahweh, which Moses had made in the wilderness, and the altar of burnt offering were at that time in the high place at Gibeon,
+13 21 30	but David could not go before it to inquire of God, for he was terrified because of the sword of the angel of Yahweh.
+13 22 1	And David said, "This is the house of Yahweh God, and this is the altar of burnt offering for Israel."
+13 22 2	And David said to gather the sojourners who were in the land of Israel, and he appointed stonecutters to cut hewn stones to build the house of God.
+13 22 3	And David prepared iron in abundance for nails for the doors of the gates and for the clamps, and bronze in abundance beyond weighing,
+13 22 4	and cedar timbers without number, for the Sidonians and the Tyrians brought cedar timbers in abundance to David.
+13 22 5	And David said, "Solomon my son is young and tender, and the house that is to be built for Yahweh must be exceedingly great, for a name and for glory throughout all the lands. Let me prepare for it." So David prepared in abundance before his death.
+13 22 6	And he called for Solomon his son and commanded him to build a house for Yahweh, the God of Israel.
+13 22 7	And David said to Solomon his son, "As for me, it was in my heart to build a house to the name of Yahweh my God.
+13 22 8	But the word of Yahweh came to me, saying, 'You have shed blood in abundance and have waged great wars. You shall not build a house to my name, because you have shed much blood on the earth before me.
+13 22 9	Look, a son shall be born to you; he shall be a man of rest. And I will give him rest from all his enemies all around, for Solomon shall be his name, and I will give peace and quiet to Israel in his days.
+13 22 10	He shall build a house to my name. And he shall be to me a son, and I will be to him a father, and I will establish the throne of his kingdom over Israel forever.'
+13 22 11	Now, my son, Yahweh be with you, so that you may prosper and build the house of Yahweh your God, as he has spoken concerning you.
+13 22 12	Only may Yahweh give you insight and understanding, and give you charge over Israel, that you may keep the law of Yahweh your God.
+13 22 13	Then you will prosper, if you are careful to do the statutes and the ordinances that Yahweh commanded Moses for Israel. Be strong and courageous. Do not be afraid, and do not be dismayed.
+13 22 14	And look, in my affliction I have prepared for the house of Yahweh a hundred thousand talents of gold and a million talents of silver, and bronze and iron beyond weighing, for it is in abundance. Timber and stone too I have prepared, and you shall add to them.
+13 22 15	And with you in abundance are workmen, stonecutters, and craftsmen of stone and wood, and every man skilled in every kind of work,
+13 22 16	in gold, silver, bronze, and iron, without number. Arise and do it, and Yahweh be with you!"
+13 22 17	And David commanded all the commanders of Israel to help Solomon his son, saying,
+13 22 18	"Is not Yahweh your God with you? And has he not given you rest all around? For he has given the inhabitants of the land into my hand, and the land is subdued before Yahweh and before his people.
+13 22 19	Now give your heart and your soul to seek Yahweh your God. Arise and build the sanctuary of Yahweh God, so as to bring the ark of the covenant of Yahweh and the holy vessels of God into the house built for the name of Yahweh."
+13 23 1	And David was old and full of days, and he made Solomon his son king over Israel.
+13 23 2	And he gathered all the commanders of Israel and the priests and the Levites.
+13 23 3	And the Levites were numbered from a son of thirty years and upward, and their number by their skulls, of men, was thirty-eight thousand.
+13 23 4	"Of these, twenty-four thousand shall oversee the work of the house of Yahweh, and six thousand shall be officers and judges,
+13 23 5	and four thousand gatekeepers, and four thousand shall praise Yahweh with the instruments that I have made for praise."
+13 23 6	And David divided them into divisions corresponding to the sons of Levi: Gershon, Kohath, and Merari.
+13 23 7	Of the Gershonites: Ladan and Shimei.
+13 23 8	The sons of Ladan: Jehiel the chief, Zetham, and Joel, three.
+13 23 9	The sons of Shimei: Shelomoth, Haziel, and Haran, three. These were the heads of the fathers' houses of Ladan.
+13 23 10	And the sons of Shimei: Jahath, Zina, Jeush, and Beriah. These four were the sons of Shimei.
+13 23 11	And Jahath was the chief, and Zizah the second. But Jeush and Beriah did not have many sons, so they became one father's house, one assignment.
+13 23 12	The sons of Kohath: Amram, Izhar, Hebron, and Uzziel, four.
+13 23 13	The sons of Amram: Aaron and Moses. And Aaron was set apart to sanctify him as most holy, he and his sons forever, to burn incense before Yahweh, to minister to him, and to bless in his name forever.
+13 23 14	But as for Moses the man of God, his sons were named among the tribe of Levi.
+13 23 15	The sons of Moses: Gershom and Eliezer.
+13 23 16	The sons of Gershom: Shebuel the chief.
+13 23 17	And the sons of Eliezer were Rehabiah the chief. And Eliezer had no other sons, but the sons of Rehabiah were very many.
+13 23 18	The sons of Izhar: Shelomith the chief.
+13 23 19	The sons of Hebron: Jeriah the chief, Amariah the second, Jahaziel the third, and Jekameam the fourth.
+13 23 20	The sons of Uzziel: Micah the chief and Isshiah the second.
+13 23 21	The sons of Merari: Mahli and Mushi. The sons of Mahli: Eleazar and Kish.
+13 23 22	And Eleazar died and had no sons, but only daughters; and the sons of Kish, their brothers, took them.
+13 23 23	The sons of Mushi: Mahli, Eder, and Jeremoth, three.
+13 23 24	These were the sons of Levi by their fathers' houses, the heads of the fathers' houses as they were enrolled, by the number of names by their skulls, those doing the work for the service of the house of Yahweh, from a son of twenty years and upward.
+13 23 25	For David said, "Yahweh, the God of Israel, has given rest to his people, and he dwells in Jerusalem forever.
+13 23 26	And so the Levites no longer need to carry the tabernacle or any of its vessels for its service."
+13 23 27	For by the last words of David these were the number of the sons of Levi from a son of twenty years and upward.
+13 23 28	For their station was at the hand of the sons of Aaron for the service of the house of Yahweh, over the courts and the chambers, and the cleansing of every holy thing, and the work of the service of the house of God,
+13 23 29	and the bread of the row, the fine flour for the grain offering, the wafers of unleavened bread, the griddle, the mixing, and every measure of capacity and length,
+13 23 30	and to stand every morning to give thanks and praise to Yahweh, and likewise in the evening,
+13 23 31	and at every offering of burnt offerings to Yahweh on the Sabbaths, the new moons, and the appointed feasts, by number, according to the ordinance concerning them, continually before Yahweh.
+13 23 32	And they shall keep the charge of the tent of meeting and the charge of the holy place and the charge of the sons of Aaron their brothers, for the service of the house of Yahweh.
+13 24 1	And the divisions of the sons of Aaron: The sons of Aaron were Nadab, Abihu, Eleazar, and Ithamar.
+13 24 2	But Nadab and Abihu died before their father and had no sons, so Eleazar and Ithamar served as priests.
+13 24 3	And David, with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar, divided them according to their appointed duties in their service.
+13 24 4	And more chief men were found among the sons of Eleazar than among the sons of Ithamar, and they divided them: of the sons of Eleazar, sixteen heads of fathers' houses, and of the sons of Ithamar, eight, by their fathers' houses.
+13 24 5	And they divided them by lot, these with those, for there were commanders of the sanctuary and commanders of God among both the sons of Eleazar and the sons of Ithamar.
+13 24 6	And Shemaiah the son of Nethanel the scribe, of the Levites, recorded them before the king and the commanders and Zadok the priest and Ahimelech the son of Abiathar and the heads of the fathers' houses of the priests and of the Levites, one father's house taken for Eleazar, and taken, taken for Ithamar.
+13 24 7	And the first lot came out for Jehoiarib, the second for Jedaiah,
+13 24 8	the third for Harim, the fourth for Seorim,
+13 24 9	the fifth for Malchijah, the sixth for Mijamin,
+13 24 10	the seventh for Hakkoz, the eighth for Abijah,
+13 24 11	the ninth for Jeshua, the tenth for Shecaniah,
+13 24 12	the eleventh for Eliashib, the twelfth for Jakim,
+13 24 13	the thirteenth for Huppah, the fourteenth for Jeshebeab,
+13 24 14	the fifteenth for Bilgah, the sixteenth for Immer,
+13 24 15	the seventeenth for Hezir, the eighteenth for Happizzez,
+13 24 16	the nineteenth for Pethahiah, the twentieth for Jehezkel,
+13 24 17	the twenty-first for Jachin, the twenty-second for Gamul,
+13 24 18	the twenty-third for Delaiah, the twenty-fourth for Maaziah.
+13 24 19	These were their appointed duties for their service, to come into the house of Yahweh according to their ordinance by the hand of Aaron their father, as Yahweh, the God of Israel, had commanded him.
+13 24 20	And of the rest of the sons of Levi: of the sons of Amram, Shubael; of the sons of Shubael, Jehdeiah.
+13 24 21	Of Rehabiah: of the sons of Rehabiah, Isshiah the chief.
+13 24 22	Of the Izharites, Shelomoth; of the sons of Shelomoth, Jahath.
+13 24 23	And the sons of Hebron: Jeriah, Amariah the second, Jahaziel the third, Jekameam the fourth.
+13 24 24	The sons of Uzziel, Micah; of the sons of Micah, Shamir.
+13 24 25	The brother of Micah, Isshiah; of the sons of Isshiah, Zechariah.
+13 24 26	The sons of Merari: Mahli and Mushi. The sons of Jaaziah: Beno.
+13 24 27	The sons of Merari: of Jaaziah, Beno, Shoham, Zaccur, and Ibri.
+13 24 28	Of Mahli: Eleazar, who had no sons.
+13 24 29	Of Kish, the sons of Kish: Jerahmeel.
+13 24 30	And the sons of Mushi: Mahli, Eder, and Jerimoth. These were the sons of the Levites by their fathers' houses.
+13 24 31	These also cast lots, corresponding to their brothers the sons of Aaron, before David the king and Zadok and Ahimelech and the heads of the fathers' houses of the priests and of the Levites, the head of the fathers' houses corresponding to his younger brother.
+13 25 1	And David and the commanders of the army set apart for the service the sons of Asaph and of Heman and of Jeduthun, who prophesied with lyres, with harps, and with cymbals. And the number of the men doing the work for their service was:
+13 25 2	Of the sons of Asaph: Zaccur, Joseph, Nethaniah, and Asharelah, the sons of Asaph, under the hand of Asaph, who prophesied under the hands of the king.
+13 25 3	Of Jeduthun, the sons of Jeduthun: Gedaliah, Zeri, Jeshaiah, Shimei, Hashabiah, and Mattithiah, six, under the hands of their father Jeduthun, who prophesied with the lyre in giving thanks and praising Yahweh.
+13 25 4	Of Heman, the sons of Heman: Bukkiah, Mattaniah, Uzziel, Shebuel, Jerimoth, Hananiah, Hanani, Eliathah, Giddalti, Romamti-ezer, Joshbekashah, Mallothi, Hothir, Mahazioth.
+13 25 5	All these were sons of Heman, the king's seer, in the words of God, to lift up the horn. And God gave Heman fourteen sons and three daughters.
+13 25 6	All these were under the hands of their father in the song of the house of Yahweh, with cymbals, harps, and lyres, for the service of the house of God, under the hands of the king. Asaph, Jeduthun, and Heman:
+13 25 7	and their number with their brothers, who were trained in song to Yahweh, all who were skillful, was two hundred and eighty-eight.
+13 25 8	And they cast lots for their duties, small and great alike, teacher as well as pupil.
+13 25 9	And the first lot came out for Asaph, to Joseph; the second to Gedaliah, he and his brothers and his sons, twelve;
+13 25 10	the third to Zaccur, his sons and his brothers, twelve;
+13 25 11	the fourth to Izri, his sons and his brothers, twelve;
+13 25 12	the fifth to Nethaniah, his sons and his brothers, twelve;
+13 25 13	the sixth to Bukkiah, his sons and his brothers, twelve;
+13 25 14	the seventh to Jesharelah, his sons and his brothers, twelve;
+13 25 15	the eighth to Jeshaiah, his sons and his brothers, twelve;
+13 25 16	the ninth to Mattaniah, his sons and his brothers, twelve;
+13 25 17	the tenth to Shimei, his sons and his brothers, twelve;
+13 25 18	the eleventh to Azarel, his sons and his brothers, twelve;
+13 25 19	the twelfth to Hashabiah, his sons and his brothers, twelve;
+13 25 20	the thirteenth to Shubael, his sons and his brothers, twelve;
+13 25 21	the fourteenth to Mattithiah, his sons and his brothers, twelve;
+13 25 22	the fifteenth to Jeremoth, his sons and his brothers, twelve;
+13 25 23	the sixteenth to Hananiah, his sons and his brothers, twelve;
+13 25 24	the seventeenth to Joshbekashah, his sons and his brothers, twelve;
+13 25 25	the eighteenth to Hanani, his sons and his brothers, twelve;
+13 25 26	the nineteenth to Mallothi, his sons and his brothers, twelve;
+13 25 27	the twentieth to Eliathah, his sons and his brothers, twelve;
+13 25 28	the twenty-first to Hothir, his sons and his brothers, twelve;
+13 25 29	the twenty-second to Giddalti, his sons and his brothers, twelve;
+13 25 30	the twenty-third to Mahazioth, his sons and his brothers, twelve;
+13 25 31	the twenty-fourth to Romamti-ezer, his sons and his brothers, twelve.
+13 26 1	As for the divisions of the gatekeepers: of the Korahites, Meshelemiah the son of Kore, of the sons of Asaph.
+13 26 2	And Meshelemiah had sons: Zechariah the firstborn, Jediael the second, Zebadiah the third, Jathniel the fourth,
+13 26 3	Elam the fifth, Jehohanan the sixth, Eliehoenai the seventh.
+13 26 4	And Obed-edom had sons: Shemaiah the firstborn, Jehozabad the second, Joah the third, Sachar the fourth, Nethanel the fifth,
+13 26 5	Ammiel the sixth, Issachar the seventh, Peullethai the eighth, for God blessed him.
+13 26 6	And to Shemaiah his son were born sons who ruled over their fathers' houses, for they were mighty men of valor.
+13 26 7	The sons of Shemaiah: Othni, Rephael, Obed, and Elzabad, his brothers, sons of valor, Elihu and Semachiah.
+13 26 8	All these were of the sons of Obed-edom, they and their sons and their brothers, able men with strength for the service, sixty-two of Obed-edom.
+13 26 9	And Meshelemiah had sons and brothers, sons of valor, eighteen.
+13 26 10	And Hosah, of the sons of Merari, had sons: Shimri the chief (for though he was not the firstborn, his father made him chief),
+13 26 11	Hilkiah the second, Tebaliah the third, Zechariah the fourth. All the sons and brothers of Hosah were thirteen.
+13 26 12	These divisions of the gatekeepers, corresponding to the heads of the men, had duties, as their brothers did, ministering in the house of Yahweh.
+13 26 13	And they cast lots, small and great alike, by their fathers' houses, for each gate.
+13 26 14	And the lot for the east fell to Shelemiah. They cast lots also for Zechariah his son, a counselor with insight, and his lot came out for the north.
+13 26 15	To Obed-edom, the south, and to his sons, the storehouse.
+13 26 16	To Shuppim and to Hosah, the west, with the gate of Shallecheth on the road that goes up, guard corresponding to guard.
+13 26 17	On the east there were six Levites, on the north four each day, on the south four each day, and for the storehouse two by two.
+13 26 18	For the Parbar on the west, there were four at the road and two at the Parbar.
+13 26 19	These were the divisions of the gatekeepers among the sons of the Korahites and the sons of Merari.
+13 26 20	And of the Levites, Ahijah was over the treasuries of the house of God and the treasuries of the dedicated things.
+13 26 21	The sons of Ladan, the sons of the Gershonites belonging to Ladan, heads of the fathers' houses of Ladan the Gershonite: Jehieli.
+13 26 22	The sons of Jehieli, Zetham and Joel his brother, were over the treasuries of the house of Yahweh.
+13 26 23	Of the Amramites, the Izharites, the Hebronites, and the Uzzielites:
+13 26 24	and Shebuel the son of Gershom, son of Moses, was leader over the treasuries.
+13 26 25	And his brothers: of Eliezer were Rehabiah his son, and Jeshaiah his son, and Joram his son, and Zichri his son, and Shelomoth his son.
+13 26 26	This Shelomoth and his brothers were over all the treasuries of the dedicated things that David the king and the heads of the fathers' houses, the commanders of thousands and of hundreds, and the commanders of the army had dedicated.
+13 26 27	From the wars and from the spoil they dedicated gifts to strengthen the house of Yahweh.
+13 26 28	And all that Samuel the seer, and Saul the son of Kish, and Abner the son of Ner, and Joab the son of Zeruiah had dedicated, everyone who dedicated anything, was under the hand of Shelomith and his brothers.
+13 26 29	Of the Izharites, Chenaniah and his sons were for the outer work over Israel, as officers and judges.
+13 26 30	Of the Hebronites, Hashabiah and his brothers, sons of valor, one thousand seven hundred, had the oversight of Israel beyond the Jordan westward, for all the work of Yahweh and for the service of the king.
+13 26 31	Of the Hebronites, Jerijah was chief of the Hebronites by their generations, by fathers. In the fortieth year of David's reign they were sought out, and mighty men of valor were found among them at Jazer of Gilead.
+13 26 32	And his brothers, sons of valor, were two thousand seven hundred heads of fathers' houses. And King David appointed them over the Reubenites, the Gadites, and the half tribe of the Manassites, for every matter of God and matter of the king.
+13 27 1	And the sons of Israel according to their number, the heads of fathers' houses, the commanders of thousands and of hundreds, and their officers who served the king in every matter of the divisions that came in and went out month by month throughout all the months of the year, each division twenty-four thousand:
+13 27 2	Over the first division for the first month was Jashobeam the son of Zabdiel, and in his division were twenty-four thousand.
+13 27 3	He was of the sons of Perez, the chief of all the commanders of the armies for the first month.
+13 27 4	Over the division of the second month was Dodai the Ahohite, and his division, and Mikloth the leader, and in his division were twenty-four thousand.
+13 27 5	The third commander of the army, for the third month, was Benaiah the son of Jehoiada the priest, as chief, and in his division were twenty-four thousand.
+13 27 6	This is the Benaiah who was a mighty man of the thirty and over the thirty, and in his division was Ammizabad his son.
+13 27 7	The fourth, for the fourth month, was Asahel the brother of Joab, and Zebadiah his son after him, and in his division were twenty-four thousand.
+13 27 8	The fifth, for the fifth month, was the commander Shamhuth the Izrahite, and in his division were twenty-four thousand.
+13 27 9	The sixth, for the sixth month, was Ira the son of Ikkesh the Tekoite, and in his division were twenty-four thousand.
+13 27 10	The seventh, for the seventh month, was Helez the Pelonite, of the sons of Ephraim, and in his division were twenty-four thousand.
+13 27 11	The eighth, for the eighth month, was Sibbecai the Hushathite, of the Zerahites, and in his division were twenty-four thousand.
+13 27 12	The ninth, for the ninth month, was Abiezer of Anathoth, a Benjaminite, and in his division were twenty-four thousand.
+13 27 13	The tenth, for the tenth month, was Maharai of Netophah, of the Zerahites, and in his division were twenty-four thousand.
+13 27 14	The eleventh, for the eleventh month, was Benaiah of Pirathon, of the sons of Ephraim, and in his division were twenty-four thousand.
+13 27 15	The twelfth, for the twelfth month, was Heldai the Netophathite, of Othniel, and in his division were twenty-four thousand.
+13 27 16	And over the tribes of Israel: for the Reubenites, Eliezer the son of Zichri was leader; for the Simeonites, Shephatiah the son of Maacah;
+13 27 17	for Levi, Hashabiah the son of Kemuel; for Aaron, Zadok;
+13 27 18	for Judah, Elihu, one of David's brothers; for Issachar, Omri the son of Michael;
+13 27 19	for Zebulun, Ishmaiah the son of Obadiah; for Naphtali, Jerimoth the son of Azriel;
+13 27 20	for the sons of Ephraim, Hoshea the son of Azaziah; for the half tribe of Manasseh, Joel the son of Pedaiah;
+13 27 21	for the half of Manasseh in Gilead, Iddo the son of Zechariah; for Benjamin, Jaasiel the son of Abner;
+13 27 22	for Dan, Azarel the son of Jeroham. These were the commanders of the tribes of Israel.
+13 27 23	But David did not take their number from a son of twenty years and under, for Yahweh had said he would make Israel as many as the stars of the heavens.
+13 27 24	Joab the son of Zeruiah began to count, but he did not finish. And wrath came on Israel for this, and the number was not entered in the number of the acts of the days of King David.
+13 27 25	And over the king's treasuries was Azmaveth the son of Adiel. And over the treasuries in the country, in the cities, in the villages, and in the towers was Jonathan the son of Uzziah.
+13 27 26	And over those who did the work of the field for the tilling of the ground was Ezri the son of Chelub.
+13 27 27	And over the vineyards was Shimei the Ramathite. And over what was in the vineyards for the stores of wine was Zabdi the Shiphmite.
+13 27 28	And over the olive trees and the sycamore trees that were in the Shephelah was Baal-hanan the Gederite. And over the stores of oil was Joash.
+13 27 29	And over the cattle that grazed in Sharon was Shitrai the Sharonite. And over the cattle in the valleys was Shaphat the son of Adlai.
+13 27 30	And over the camels was Obil the Ishmaelite. And over the female donkeys was Jehdeiah the Meronothite.
+13 27 31	And over the flocks was Jaziz the Hagrite. All these were commanders of the property that belonged to King David.
+13 27 32	And Jonathan, David's uncle, was a counselor, a man of understanding and a scribe. And Jehiel the son of Hachmoni was with the king's sons.
+13 27 33	And Ahithophel was the king's counselor, and Hushai the Archite was the king's friend.
+13 27 34	And after Ahithophel was Jehoiada the son of Benaiah, and Abiathar. And Joab was commander of the king's army.
+13 28 1	And David assembled at Jerusalem all the commanders of Israel, the commanders of the tribes, and the commanders of the divisions that served the king, and the commanders of thousands, and the commanders of hundreds, and the commanders of all the property and livestock of the king and of his sons, together with the eunuchs and the mighty men and every mighty man of valor.
+13 28 2	And David the king rose to his feet and said, "Hear me, my brothers and my people. As for me, it was in my heart to build a house of rest for the ark of the covenant of Yahweh and for the footstool of our God, and I made preparations to build.
+13 28 3	But God said to me, 'You shall not build a house to my name, for you are a man of wars and have shed blood.'
+13 28 4	Yet Yahweh, the God of Israel, chose me out of all my father's house to be king over Israel forever. For he chose Judah as leader, and in the house of Judah my father's house, and among the sons of my father he took pleasure in me to make me king over all Israel.
+13 28 5	And of all my sons (for Yahweh has given me many sons) he has chosen Solomon my son to sit on the throne of the kingdom of Yahweh over Israel.
+13 28 6	And he said to me, 'Solomon your son, he shall build my house and my courts, for I have chosen him to be my son, and I will be his father.
+13 28 7	And I will establish his kingdom forever if he is strong to do my commandments and my ordinances, as at this day.'
+13 28 8	And now, in the sight of all Israel, the assembly of Yahweh, and in the ears of our God, keep and seek all the commandments of Yahweh your God, that you may possess this good land and leave it as an inheritance to your sons after you forever.
+13 28 9	And you, Solomon my son, know the God of your father and serve him with a whole heart and with a willing soul, for Yahweh searches all hearts and understands every intent of the thoughts. If you seek him, he will be found by you; but if you forsake him, he will cast you off forever.
+13 28 10	See now, for Yahweh has chosen you to build a house for the sanctuary. Be strong and do it."
+13 28 11	And David gave Solomon his son the pattern of the porch, and of its houses, its treasuries, its upper rooms, its inner chambers, and of the house of the mercy seat,
+13 28 12	and the pattern of all that he had in mind for the courts of the house of Yahweh, and for all the chambers around, for the treasuries of the house of God, and for the treasuries of the dedicated things,
+13 28 13	and for the divisions of the priests and of the Levites, and for all the work of the service of the house of Yahweh, and for all the vessels of the service of the house of Yahweh,
+13 28 14	for the gold, by weight of gold, for all vessels of each service; for all the vessels of silver by weight, for all vessels of each service;
+13 28 15	and the weight for the lampstands of gold and their lamps of gold, by the weight of each lampstand and its lamps; and for the lampstands of silver by weight, for each lampstand and its lamps, according to the use of each lampstand;
+13 28 16	and the gold by weight for the tables of the row, for each table, and silver for the tables of silver,
+13 28 17	and the forks, the basins, and the pitchers of pure gold; and for the golden bowls by weight for each bowl, and for the silver bowls by weight for each bowl;
+13 28 18	and for the altar of incense refined gold by weight; and for the pattern of the chariot, the cherubim of gold that spread their wings and covered the ark of the covenant of Yahweh.
+13 28 19	"All this in writing from the hand of Yahweh upon me; he made me understand all the works of the pattern."
+13 28 20	And David said to Solomon his son, "Be strong and courageous and do it. Do not be afraid and do not be dismayed, for Yahweh God, my God, is with you. He will not leave you or forsake you until all the work for the service of the house of Yahweh is finished.
+13 28 21	And look, the divisions of the priests and the Levites are for all the service of the house of God. And with you in all the work will be every willing man who has skill for any kind of service, and the commanders and all the people will be wholly at your command."
+13 29 1	And David the king said to all the assembly, "Solomon my son, the one whom God has chosen, is young and tender, and the work is great, for the palace is not for man but for Yahweh God.
+13 29 2	And with all my strength I have prepared for the house of my God the gold for the things of gold, the silver for the things of silver, the bronze for the things of bronze, the iron for the things of iron, and wood for the things of wood, onyx stones and stones for setting, stones of antimony and of various colors, all sorts of precious stones, and marble in abundance.
+13 29 3	And moreover, because I delight in the house of my God, I have a treasure of my own of gold and silver, and I give it to the house of my God, over and above all that I have prepared for the holy house:
+13 29 4	three thousand talents of gold, of the gold of Ophir, and seven thousand talents of refined silver, for overlaying the walls of the houses,
+13 29 5	gold for the things of gold and silver for the things of silver, and for all the work by the hand of craftsmen. Who then is willing to fill his hand today for Yahweh?"
+13 29 6	Then the commanders of fathers' houses and the commanders of the tribes of Israel and the commanders of thousands and of hundreds, with the commanders over the king's work, offered willingly.
+13 29 7	And they gave for the service of the house of God five thousand talents of gold and ten thousand darics, ten thousand talents of silver, eighteen thousand talents of bronze, and a hundred thousand talents of iron.
+13 29 8	And whoever had stones gave them to the treasury of the house of Yahweh, into the hand of Jehiel the Gershonite.
+13 29 9	And the people rejoiced because they had offered willingly, for with a whole heart they had offered willingly to Yahweh. And David the king also rejoiced with great joy.
+13 29 10	And David blessed Yahweh in the sight of all the assembly. And David said, "Blessed are you, Yahweh, the God of Israel our father, from everlasting to everlasting.
+13 29 11	Yours, Yahweh, is the greatness and the might and the glory and the victory and the majesty, for all that is in the heavens and in the earth is yours. Yours, Yahweh, is the kingdom, and you are exalted as head over all.
+13 29 12	And riches and honor come from before you, and you rule over all. And in your hand are power and might, and in your hand it is to make great and to give strength to all.
+13 29 13	And now, our God, we give thanks to you and praise the name of your glory.
+13 29 14	But who am I, and who is my people, that we should be able to offer willingly like this? For all things are from you, and from your hand we have given to you.
+13 29 15	For we are sojourners before you and settlers, as all our fathers were. Our days on the earth are like a shadow, and there is no hope.
+13 29 16	Yahweh our God, all this abundance that we have prepared to build you a house for your holy name is from your hand, and all of it is yours.
+13 29 17	And I know, my God, that you test the heart and take pleasure in uprightness. As for me, in the uprightness of my heart I have willingly offered all these things, and now I have seen your people, who are present here, offering willingly to you with joy.
+13 29 18	Yahweh, the God of Abraham, Isaac, and Israel, our fathers, keep this forever in the intent of the thoughts of the heart of your people, and direct their heart toward you.
+13 29 19	And give to Solomon my son a whole heart to keep your commandments, your testimonies, and your statutes, and to do all, and to build the palace for which I have made preparation."
+13 29 20	And David said to all the assembly, "Bless now Yahweh your God." And all the assembly blessed Yahweh, the God of their fathers, and bowed their heads and bowed down to Yahweh and to the king.
+13 29 21	And they sacrificed sacrifices to Yahweh, and on the next day offered burnt offerings to Yahweh, a thousand bulls, a thousand rams, and a thousand lambs, with their drink offerings, and sacrifices in abundance for all Israel.
+13 29 22	And they ate and drank before Yahweh on that day with great joy. And they made Solomon the son of David king a second time, and they anointed him for Yahweh as leader, and Zadok as priest.
+13 29 23	And Solomon sat on the throne of Yahweh as king in place of David his father, and he prospered, and all Israel listened to him.
+13 29 24	And all the commanders and the mighty men, and also all the sons of King David, gave their hand under Solomon the king.
+13 29 25	And Yahweh made Solomon exceedingly great in the sight of all Israel and bestowed on him such royal majesty as had not been on any king before him over Israel.
+13 29 26	So David the son of Jesse reigned over all Israel.
+13 29 27	And the days that he reigned over Israel were forty years. He reigned seven years in Hebron and thirty-three years in Jerusalem.
+13 29 28	And he died at a good old age, full of days, riches, and honor. And Solomon his son reigned in his place.
+13 29 29	And the acts of David the king, first and last, look, they are written in the words of Samuel the seer, and in the words of Nathan the prophet, and in the words of Gad the seer,
+13 29 30	with all his reign and his might and the times that passed over him and over Israel and over all the kingdoms of the lands.
 40 1 1	The book of the genealogy of Jesus Christ, the son of David, the son of Abraham.
 40 1 2	Abraham fathered Isaac, and Isaac fathered Jacob, and Jacob fathered Judah and his brothers,
 40 1 3	and Judah fathered Perez and Zerah by Tamar, and Perez fathered Hezron, and Hezron fathered Ram,
