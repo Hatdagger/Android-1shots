@@ -1,0 +1,496 @@
+1 1 1	In the beginning God created the heavens and the earth.
+1 1 2	And the earth was formless and empty, and darkness was over the face of the deep, and the Spirit of God was hovering over the face of the waters.
+1 1 3	And God said, "Let there be light," and there was light.
+1 1 4	And God saw the light, that it was good; and God separated the light from the darkness.
+1 1 5	And God called the light Day, and the darkness he called Night. And there was evening and there was morning, one day.
+1 1 6	And God said, "Let there be an expanse in the midst of the waters, and let it separate waters from waters."
+1 1 7	And God made the expanse and separated the waters which were under the expanse from the waters which were above the expanse. And it was so.
+1 1 8	And God called the expanse Heavens. And there was evening and there was morning, a second day.
+1 1 9	And God said, "Let the waters under the heavens be gathered to one place, and let the dry land appear." And it was so.
+1 1 10	And God called the dry land Earth, and the gathering of the waters he called Seas. And God saw that it was good.
+1 1 11	And God said, "Let the earth sprout vegetation: plants yielding seed, and fruit trees bearing fruit according to their kind, whose seed is in it, on the earth." And it was so.
+1 1 12	And the earth brought forth vegetation: plants yielding seed according to their kind, and trees bearing fruit whose seed is in it, according to their kind. And God saw that it was good.
+1 1 13	And there was evening and there was morning, a third day.
+1 1 14	And God said, "Let there be lights in the expanse of the heavens to separate the day from the night, and let them be for signs and for appointed times, and for days and years;
+1 1 15	and let them be for lights in the expanse of the heavens to give light on the earth." And it was so.
+1 1 16	And God made the two great lights, the greater light to rule the day and the lesser light to rule the night, and the stars.
+1 1 17	And God set them in the expanse of the heavens to give light on the earth,
+1 1 18	and to rule over the day and over the night, and to separate the light from the darkness. And God saw that it was good.
+1 1 19	And there was evening and there was morning, a fourth day.
+1 1 20	And God said, "Let the waters swarm with swarms of living creatures, and let birds fly above the earth across the face of the expanse of the heavens."
+1 1 21	And God created the great sea creatures and every living creature that moves, with which the waters swarmed, according to their kind, and every winged bird according to its kind. And God saw that it was good.
+1 1 22	And God blessed them, saying, "Be fruitful and multiply and fill the waters in the seas, and let the birds multiply on the earth."
+1 1 23	And there was evening and there was morning, a fifth day.
+1 1 24	And God said, "Let the earth bring forth living creatures according to their kind: livestock and creeping things and beasts of the earth according to their kind." And it was so.
+1 1 25	And God made the beasts of the earth according to their kind, and the livestock according to their kind, and every creeping thing of the ground according to its kind. And God saw that it was good.
+1 1 26	And God said, "Let us make man in our image, according to our likeness; and let them have dominion over the fish of the sea and over the birds of the heavens and over the livestock and over all the earth and over every creeping thing that creeps on the earth."
+1 1 27	And God created man in his image; in the image of God he created him; male and female he created them.
+1 1 28	And God blessed them, and God said to them, "Be fruitful and multiply, and fill the earth and subdue it, and have dominion over the fish of the sea and over the birds of the heavens and over every living thing that creeps on the earth."
+1 1 29	And God said, "Look, I have given you every plant yielding seed that is on the face of all the earth, and every tree in which is the fruit of a tree yielding seed. To you it shall be for food.
+1 1 30	And to every beast of the earth and to every bird of the heavens and to everything that creeps on the earth, in which there is a living soul, I have given every green plant for food." And it was so.
+1 1 31	And God saw everything that he had made, and look, it was very good. And there was evening and there was morning, the sixth day.
+1 2 1	And the heavens and the earth were finished, and all their host.
+1 2 2	And on the seventh day God finished his work which he had made, and he rested on the seventh day from all his work which he had made.
+1 2 3	And God blessed the seventh day and made it holy, because on it he rested from all his work which God had created and made.
+1 2 4	These are the generations of the heavens and the earth when they were created, in the day that Yahweh God made earth and heavens.
+1 2 5	Now no shrub of the field was yet in the earth, and no plant of the field had yet sprouted, for Yahweh God had not caused it to rain on the earth, and there was no man to work the ground;
+1 2 6	but a mist went up from the earth and watered the whole face of the ground.
+1 2 7	And Yahweh God formed the man of dust from the ground, and breathed into his nostrils the breath of life, and the man became a living soul.
+1 2 8	And Yahweh God planted a garden in Eden, in the east, and there he put the man whom he had formed.
+1 2 9	And out of the ground Yahweh God made to grow every tree that is pleasant to the sight and good for food, and the tree of life in the midst of the garden, and the tree of the knowledge of good and evil.
+1 2 10	And a river went out of Eden to water the garden, and from there it divided and became four heads.
+1 2 11	The name of the first is Pishon; it is the one that goes around the whole land of Havilah, where there is gold.
+1 2 12	And the gold of that land is good; bdellium and the onyx stone are there.
+1 2 13	And the name of the second river is Gihon; it is the one that goes around the whole land of Cush.
+1 2 14	And the name of the third river is Tigris; it is the one that goes east of Assyria. And the fourth river is the Euphrates.
+1 2 15	And Yahweh God took the man and put him in the garden of Eden to work it and to keep it.
+1 2 16	And Yahweh God commanded the man, saying, "From every tree of the garden you may surely eat;
+1 2 17	but from the tree of the knowledge of good and evil you shall not eat from it, for in the day that you eat from it you shall surely die."
+1 2 18	And Yahweh God said, "It is not good for the man to be alone; I will make for him a helper corresponding to him."
+1 2 19	And out of the ground Yahweh God formed every beast of the field and every bird of the heavens, and brought them to the man to see what he would call them; and whatever the man called each living creature, that was its name.
+1 2 20	And the man gave names to all the livestock and to the birds of the heavens and to every beast of the field. But for Adam there was not found a helper corresponding to him.
+1 2 21	And Yahweh God caused a deep sleep to fall on the man, and he slept; and he took one of his ribs and closed up the flesh in its place.
+1 2 22	And Yahweh God built the rib which he had taken from the man into a woman, and brought her to the man.
+1 2 23	And the man said, "This at last is bone of my bones and flesh of my flesh; this one shall be called Woman, because from Man this one was taken."
+1 2 24	Therefore a man shall leave his father and his mother and cling to his wife, and they shall become one flesh.
+1 2 25	And the two of them were naked, the man and his wife, and they were not ashamed.
+1 3 1	Now the serpent was more crafty than any beast of the field which Yahweh God had made. And he said to the woman, "Has God really said, 'You shall not eat from any tree of the garden'?"
+1 3 2	And the woman said to the serpent, "From the fruit of the trees of the garden we may eat;
+1 3 3	but from the fruit of the tree which is in the midst of the garden, God has said, 'You shall not eat from it, nor shall you touch it, lest you die.'"
+1 3 4	And the serpent said to the woman, "You shall not surely die.
+1 3 5	For God knows that in the day you eat from it your eyes will be opened, and you will be like God, knowing good and evil."
+1 3 6	And the woman saw that the tree was good for food, and that it was a delight to the eyes, and that the tree was desirable to make one wise; and she took from its fruit and ate, and she also gave to her husband with her, and he ate.
+1 3 7	And the eyes of both of them were opened, and they knew that they were naked; and they sewed fig leaves together and made themselves loincloths.
+1 3 8	And they heard the sound of Yahweh God walking in the garden in the wind of the day, and the man and his wife hid themselves from the presence of Yahweh God among the trees of the garden.
+1 3 9	And Yahweh God called to the man and said to him, "Where are you?"
+1 3 10	And he said, "I heard your sound in the garden, and I was afraid, because I was naked; and I hid myself."
+1 3 11	And he said, "Who told you that you were naked? Have you eaten from the tree from which I commanded you not to eat?"
+1 3 12	And the man said, "The woman whom you gave to be with me, she gave me from the tree, and I ate."
+1 3 13	And Yahweh God said to the woman, "What is this that you have done?" And the woman said, "The serpent deceived me, and I ate."
+1 3 14	And Yahweh God said to the serpent, "Because you have done this, cursed are you above all livestock and above every beast of the field; on your belly you shall go, and dust you shall eat all the days of your life.
+1 3 15	And I will put enmity between you and the woman, and between your seed and her seed; he shall bruise your head, and you shall bruise his heel."
+1 3 16	To the woman he said, "I will greatly multiply your pain and your conception; in pain you shall bear children. And your desire shall be for your husband, and he shall rule over you."
+1 3 17	And to Adam he said, "Because you have listened to the voice of your wife and have eaten from the tree of which I commanded you, saying, 'You shall not eat from it,' cursed is the ground because of you; in pain you shall eat from it all the days of your life.
+1 3 18	And thorns and thistles it shall sprout for you, and you shall eat the plants of the field.
+1 3 19	By the sweat of your face you shall eat bread, until you return to the ground, for out of it you were taken; for you are dust, and to dust you shall return."
+1 3 20	And the man called his wife's name Eve, because she was the mother of all living.
+1 3 21	And Yahweh God made for Adam and for his wife garments of skin and clothed them.
+1 3 22	And Yahweh God said, "Look, the man has become like one of us, knowing good and evil. And now, lest he reach out his hand and take also from the tree of life and eat, and live forever—"
+1 3 23	so Yahweh God sent him out from the garden of Eden to work the ground from which he was taken.
+1 3 24	And he drove out the man; and at the east of the garden of Eden he placed the cherubim and the flame of the sword that turned every way, to guard the way to the tree of life.
+1 4 1	And the man knew Eve his wife, and she conceived and bore Cain, and she said, "I have gotten a man with Yahweh."
+1 4 2	And again she bore his brother Abel. And Abel was a keeper of sheep, and Cain was a worker of the ground.
+1 4 3	And in the course of time Cain brought from the fruit of the ground an offering to Yahweh.
+1 4 4	And Abel, he also brought from the firstborn of his flock and from their fat. And Yahweh looked with favor on Abel and on his offering,
+1 4 5	but on Cain and on his offering he did not look with favor. And Cain was very angry, and his face fell.
+1 4 6	And Yahweh said to Cain, "Why are you angry, and why has your face fallen?
+1 4 7	If you do well, will there not be a lifting up? And if you do not do well, sin is crouching at the door; and its desire is for you, but you must rule over it."
+1 4 8	And Cain spoke to Abel his brother. And when they were in the field, Cain rose up against Abel his brother and killed him.
+1 4 9	And Yahweh said to Cain, "Where is Abel your brother?" And he said, "I do not know. Am I my brother's keeper?"
+1 4 10	And he said, "What have you done? The voice of your brother's blood is crying to me from the ground.
+1 4 11	And now cursed are you from the ground, which has opened its mouth to receive your brother's blood from your hand.
+1 4 12	When you work the ground, it shall no longer yield its strength to you. A wanderer and a fugitive you shall be on the earth."
+1 4 13	And Cain said to Yahweh, "My iniquity is greater than I can bear.
+1 4 14	Look, you have driven me today from the face of the ground, and from your face I shall be hidden. And I shall be a wanderer and a fugitive on the earth, and whoever finds me will kill me."
+1 4 15	And Yahweh said to him, "Therefore whoever kills Cain, vengeance shall be taken on him sevenfold." And Yahweh put a sign on Cain, so that no one who found him would strike him.
+1 4 16	And Cain went out from the presence of Yahweh and dwelt in the land of Nod, east of Eden.
+1 4 17	And Cain knew his wife, and she conceived and bore Enoch. And he was building a city, and he called the name of the city after the name of his son, Enoch.
+1 4 18	And to Enoch was born Irad, and Irad fathered Mehujael, and Mehujael fathered Methushael, and Methushael fathered Lamech.
+1 4 19	And Lamech took for himself two wives. The name of the one was Adah, and the name of the second Zillah.
+1 4 20	And Adah bore Jabal; he was the father of those who dwell in tents and have livestock.
+1 4 21	And his brother's name was Jubal; he was the father of all who handle the lyre and pipe.
+1 4 22	And Zillah, she also bore Tubal-cain, a forger of every cutting instrument of bronze and iron. And the sister of Tubal-cain was Naamah.
+1 4 23	And Lamech said to his wives, "Adah and Zillah, hear my voice; wives of Lamech, give ear to my word: for I have killed a man for wounding me, and a young man for striking me.
+1 4 24	If Cain is avenged sevenfold, then Lamech seventy-sevenfold."
+1 4 25	And Adam knew his wife again, and she bore a son and called his name Seth, "for God has appointed for me another seed in place of Abel, because Cain killed him."
+1 4 26	And to Seth, to him also a son was born, and he called his name Enosh. At that time people began to call on the name of Yahweh.
+1 5 1	This is the book of the generations of Adam. In the day that God created man, in the likeness of God he made him.
+1 5 2	Male and female he created them, and he blessed them and called their name Man in the day they were created.
+1 5 3	And Adam lived one hundred thirty years, and fathered a son in his likeness, according to his image, and called his name Seth.
+1 5 4	And the days of Adam after he fathered Seth were eight hundred years, and he fathered sons and daughters.
+1 5 5	And all the days that Adam lived were nine hundred thirty years, and he died.
+1 5 6	And Seth lived one hundred five years, and fathered Enosh.
+1 5 7	And Seth lived after he fathered Enosh eight hundred seven years, and fathered sons and daughters.
+1 5 8	And all the days of Seth were nine hundred twelve years, and he died.
+1 5 9	And Enosh lived ninety years, and fathered Kenan.
+1 5 10	And Enosh lived after he fathered Kenan eight hundred fifteen years, and fathered sons and daughters.
+1 5 11	And all the days of Enosh were nine hundred five years, and he died.
+1 5 12	And Kenan lived seventy years, and fathered Mahalalel.
+1 5 13	And Kenan lived after he fathered Mahalalel eight hundred forty years, and fathered sons and daughters.
+1 5 14	And all the days of Kenan were nine hundred ten years, and he died.
+1 5 15	And Mahalalel lived sixty-five years, and fathered Jared.
+1 5 16	And Mahalalel lived after he fathered Jared eight hundred thirty years, and fathered sons and daughters.
+1 5 17	And all the days of Mahalalel were eight hundred ninety-five years, and he died.
+1 5 18	And Jared lived one hundred sixty-two years, and fathered Enoch.
+1 5 19	And Jared lived after he fathered Enoch eight hundred years, and fathered sons and daughters.
+1 5 20	And all the days of Jared were nine hundred sixty-two years, and he died.
+1 5 21	And Enoch lived sixty-five years, and fathered Methuselah.
+1 5 22	And Enoch walked with God after he fathered Methuselah three hundred years, and fathered sons and daughters.
+1 5 23	And all the days of Enoch were three hundred sixty-five years.
+1 5 24	And Enoch walked with God, and he was not, for God took him.
+1 5 25	And Methuselah lived one hundred eighty-seven years, and fathered Lamech.
+1 5 26	And Methuselah lived after he fathered Lamech seven hundred eighty-two years, and fathered sons and daughters.
+1 5 27	And all the days of Methuselah were nine hundred sixty-nine years, and he died.
+1 5 28	And Lamech lived one hundred eighty-two years, and fathered a son.
+1 5 29	And he called his name Noah, saying, "This one will comfort us from our work and from the pain of our hands, from the ground which Yahweh has cursed."
+1 5 30	And Lamech lived after he fathered Noah five hundred ninety-five years, and fathered sons and daughters.
+1 5 31	And all the days of Lamech were seven hundred seventy-seven years, and he died.
+1 5 32	And Noah was five hundred years old, and Noah fathered Shem, Ham, and Japheth.
+1 6 1	And when man began to multiply on the face of the ground, and daughters were born to them,
+1 6 2	the sons of God saw the daughters of man, that they were beautiful, and they took for themselves wives from all whom they chose.
+1 6 3	And Yahweh said, "My Spirit shall not strive with man forever, for he also is flesh; and his days shall be one hundred twenty years."
+1 6 4	The Nephilim were on the earth in those days, and also afterward, when the sons of God came in to the daughters of man and they bore children to them. These were the mighty men who were of old, the men of renown.
+1 6 5	And Yahweh saw that the wickedness of man was great on the earth, and that every intention of the thoughts of his heart was only evil all the day.
+1 6 6	And Yahweh regretted that he had made man on the earth, and he was grieved to his heart.
+1 6 7	And Yahweh said, "I will blot out man whom I have created from the face of the ground, from man to livestock to creeping things and to the birds of the heavens, for I regret that I have made them."
+1 6 8	But Noah found favor in the eyes of Yahweh.
+1 6 9	These are the generations of Noah. Noah was a righteous man, blameless he was in his generations; Noah walked with God.
+1 6 10	And Noah fathered three sons: Shem, Ham, and Japheth.
+1 6 11	And the earth was corrupt before God, and the earth was filled with violence.
+1 6 12	And God saw the earth, and look, it was corrupt, for all flesh had corrupted its way on the earth.
+1 6 13	And God said to Noah, "The end of all flesh has come before me, for the earth is filled with violence because of them; and look, I am about to destroy them with the earth.
+1 6 14	Make for yourself an ark of gopher wood. Make rooms in the ark, and cover it inside and outside with pitch.
+1 6 15	And this is how you shall make it: the length of the ark three hundred cubits, its breadth fifty cubits, and its height thirty cubits.
+1 6 16	A roof you shall make for the ark, and finish it to a cubit above; and the door of the ark you shall set in its side. With lower, second, and third decks you shall make it.
+1 6 17	And I, look, I am bringing the flood of waters on the earth, to destroy all flesh in which is the breath of life from under the heavens. Everything that is on the earth shall perish.
+1 6 18	But I will establish my covenant with you; and you shall come into the ark, you and your sons and your wife and your sons' wives with you.
+1 6 19	And of every living thing, of all flesh, two of each you shall bring into the ark, to keep them alive with you; they shall be male and female.
+1 6 20	Of the birds according to their kind, and of the livestock according to their kind, of every creeping thing of the ground according to its kind, two of each shall come to you to keep them alive.
+1 6 21	And you, take for yourself of all food that is eaten, and gather it to yourself; and it shall be food for you and for them."
+1 6 22	And Noah did according to all that God commanded him; so he did.
+1 7 1	And Yahweh said to Noah, "Go into the ark, you and all your household, for I have seen you to be righteous before me in this generation.
+1 7 2	Of every clean animal you shall take with you seven pairs, a male and his mate; and of the animals that are not clean, two, a male and his mate;
+1 7 3	also of the birds of the heavens seven pairs, male and female, to keep seed alive on the face of all the earth.
+1 7 4	For in seven more days I will cause it to rain on the earth forty days and forty nights, and I will blot out every living thing that I have made from the face of the ground."
+1 7 5	And Noah did according to all that Yahweh commanded him.
+1 7 6	And Noah was six hundred years old when the flood of waters came on the earth.
+1 7 7	And Noah and his sons and his wife and his sons' wives with him went into the ark because of the waters of the flood.
+1 7 8	Of the clean animals and of the animals that are not clean, and of the birds, and of everything that creeps on the ground,
+1 7 9	two by two they went in to Noah into the ark, male and female, as God had commanded Noah.
+1 7 10	And after the seven days the waters of the flood were on the earth.
+1 7 11	In the six hundredth year of Noah's life, in the second month, on the seventeenth day of the month, on that day all the fountains of the great deep burst open, and the windows of the heavens were opened.
+1 7 12	And the rain was on the earth forty days and forty nights.
+1 7 13	On that very day Noah and Shem and Ham and Japheth, the sons of Noah, and Noah's wife and the three wives of his sons with them, went into the ark,
+1 7 14	they and every beast according to its kind, and all the livestock according to their kind, and every creeping thing that creeps on the earth according to its kind, and every bird according to its kind, every bird, every winged thing.
+1 7 15	And they went in to Noah into the ark, two by two of all flesh in which is the breath of life.
+1 7 16	And those that went in, male and female of all flesh, went in as God had commanded him. And Yahweh shut him in.
+1 7 17	And the flood was on the earth forty days, and the waters increased and lifted up the ark, and it rose above the earth.
+1 7 18	And the waters prevailed and increased greatly on the earth, and the ark went on the face of the waters.
+1 7 19	And the waters prevailed exceedingly on the earth, and all the high mountains under all the heavens were covered.
+1 7 20	Fifteen cubits upward the waters prevailed, and the mountains were covered.
+1 7 21	And all flesh that moved on the earth perished, birds and livestock and beasts and every swarming thing that swarms on the earth, and all mankind.
+1 7 22	Everything in whose nostrils was the breath of the spirit of life, of all that was on the dry land, died.
+1 7 23	And he blotted out every living thing that was on the face of the ground, from man to livestock to creeping things and to the birds of the heavens; they were blotted out from the earth. Only Noah was left, and those who were with him in the ark.
+1 7 24	And the waters prevailed on the earth one hundred fifty days.
+1 8 1	And God remembered Noah and all the beasts and all the livestock that were with him in the ark. And God made a wind pass over the earth, and the waters subsided.
+1 8 2	And the fountains of the deep and the windows of the heavens were closed, and the rain from the heavens was restrained.
+1 8 3	And the waters receded from the earth, going and receding, and the waters decreased at the end of one hundred fifty days.
+1 8 4	And the ark came to rest in the seventh month, on the seventeenth day of the month, on the mountains of Ararat.
+1 8 5	And the waters went on decreasing until the tenth month; in the tenth month, on the first of the month, the tops of the mountains were seen.
+1 8 6	And at the end of forty days Noah opened the window of the ark which he had made,
+1 8 7	and he sent out the raven, and it went out, going back and forth until the waters had dried up from the earth.
+1 8 8	And he sent out the dove from him, to see whether the waters had subsided from the face of the ground.
+1 8 9	But the dove found no resting place for the sole of her foot, and she returned to him into the ark, for the waters were on the face of all the earth. And he put out his hand and took her and brought her in to him into the ark.
+1 8 10	And he waited another seven days, and again he sent out the dove from the ark.
+1 8 11	And the dove came to him at evening time, and look, in her mouth was a freshly plucked olive leaf. And Noah knew that the waters had subsided from the earth.
+1 8 12	And he waited another seven days and sent out the dove, and she did not return to him again.
+1 8 13	And in the six hundred and first year, in the first month, on the first of the month, the waters were dried up from the earth. And Noah removed the covering of the ark and looked, and look, the face of the ground was dry.
+1 8 14	And in the second month, on the twenty-seventh day of the month, the earth was dry.
+1 8 15	And God spoke to Noah, saying,
+1 8 16	"Go out from the ark, you and your wife and your sons and your sons' wives with you.
+1 8 17	Bring out with you every living thing that is with you of all flesh, birds and livestock and every creeping thing that creeps on the earth, so that they may swarm on the earth and be fruitful and multiply on the earth."
+1 8 18	And Noah went out, and his sons and his wife and his sons' wives with him.
+1 8 19	Every beast, every creeping thing, and every bird, everything that moves on the earth, by their families went out from the ark.
+1 8 20	And Noah built an altar to Yahweh, and took of every clean animal and of every clean bird, and offered burnt offerings on the altar.
+1 8 21	And Yahweh smelled the pleasing aroma, and Yahweh said in his heart, "I will never again curse the ground because of man, for the intention of man's heart is evil from his youth; and I will never again strike every living thing as I have done.
+1 8 22	While all the days of the earth remain, seedtime and harvest, cold and heat, summer and winter, day and night shall not cease."
+1 9 1	And God blessed Noah and his sons and said to them, "Be fruitful and multiply and fill the earth.
+1 9 2	And the fear of you and the dread of you shall be on every beast of the earth and on every bird of the heavens, on everything that creeps on the ground and on all the fish of the sea; into your hand they are given.
+1 9 3	Every moving thing that lives shall be food for you; as the green plants, I have given you everything.
+1 9 4	Only flesh with its life, its blood, you shall not eat.
+1 9 5	And surely your blood for your lives I will require; from the hand of every beast I will require it, and from the hand of man, from the hand of each man's brother, I will require the life of man.
+1 9 6	Whoever sheds the blood of man, by man shall his blood be shed; for in the image of God he made man.
+1 9 7	And you, be fruitful and multiply; swarm on the earth and multiply in it."
+1 9 8	And God said to Noah and to his sons with him, saying,
+1 9 9	"And I, look, I am establishing my covenant with you and with your seed after you,
+1 9 10	and with every living creature that is with you, the birds, the livestock, and every beast of the earth with you, of all that went out of the ark, to every beast of the earth.
+1 9 11	And I will establish my covenant with you: never again shall all flesh be cut off by the waters of the flood, and never again shall there be a flood to destroy the earth."
+1 9 12	And God said, "This is the sign of the covenant which I am making between me and you and every living creature that is with you, for everlasting generations:
+1 9 13	I have set my bow in the cloud, and it shall be for a sign of a covenant between me and the earth.
+1 9 14	And when I bring clouds over the earth and the bow is seen in the cloud,
+1 9 15	I will remember my covenant which is between me and you and every living creature of all flesh; and the waters shall never again become a flood to destroy all flesh.
+1 9 16	And the bow shall be in the cloud, and I will see it to remember the everlasting covenant between God and every living creature of all flesh that is on the earth."
+1 9 17	And God said to Noah, "This is the sign of the covenant which I have established between me and all flesh that is on the earth."
+1 9 18	And the sons of Noah who went out from the ark were Shem and Ham and Japheth. And Ham was the father of Canaan.
+1 9 19	These three were the sons of Noah, and from these the whole earth was dispersed.
+1 9 20	And Noah, a man of the ground, began and planted a vineyard.
+1 9 21	And he drank of the wine and became drunk, and he uncovered himself inside his tent.
+1 9 22	And Ham, the father of Canaan, saw the nakedness of his father and told his two brothers outside.
+1 9 23	And Shem and Japheth took the garment and laid it on both their shoulders and walked backward and covered the nakedness of their father; and their faces were turned backward, and they did not see the nakedness of their father.
+1 9 24	And Noah awoke from his wine and knew what his youngest son had done to him.
+1 9 25	And he said, "Cursed be Canaan; a slave of slaves he shall be to his brothers."
+1 9 26	And he said, "Blessed be Yahweh, the God of Shem; and let Canaan be his slave.
+1 9 27	May God enlarge Japheth, and let him dwell in the tents of Shem; and let Canaan be his slave."
+1 9 28	And Noah lived after the flood three hundred fifty years.
+1 9 29	And all the days of Noah were nine hundred fifty years, and he died.
+1 10 1	And these are the generations of the sons of Noah, Shem, Ham, and Japheth. And sons were born to them after the flood.
+1 10 2	The sons of Japheth: Gomer and Magog and Madai and Javan and Tubal and Meshech and Tiras.
+1 10 3	And the sons of Gomer: Ashkenaz and Riphath and Togarmah.
+1 10 4	And the sons of Javan: Elishah and Tarshish, Kittim and Dodanim.
+1 10 5	From these the coastlands of the nations were separated in their lands, each according to his tongue, according to their families, in their nations.
+1 10 6	And the sons of Ham: Cush and Mizraim and Put and Canaan.
+1 10 7	And the sons of Cush: Seba and Havilah and Sabtah and Raamah and Sabteca. And the sons of Raamah: Sheba and Dedan.
+1 10 8	And Cush fathered Nimrod; he began to be a mighty man on the earth.
+1 10 9	He was a mighty hunter before Yahweh; therefore it is said, "Like Nimrod, a mighty hunter before Yahweh."
+1 10 10	And the beginning of his kingdom was Babel and Erech and Accad and Calneh, in the land of Shinar.
+1 10 11	From that land he went out to Assyria and built Nineveh and Rehoboth-Ir and Calah,
+1 10 12	and Resen between Nineveh and Calah; that is the great city.
+1 10 13	And Mizraim fathered Ludim and Anamim and Lehabim and Naphtuhim,
+1 10 14	and Pathrusim and Casluhim (from whom the Philistines came) and Caphtorim.
+1 10 15	And Canaan fathered Sidon his firstborn, and Heth,
+1 10 16	and the Jebusite and the Amorite and the Girgashite,
+1 10 17	and the Hivite and the Arkite and the Sinite,
+1 10 18	and the Arvadite and the Zemarite and the Hamathite. And afterward the families of the Canaanite were dispersed.
+1 10 19	And the border of the Canaanite was from Sidon, as you go toward Gerar, as far as Gaza; as you go toward Sodom and Gomorrah and Admah and Zeboiim, as far as Lasha.
+1 10 20	These are the sons of Ham, according to their families, according to their tongues, in their lands, in their nations.
+1 10 21	And to Shem also, the father of all the sons of Eber, the elder brother of Japheth, children were born.
+1 10 22	The sons of Shem: Elam and Asshur and Arpachshad and Lud and Aram.
+1 10 23	And the sons of Aram: Uz and Hul and Gether and Mash.
+1 10 24	And Arpachshad fathered Shelah, and Shelah fathered Eber.
+1 10 25	And to Eber were born two sons. The name of the one was Peleg, for in his days the earth was divided; and his brother's name was Joktan.
+1 10 26	And Joktan fathered Almodad and Sheleph and Hazarmaveth and Jerah,
+1 10 27	and Hadoram and Uzal and Diklah,
+1 10 28	and Obal and Abimael and Sheba,
+1 10 29	and Ophir and Havilah and Jobab; all these were the sons of Joktan.
+1 10 30	And their dwelling was from Mesha, as you go toward Sephar, the mountain of the east.
+1 10 31	These are the sons of Shem, according to their families, according to their tongues, in their lands, according to their nations.
+1 10 32	These are the families of the sons of Noah, according to their generations, in their nations; and from these the nations were separated on the earth after the flood.
+1 11 1	And the whole earth had one language and the same words.
+1 11 2	And as they journeyed from the east, they found a plain in the land of Shinar and dwelt there.
+1 11 3	And they said to one another, "Come, let us make bricks and burn them thoroughly." And they had brick for stone, and bitumen they had for mortar.
+1 11 4	And they said, "Come, let us build for ourselves a city and a tower with its top in the heavens, and let us make a name for ourselves, lest we be scattered over the face of the whole earth."
+1 11 5	And Yahweh came down to see the city and the tower which the sons of man had built.
+1 11 6	And Yahweh said, "Look, they are one people, and they all have one language, and this is only the beginning of what they will do; and now nothing that they plan to do will be impossible for them.
+1 11 7	Come, let us go down and confuse their language there, so that they will not understand one another's language."
+1 11 8	And Yahweh scattered them from there over the face of the whole earth, and they stopped building the city.
+1 11 9	Therefore its name was called Babel, because there Yahweh confused the language of the whole earth; and from there Yahweh scattered them over the face of the whole earth.
+1 11 10	These are the generations of Shem. Shem was one hundred years old, and he fathered Arpachshad two years after the flood.
+1 11 11	And Shem lived after he fathered Arpachshad five hundred years, and fathered sons and daughters.
+1 11 12	And Arpachshad lived thirty-five years, and fathered Shelah.
+1 11 13	And Arpachshad lived after he fathered Shelah four hundred three years, and fathered sons and daughters.
+1 11 14	And Shelah lived thirty years, and fathered Eber.
+1 11 15	And Shelah lived after he fathered Eber four hundred three years, and fathered sons and daughters.
+1 11 16	And Eber lived thirty-four years, and fathered Peleg.
+1 11 17	And Eber lived after he fathered Peleg four hundred thirty years, and fathered sons and daughters.
+1 11 18	And Peleg lived thirty years, and fathered Reu.
+1 11 19	And Peleg lived after he fathered Reu two hundred nine years, and fathered sons and daughters.
+1 11 20	And Reu lived thirty-two years, and fathered Serug.
+1 11 21	And Reu lived after he fathered Serug two hundred seven years, and fathered sons and daughters.
+1 11 22	And Serug lived thirty years, and fathered Nahor.
+1 11 23	And Serug lived after he fathered Nahor two hundred years, and fathered sons and daughters.
+1 11 24	And Nahor lived twenty-nine years, and fathered Terah.
+1 11 25	And Nahor lived after he fathered Terah one hundred nineteen years, and fathered sons and daughters.
+1 11 26	And Terah lived seventy years, and fathered Abram, Nahor, and Haran.
+1 11 27	And these are the generations of Terah. Terah fathered Abram, Nahor, and Haran; and Haran fathered Lot.
+1 11 28	And Haran died in the presence of Terah his father, in the land of his birth, in Ur of the Chaldeans.
+1 11 29	And Abram and Nahor took wives for themselves. The name of Abram's wife was Sarai, and the name of Nahor's wife was Milcah, the daughter of Haran, the father of Milcah and the father of Iscah.
+1 11 30	And Sarai was barren; she had no child.
+1 11 31	And Terah took Abram his son, and Lot the son of Haran, his son's son, and Sarai his daughter-in-law, his son Abram's wife, and they went out together from Ur of the Chaldeans to go to the land of Canaan; and they came to Haran and dwelt there.
+1 11 32	And the days of Terah were two hundred five years, and Terah died in Haran.
+1 12 1	And Yahweh said to Abram, "Go from your land and from your kindred and from your father's house to the land that I will show you.
+1 12 2	And I will make you into a great nation, and I will bless you and make your name great; and be a blessing.
+1 12 3	And I will bless those who bless you, and the one who treats you with contempt I will curse; and in you all the families of the ground shall be blessed."
+1 12 4	And Abram went, as Yahweh had spoken to him, and Lot went with him. And Abram was seventy-five years old when he went out from Haran.
+1 12 5	And Abram took Sarai his wife, and Lot his brother's son, and all their possessions which they had gathered, and the persons whom they had acquired in Haran, and they went out to go to the land of Canaan. And they came to the land of Canaan.
+1 12 6	And Abram passed through the land to the place of Shechem, to the oak of Moreh. And the Canaanite was then in the land.
+1 12 7	And Yahweh appeared to Abram and said, "To your seed I will give this land." And he built there an altar to Yahweh, who had appeared to him.
+1 12 8	And he moved on from there to the hill country east of Bethel and pitched his tent, with Bethel on the west and Ai on the east. And he built there an altar to Yahweh and called on the name of Yahweh.
+1 12 9	And Abram journeyed on, going on still toward the Negev.
+1 12 10	And there was a famine in the land, and Abram went down to Egypt to sojourn there, for the famine was severe in the land.
+1 12 11	And when he was about to enter Egypt, he said to Sarai his wife, "Look now, I know that you are a woman beautiful in appearance.
+1 12 12	And when the Egyptians see you, they will say, 'This is his wife,' and they will kill me, but you they will let live.
+1 12 13	Please say you are my sister, so that it may go well with me because of you, and my soul may live on account of you."
+1 12 14	And when Abram entered Egypt, the Egyptians saw the woman, that she was very beautiful.
+1 12 15	And the officials of Pharaoh saw her and praised her to Pharaoh, and the woman was taken into Pharaoh's house.
+1 12 16	And for her sake he dealt well with Abram, and he had sheep and oxen and male donkeys, and male servants and female servants, and female donkeys and camels.
+1 12 17	And Yahweh struck Pharaoh and his house with great plagues because of Sarai, Abram's wife.
+1 12 18	And Pharaoh called Abram and said, "What is this you have done to me? Why did you not tell me that she was your wife?
+1 12 19	Why did you say, 'She is my sister,' so that I took her for my wife? And now, here is your wife; take her and go."
+1 12 20	And Pharaoh gave men orders concerning him, and they sent him away, and his wife and all that he had.
+1 13 1	And Abram went up from Egypt, he and his wife and all that he had, and Lot with him, into the Negev.
+1 13 2	And Abram was very rich in livestock, in silver, and in gold.
+1 13 3	And he went on his journeys from the Negev as far as Bethel, to the place where his tent had been at the beginning, between Bethel and Ai,
+1 13 4	to the place of the altar which he had made there at the first. And there Abram called on the name of Yahweh.
+1 13 5	And Lot also, who went with Abram, had flocks and herds and tents,
+1 13 6	and the land could not support them to dwell together, for their possessions were great, and they could not dwell together.
+1 13 7	And there was strife between the herdsmen of Abram's livestock and the herdsmen of Lot's livestock. And the Canaanite and the Perizzite were then dwelling in the land.
+1 13 8	And Abram said to Lot, "Please let there be no strife between me and you, and between my herdsmen and your herdsmen, for we are men who are brothers.
+1 13 9	Is not the whole land before you? Please separate from me. If you take the left, then I will go to the right; or if you take the right, then I will go to the left."
+1 13 10	And Lot lifted up his eyes and saw all the plain of the Jordan, that it was well watered everywhere (before Yahweh destroyed Sodom and Gomorrah), like the garden of Yahweh, like the land of Egypt, as you go to Zoar.
+1 13 11	And Lot chose for himself all the plain of the Jordan, and Lot journeyed east, and they separated each from his brother.
+1 13 12	Abram dwelt in the land of Canaan, and Lot dwelt in the cities of the plain and pitched his tent as far as Sodom.
+1 13 13	And the men of Sodom were evil and great sinners against Yahweh.
+1 13 14	And Yahweh said to Abram, after Lot had separated from him, "Lift up your eyes and look from the place where you are, northward and southward and eastward and westward;
+1 13 15	for all the land which you see, to you I will give it and to your seed forever.
+1 13 16	And I will make your seed like the dust of the earth, so that if a man can count the dust of the earth, your seed also can be counted.
+1 13 17	Arise, walk through the land, through its length and through its breadth, for to you I will give it."
+1 13 18	And Abram moved his tent and came and dwelt by the oaks of Mamre, which are in Hebron, and there he built an altar to Yahweh.
+1 14 1	And it came about in the days of Amraphel king of Shinar, Arioch king of Ellasar, Chedorlaomer king of Elam, and Tidal king of Goiim,
+1 14 2	that they made war with Bera king of Sodom, and with Birsha king of Gomorrah, Shinab king of Admah, and Shemeber king of Zeboiim, and the king of Bela (that is, Zoar).
+1 14 3	All these joined together in the Valley of Siddim (that is, the Salt Sea).
+1 14 4	Twelve years they had served Chedorlaomer, and in the thirteenth year they rebelled.
+1 14 5	And in the fourteenth year Chedorlaomer and the kings who were with him came and struck the Rephaim in Ashteroth-karnaim, and the Zuzim in Ham, and the Emim in Shaveh-kiriathaim,
+1 14 6	and the Horites in their hill country of Seir, as far as El-paran, which is by the wilderness.
+1 14 7	And they turned back and came to En-mishpat (that is, Kadesh) and struck all the country of the Amalekites, and also the Amorites who dwelt in Hazazon-tamar.
+1 14 8	And the king of Sodom and the king of Gomorrah and the king of Admah and the king of Zeboiim and the king of Bela (that is, Zoar) went out, and they drew up for battle against them in the Valley of Siddim,
+1 14 9	against Chedorlaomer king of Elam, and Tidal king of Goiim, and Amraphel king of Shinar, and Arioch king of Ellasar, four kings against the five.
+1 14 10	Now the Valley of Siddim was full of bitumen pits; and the kings of Sodom and Gomorrah fled, and they fell there, and those who remained fled to the hill country.
+1 14 11	And they took all the possessions of Sodom and Gomorrah and all their food, and went away.
+1 14 12	And they took Lot, the son of Abram's brother, and his possessions, and went away; for he was dwelling in Sodom.
+1 14 13	And one who had escaped came and told Abram the Hebrew, who was dwelling by the oaks of Mamre the Amorite, the brother of Eshcol and the brother of Aner; and these were allies of Abram.
+1 14 14	And when Abram heard that his brother had been taken captive, he led out his trained men, born in his house, three hundred eighteen, and pursued as far as Dan.
+1 14 15	And he divided his forces against them by night, he and his servants, and struck them and pursued them as far as Hobah, which is north of Damascus.
+1 14 16	And he brought back all the possessions, and also brought back Lot his brother and his possessions, and also the women and the people.
+1 14 17	And after his return from striking Chedorlaomer and the kings who were with him, the king of Sodom went out to meet him at the Valley of Shaveh (that is, the King's Valley).
+1 14 18	And Melchizedek king of Salem brought out bread and wine; and he was priest of God Most High.
+1 14 19	And he blessed him and said, "Blessed be Abram by God Most High, Possessor of heaven and earth;
+1 14 20	and blessed be God Most High, who has delivered your enemies into your hand." And he gave him a tenth of everything.
+1 14 21	And the king of Sodom said to Abram, "Give me the persons, and take the possessions for yourself."
+1 14 22	But Abram said to the king of Sodom, "I have lifted my hand to Yahweh, God Most High, Possessor of heaven and earth,
+1 14 23	that I will not take a thread or a sandal strap or anything that is yours, lest you should say, 'I have made Abram rich.'
+1 14 24	Nothing for me, only what the young men have eaten, and the share of the men who went with me, Aner, Eshcol, and Mamre; let them take their share."
+1 15 1	After these things the word of Yahweh came to Abram in a vision, saying, "Do not be afraid, Abram; I am your shield; your reward shall be very great."
+1 15 2	And Abram said, "Lord Yahweh, what will you give me, since I am going childless, and the heir of my house is Eliezer of Damascus?"
+1 15 3	And Abram said, "Look, you have given me no seed, and look, a son of my house is my heir."
+1 15 4	And look, the word of Yahweh came to him, saying, "This one shall not be your heir; but one who shall come out of your own body, he shall be your heir."
+1 15 5	And he brought him outside and said, "Look now toward the heavens and count the stars, if you are able to count them." And he said to him, "So shall your seed be."
+1 15 6	And he believed Yahweh, and he reckoned it to him as righteousness.
+1 15 7	And he said to him, "I am Yahweh who brought you out of Ur of the Chaldeans, to give you this land to possess it."
+1 15 8	And he said, "Lord Yahweh, by what shall I know that I will possess it?"
+1 15 9	And he said to him, "Bring me a heifer three years old, and a female goat three years old, and a ram three years old, and a turtledove, and a young pigeon."
+1 15 10	And he took for him all these and cut them in two and laid each half opposite the other; but the birds he did not cut.
+1 15 11	And the birds of prey came down on the carcasses, and Abram drove them away.
+1 15 12	And as the sun was going down, a deep sleep fell on Abram; and look, a dread, a great darkness, fell upon him.
+1 15 13	And he said to Abram, "Know for certain that your seed will be sojourners in a land that is not theirs, and they will serve them, and they will afflict them four hundred years.
+1 15 14	But also the nation which they serve I will judge, and afterward they will come out with great possessions.
+1 15 15	And you shall go to your fathers in peace; you shall be buried at a good old age.
+1 15 16	And in the fourth generation they shall return here, for the iniquity of the Amorite is not yet complete."
+1 15 17	And when the sun had gone down and it was dark, look, a smoking fire pot and a flaming torch passed between these pieces.
+1 15 18	On that day Yahweh made a covenant with Abram, saying, "To your seed I have given this land, from the river of Egypt to the great river, the river Euphrates:
+1 15 19	the Kenite and the Kenizzite and the Kadmonite,
+1 15 20	and the Hittite and the Perizzite and the Rephaim,
+1 15 21	and the Amorite and the Canaanite and the Girgashite and the Jebusite."
+1 16 1	Now Sarai, Abram's wife, had borne him no children. And she had an Egyptian female servant whose name was Hagar.
+1 16 2	And Sarai said to Abram, "Look now, Yahweh has kept me from bearing children. Please go in to my servant; perhaps I shall be built up through her." And Abram listened to the voice of Sarai.
+1 16 3	And Sarai, Abram's wife, took Hagar the Egyptian, her servant, after Abram had dwelt ten years in the land of Canaan, and gave her to Abram her husband as a wife.
+1 16 4	And he went in to Hagar, and she conceived. And when she saw that she had conceived, her mistress was lightly esteemed in her eyes.
+1 16 5	And Sarai said to Abram, "May the wrong done to me be on you! I gave my servant into your embrace, and when she saw that she had conceived, I was lightly esteemed in her eyes. May Yahweh judge between me and you."
+1 16 6	And Abram said to Sarai, "Look, your servant is in your hand; do to her what is good in your eyes." And Sarai afflicted her, and she fled from her presence.
+1 16 7	And the angel of Yahweh found her by a spring of water in the wilderness, by the spring on the way to Shur.
+1 16 8	And he said, "Hagar, servant of Sarai, where have you come from, and where are you going?" And she said, "I am fleeing from the presence of Sarai my mistress."
+1 16 9	And the angel of Yahweh said to her, "Return to your mistress and submit yourself under her hand."
+1 16 10	And the angel of Yahweh said to her, "I will greatly multiply your seed, so that it cannot be counted for multitude."
+1 16 11	And the angel of Yahweh said to her, "Look, you are pregnant and shall bear a son, and you shall call his name Ishmael, because Yahweh has heard your affliction.
+1 16 12	And he shall be a wild donkey of a man; his hand against everyone and everyone's hand against him, and over against all his brothers he shall dwell."
+1 16 13	And she called the name of Yahweh who spoke to her, "You are a God of seeing," for she said, "Have I really seen here the one who sees me?"
+1 16 14	Therefore the well was called Beer-lahai-roi; look, it is between Kadesh and Bered.
+1 16 15	And Hagar bore Abram a son, and Abram called the name of his son, whom Hagar bore, Ishmael.
+1 16 16	And Abram was eighty-six years old when Hagar bore Ishmael to Abram.
+1 17 1	And when Abram was ninety-nine years old, Yahweh appeared to Abram and said to him, "I am God Almighty; walk before me and be blameless,
+1 17 2	and I will make my covenant between me and you, and will multiply you exceedingly."
+1 17 3	And Abram fell on his face, and God spoke with him, saying,
+1 17 4	"As for me, look, my covenant is with you, and you shall be the father of a multitude of nations.
+1 17 5	And no longer shall your name be called Abram, but your name shall be Abraham, for I have made you the father of a multitude of nations.
+1 17 6	And I will make you exceedingly fruitful, and I will make you into nations, and kings shall come out of you.
+1 17 7	And I will establish my covenant between me and you and your seed after you throughout their generations for an everlasting covenant, to be God to you and to your seed after you.
+1 17 8	And I will give to you and to your seed after you the land of your sojournings, all the land of Canaan, for an everlasting possession; and I will be their God."
+1 17 9	And God said to Abraham, "As for you, you shall keep my covenant, you and your seed after you throughout their generations.
+1 17 10	This is my covenant which you shall keep, between me and you and your seed after you: every male among you shall be circumcised.
+1 17 11	And you shall be circumcised in the flesh of your foreskin, and it shall be a sign of the covenant between me and you.
+1 17 12	And he who is eight days old shall be circumcised among you, every male throughout your generations, one born in the house or bought with money from any foreigner who is not of your seed.
+1 17 13	He who is born in your house and he who is bought with your money must surely be circumcised; and my covenant shall be in your flesh for an everlasting covenant.
+1 17 14	And an uncircumcised male who is not circumcised in the flesh of his foreskin, that soul shall be cut off from his people; he has broken my covenant."
+1 17 15	And God said to Abraham, "As for Sarai your wife, you shall not call her name Sarai, but Sarah shall be her name.
+1 17 16	And I will bless her, and moreover I will give you a son by her; and I will bless her, and she shall become nations; kings of peoples shall come from her."
+1 17 17	And Abraham fell on his face and laughed, and said in his heart, "Shall a child be born to one who is a hundred years old? And shall Sarah, who is ninety years old, bear a child?"
+1 17 18	And Abraham said to God, "Oh that Ishmael might live before you!"
+1 17 19	And God said, "No, but Sarah your wife shall bear you a son, and you shall call his name Isaac; and I will establish my covenant with him for an everlasting covenant for his seed after him.
+1 17 20	And as for Ishmael, I have heard you. Look, I have blessed him and will make him fruitful and multiply him exceedingly. He shall father twelve princes, and I will make him into a great nation.
+1 17 21	But my covenant I will establish with Isaac, whom Sarah shall bear to you at this appointed time next year."
+1 17 22	And when he had finished speaking with him, God went up from Abraham.
+1 17 23	And Abraham took Ishmael his son and all those born in his house and all those bought with his money, every male among the men of Abraham's house, and circumcised the flesh of their foreskin on that very day, as God had spoken to him.
+1 17 24	And Abraham was ninety-nine years old when he was circumcised in the flesh of his foreskin.
+1 17 25	And Ishmael his son was thirteen years old when he was circumcised in the flesh of his foreskin.
+1 17 26	On that very day Abraham was circumcised, and Ishmael his son.
+1 17 27	And all the men of his house, those born in the house and those bought with money from a foreigner, were circumcised with him.
+1 18 1	And Yahweh appeared to him by the oaks of Mamre, as he sat at the door of the tent in the heat of the day.
+1 18 2	And he lifted up his eyes and looked, and look, three men were standing by him. And when he saw them, he ran from the door of the tent to meet them and bowed himself to the earth,
+1 18 3	and said, "My Lord, if now I have found favor in your eyes, please do not pass by your servant.
+1 18 4	Let a little water be brought, and wash your feet, and rest yourselves under the tree;
+1 18 5	and I will bring a piece of bread, and refresh your hearts; after that you may pass on, since you have come to your servant." And they said, "Do as you have said."
+1 18 6	And Abraham hurried into the tent to Sarah and said, "Quickly, three seahs of fine flour! Knead it and make cakes."
+1 18 7	And Abraham ran to the herd and took a calf, tender and good, and gave it to the young man, and he hurried to prepare it.
+1 18 8	And he took curds and milk and the calf which he had prepared, and set it before them; and he stood by them under the tree, and they ate.
+1 18 9	And they said to him, "Where is Sarah your wife?" And he said, "Look, in the tent."
+1 18 10	And he said, "I will surely return to you at this time next year, and look, Sarah your wife shall have a son." And Sarah was listening at the door of the tent, which was behind him.
+1 18 11	Now Abraham and Sarah were old, advanced in days; the way of women had ceased to be with Sarah.
+1 18 12	And Sarah laughed within herself, saying, "After I am worn out, shall I have pleasure, my lord being old also?"
+1 18 13	And Yahweh said to Abraham, "Why did Sarah laugh, saying, 'Shall I truly bear a child, when I am old?'
+1 18 14	Is anything too wonderful for Yahweh? At the appointed time I will return to you, at this time next year, and Sarah shall have a son."
+1 18 15	But Sarah denied it, saying, "I did not laugh," for she was afraid. And he said, "No, but you did laugh."
+1 18 16	And the men rose up from there and looked down toward Sodom, and Abraham went with them to send them on their way.
+1 18 17	And Yahweh said, "Shall I hide from Abraham what I am about to do,
+1 18 18	seeing that Abraham shall surely become a great and mighty nation, and in him all the nations of the earth shall be blessed?
+1 18 19	For I have known him, so that he may command his children and his household after him to keep the way of Yahweh by doing righteousness and justice, so that Yahweh may bring on Abraham what he has spoken about him."
+1 18 20	And Yahweh said, "Because the outcry against Sodom and Gomorrah is great, and because their sin is very heavy,
+1 18 21	I will go down now and see whether they have done altogether according to its outcry which has come to me; and if not, I will know."
+1 18 22	And the men turned from there and went toward Sodom, but Abraham was still standing before Yahweh.
+1 18 23	And Abraham drew near and said, "Will you indeed sweep away the righteous with the wicked?
+1 18 24	Perhaps there are fifty righteous within the city. Will you indeed sweep it away and not spare the place for the sake of the fifty righteous who are in it?
+1 18 25	Far be it from you to do such a thing, to put the righteous to death with the wicked, so that the righteous are as the wicked! Far be it from you! Shall not the Judge of all the earth do justice?"
+1 18 26	And Yahweh said, "If I find in Sodom fifty righteous within the city, I will spare the whole place for their sake."
+1 18 27	And Abraham answered and said, "Look now, I have taken it upon myself to speak to the Lord, though I am dust and ashes.
+1 18 28	Perhaps the fifty righteous will lack five. Will you destroy the whole city for lack of five?" And he said, "I will not destroy it if I find forty-five there."
+1 18 29	And he spoke to him yet again and said, "Perhaps forty will be found there." And he said, "I will not do it for the sake of the forty."
+1 18 30	And he said, "Oh let not the Lord be angry, and I will speak. Perhaps thirty will be found there." And he said, "I will not do it if I find thirty there."
+1 18 31	And he said, "Look now, I have taken it upon myself to speak to the Lord. Perhaps twenty will be found there." And he said, "I will not destroy it for the sake of the twenty."
+1 18 32	And he said, "Oh let not the Lord be angry, and I will speak only this once. Perhaps ten will be found there." And he said, "I will not destroy it for the sake of the ten."
+1 18 33	And Yahweh went his way when he had finished speaking to Abraham, and Abraham returned to his place.
+1 19 1	And the two angels came to Sodom in the evening, and Lot was sitting in the gate of Sodom. And when Lot saw them, he rose to meet them and bowed himself with his face to the earth.
+1 19 2	And he said, "Look now, my lords, please turn aside to your servant's house and spend the night and wash your feet; then you may rise early and go on your way." And they said, "No, but we will spend the night in the square."
+1 19 3	But he pressed them strongly, and they turned aside to him and entered his house. And he made them a feast and baked unleavened bread, and they ate.
+1 19 4	Before they lay down, the men of the city, the men of Sodom, surrounded the house, both young and old, all the people to the last man.
+1 19 5	And they called to Lot and said to him, "Where are the men who came to you tonight? Bring them out to us, so that we may know them."
+1 19 6	And Lot went out to them at the entrance and shut the door behind him,
+1 19 7	and said, "Please, my brothers, do not do evil.
+1 19 8	Look now, I have two daughters who have not known a man. Let me bring them out to you, and do to them as is good in your eyes; only to these men do nothing, for they have come under the shadow of my roof."
+1 19 9	And they said, "Stand back!" And they said, "This one came to sojourn, and he keeps acting as a judge! Now we will deal worse with you than with them." And they pressed hard against the man, against Lot, and drew near to break the door.
+1 19 10	And the men put out their hands and brought Lot into the house to them, and shut the door.
+1 19 11	And they struck the men who were at the entrance of the house with blindness, both small and great, so that they wearied themselves trying to find the entrance.
+1 19 12	And the men said to Lot, "Whom else do you have here? A son-in-law, your sons, your daughters, or anyone you have in the city, bring them out of the place,
+1 19 13	for we are about to destroy this place, because its outcry has become great before Yahweh, and Yahweh has sent us to destroy it."
+1 19 14	And Lot went out and spoke to his sons-in-law, who were to take his daughters, and said, "Get up, go out of this place, for Yahweh is about to destroy the city." But he seemed to his sons-in-law to be joking.
+1 19 15	And when dawn came up, the angels urged Lot, saying, "Get up, take your wife and your two daughters who are here, lest you be swept away in the iniquity of the city."
+1 19 16	But he lingered. And the men seized his hand and the hand of his wife and the hands of his two daughters, Yahweh being merciful to him, and they brought him out and set him outside the city.
+1 19 17	And when they had brought them out, he said, "Escape for your life! Do not look behind you, and do not stop anywhere in the plain. Escape to the hill country, lest you be swept away."
+1 19 18	And Lot said to them, "Oh no, my Lord!
+1 19 19	Look now, your servant has found favor in your eyes, and you have made great your steadfast love which you have shown me in keeping my soul alive. But I cannot escape to the hill country, lest the disaster overtake me and I die.
+1 19 20	Look now, this city is near enough to flee to, and it is a little one. Let me escape there (is it not a little one?), and my soul shall live."
+1 19 21	And he said to him, "Look, I have granted you this favor also, that I will not overthrow the city of which you have spoken.
+1 19 22	Hurry, escape there, for I can do nothing until you arrive there." Therefore the name of the city was called Zoar.
+1 19 23	The sun had risen on the earth when Lot came to Zoar.
+1 19 24	And Yahweh rained on Sodom and on Gomorrah sulfur and fire from Yahweh out of the heavens.
+1 19 25	And he overthrew those cities, and all the plain, and all the inhabitants of the cities, and what grew on the ground.
+1 19 26	But his wife looked back from behind him, and she became a pillar of salt.
+1 19 27	And Abraham rose early in the morning and went to the place where he had stood before Yahweh.
+1 19 28	And he looked down toward Sodom and Gomorrah and toward all the land of the plain, and he saw, and look, the smoke of the land went up like the smoke of a furnace.
+1 19 29	And it came about, when God destroyed the cities of the plain, that God remembered Abraham and sent Lot out of the midst of the overthrow, when he overthrew the cities in which Lot had dwelt.
+1 19 30	And Lot went up out of Zoar and dwelt in the hill country, and his two daughters with him, for he was afraid to dwell in Zoar. And he dwelt in a cave, he and his two daughters.
+1 19 31	And the firstborn said to the younger, "Our father is old, and there is not a man on the earth to come in to us after the manner of all the earth.
+1 19 32	Come, let us make our father drink wine, and we will lie with him, so that we may preserve seed from our father."
+1 19 33	And they made their father drink wine that night, and the firstborn went in and lay with her father; and he did not know when she lay down or when she arose.
+1 19 34	And on the next day the firstborn said to the younger, "Look, I lay last night with my father. Let us make him drink wine tonight also; then you go in and lie with him, so that we may preserve seed from our father."
+1 19 35	And they made their father drink wine that night also, and the younger arose and lay with him; and he did not know when she lay down or when she arose.
+1 19 36	And both the daughters of Lot conceived by their father.
+1 19 37	And the firstborn bore a son and called his name Moab; he is the father of Moab to this day.
+1 19 38	And the younger, she also bore a son and called his name Ben-ammi; he is the father of the sons of Ammon to this day.

@@ -16,3 +16,10 @@ Rules:
 - Own wording, made from the source text. Do not copy phrasing from copyrighted translations.
 - One verse per line, KJV numbering: `book chapter verse<TAB>text`.
 - Romans: the SBLGNT data has 16:24 (the grace benediction) and leaves out the doxology (KJV 16:25-27), so CLT does the same; the app shows a dash for 16:25-27. πίστις Ἰησοῦ Χριστοῦ is kept as "faith of Jesus Christ" (3:22, 3:26) to leave the genitive open, as the Greek does.
+
+Old Testament (from the WLC):
+- יהוה → "Yahweh" (pending the person's choice; if they pick "the LORD", replace throughout). אֱלֹהִים → "God" (or "gods" by context); אֲדֹנָי → "Lord"; יהוה צְבָאוֹת → "Yahweh of hosts"; אֵל שַׁדַּי → "God Almighty".
+- הִנֵּה → "look" (as ἰδού in the NT). נֶפֶשׁ → "soul"/"life"/"person" by context; רוּחַ → "Spirit"/"spirit"/"wind"/"breath" by context; חֶסֶד → "steadfast love"; שְׁאוֹל → "Sheol".
+- Keep "and" at the start of narrative clauses moderately; keep Hebrew idioms that are clear in English ("lifted up his eyes", "found favor in the eyes of").
+- Names in their common English forms (Eve, Noah, Isaac, Jacob).
+- WLC verse numbers are already shifted to the English numbering in wlc.txt; follow them.
