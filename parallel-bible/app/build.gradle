@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Every GitHub build gets a higher version number, so new builds install over old ones.
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'com.parallelbible.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.parallelbible.app'
+        minSdk 21
+        targetSdk 34
+        versionCode buildNumber
+        versionName "1.${buildNumber}"
+    }
+
+    signingConfigs {
+        // A fixed key kept in the repo, so every new build installs over the last one.
+        // (It only signs this app, nothing else.)
+        fixed {
+            storeFile rootProject.file('parallelbible.keystore')
+            storePassword 'parallelbible'
+            keyAlias 'parallelbible'
+            keyPassword 'parallelbible'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.fixed }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+}
