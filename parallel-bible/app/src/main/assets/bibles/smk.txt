@@ -6551,7 +6551,7 @@
 53 3 17	I, Paul, write this greeting with my own hand. This is the mark in every letter; this is how I write.
 53 3 18	The grace of our Lord Jesus Christ be with you all. Amen.
 54 1 1	From Paul, an apostle of Jesus Christ by the command of God our Savior and of the Lord Jesus Christ, our hope,
-54 1 2	to Timothy, my true son in the faith: Grace, mercy, and peace from God our Father and Christ Jesus our Lord.
+54 1 2	to Timothy, my true son in the faith: Grace, mercy, and peace from God our Father and Jesus Christ our Lord.
 54 1 3	When I was going into Macedonia, I urged you to stay on in Ephesus so that you could command certain people not to teach any different doctrine,
 54 1 4	and not to pay attention to myths and endless family trees. These things stir up arguments rather than building up God's work, which is by faith. So keep doing this.
 54 1 5	The goal of this command is love that comes from a pure heart, a good conscience, and sincere faith.
@@ -6608,7 +6608,7 @@
 54 4 5	because it is made holy by the word of God and prayer.
 54 4 6	If you point these things out to the brothers, you will be a good servant of Christ Jesus, nourished on the words of the faith and of the good teaching you have followed.
 54 4 7	But have nothing to do with godless myths and old wives' tales. Instead, train yourself for godliness.
-54 4 8	For physical training is of some value, but godliness is of value in every way, holding promise for the present life and for the life to come.
+54 4 8	For bodily exercise helps a little, but godliness helps in all things, holding promise for the life that now is and for the life to come.
 54 4 9	This saying is trustworthy and deserves full acceptance.
 54 4 10	For this is why we work hard and suffer insults: because we have put our hope in the living God, who is the Savior of all people, especially of those who believe.
 54 4 11	Command and teach these things.
@@ -6625,7 +6625,7 @@
 54 5 6	But the widow who lives for pleasure is dead even while she lives.
 54 5 7	Give these commands too, so that they will be beyond reproach.
 54 5 8	But if anyone does not provide for his own relatives, and especially for his own household, he has denied the faith and is worse than an unbeliever.
-54 5 9	No widow should be put on the list unless she is at least sixty years old and was faithful to her husband,
+54 5 9	No widow under sixty years old should be put on the list, and she must have been the wife of one husband,
 54 5 10	and is known for good works: if she has brought up children, shown hospitality to strangers, washed the feet of the saints, helped those in trouble, and given herself to every kind of good work.
 54 5 11	But do not put younger widows on the list. For when their passions draw them away from Christ, they want to marry,
 54 5 12	and so they bring judgment on themselves for breaking their first pledge.
@@ -6637,7 +6637,7 @@
 54 5 18	For the scripture says, "Do not muzzle the ox while it is treading out the grain," and, "The worker deserves his wages."
 54 5 19	Do not accept an accusation against an elder unless it is brought by two or three witnesses.
 54 5 20	Those who keep on sinning should be corrected in front of everyone, so that the rest may be afraid.
-54 5 21	I charge you before God and Christ Jesus and the chosen angels to keep these instructions without prejudice, doing nothing out of favoritism.
+54 5 21	I charge you before God and the Lord Jesus Christ and the chosen angels to keep these instructions without prejudice, doing nothing out of favoritism.
 54 5 22	Do not be quick to lay hands on anyone, and do not share in the sins of others. Keep yourself pure.
 54 5 23	Stop drinking only water, and use a little wine for the sake of your stomach and your frequent illnesses.
 54 5 24	The sins of some people are obvious, going ahead of them to judgment, but the sins of others show up later.
@@ -6651,7 +6651,7 @@
 54 6 7	For we brought nothing into the world, and we certainly cannot take anything out of it.
 54 6 8	If we have food and clothing, we will be content with that.
 54 6 9	But those who want to get rich fall into temptation and a trap, and into many foolish and harmful desires that plunge people into ruin and destruction.
-54 6 10	For the love of money is a root of all kinds of evil. Some people, longing for it, have wandered from the faith and pierced themselves with many sorrows.
+54 6 10	For the love of money is the root of all evil. Some people, longing for it, have wandered from the faith and pierced themselves with many sorrows.
 54 6 11	But you, man of God, run from these things. Pursue righteousness, godliness, faith, love, endurance, and gentleness.
 54 6 12	Fight the good fight of the faith. Take hold of the eternal life to which you were called when you made your good confession in front of many witnesses.
 54 6 13	I charge you before God, who gives life to all things, and before Christ Jesus, who made the good confession when he testified before Pontius Pilate,
@@ -6660,7 +6660,7 @@
 54 6 16	who alone is immortal, who lives in light no one can approach, whom no one has seen or can see. To him be honor and power forever. Amen.
 54 6 17	Command those who are rich in this present world not to be proud, and not to put their hope in riches, which are so uncertain, but in the living God, who richly gives us everything to enjoy.
 54 6 18	Command them to do good, to be rich in good works, to be generous and ready to share.
-54 6 19	In this way they will store up for themselves a good foundation for the future, so that they may take hold of the life that is real.
+54 6 19	In this way they will store up for themselves a good foundation for the time to come, so that they may take hold of eternal life.
 54 6 20	Timothy, guard what has been entrusted to you. Turn away from godless, empty chatter and the contradictions of what is falsely called knowledge.
 54 6 21	By claiming it, some have wandered from the faith. Grace be with you. Amen.
 55 1 1	From Paul, an apostle of Jesus Christ by the will of God, sent to tell of the promise of life that is in Christ Jesus,
