@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No permissions at all: every translation is inside the app, so it works offline. -->
+    <!-- Every translation is inside the app, so reading works offline.
+         Internet and install permission are only for "Check for updates". -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:label="Parallel Bible"
@@ -20,5 +23,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <receiver
+            android:name=".Updater$InstallResult"
+            android:exported="false" />
     </application>
 </manifest>

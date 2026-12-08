@@ -481,6 +481,7 @@ public class MainActivity extends Activity {
         m.getMenu().add(0, 9, 0, numbers ? "Hide verse numbers" : "Show verse numbers");
         m.getMenu().add(0, 6, 0, "Previous chapter");
         m.getMenu().add(0, 7, 0, "Next chapter");
+        m.getMenu().add(0, 10, 0, "Check for updates");
         m.getMenu().add(0, 8, 0, "About");
         m.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
             @Override public boolean onMenuItemClick(android.view.MenuItem item) {
@@ -501,6 +502,7 @@ public class MainActivity extends Activity {
                     case 6: stepChapter(-1); break;
                     case 7: stepChapter(1); break;
                     case 8: about(); break;
+                    case 10: checkUpdate(); break;
                     case 9:
                         numbers = !numbers;
                         prefs.edit().putBoolean("numbers", numbers).apply();
@@ -536,6 +538,35 @@ public class MainActivity extends Activity {
         list.setSelectionFromTop(rowFor(k), 0);
     }
 
+    private void checkUpdate() {
+        android.widget.Toast.makeText(this, "Checking for updates\u2026", android.widget.Toast.LENGTH_SHORT).show();
+        Updater.check(this, new Updater.Result() {
+            @Override public void onResult(String msg, final Runnable install) {
+                if (isFinishing()) return;
+                if (install == null) {
+                    new AlertDialog.Builder(MainActivity.this).setTitle("Updates").setMessage(msg)
+                            .setPositiveButton("OK", null).show();
+                    return;
+                }
+                new AlertDialog.Builder(MainActivity.this).setTitle("Update available").setMessage(msg)
+                        .setPositiveButton("Download and install", new android.content.DialogInterface.OnClickListener() {
+                            @Override public void onClick(android.content.DialogInterface d, int w) {
+                                if (!Updater.canInstall(MainActivity.this)) {
+                                    android.widget.Toast.makeText(MainActivity.this,
+                                            "Allow Parallel Bible to install apps, then choose Check for updates again",
+                                            android.widget.Toast.LENGTH_LONG).show();
+                                    try {
+                                        startActivity(new android.content.Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                                android.net.Uri.parse("package:" + getPackageName())));
+                                    } catch (Exception ignored) { }
+                                } else install.run();
+                            }
+                        })
+                        .setNegativeButton("Not now", null).show();
+            }
+        });
+    }
+
     private void about() {
         StringBuilder s = new StringBuilder();
         s.append("Two translations side by side, lined up verse by verse.\n\n");
@@ -548,6 +579,7 @@ public class MainActivity extends Activity {
         s.append("Translations (all stored in the app, no internet needed):\n");
         for (String[] t : Bible.TRANSLATIONS) s.append("\u2022 ").append(t[1]).append(" \u2013 ").append(t[2]).append('\n');
         s.append("\nAll are public domain except SMK, a plain modern-English rewording of the KJV New Testament written by Claude (an AI) for this app. It is a paraphrase of the KJV's English, not a new translation from the Greek.\n");
+        s.append("\nThis is build 1." + Updater.currentVersion(this) + ". Use Check for updates in the menu to get the newest one.\n");
         s.append("\nA dash marks a verse that a translation leaves out (for example Matthew 17:21 in the WEB and BSB).");
         new AlertDialog.Builder(this).setTitle("Parallel Bible").setMessage(s.toString())
                 .setPositiveButton("OK", null).show();
