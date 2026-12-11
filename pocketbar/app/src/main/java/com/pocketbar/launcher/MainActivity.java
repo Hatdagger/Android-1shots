@@ -158,6 +158,7 @@ public class MainActivity extends Activity {
 
         askPermissions();
         hideBars();
+        watchMonitor();
     }
 
     private MediaPanel media;
@@ -217,6 +218,7 @@ public class MainActivity extends Activity {
 
     private List<Item> homeItems() {
         List<Item> out = new ArrayList<>();
+        if (Dock.monitor(this) != null) out.add(monitorItem());
         for (String k : list("home")) {
             if (k.startsWith("@")) {
                 String name = k.substring(1);
@@ -519,6 +521,78 @@ public class MainActivity extends Activity {
         List<String> l = new ArrayList<>(); List<Runnable> a = new ArrayList<>();
         for (int i = 0; i + 1 < labelsAndActions.length; i += 2) { l.add((String) labelsAndActions[i]); a.add((Runnable) labelsAndActions[i + 1]); }
         xmb.openMenu(l, a);
+    }
+
+    // ---- Monitor (USB-C / dock): Mirror, Extend, External only --------------------------------
+
+    private Item monitorItem() {
+        return new Item("Monitor").glyph(XmbView.G_FOLDER)
+                .sub(() -> Dock.monitor(this) == null ? "Not connected · Mirror, Extend or External only when one is plugged in"
+                        : "Connected · " + Dock.name(Dock.mode(this)))
+                .a(() -> subMenu("Monitor", this::monitorItems));
+    }
+
+    private List<Item> monitorItems() {
+        List<Item> out = new ArrayList<>();
+        boolean connected = Dock.monitor(this) != null;
+        String now = Dock.mode(this);
+        String[][] modes = {
+                {Dock.MIRROR, "The monitor shows the tablet screen"},
+                {Dock.EXTEND, "ClassicDesk on the monitor, PocketBar stays on the tablet"},
+                {Dock.ONLY, "ClassicDesk on the monitor, tablet screen off"}};
+        for (String[] m : modes) {
+            out.add(new Item(Dock.name(m[0])).glyph(XmbView.G_TOGGLE)
+                    .sub(() -> (Dock.mode(this).equals(m[0]) ? "● Now · " : "") + m[1])
+                    .a(() -> {
+                        if (Dock.monitor(this) == null) { toast("Plug in a monitor first"); return; }
+                        if (Dock.ONLY.equals(m[0]) && Privileged.how() == null && Privileged.shizukuRunning()) {
+                            // ask once; the screen goes fully off as soon as it's allowed
+                            Privileged.askShizuku(() -> ui.post(() -> Dock.panel(this, false)));
+                        }
+                        Dock.apply(this, m[0]);
+                        ui.postDelayed(xmb::refresh, 500);
+                    }));
+        }
+        if (!connected) out.add(0, new Item("No monitor connected").glyph(XmbView.G_SETTINGS)
+                .sub("Plug one into the USB-C port or dock; PocketBar asks what to do"));
+        out.add(new Item("Turning the tablet screen off").glyph(XmbView.G_SETTINGS).sub(Dock::offMethod).a(() -> {
+            if (Privileged.how() != null) { toast("Ready: " + Privileged.how()); return; }
+            if (Privileged.shizukuRunning()) { Privileged.askShizuku(() -> ui.post(xmb::refresh)); return; }
+            Intent shizuku = getPackageManager().getLaunchIntentForPackage("moe.shizuku.privileged.api");
+            if (shizuku != null) { startSafe(shizuku); toast("Start Shizuku, then come back"); return; }
+            startSafe(new Intent(Intent.ACTION_VIEW, Uri.parse("https://shizuku.rikka.app/download/")));
+        }));
+        out.add(new Item("Mouse pointer on the monitor").glyph(XmbView.G_TOGGLE)
+                .sub(() -> (Dock.forceDesktop(this) ? "On" : "Off")
+                        + " · Android's desktop mode for monitors. Only needed if the pointer stays on the tablet. Restart after")
+                .a(() -> Dock.setForceDesktop(this, !Dock.forceDesktop(this), xmb::refresh)));
+        return out;
+    }
+
+    /** A monitor was plugged in: ask how to use it. */
+    private void monitorPopup() {
+        menu("Monitor: Mirror (show the tablet)", (Runnable) () -> Dock.apply(this, Dock.MIRROR),
+                "Monitor: Extend (ClassicDesk on the monitor)", (Runnable) () -> Dock.apply(this, Dock.EXTEND),
+                "Monitor: External only (tablet screen off)", (Runnable) () -> {
+                    if (Privileged.how() == null && Privileged.shizukuRunning())
+                        Privileged.askShizuku(() -> ui.post(() -> Dock.panel(this, false)));
+                    Dock.apply(this, Dock.ONLY);
+                });
+    }
+
+    private void watchMonitor() {
+        if (!Dock.supported()) return;
+        android.hardware.display.DisplayManager dm = (android.hardware.display.DisplayManager) getSystemService(DISPLAY_SERVICE);
+        dm.registerDisplayListener(new android.hardware.display.DisplayManager.DisplayListener() {
+            @Override public void onDisplayAdded(int id) {
+                ui.postDelayed(() -> {
+                    xmb.refresh();
+                    if (resumed && !Dock.active(MainActivity.this) && Dock.monitor(MainActivity.this) != null) monitorPopup();
+                }, 1200);
+            }
+            @Override public void onDisplayRemoved(int id) { ui.postDelayed(xmb::refresh, 1600); }
+            @Override public void onDisplayChanged(int id) { }
+        }, ui);
     }
 
     /** Opens Android's own cast / wireless display screen (apps can't start mirroring by themselves). */
@@ -1594,6 +1668,7 @@ public class MainActivity extends Activity {
 
     private List<Item> settingsItems() {
         List<Item> out = new ArrayList<>();
+        if (Dock.supported()) out.add(monitorItem());
         out.add(new Item("Check for updates").glyph(XmbView.G_ADD).sub("PocketBar 1." + Updater.currentVersion(this)).a(this::checkUpdate));
         out.add(new Item("Display").glyph(XmbView.G_FOLDER).sub("Screen mirroring, lock screen, brightness, wallpaper").a(() -> subMenu("Display", this::displayItems)));
         out.add(new Item("Audio").glyph(XmbView.G_FOLDER).sub("Volume, output, menu sounds, music while gaming").a(() -> subMenu("Audio", this::audioItems)));
@@ -2024,6 +2099,10 @@ public class MainActivity extends Activity {
             if (!resumed) return;
             int p = profile(), dim = dimAfter(p), sleep = sleepAfter(p);
             android.view.Window win = getWindow();
+            if (Dock.active(MainActivity.this)) {   // working on the monitor: Android's own timeout only
+                win.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); undim();
+                ui.postDelayed(this, 5000); return;
+            }
             if (dim <= 0 && sleep == -1) {          // all system default: let Android handle it
                 win.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); undim();
                 ui.postDelayed(this, 5000); return;
@@ -2058,6 +2137,7 @@ public class MainActivity extends Activity {
         if (on) { poke(); return; }
         // screen went off: have the PSP lock screen ready for when it wakes up
         if (!prefs.getBoolean("pspLock", true)) return;
+        if (Dock.active(this)) return;   // ClassicDesk is on the monitor: no PSP lock on the dark tablet
         prefs.edit().putInt("lockColor", xmb.themeColor).apply();
         // start it right away, while PocketBar is still in front (Android holds back later launches until the
         // user swipes); it waits on top so it's the first thing seen on wake, with Swipe or with None

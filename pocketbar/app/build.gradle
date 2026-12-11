@@ -52,4 +52,7 @@ dependencies {
     // FTP in the File Manager. 3.6 is the last version that runs on Android 4.x
     // (newer ones use java.time, which old Android doesn't have).
     implementation 'commons-net:commons-net:3.6'
+    // Monitor "External only": turns the tablet's screen off through Shizuku (Android 7.0+ only)
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
 }
