@@ -174,11 +174,12 @@ public class MainActivity extends Activity {
         if (media.isOpen()) media.close(); else if (!photo.isOpen()) media.open(xmb.themeColor);
     };
 
-    @Override protected void onPause() { LockCombo.reset(); resumed = false; ui.removeCallbacks(displayTick); undim(); getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); media.close(); np.pause(); stopHold(); super.onPause(); }
+    @Override protected void onPause() { LockCombo.reset(); resumed = false; ui.removeCallbacks(displayTick); undim(); getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); media.close(); np.pause(); stopHold(); stickDir = 0; stopVol(); super.onPause(); }
 
     @Override protected void onResume() {
         super.onResume();
         resumed = true;
+        watchPads();
         poke();
         hideBars();
         xmb.refresh();
@@ -187,10 +188,12 @@ public class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         unregisterReceiver(status); unregisterReceiver(packages); unregisterReceiver(mounts);
+        stopVol();
+        if (pads != null) ((android.hardware.input.InputManager) getSystemService(INPUT_SERVICE)).unregisterInputDeviceListener(pads);
         super.onDestroy();
     }
 
-    @Override public void onWindowFocusChanged(boolean has) { if (has) { barsShown = false; hideBars(); } }
+    @Override public void onWindowFocusChanged(boolean has) { if (has) { barsShown = false; hideBars(); } else stopVol(); }
 
     // ---- swipe down: Android's bars, then quick settings --------------------------------------
 
@@ -456,26 +459,55 @@ public class MainActivity extends Activity {
         if (d == 1) xmb.up(); else if (d == 2) xmb.down(); else if (d == 3) xmb.left(); else xmb.right();
     }
 
-    private int volDir;
-    private final Runnable volRepeat = new Runnable() { @Override public void run() { if (volDir != 0) { volStep(); ui.postDelayed(this, 150); } } };
+    // Right stick up/down changes the volume, but only while the launcher is on screen. The repeat
+    // stops when the launcher is left, loses focus, or the controller goes away, and never runs
+    // longer than a few seconds on its own, so nothing can keep turning the volume up in the background.
+    private int volDir, volDevice = -1;
+    private long volSince;
+    private final Runnable volRepeat = new Runnable() { @Override public void run() {
+        if (volDir == 0) return;
+        if (!resumed || !hasWindowFocus() || InputDevice.getDevice(volDevice) == null
+                || android.os.SystemClock.uptimeMillis() - volSince > 4000) { stopVol(); return; }
+        volStep(); ui.postDelayed(this, 150);
+    } };
     private void volStep() {
         android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
         am.adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC,
                 volDir > 0 ? android.media.AudioManager.ADJUST_RAISE : android.media.AudioManager.ADJUST_LOWER,
                 android.media.AudioManager.FLAG_SHOW_UI);
     }
+    private void stopVol() { volDir = 0; volDevice = -1; ui.removeCallbacks(volRepeat); }
+
+    /** Notice controllers being unplugged or changed, so nothing stays "held" from one that's gone. */
+    private android.hardware.input.InputManager.InputDeviceListener pads;
+    private void watchPads() {
+        if (pads != null) return;
+        pads = new android.hardware.input.InputManager.InputDeviceListener() {
+            @Override public void onInputDeviceAdded(int id) { Pads.forget(id); }
+            @Override public void onInputDeviceChanged(int id) { Pads.forget(id); }
+            @Override public void onInputDeviceRemoved(int id) {
+                Pads.forget(id);
+                if (id == volDevice) stopVol();
+                if (stickDir != 0) { stickDir = 0; stopHold(); }
+            }
+        };
+        ((android.hardware.input.InputManager) getSystemService(INPUT_SERVICE)).registerInputDeviceListener(pads, ui);
+    }
 
     @Override public boolean dispatchGenericMotionEvent(MotionEvent e) {
         if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) {
             if (Math.abs(e.getAxisValue(MotionEvent.AXIS_X)) > 0.3f || Math.abs(e.getAxisValue(MotionEvent.AXIS_Y)) > 0.3f
                     || e.getAxisValue(MotionEvent.AXIS_HAT_X) != 0 || e.getAxisValue(MotionEvent.AXIS_HAT_Y) != 0
-                    || Math.abs(e.getAxisValue(MotionEvent.AXIS_Z)) > 0.3f || Math.abs(e.getAxisValue(MotionEvent.AXIS_RZ)) > 0.3f) poke();
-            // right stick up/down: volume
-            float ry = e.getAxisValue(MotionEvent.AXIS_RZ);
-            int vd = ry < -0.6f ? 1 : ry > 0.6f ? -1 : 0;
+                    || Math.abs(Pads.rx(e)) > 0.3f || Math.abs(Pads.ry(e)) > 0.3f) poke();
+            // right stick up/down: volume (triggers that report on the same axes are ignored, see Pads)
+            float ry = Pads.ry(e);
+            int vd = !resumed ? 0 : ry < -0.6f ? 1 : ry > 0.6f ? -1 : 0;
             if (vd != volDir) {
-                volDir = vd; ui.removeCallbacks(volRepeat);
-                if (vd != 0) { volStep(); ui.postDelayed(volRepeat, 400); }
+                stopVol();
+                if (vd != 0) {
+                    volDir = vd; volDevice = e.getDeviceId(); volSince = android.os.SystemClock.uptimeMillis();
+                    volStep(); ui.postDelayed(volRepeat, 400);
+                }
             }
             // the D-pad often arrives as hat axes rather than key presses; the left stick as X/Y
             float hx = e.getAxisValue(MotionEvent.AXIS_HAT_X), hy = e.getAxisValue(MotionEvent.AXIS_HAT_Y);

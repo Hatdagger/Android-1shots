@@ -227,7 +227,7 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
         } catch (Throwable t) { return false; }
     }
 
-    @Override protected void onPause() { LockCombo.reset(); super.onPause(); }
+    @Override protected void onPause() { LockCombo.reset(); lx = ly = rx = ry = 0; super.onPause(); }
 
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         if (Keys.drop(e, osk != null && osk.isOpen())) return true;
@@ -368,13 +368,13 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
             if (menu.listOpen() || menu.helpOpen()) return true;
             hatX = hx; hatY = hy;
             lx = e.getAxisValue(MotionEvent.AXIS_X); ly = e.getAxisValue(MotionEvent.AXIS_Y);
-            rx = e.getAxisValue(MotionEvent.AXIS_Z); ry = e.getAxisValue(MotionEvent.AXIS_RZ);
+            rx = Pads.rx(e); ry = Pads.ry(e);
             if (!looping) { looping = true; web.post(loop); }
             return true;
         }
         if ((e.getSource() & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK && !osk.isOpen() && !keyboardUp()) {
             lx = e.getAxisValue(MotionEvent.AXIS_X); ly = e.getAxisValue(MotionEvent.AXIS_Y);
-            rx = e.getAxisValue(MotionEvent.AXIS_Z); ry = e.getAxisValue(MotionEvent.AXIS_RZ);
+            rx = Pads.rx(e); ry = Pads.ry(e);
             // a D-pad that reports as hat axes
             int hx = Math.round(e.getAxisValue(MotionEvent.AXIS_HAT_X)), hy = Math.round(e.getAxisValue(MotionEvent.AXIS_HAT_Y));
             if (hx != hatX || hy != hatY) {
