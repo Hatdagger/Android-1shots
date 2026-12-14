@@ -10,7 +10,7 @@ One app that lists all your apps and games (two tabs: *Games* and *Apps*) and in
 - **Each app:** shows what's installed and whether a newer build is out; *Install*, *Update* or *Open*. Tap a row for more: reinstall, the release page, uninstall.
 - **The list** is `app-hub/app/src/main/assets/catalog.json`. App Hub reads it from GitHub every time it refreshes, so adding an app there shows up on every device without a new App Hub build. Each entry names the repo, the release tags to look in (`pocketbar-v*` style, or a fixed tag like `android-latest`) and the APK's file name; the newest matching file wins.
 - **Light:** runs from Android 4.1 up (first-gen Nexus 7), no Google Play Services, no libraries. It asks GitHub once per repo and remembers the answers, so it stays well under GitHub's hourly limit and still shows the list offline.
-- **Download:** grab the newest `AppHub` APK from the [Releases](../../releases) page. App Hub lists itself too, so it can update itself.
+- **Download:** grab the newest `AppHub` APK from the [Releases](../../releases) page. App Hub keeps itself up to date: it checks on every start (or tap *Check for updates*) and shows a banner when a newer App Hub is out.
 - **Code:** `app-hub/app/src/main/java/com/apphub/app/` — `Catalog.java` finds the newest builds, `Installer.java` downloads and installs them, `MainActivity.java` is the screen.
 
 Any push that changes `app-hub/` rebuilds the APK and publishes a new release.

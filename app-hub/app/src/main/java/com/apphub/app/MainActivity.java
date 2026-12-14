@@ -52,7 +52,7 @@ public class MainActivity extends Activity implements Installer.Listener {
     private final List<Catalog.App> waitingForPermission = new ArrayList<>();
 
     private TextView status;
-    private Button gamesTab, appsTab, allButton, refresh;
+    private Button gamesTab, appsTab, allButton, refresh, selfUpdate;
     private Adapter adapter;
     private SharedPreferences prefs;
 
@@ -107,10 +107,21 @@ public class MainActivity extends Activity implements Installer.Listener {
         titles.addView(title);
         titles.addView(status);
         head.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
-        refresh = button("Refresh", false);
+        refresh = button("Check for updates", false);
         refresh.setOnClickListener(v -> refresh());
         head.addView(refresh);
         root.addView(head);
+
+        // Built-in updater: App Hub is in its own list, and this banner shows when a newer build is out
+        selfUpdate = button("", true);
+        selfUpdate.setVisibility(View.GONE);
+        selfUpdate.setOnClickListener(v -> {
+            Catalog.App me = self();
+            if (me != null && !Installer.busy(me)) { List<Catalog.App> one = new ArrayList<>(); one.add(me); install(one); }
+        });
+        LinearLayout.LayoutParams up = new LinearLayout.LayoutParams(-1, dp(44));
+        up.topMargin = dp(10);
+        root.addView(selfUpdate, up);
 
         LinearLayout tabs = new LinearLayout(this);
         tabs.setPadding(0, dp(10), 0, dp(6));
@@ -204,9 +215,20 @@ public class MainActivity extends Activity implements Installer.Listener {
         if (loading) status.setText("Checking GitHub for the newest builds…");
         else if (loadError != null) status.setText(loadError);
         else if (checkedAt > 0) status.setText("Checked " + DateUtils.getRelativeTimeSpanString(checkedAt) + " · Android " + Build.VERSION.RELEASE);
+        Catalog.App me = self();
+        if (me != null && me.canInstall() && !me.upToDate()) {
+            selfUpdate.setText(Installer.busy(me) ? "Updating App Hub…" : "App Hub " + me.version + " is out · tap to update");
+            selfUpdate.setVisibility(View.VISIBLE);
+        } else selfUpdate.setVisibility(View.GONE);
         refresh.setEnabled(!loading);
         style(refresh, false);
         adapter.notifyDataSetChanged();
+    }
+
+    /** App Hub's own entry in the list. */
+    private Catalog.App self() {
+        for (Catalog.App a : apps) if (getPackageName().equals(a.pkg)) return a;
+        return null;
     }
 
     private List<Catalog.App> toInstall() {
