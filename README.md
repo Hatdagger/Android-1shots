@@ -15,6 +15,20 @@ One app that lists all your apps and games (two tabs: *Games* and *Apps*) and in
 
 Any push that changes `app-hub/` rebuilds the APK and publishes a new release.
 
+## Force Uninstall
+
+Removes, switches off and brings back any app, system apps included (Google Messages, Play services, Chrome, the maker's extras), with no computer, no Play Store and no Shizuku. It pairs with the tablet's own *Wireless debugging* the way a computer would, which gives it the same rights as `adb shell`.
+
+- **Setup (once, needs Wi-Fi):** turn on Developer options (tap *Build number* 7 times), turn on *Wireless debugging*, tap *Start pairing* in the app, then *Pair device with pairing code* in Settings and type the 6-digit code into the app's notification. Split screen with the port and code typed in by hand also works.
+- **After that:** the app turns Wireless debugging back on by itself when it needs it (it grants itself that right on the first connection). Wireless debugging only runs while on Wi-Fi.
+- **Uninstall** system apps with `pm uninstall --user 0` (gone for you, restorable), apps you added are deleted completely. **Disable** uses `pm disable-user`. **Restore** uses `cmd package install-existing`. Tick several apps to do them in one go; filters for Google apps, system apps and removed ones.
+- **Safety:** core parts of Android, your home screen and your keyboard get a loud warning (removing them can stop the tablet from starting). *History* lists everything done and has *Bring everything back*. A factory reset also brings every removed system app back.
+- **Needs:** Android 11 or newer for pairing.
+- **Download:** grab the newest `ForceUninstall` APK from the [Releases](../../releases) page, or install it from App Hub.
+- **Code:** `force-uninstall/app/src/main/java/com/forceuninstall/app/` — `Adb.java` connects and runs commands, `PairingService.java` does the notification pairing, `MainActivity.java` is the screen. The ADB client itself is bundled source from libadb-android (see `force-uninstall/third_party/`).
+
+Any push that changes `force-uninstall/` rebuilds the APK and publishes a new release.
+
 ## Gate Runner
 
 An endless crowd-runner: steer your squad through math gates (+, ×, −, ÷), outnumber the red squads, and dodge the giant popstar's boots.
