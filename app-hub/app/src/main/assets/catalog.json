@@ -28,6 +28,8 @@
       "about": "Back buttons and lighting for the Legion G9 controller." },
     { "name": "Parallel Bible", "kind": "app", "repo": "Hatdagger/Android-1shots", "tags": ["parallelbible-v*", "parallelbible-preview"], "package": "com.parallelbible.app", "minSdk": 21,
       "about": "Two translations side by side, verse by verse." },
+    { "name": "Force Uninstall", "kind": "app", "repo": "Hatdagger/Android-1shots", "tags": ["forceuninstall-v*"], "package": "com.forceuninstall.app", "minSdk": 30,
+      "about": "Removes, disables and restores any app, system apps too, over Wireless debugging." },
     { "name": "AIM", "kind": "app", "repo": "Hatdagger/Aim-for-android", "tags": ["latest"], "asset": "aim-android.apk", "package": "com.hatdagger.aim_for_android", "minSdk": 21,
       "about": "AIM chat client." },
     { "name": "AIM Server", "kind": "app", "repo": "Hatdagger/Aim-for-android", "tags": ["server-latest"], "asset": "aim-server-android.apk", "package": "com.hatdagger.aimserver", "minSdk": 21,

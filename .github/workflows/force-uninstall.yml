@@ -1,0 +1,61 @@
+name: Build Force Uninstall APK
+
+on:
+  push:
+    paths:
+      - 'force-uninstall/**'
+      - '.github/workflows/force-uninstall.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APK
+        working-directory: force-uninstall
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Rename APK
+        run: cp force-uninstall/app/build/outputs/apk/debug/app-debug.apk "ForceUninstall-1.${{ github.run_number }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ForceUninstall-apk
+          path: ForceUninstall-*.apk
+
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "forceuninstall-v1.${{ github.run_number }}" ForceUninstall-*.apk \
+            --title "Force Uninstall 1.${{ github.run_number }}" \
+            --notes "Automatic build from commit ${{ github.sha }}." \
+            --target "${{ github.sha }}"
+
+      # Builds from other branches replace one test release, so a build can be tried before it's merged
+      - name: Publish preview
+        if: github.ref != 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp ForceUninstall-*.apk ForceUninstall-preview.apk
+          gh release delete forceuninstall-preview --cleanup-tag -y || true
+          gh release create forceuninstall-preview ForceUninstall-preview.apk --prerelease \
+            --title "Force Uninstall preview (build 1.${{ github.run_number }})" \
+            --notes "Test build from branch ${{ github.ref_name }}, commit ${{ github.sha }}." \
+            --target "${{ github.sha }}"
