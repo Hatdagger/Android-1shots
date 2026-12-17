@@ -70,7 +70,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** RockSync: browse YouTube, queue music and video, and sync it all to a Rockbox player over USB. */
-public class MainActivity extends Activity implements QueueStore.Listener, WorkService.SyncListener {
+public class MainActivity extends Activity implements QueueStore.Listener, WorkService.SyncListener, Updater.Listener {
     private static final int TAB_YOUTUBE = 0, TAB_QUEUE = 1, TAB_SYNC = 2, TAB_PLAYER = 3;
     private static final int REQ_PICK = 1, REQ_TREE = 2;
     private static final Pattern VIDEO_ID = Pattern.compile("(?:[?&]v=|/shorts/|youtu\\.be/|/live/|/embed/)([A-Za-z0-9_-]{11})");
@@ -144,12 +144,16 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         onQueueChanged();
         onSyncProgress();
         scanLoop.run();
+        Updater.setListener(this);
+        Updater.check(this, true);
+        onUpdaterChanged();
     }
 
     @Override protected void onPause() {
         resumed = false;
         store.removeListener(this);
         WorkService.removeSyncListener(this);
+        Updater.setListener(null);
         try { unregisterReceiver(mediaReceiver); } catch (Exception ignored) { }
         main.removeCallbacks(scanLoop);
         if (web != null) web.onPause();
@@ -928,6 +932,24 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         head.addView(gear, Ui.lp(dp(44), dp(44)));
         page.addView(head);
 
+        updBanner = Ui.row(this);
+        updBanner.setBackground(Ui.round(Ui.ACCENT_BG, Ui.ACCENT_LINE, 16, this));
+        updBanner.setPadding(dp(14), dp(8), dp(8), dp(8));
+        updText = Ui.text(this, "", 14, Ui.TEXT);
+        updText.setTypeface(Ui.medium());
+        updBanner.addView(updText, Ui.lp(0, -2, 1));
+        updBtn = Ui.button(this, "Update", true);
+        updBtn.setMinHeight(dp(40));
+        updBtn.setBackground(Ui.pressable(Ui.round(Ui.ACCENT, 0, 20, this), this));
+        updBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { Updater.install(MainActivity.this); }
+        });
+        updBanner.addView(updBtn, Ui.lp(-2, dp(40)));
+        updBanner.setVisibility(View.GONE);
+        LinearLayout.LayoutParams ubl = Ui.lp(-1, -2);
+        ubl.setMargins(dp(16), dp(8), dp(16), 0);
+        page.addView(updBanner, ubl);
+
         radar = new DriveView(this);
         LinearLayout.LayoutParams rl = Ui.lp(-1, -2);
         rl.setMargins(dp(16), dp(8), dp(16), 0);
@@ -961,6 +983,26 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         page.addView(actionCard, al);
         sv.addView(page);
         return sv;
+    }
+
+    private LinearLayout updBanner;
+    private TextView updText;
+    private Button updBtn;
+
+    @Override public void onUpdaterChanged() {
+        if (Updater.message != null) { toast(Updater.message); Updater.message = null; }
+        if (updBanner == null) return;
+        boolean show = Updater.downloading || Updater.updateAvailable(this);
+        updBanner.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (Updater.downloading) {
+            updText.setText(Updater.percent >= 100 ? "Installing update…" : "Downloading update… " + Math.max(0, Updater.percent) + "%");
+            updBtn.setEnabled(false);
+            updBtn.setAlpha(0.5f);
+        } else {
+            updText.setText("RockSync 1." + Updater.latest + " is out" + (Updater.latestSize > 0 ? " · " + Ui.size(Updater.latestSize) : ""));
+            updBtn.setEnabled(true);
+            updBtn.setAlpha(1f);
+        }
     }
 
     private static final int CARD_SEARCH = 0, CARD_ACCESS = 1, CARD_READY = 2, CARD_SYNCING = 3, CARD_DONE = 4;
@@ -1589,6 +1631,14 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                 main.post(() -> { upd.setEnabled(true); upd.setText("Update now"); ver.setText(fm); });
             });
         });
+        f.addView(section("App updates"));
+        f.addView(Ui.text(this, "RockSync " + versionName() + " checks GitHub for a newer build each time it opens (every few hours) and shows an Update button on the Sync screen.", 14, Ui.SOFT));
+        final Button appUpd = Ui.button(this, "Check for updates now", false);
+        LinearLayout.LayoutParams aul = Ui.lp(-1, dp(48));
+        aul.topMargin = dp(8);
+        f.addView(appUpd, aul);
+        appUpd.setOnClickListener(v -> { toast("Checking…"); Updater.check(this, false); });
+
         TextView about = Ui.text(this, "RockSync " + versionName() + " · Downloads use yt-dlp and FFmpeg. Only download what you have the right to keep.", 12, Ui.DIM);
         about.setPadding(0, dp(16), 0, 0);
         f.addView(about);
