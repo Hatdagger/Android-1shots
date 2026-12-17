@@ -41,6 +41,8 @@ public class XmbView extends View {
         public int glyph = -1;                // category glyph to draw when there is no icon
         public Runnable onA;                  // A / tap
         public Runnable onOptions;            // triangle / long press; null = no menu
+        public String key;                    // portrait home screen: which saved place belongs to this shortcut
+        public Item key(String k) { this.key = k; return this; }
         public Item(String title) { this.title = title; }
         public Item sub(String s) { this.sub = () -> s; return this; }
         public Item sub(Supplier<String> s) { this.sub = s; return this; }
@@ -128,7 +130,8 @@ public class XmbView extends View {
     public Supplier<List<Item>> homeSource;
     public List<Item> home = new ArrayList<>();
     public Runnable onHomeLongPress;
-    private int homeIdx = -1;
+    /** Run whenever the home shortcuts were rebuilt (HomeGrid lays them out). */
+    public Runnable onHomeChanged;
 
     /** Show a list in the portrait panel under one tab (used by home folders and the app picker). */
     public void openPanel(int catIdx, Level l) {
@@ -198,30 +201,16 @@ public class XmbView extends View {
         l.scroll = Math.max(0, Math.min(maxScroll(), l.scroll));
     }
 
-    /** Where the widget stack starts on the portrait home screen (right under the clock / music controls). */
-    private float widgetTop() { return insTop() + getHeight() * 0.26f + getWidth() * (music() != null ? 0.42f : 0.24f); }
-    /** Height the widget stack takes; the app shortcuts start below it. */
-    public float widgetsH;
-    /** Tells MainActivity where (and whether) to show the home screen widgets: show, top, room left above the tab bar. */
+    /** Tells MainActivity where (and whether) to show the portrait home screen: show, top, room left above the tab bar. */
     public interface WidgetArea { void place(boolean show, int top, int bottomGap); }
     public WidgetArea widgetArea;
     private boolean lastShow; private int lastTop = -1, lastGap = -1;
     private void placeWidgets(boolean show) {
-        int top = (int) widgetTop(), gap = (int) (getHeight() - tabTop());
+        int top = (int) (insTop() + u() * 0.11f), gap = (int) (getHeight() - tabTop());
         if (show == lastShow && (!show || (top == lastTop && gap == lastGap))) return;
         lastShow = show; lastTop = top; lastGap = gap;
         if (widgetArea != null) post(() -> widgetArea.place(show, top, gap));
     }
-    private float homeTop() { return widgetTop() + (widgetsH > 0 ? widgetsH + 8 * dp : 0); }
-    private float homeCell() { return 104 * dp; }
-    /** Index of the home shortcut under a point, or -1 (empty space). */
-    private int homeAt(float x, float y) {
-        if (y < homeTop() || y > tabTop()) return -1;
-        int cols = cols();
-        int i = (int) ((y - homeTop()) / homeCell()) * cols + (int) (x / (getWidth() / (float) cols));
-        return i >= 0 && i < home.size() ? i : -1;
-    }
-    private boolean onMusicControls(float y) { return music() != null && ctrlY > 0 && Math.abs(y - ctrlY) < 44 * dp; }
 
     /** Index of the item under a touch point inside the panel, or -1. */
     private int itemAt(float x, float y) {
@@ -335,7 +324,7 @@ public class XmbView extends View {
     /** Re-run the current list's rebuild (if any), keeping the selection where possible. */
     public void refresh() {
         for (Category c : cats) for (Level l : c.stack) if (l.rebuild != null) l.items = l.rebuild.get();
-        if (homeSource != null) home = homeSource.get();
+        if (homeSource != null) { home = homeSource.get(); if (onHomeChanged != null) onHomeChanged.run(); }
         invalidate();
     }
 
@@ -362,7 +351,6 @@ public class XmbView extends View {
         performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
         if (portrait()) {
             if (pressIdx >= 0) { level().sel = pressIdx; options(); }
-            else if (!panelOpen && homeIdx >= 0) { Item it = home.get(homeIdx); if (it.onOptions != null) it.onOptions.run(); }
             else if (!panelOpen && onHomeLongPress != null) onHomeLongPress.run();
         } else {
             int i = landscapeItemAt(downY);
@@ -487,17 +475,16 @@ public class XmbView extends View {
                 scroller.forceFinished(true);
                 downX = e.getX(); downY = lastY = e.getY(); moved = longFired = false;
                 pressIdx = panelOpen && !menuOpen() ? itemAt(e.getX(), e.getY()) : -1;
-                homeIdx = !panelOpen && !menuOpen() ? homeAt(e.getX(), e.getY()) : -1;
                 // "empty" = home space with no shortcut, the panel header, or the panel below the last item
                 emptyStart = !menuOpen() && (panelOpen
                         ? (e.getY() < listTop() || (itemAt(e.getX(), e.getY()) < 0 && e.getY() > listTop() + contentH() - level().scroll))
-                        : homeIdx < 0 && !onMusicControls(e.getY()));
-                boolean homeSpace = !panelOpen && !menuOpen() && e.getY() < tabTop() && !onMusicControls(e.getY());
+                        : true);
+                boolean homeSpace = !panelOpen && !menuOpen() && e.getY() < tabTop();
                 if (pressIdx >= 0 || homeSpace) postDelayed(longPress, ViewConfiguration.getLongPressTimeout());
                 return true;
             case MotionEvent.ACTION_MOVE: {
                 if (!moved && (Math.abs(e.getX() - downX) > slop || Math.abs(e.getY() - downY) > slop)) {
-                    moved = true; removeCallbacks(longPress); pressIdx = -1; homeIdx = -1;
+                    moved = true; removeCallbacks(longPress); pressIdx = -1;
                 }
                 if (moved && panelOpen && !menuOpen() && downY < tabTop && downY > listTop()) {
                     Level l = level();
@@ -537,12 +524,7 @@ public class XmbView extends View {
                     else tab(i);
                     return true;
                 }
-                if (!panelOpen) {
-                    int hi = homeAt(e.getX(), e.getY());
-                    if (hi >= 0 && home.get(hi).onA != null) { Sounds.ok(); home.get(hi).onA.run(); }
-                    else musicTap(e.getX(), e.getY());
-                    return true;
-                }
+                if (!panelOpen) return true;   // the home screen itself is HomeGrid, which sits on top
                 if (e.getY() < listTop()) {                      // header: back arrow
                     if (e.getX() < getWidth() * 0.5f) back();
                     return true;
@@ -671,8 +653,6 @@ public class XmbView extends View {
 
     // ---- portrait drawing ---------------------------------------------------------------------
 
-    private final SimpleDateFormat bigClock = new SimpleDateFormat("h:mm", Locale.getDefault());
-    private final SimpleDateFormat bigDate = new SimpleDateFormat("EEEE, MMMM d", Locale.getDefault());
 
     private void drawPortrait(Canvas c, int w, int h) {
         boolean animating = false;
@@ -681,24 +661,8 @@ public class XmbView extends View {
             if (scroller.computeScrollOffset()) { lv.scroll = scroller.getCurrY(); animating = true; }
             lv.scroll = Math.max(0, Math.min(maxScroll(), lv.scroll));
             drawPanel(c, w, h, lv);
-        } else {
-            // home: big clock in the upper third, like a phone home screen
-            float cy0 = insTop() + h * 0.26f;
-            text.setTextAlign(Paint.Align.CENTER);
-            text.setTextSize(w * 0.2f); text.setAlpha(245);
-            text.setShadowLayer(12 * dp, 0, 0, 0x66000000);
-            c.drawText(bigClock.format(new Date()), w / 2f, cy0, text);
-            text.setTextSize(w * 0.05f); text.setAlpha(220);
-            c.drawText(bigDate.format(new Date()), w / 2f, cy0 + w * 0.09f, text);
-            if (nowPlaying != null) {
-                text.setTextSize(w * 0.04f); text.setAlpha(200);
-                c.drawText(ellipsize("♪ " + nowPlaying, w * 0.8f), w / 2f, cy0 + w * 0.17f, text);
-            }
-            text.clearShadowLayer();
-            text.setTextAlign(Paint.Align.LEFT);
-            drawMusicControls(c, w, cy0 + w * 0.3f);
-            drawHome(c, w);
         }
+        // the home screen itself (clock, music controls, shortcuts, widgets) is HomeGrid, on top of this view
         placeWidgets(!panelOpen && !menuOpen() && menuAnim == 0);
         drawTabBar(c, w, h);
         drawStatus(c, w, h);
@@ -779,69 +743,6 @@ public class XmbView extends View {
             float view = bottom - top, bar = Math.max(30 * dp, view * view / contentH());
             float by = top + (view - bar) * (lv.scroll / ms);
             p.setColor(0x66FFFFFF); c.drawRoundRect(new RectF(w - 5 * dp, by, w - 2 * dp, by + bar), 2 * dp, 2 * dp, p);
-        }
-        text.setAlpha(255);
-    }
-
-    // ---- portrait music controls (previous / play-pause / next) ---------------------------
-
-    private float ctrlY = -1;
-    private static MusicService music() { MusicService m = MusicService.instance; return m != null && m.hasQueue() ? m : null; }
-
-    private void drawMusicControls(Canvas c, int w, float y) {
-        MusicService m = music();
-        if (m == null) { ctrlY = -1; return; }
-        ctrlY = y;
-        float gap = 96 * dp, cx = w / 2f;
-        for (int k = -1; k <= 1; k++) {
-            float x = cx + k * gap, r = k == 0 ? 36 * dp : 28 * dp;
-            p.setColor(k == 0 ? 0x40FFFFFF : 0x26FFFFFF); c.drawCircle(x, y, r, p);
-            p.setColor(0x80FFFFFF); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.5f * dp); c.drawCircle(x, y, r, p);
-            p.setStyle(Paint.Style.FILL); p.setColor(Color.WHITE);
-            float s = r * 0.42f;
-            if (k == 0) {
-                if (m.isPlaying()) { c.drawRect(x - s * 0.8f, y - s, x - s * 0.25f, y + s, p); c.drawRect(x + s * 0.25f, y - s, x + s * 0.8f, y + s, p); }
-                else { path.reset(); path.moveTo(x - s * 0.6f, y - s); path.lineTo(x + s, y); path.lineTo(x - s * 0.6f, y + s); path.close(); c.drawPath(path, p); }
-            } else {
-                float d = k;   // -1 = previous (points left), 1 = next (points right)
-                path.reset(); path.moveTo(x - d * s * 0.7f, y - s); path.lineTo(x + d * s * 0.5f, y); path.lineTo(x - d * s * 0.7f, y + s); path.close(); c.drawPath(path, p);
-                c.drawRect(Math.min(x + d * s * 0.5f, x + d * s * 0.8f), y - s, Math.max(x + d * s * 0.5f, x + d * s * 0.8f), y + s, p);
-            }
-        }
-    }
-
-    private void musicTap(float x, float y) {
-        MusicService m = music();
-        if (m == null || ctrlY < 0 || Math.abs(y - ctrlY) > 44 * dp) return;
-        float k = (x - getWidth() / 2f) / (96 * dp);
-        if (Math.abs(k) < 0.5f) m.toggle(); else if (k <= -0.5f && k > -1.5f) m.prev(); else if (k >= 0.5f && k < 1.5f) m.next(); else return;
-        performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-        Sounds.ok(); invalidate();
-    }
-
-    private void drawHome(Canvas c, int w) {
-        int cols = cols(); float cw = w / (float) cols, r = homeCell(), top = homeTop(), bottom = tabTop();
-        if (home.isEmpty()) {
-            text.setTextAlign(Paint.Align.CENTER); text.setTextSize(13 * dp); text.setAlpha(150);
-            c.drawText("Long-press here to add apps, folders or widgets", w / 2f, top + 40 * dp, text);
-            text.setTextAlign(Paint.Align.LEFT); text.setAlpha(255);
-            return;
-        }
-        for (int i = 0; i < home.size(); i++) {
-            float y = top + (i / cols) * r, x = (i % cols) * cw;
-            if (y + r > bottom) break;                      // out of room
-            Item it = home.get(i);
-            if (i == homeIdx) { p.setColor(0x44FFFFFF); c.drawRoundRect(new RectF(x + 4 * dp, y + 4 * dp, x + cw - 4 * dp, y + r - 4 * dp), 12 * dp, 12 * dp, p); }
-            float s = 26 * dp, ix = x + cw / 2, iy = y + 12 * dp + s;
-            if (it.icon != null) { p.setAlpha(255); c.drawBitmap(it.icon, null, fit(it.icon, new RectF(ix - s, iy - s, ix + s, iy + s)), p); }
-            else {
-                p.setColor(0x33FFFFFF); c.drawRoundRect(new RectF(ix - s, iy - s, ix + s, iy + s), 12 * dp, 12 * dp, p);
-                drawGlyph(c, it.glyph >= 0 ? it.glyph : G_FOLDER, ix, iy, s * 1.2f, 255);
-            }
-            text.setTextAlign(Paint.Align.CENTER); text.setTextSize(12 * dp); text.setAlpha(235);
-            text.setShadowLayer(4 * dp, 0, 0, 0xAA000000);
-            c.drawText(ellipsize(it.title, cw - 8 * dp), ix, y + r - 14 * dp, text);
-            text.clearShadowLayer(); text.setTextAlign(Paint.Align.LEFT);
         }
         text.setAlpha(255);
     }
@@ -1008,7 +909,7 @@ public class XmbView extends View {
     }
 
     /** Simple original line icons for each category. */
-    private void drawGlyph(Canvas c, int g, float x, float y, float s, int alpha) {
+    void drawGlyph(Canvas c, int g, float x, float y, float s, int alpha) {
         p.setColor(Color.WHITE); p.setAlpha(alpha);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(Math.max(2f * dp, s * 0.09f));
         p.setStrokeCap(Paint.Cap.ROUND); p.setStrokeJoin(Paint.Join.ROUND);

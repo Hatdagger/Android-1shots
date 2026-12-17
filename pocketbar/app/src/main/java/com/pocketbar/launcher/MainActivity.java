@@ -91,8 +91,11 @@ public class MainActivity extends Activity {
         FrameLayout root = new FrameLayout(this);
         xmb = new XmbView(this);
         root.addView(xmb, new FrameLayout.LayoutParams(-1, -1));
-        widgets = new Widgets(this, xmb, root);   // portrait home screen widgets, just above the waves
-        xmb.widgetArea = widgets::place;
+        widgets = new Widgets(this, xmb);
+        home = new HomeGrid(this, xmb, widgets, root);   // the portrait home screen, just above the waves
+        xmb.widgetArea = home::place;
+        xmb.onHomeChanged = home::sync;
+        widgets.onChange = home::sync;
         np = new NowPlaying(this, xmb);
         np.visMode = prefs.getInt("visualizer", 0);
         np.micAllowed = Compat.granted(this, Manifest.permission.RECORD_AUDIO);
@@ -128,13 +131,19 @@ public class MainActivity extends Activity {
         xmb.onSwipeDown = this::swipeDown;
         xmb.homeSource = this::homeItems;
         xmb.home = homeItems();
-        xmb.onHomeLongPress = () -> menu(
-                "Add an app", (Runnable) () -> pickForHome("home"),
-                "Add a widget", (Runnable) widgets::pick,
-                "New folder", (Runnable) this::newHomeFolder,
-                "Screen: " + ORIENT_NAMES[prefs.getInt("orient", 0)], (Runnable) () -> {
-                    prefs.edit().putInt("orient", (prefs.getInt("orient", 0) + 1) % ORIENT_NAMES.length).apply(); applyOrientation(); },
-                "PocketBar settings", (Runnable) () -> xmb.showPanel(0));
+        home.sync();
+        xmb.onHomeLongPress = () -> {
+            List<Object> m = new ArrayList<>(Arrays.asList(
+                    "Add an app", (Runnable) () -> pickForHome("home"),
+                    "Add a widget", (Runnable) widgets::pick,
+                    "New folder", (Runnable) this::newHomeFolder));
+            if (!home.hasClock()) { m.add("Add the clock"); m.add((Runnable) () -> home.setClock(true)); }
+            if (!home.hasMusic()) { m.add("Add music controls"); m.add((Runnable) () -> home.setMusic(true)); }
+            m.add("Screen: " + ORIENT_NAMES[prefs.getInt("orient", 0)]);
+            m.add((Runnable) () -> { prefs.edit().putInt("orient", (prefs.getInt("orient", 0) + 1) % ORIENT_NAMES.length).apply(); applyOrientation(); });
+            m.add("PocketBar settings"); m.add((Runnable) () -> xmb.showPanel(0));
+            menu(m.toArray());
+        };
         loadApps();
 
         MusicService.onChange = () -> ui.post(this::updateNowPlaying);
@@ -167,6 +176,7 @@ public class MainActivity extends Activity {
     private MediaPanel media;
     private NowPlaying np;
     private Widgets widgets;
+    private HomeGrid home;
 
     @Override protected void onStart() { super.onStart(); widgets.start(); }
     @Override protected void onStop() { widgets.stop(); super.onStop(); }
@@ -228,29 +238,36 @@ public class MainActivity extends Activity {
 
     private List<Item> homeItems() {
         List<Item> out = new ArrayList<>();
-        if (Dock.monitor(this) != null) out.add(monitorItem());
+        if (Dock.monitor(this) != null) out.add(monitorItem().key("monitor"));
         for (String k : list("home")) {
             if (k.startsWith("@")) {
                 String name = k.substring(1);
-                out.add(new Item(name).glyph(XmbView.G_FOLDER).a(() -> openHomeFolder(name)).opts(() -> menu(
+                out.add(new Item(name).key("f:" + name).glyph(XmbView.G_FOLDER).a(() -> openHomeFolder(name)).opts(() -> menu(
                         "Open", (Runnable) () -> openHomeFolder(name),
                         "Add an app to it", (Runnable) () -> pickForHome("hf_" + name),
-                        "Move earlier", (Runnable) () -> moveIn("home", k, -1),
-                        "Move later", (Runnable) () -> moveIn("home", k, 1),
                         "Delete folder", (Runnable) () -> { List<String> h = list("home"); h.remove(k); saveList("home", h);
                             prefs.edit().remove("hf_" + name).apply(); })));
                 continue;
             }
             App a = appByKey(k);
             if (a == null) continue;
-            out.add(new Item(a.label).icon(a.icon).a(() -> launch(a)).opts(() -> menu(
+            out.add(new Item(a.label).key("a:" + k).icon(a.icon).a(() -> launch(a)).opts(() -> menu(
                     "Start", (Runnable) () -> launch(a),
-                    "Move earlier", (Runnable) () -> moveIn("home", k, -1),
-                    "Move later", (Runnable) () -> moveIn("home", k, 1),
-                    "Remove from home screen", (Runnable) () -> { List<String> h = list("home"); h.remove(k); saveList("home", h); },
+                    "Remove from home screen", (Runnable) () -> homeRemove(k),
                     "App info", (Runnable) () -> appInfo(a))));
         }
         return out;
+    }
+
+    /** HomeGrid: take a shortcut off the home screen. */
+    void homeRemove(String k) { List<String> h = list("home"); h.remove(k); saveList("home", h); }
+
+    /** HomeGrid: an app shortcut was dropped on a folder. */
+    void homeIntoFolder(String k, String folder) {
+        List<String> g = list("hf_" + folder);
+        if (!g.contains(k)) { g.add(k); prefs.edit().putString("hf_" + folder, Compat.join("\n", g)).apply(); }
+        homeRemove(k);
+        toast("Moved into " + folder);
     }
 
     private App appByKey(String k) {
@@ -425,7 +442,7 @@ public class MainActivity extends Activity {
             case KeyEvent.KEYCODE_BUTTON_L1: xmb.move(-5); break;
             case KeyEvent.KEYCODE_BUTTON_R1: xmb.move(5); break;
             case KeyEvent.KEYCODE_BUTTON_A: case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: xmb.a(); break;
-            case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BACK: case KeyEvent.KEYCODE_ESCAPE: xmb.back(); break;
+            case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BACK: case KeyEvent.KEYCODE_ESCAPE: if (!home.back()) xmb.back(); break;
             case KeyEvent.KEYCODE_BUTTON_Y: case KeyEvent.KEYCODE_BUTTON_START: case KeyEvent.KEYCODE_MENU: xmb.options(); break;
             case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: case KeyEvent.KEYCODE_BUTTON_SELECT:
                 if (MusicService.instance != null) MusicService.instance.toggle(); break;
@@ -1369,6 +1386,7 @@ public class MainActivity extends Activity {
         MusicService m = MusicService.instance;
         xmb.nowPlaying = m != null && m.hasQueue() ? (m.isPlaying() ? "" : "Paused · ") + m.title() : null;
         xmb.invalidate();
+        home.musicChanged();
     }
 
     private List<Item> musicItems() {

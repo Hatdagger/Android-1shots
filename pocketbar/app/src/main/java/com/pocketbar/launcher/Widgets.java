@@ -10,15 +10,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.HapticFeedbackConstants;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
 
 import com.pocketbar.launcher.XmbView.Item;
 import com.pocketbar.launcher.XmbView.Level;
@@ -30,47 +22,28 @@ import java.util.List;
 
 /**
  * Android home screen widgets on PocketBar's portrait home screen.
- * They sit in a column under the big clock / music controls; the app shortcuts move down below them.
- * Long-press empty home space → "Add a widget". Long-press a widget → resize, move, remove.
+ * This class talks to Android (adding, setting up and removing widgets); HomeGrid places and sizes them.
+ * Long-press empty home space → "Add a widget".
  */
 final class Widgets {
     static final int REQ_BIND = 20, REQ_CONFIG = 21, REQ_RECONFIG = 22;
     private static final int HOST_ID = 0x5042;   // "PB"
-    private static final int STEP_DP = 40, MIN_DP = 40;
 
     private final MainActivity act;
     private final XmbView xmb;
     private final SharedPreferences prefs;
     private final AppWidgetManager mgr;
     private final AppWidgetHost host;
-    private final ScrollView scroll;
-    private final LinearLayout column;
     private final float dp;
-    private boolean show;
+    /** Run after a widget is added or removed (HomeGrid lays the home screen out again). */
+    Runnable onChange;
 
-    Widgets(MainActivity act, XmbView xmb, FrameLayout root) {
+    Widgets(MainActivity act, XmbView xmb) {
         this.act = act; this.xmb = xmb;
         prefs = act.getSharedPreferences("pocketbar", Context.MODE_PRIVATE);
         mgr = AppWidgetManager.getInstance(act);
         host = new AppWidgetHost(act.getApplicationContext(), HOST_ID);
         dp = act.getResources().getDisplayMetrics().density;
-
-        scroll = new ScrollView(act);
-        scroll.setVerticalScrollBarEnabled(false);
-        scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        scroll.setFocusable(false);
-        // keep D-pad / controller focus on PocketBar itself; widgets are touch-only
-        scroll.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
-        column = new LinearLayout(act);
-        column.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(column, new FrameLayout.LayoutParams(-1, -2));
-        scroll.setVisibility(View.GONE);
-        root.addView(scroll, new FrameLayout.LayoutParams(-1, -2));
-        scroll.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            float h = column.getChildCount() == 0 ? 0 : scroll.getHeight();
-            if (h != xmb.widgetsH) { xmb.widgetsH = h; xmb.invalidate(); }
-        });
-
         load();
     }
 
@@ -78,23 +51,6 @@ final class Widgets {
 
     void start() { try { host.startListening(); } catch (Exception ignored) { } }
     void stop() { try { host.stopListening(); } catch (Exception ignored) { } }
-
-    /** Called by XmbView: show the widgets only on the portrait home screen (not under a tab, menu or landscape). */
-    void place(boolean show, int top, int bottomGap) {
-        this.show = show;
-        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) scroll.getLayoutParams();
-        if (lp.topMargin != top || lp.bottomMargin != bottomGap) {
-            lp.topMargin = top; lp.bottomMargin = bottomGap;
-            scroll.setLayoutParams(lp);
-        }
-        updateVisibility();
-    }
-
-    private void updateVisibility() {
-        // INVISIBLE (not GONE) while a tab or menu covers home, so the app grid below doesn't jump
-        int v = column.getChildCount() == 0 ? View.GONE : show ? View.VISIBLE : View.INVISIBLE;
-        if (scroll.getVisibility() != v) scroll.setVisibility(v);
-    }
 
     // ---- saved widgets -----------------------------------------------------------------------
 
@@ -104,16 +60,19 @@ final class Widgets {
     }
     private void saveIds(List<String> l) { prefs.edit().putString("widgets", Compat.join("\n", l)).apply(); }
 
+    List<Integer> idList() {
+        List<Integer> out = new ArrayList<>();
+        for (String s : ids()) try { out.add(Integer.parseInt(s)); } catch (NumberFormatException ignored) { }
+        return out;
+    }
+
     private void load() {
-        column.removeAllViews();
         List<String> keep = new ArrayList<>();
         for (String s : ids()) {
             int id;
             try { id = Integer.parseInt(s); } catch (NumberFormatException e) { continue; }
-            AppWidgetProviderInfo info = mgr.getAppWidgetInfo(id);
-            if (info == null) { try { host.deleteAppWidgetId(id); } catch (Exception ignored) { } continue; }   // its app was uninstalled
+            if (mgr.getAppWidgetInfo(id) == null) { try { host.deleteAppWidgetId(id); } catch (Exception ignored) { } continue; }   // its app was uninstalled
             keep.add(s);
-            addView(id, info);
         }
         saveIds(keep);
         // clean up ids left behind by a cancelled add
@@ -122,35 +81,31 @@ final class Widgets {
                 for (int id : host.getAppWidgetIds()) if (!keep.contains(String.valueOf(id))) host.deleteAppWidgetId(id);
             } catch (Exception ignored) { }
         }
-        updateVisibility();
     }
 
-    private int heightDp(int id, AppWidgetProviderInfo info) {
-        int def = Math.max(MIN_DP, Math.round(info.minHeight / dp));
-        return prefs.getInt("wh_" + id, def);
+    AppWidgetProviderInfo info(int id) { try { return mgr.getAppWidgetInfo(id); } catch (Exception e) { return null; } }
+
+    /** The live view of a saved widget, or null when Android no longer knows it. */
+    View view(int id) {
+        AppWidgetProviderInfo info = info(id);
+        if (info == null) return null;
+        try {
+            AppWidgetHostView v = host.createView(act, id, info);
+            v.setPadding(0, 0, 0, 0);
+            return v;
+        } catch (Exception e) { return null; }
     }
 
-    private int widthDp() {
-        android.util.DisplayMetrics m = act.getResources().getDisplayMetrics();
-        return Math.round(Math.min(m.widthPixels, m.heightPixels) / dp) - 16;   // portrait width minus side margins
+    /** Tell a widget its new size so it can rearrange itself. */
+    void resized(View v, int wDp, int hDp) {
+        if (v instanceof AppWidgetHostView) try { ((AppWidgetHostView) v).updateAppWidgetSize(null, wDp, hDp, wDp, hDp); } catch (Exception ignored) { }
     }
 
-    private void addView(int id, AppWidgetProviderInfo info) {
-        AppWidgetHostView v;
-        try { v = host.createView(act, id, info); } catch (Exception e) { return; }
-        int hDp = heightDp(id, info), wDp = widthDp();
-        try { v.updateAppWidgetSize(null, wDp, hDp, wDp, hDp); } catch (Exception ignored) { }
-        Cell cell = new Cell(act, id);
-        cell.addView(v, new FrameLayout.LayoutParams(-1, Math.round(hDp * dp)));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.setMargins(Math.round(8 * dp), Math.round(4 * dp), Math.round(8 * dp), Math.round(4 * dp));
-        column.addView(cell, lp);
-    }
+    boolean configurable(int id) { AppWidgetProviderInfo i = info(id); return i != null && i.configure != null; }
 
-    private Cell cellFor(int id) {
-        for (int i = 0; i < column.getChildCount(); i++) { Cell c = (Cell) column.getChildAt(i); if (c.id == id) return c; }
-        return null;
-    }
+    void reconfigure(int id) { AppWidgetProviderInfo i = info(id); if (i != null && i.configure != null) startConfigure(id, i, REQ_RECONFIG); }
+
+    private void changed() { if (onChange != null) onChange.run(); xmb.invalidate(); }
 
     // ---- adding ------------------------------------------------------------------------------
 
@@ -243,107 +198,17 @@ final class Widgets {
     }
 
     private void finish(int id) {
-        AppWidgetProviderInfo info = mgr.getAppWidgetInfo(id);
-        if (info == null) { drop(id); return; }
+        if (info(id) == null) { drop(id); return; }
         List<String> l = ids(); l.add(String.valueOf(id)); saveIds(l);
-        addView(id, info);
-        updateVisibility();
-        xmb.invalidate();
+        changed();
     }
 
     private void drop(int id) { try { host.deleteAppWidgetId(id); } catch (Exception ignored) { } }
 
-    // ---- per-widget menu ---------------------------------------------------------------------
-
-    private void options(int id) {
-        AppWidgetProviderInfo info = mgr.getAppWidgetInfo(id);
-        if (info == null) { remove(id); return; }
-        List<Object> m = new ArrayList<>(Arrays.asList(
-                "Make taller", (Runnable) () -> resize(id, STEP_DP),
-                "Make shorter", (Runnable) () -> resize(id, -STEP_DP),
-                "Move up", (Runnable) () -> move(id, -1),
-                "Move down", (Runnable) () -> move(id, 1)));
-        if (info.configure != null) { m.add("Widget settings"); m.add((Runnable) () -> startConfigure(id, info, REQ_RECONFIG)); }
-        m.add("Remove widget"); m.add((Runnable) () -> remove(id));
-        act.menu(m.toArray());
-    }
-
-    private void resize(int id, int byDp) {
-        AppWidgetProviderInfo info = mgr.getAppWidgetInfo(id);
-        Cell c = cellFor(id);
-        if (info == null || c == null) return;
-        int h = Math.max(MIN_DP, heightDp(id, info) + byDp);
-        prefs.edit().putInt("wh_" + id, h).apply();
-        View v = c.getChildAt(0);
-        ViewGroup.LayoutParams lp = v.getLayoutParams(); lp.height = Math.round(h * dp); v.setLayoutParams(lp);
-        int w = widthDp();
-        if (v instanceof AppWidgetHostView) try { ((AppWidgetHostView) v).updateAppWidgetSize(null, w, h, w, h); } catch (Exception ignored) { }
-    }
-
-    private void move(int id, int d) {
-        List<String> l = ids(); String k = String.valueOf(id);
-        int i = l.indexOf(k), j = i + d;
-        if (i < 0 || j < 0 || j >= l.size()) return;
-        Collections.swap(l, i, j); saveIds(l);
-        Cell c = cellFor(id);
-        if (c == null) return;
-        int at = column.indexOfChild(c);
-        ViewGroup.LayoutParams lp = c.getLayoutParams();
-        column.removeView(c);
-        column.addView(c, Math.max(0, Math.min(column.getChildCount(), at + d)), lp);
-    }
-
-    private void remove(int id) {
+    void remove(int id) {
         List<String> l = ids(); l.remove(String.valueOf(id)); saveIds(l);
         prefs.edit().remove("wh_" + id).apply();
         drop(id);
-        Cell c = cellFor(id);
-        if (c != null) column.removeView(c);
-        updateVisibility();
-        xmb.invalidate();
-    }
-
-    /** Holds one widget; a long press anywhere on it opens PocketBar's menu instead of reaching the widget. */
-    private final class Cell extends FrameLayout {
-        final int id;
-        private float downX, downY;
-        private boolean fired, cancelled;
-        private final int slop;
-        private final Runnable longPress = this::longPressed;
-        private void longPressed() {
-            fired = true;
-            performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-            options(id);
-        }
-
-        Cell(Context c, int id) { super(c); this.id = id; slop = ViewConfiguration.get(c).getScaledTouchSlop(); }
-
-        @Override public boolean dispatchTouchEvent(MotionEvent e) {
-            switch (e.getActionMasked()) {
-                case MotionEvent.ACTION_DOWN:
-                    fired = cancelled = false; downX = e.getX(); downY = e.getY();
-                    postDelayed(longPress, ViewConfiguration.getLongPressTimeout());
-                    break;
-                case MotionEvent.ACTION_MOVE:
-                    if (Math.abs(e.getX() - downX) > slop || Math.abs(e.getY() - downY) > slop) removeCallbacks(longPress);
-                    break;
-                case MotionEvent.ACTION_UP:
-                case MotionEvent.ACTION_CANCEL:
-                    removeCallbacks(longPress);
-                    break;
-            }
-            if (fired) {
-                // the long press was ours: tell the widget its touch is over, then swallow the rest
-                if (!cancelled) {
-                    cancelled = true;
-                    MotionEvent c = MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), MotionEvent.ACTION_CANCEL, e.getX(), e.getY(), 0);
-                    super.dispatchTouchEvent(c);
-                    c.recycle();
-                }
-                return true;
-            }
-            super.dispatchTouchEvent(e);
-            return true;   // keep getting the gesture even over parts of the widget that aren't buttons
-        }
+        changed();
     }
 }
