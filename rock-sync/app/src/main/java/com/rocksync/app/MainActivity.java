@@ -898,7 +898,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
 
     // ================================================================ Sync tab
 
-    private RadarView radar;
+    private DriveView radar;
     private TextView statusPill, deviceTitle, deviceSub;
     private StorageBar storage;
     private LinearLayout actionCard;
@@ -928,11 +928,9 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         head.addView(gear, Ui.lp(dp(44), dp(44)));
         page.addView(head);
 
-        radar = new RadarView(this);
-        int rs = Math.min(dp(300), (int) (getResources().getDisplayMetrics().widthPixels * 0.76f));
-        LinearLayout.LayoutParams rl = Ui.lp(rs, rs);
-        rl.gravity = Gravity.CENTER_HORIZONTAL;
-        rl.topMargin = dp(6);
+        radar = new DriveView(this);
+        LinearLayout.LayoutParams rl = Ui.lp(-1, -2);
+        rl.setMargins(dp(16), dp(8), dp(16), 0);
         page.addView(radar, rl);
 
         LinearLayout info = Ui.col(this);
@@ -1073,7 +1071,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         }
 
         if (s.running) {
-            radar.setMode(RadarView.SYNCING);
+            radar.setMode(DriveView.SYNCING);
             buildCard(CARD_SYNCING);
             int shown = Math.min(s.done + 1, Math.max(1, s.total));
             cardTitle.setText(s.total == 0 ? "Getting ready…" : "Syncing " + shown + " of " + s.total);
@@ -1093,7 +1091,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
             return;
         }
         if (s.finished && !doneDismissed) {
-            radar.setMode(RadarView.DONE);
+            radar.setMode(DriveView.DONE);
             buildCard(CARD_DONE);
             cardPct.setText("");
             if (s.message != null && s.sent + s.removed + s.skipped == 0) {
@@ -1119,7 +1117,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         int removals = 0, files = 0;
         for (Item i : ready) { if (i.isRemoval()) removals++; else { files++; bytes += i.size; } }
         if (p != null) {
-            radar.setMode(RadarView.FOUND);
+            radar.setMode(DriveView.FOUND);
             buildCard(CARD_READY);
             cardPct.setText("");
             if (ready.isEmpty()) {
@@ -1140,14 +1138,14 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                 cardBtn.setText("Sync " + (files + removals) + (files + removals == 1 ? " item" : " items"));
             }
         } else if (status.needsAccess != null) {
-            radar.setMode(RadarView.FOUND);
+            radar.setMode(DriveView.FOUND);
             buildCard(CARD_ACCESS);
             cardPct.setText("");
             cardTitle.setText("Allow access");
             cardBody.setText("Android asks once per player. On the next screen, stay on the drive's top folder and tap \"Use this folder\", then \"Allow\".");
             cardBtn.setText("Allow access to " + (status.needsAccessName == null ? "the drive" : status.needsAccessName));
         } else {
-            radar.setMode(RadarView.SEARCHING);
+            radar.setMode(DriveView.SEARCHING);
             buildCard(CARD_SEARCH);
             cardPct.setText("");
             cardTitle.setText(ready.isEmpty() ? "Plug in your player" : files + removals + " ready to send");
@@ -1216,9 +1214,9 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
 
         playerNone = Ui.col(this);
         playerNone.setGravity(Gravity.CENTER);
-        playerNone.setPadding(dp(40), 0, dp(40), dp(40));
-        RadarView mini = new RadarView(this);
-        playerNone.addView(mini, Ui.lp(dp(160), dp(160)));
+        playerNone.setPadding(dp(24), 0, dp(24), dp(40));
+        DriveView mini = new DriveView(this);
+        playerNone.addView(mini, Ui.lp(-1, -2));
         TextView nt = Ui.title(this, "No player connected", 20);
         nt.setPadding(0, dp(18), 0, dp(4));
         playerNone.addView(nt);

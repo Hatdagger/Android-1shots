@@ -35,12 +35,12 @@ Manages music and video on a Rockbox player (iPod, Sansa, iriver, FiiO and other
 
 - **YouTube tab:** YouTube's own site inside the app. On any video or playlist a sheet offers **Music** (MP3, M4A or Opus, with tags and cover art) or **Video** (converted to Rockbox's `.mpg` video format, sized for the player's screen). Sharing a YouTube link to RockSync from another app works too.
 - **Queue:** everything waiting for the next sync, with download and conversion progress. *From phone* adds songs and videos already on the phone. Removals marked on the Player tab wait here too.
-- **Sync:** a radar searches for the player. Plug it in with a USB OTG cable (Rockbox switches to USB disk mode), tap *Allow access* once per player, then *Sync*. Music goes in `Music/<Artist>/`, video in `Videos/` (both changeable in Settings). Files already on the player are skipped.
+- **Sync:** a cartoon hatchback cruises down a coastal highway while the app looks for the player (it speeds up while syncing). Plug it in with a USB OTG cable (Rockbox switches to USB disk mode), tap *Allow access* once per player, then *Sync*. Music goes in `Music/<Artist>/`, video in `Videos/` (both changeable in Settings). Files already on the player are skipped.
 - **Player:** browse what's on the player, see free space, remove files (now or at the next sync), or copy them back to the phone.
 - **Downloader:** yt-dlp and FFmpeg come bundled (youtubedl-android); yt-dlp updates itself from GitHub twice a day, since YouTube changes often. Settings has *Update now*.
 - **Needs:** Android 7 or newer, and a phone that supports USB drives over OTG (most do). Players formatted for Mac (HFS+) can't be read by Android; FAT32 works.
 - **Download:** grab `RockSync-arm64.apk` (most phones) or `RockSync-arm32.apk` (older phones) from the [Releases](../../releases) page, or install it from App Hub.
-- **Code:** `rock-sync/app/src/main/java/com/rocksync/app/`. `Downloader.java` runs yt-dlp and the Rockbox video conversion, `Device.java` finds the player and reads its `.rockbox/rockbox-info.txt` for the model and screen size, `WorkService.java` runs downloads and the sync in the background, `RadarView.java` is the radar, `MainActivity.java` is the four screens.
+- **Code:** `rock-sync/app/src/main/java/com/rocksync/app/`. `Downloader.java` runs yt-dlp and the Rockbox video conversion, `Device.java` finds the player and reads its `.rockbox/rockbox-info.txt` for the model and screen size, `WorkService.java` runs downloads and the sync in the background, `DriveView.java` is the cartoon coastal drive animation, `MainActivity.java` is the four screens.
 
 Any push that changes `rock-sync/` rebuilds the APKs and publishes a new release.
 

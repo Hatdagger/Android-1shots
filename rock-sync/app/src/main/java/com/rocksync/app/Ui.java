@@ -281,7 +281,7 @@ public class Ui {
             if (fw > 0) {
                 RectF fr = new RectF(Math.max(0, left), pad, Math.min(w, left + fw), pad + bh);
                 bar.setShader(new LinearGradient(fr.left, 0, Math.max(fr.left + 1, fr.right), 0, from, to, Shader.TileMode.CLAMP));
-                bar.setShadowLayer(7 * d, 0, 0, RadarView.withAlpha(to, 0xA0));
+                bar.setShadowLayer(7 * d, 0, 0, DriveView.withAlpha(to, 0xA0));
                 c.drawRoundRect(fr, r, r, bar);
                 // moving shine inside the filled part
                 float sw = Math.max(fr.width() * 0.35f, 24 * d);
