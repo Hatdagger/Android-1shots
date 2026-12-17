@@ -1,0 +1,64 @@
+name: Build RockSync APK
+
+on:
+  push:
+    paths:
+      - 'rock-sync/**'
+      - '.github/workflows/rock-sync.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build APKs
+        working-directory: rock-sync
+        run: gradle --no-daemon :app:assembleDebug
+
+      # One APK per processor type: arm64 fits almost every phone from the last ~8 years, arm32 is for older ones
+      - name: Rename APKs
+        run: |
+          cp rock-sync/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk RockSync-arm64.apk
+          cp rock-sync/app/build/outputs/apk/debug/app-armeabi-v7a-debug.apk RockSync-arm32.apk
+          ls -la RockSync-*.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RockSync-apk
+          path: RockSync-*.apk
+
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "rocksync-v1.${{ github.run_number }}" RockSync-arm64.apk RockSync-arm32.apk \
+            --title "RockSync 1.${{ github.run_number }}" \
+            --notes "Automatic build from commit ${{ github.sha }}. Most phones: RockSync-arm64.apk. Older 32-bit phones: RockSync-arm32.apk." \
+            --target "${{ github.sha }}"
+
+      # Builds from other branches replace one test release, so a build can be tried before it's merged
+      - name: Publish preview
+        if: github.ref != 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete rocksync-preview --cleanup-tag -y || true
+          gh release create rocksync-preview RockSync-arm64.apk RockSync-arm32.apk --prerelease \
+            --title "RockSync preview (build 1.${{ github.run_number }})" \
+            --notes "Test build from branch ${{ github.ref_name }}, commit ${{ github.sha }}. Most phones: RockSync-arm64.apk. Older 32-bit phones: RockSync-arm32.apk." \
+            --target "${{ github.sha }}"
