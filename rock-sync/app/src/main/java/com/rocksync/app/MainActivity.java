@@ -280,7 +280,10 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
     private LinearLayout sheet;
     private TextView sheetTitle, sheetSub;
     private Button sheetMusic, sheetVideo;
-    private String sheetUrl, dismissedUrl, pageTitle;
+    private String sheetUrl, dismissedUrl, pageTitle, listId;
+    private boolean wholeList;
+    private LinearLayout scopeRow;
+    private TextView scopeOne, scopeAll;
 
     private View buildYouTube() {
         LinearLayout page = Ui.col(this);
@@ -387,6 +390,23 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         top.addView(close, Ui.lp(dp(44), dp(44)));
         sheet.addView(top);
 
+        // "This video" / "Whole playlist" when the video is playing from a playlist
+        scopeRow = Ui.row(this);
+        scopeRow.setBackground(Ui.round(Ui.BG, Ui.LINE, 14, this));
+        scopeRow.setPadding(dp(4), dp(4), dp(4), dp(4));
+        scopeOne = Ui.text(this, "This video", 14, Ui.DIM);
+        scopeAll = Ui.text(this, "Whole playlist", 14, Ui.DIM);
+        for (final TextView t : new TextView[]{scopeOne, scopeAll}) {
+            t.setGravity(Gravity.CENTER);
+            t.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { wholeList = t == scopeAll; updateScope(); }
+            });
+            scopeRow.addView(t, Ui.lp(0, dp(38), 1));
+        }
+        LinearLayout.LayoutParams srl = Ui.lp(-1, -2);
+        srl.topMargin = dp(12);
+        sheet.addView(scopeRow, srl);
+
         LinearLayout btns = Ui.row(this);
         btns.setPadding(0, dp(14), 0, 0);
         sheetMusic = bigChoice(Ui.IC_MUSIC, "Music", Ui.ORANGE, Ui.ORANGE_BG, Ui.ORANGE_LINE);
@@ -461,8 +481,12 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         if (url == null) return;
         boolean video = VIDEO_ID.matcher(url).find() && (url.contains("youtube.com") || url.contains("youtu.be"));
         boolean list = url.contains("/playlist?") && url.contains("list=");
+        Matcher lm = Pattern.compile("[?&]list=([A-Za-z0-9_-]+)").matcher(url);
+        String newList = lm.find() ? lm.group(1) : null;
         if ((video || list) && !url.equals(dismissedUrl)) {
             if (!url.equals(sheetUrl)) {
+                if (!TextUtils.equals(newList, listId)) wholeList = false;
+                listId = newList;
                 sheetUrl = url;
                 sheetMusic.setEnabled(true);
                 sheetVideo.setEnabled(true);
@@ -470,12 +494,26 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                 sheetSub.setText(list ? "Every video in it, as music or video" : "Goes into your queue, ready for the next sync");
                 updateSheetTitle();
                 updateChoiceLabels();
+                scopeRow.setVisibility(video && listId != null && !list ? View.VISIBLE : View.GONE);
+                updateScope();
             }
             showSheet(true);
         } else {
             if (!(video || list)) sheetUrl = null;
             showSheet(false);
         }
+    }
+
+    private void updateScope() {
+        TextView on = wholeList ? scopeAll : scopeOne, off = wholeList ? scopeOne : scopeAll;
+        on.setTextColor(Ui.TEXT);
+        on.setTypeface(Ui.medium());
+        on.setBackground(Ui.round(Ui.LINE2, 0, 10, this));
+        off.setTextColor(Ui.DIM);
+        off.setTypeface(android.graphics.Typeface.DEFAULT);
+        off.setBackground(null);
+        if (sheetUrl != null && !sheetUrl.contains("/playlist?"))
+            sheetSub.setText(wholeList ? "Every video in this playlist, in order" : "Goes into your queue, ready for the next sync");
     }
 
     private void updateChoiceLabels() {
@@ -518,18 +556,21 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         Item it = new Item();
         it.kind = kind;
         it.source = Item.FROM_YOUTUBE;
-        it.playlist = sheetUrl.contains("/playlist?");
+        boolean playlistPage = sheetUrl.contains("/playlist?");
+        it.playlist = playlistPage || (wholeList && listId != null);
         Matcher m = VIDEO_ID.matcher(sheetUrl);
-        if (!it.playlist && m.find()) {
-            it.videoId = m.group(1);
-            it.url = "https://www.youtube.com/watch?v=" + it.videoId;
-        } else it.url = sheetUrl.replace("://m.youtube.com", "://www.youtube.com");
-        it.title = sheetTitle.getText().toString();
+        if (m.find()) it.videoId = m.group(1);
+        if (it.playlist && listId != null) it.url = "https://www.youtube.com/playlist?list=" + listId;
+        else if (!it.playlist && it.videoId != null) it.url = "https://www.youtube.com/watch?v=" + it.videoId;
+        else it.url = sheetUrl.replace("://m.youtube.com", "://www.youtube.com");
+        it.title = playlistPage ? sheetTitle.getText().toString()
+                : it.playlist ? "Playlist with " + sheetTitle.getText() : sheetTitle.getText().toString();
         it.ext = Item.VIDEO.equals(kind) ? (prefs.rockboxVideo() ? "mpg" : "mp4") : prefs.musicFormat();
         store.add(it);
         WorkService.kick(this);
         sheetSub.setTextColor(Ui.GOOD);
-        sheetSub.setText(Item.VIDEO.equals(kind) ? "Added as video. Downloading now…" : "Added as music. Downloading now…");
+        sheetSub.setText(it.playlist ? (Item.VIDEO.equals(kind) ? "Playlist added as video. Reading it now…" : "Playlist added as music. Reading it now…")
+                : Item.VIDEO.equals(kind) ? "Added as video. Downloading now…" : "Added as music. Downloading now…");
         pulse(navItems[TAB_QUEUE]);
     }
 
@@ -804,7 +845,9 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
             String from = Item.FROM_PHONE.equals(it.source) ? "From phone · " : "";
             switch (it.state) {
                 case Item.WAITING:
-                    status.setText(from + (Item.FROM_PHONE.equals(it.source) ? "Waiting to convert" : "Waiting to download"));
+                    status.setText(it.playlist ? "Playlist · waiting to read its songs"
+                            : from + (Item.FROM_PHONE.equals(it.source) ? "Waiting to convert" : "Waiting to download")
+                            + (it.album != null ? " · " + it.album : ""));
                     status.setTextColor(Ui.DIM);
                     break;
                 case Item.WORKING:
