@@ -91,6 +91,8 @@ public class MainActivity extends Activity {
         FrameLayout root = new FrameLayout(this);
         xmb = new XmbView(this);
         root.addView(xmb, new FrameLayout.LayoutParams(-1, -1));
+        widgets = new Widgets(this, xmb, root);   // portrait home screen widgets, just above the waves
+        xmb.widgetArea = widgets::place;
         np = new NowPlaying(this, xmb);
         np.visMode = prefs.getInt("visualizer", 0);
         np.micAllowed = Compat.granted(this, Manifest.permission.RECORD_AUDIO);
@@ -128,6 +130,7 @@ public class MainActivity extends Activity {
         xmb.home = homeItems();
         xmb.onHomeLongPress = () -> menu(
                 "Add an app", (Runnable) () -> pickForHome("home"),
+                "Add a widget", (Runnable) widgets::pick,
                 "New folder", (Runnable) this::newHomeFolder,
                 "Screen: " + ORIENT_NAMES[prefs.getInt("orient", 0)], (Runnable) () -> {
                     prefs.edit().putInt("orient", (prefs.getInt("orient", 0) + 1) % ORIENT_NAMES.length).apply(); applyOrientation(); },
@@ -163,6 +166,10 @@ public class MainActivity extends Activity {
 
     private MediaPanel media;
     private NowPlaying np;
+    private Widgets widgets;
+
+    @Override protected void onStart() { super.onStart(); widgets.start(); }
+    @Override protected void onStop() { widgets.stop(); super.onStop(); }
     private boolean resumed;
 
     /** Hold Select: pop the media controls up, or put them away. A quick tap still plays/pauses. */
@@ -549,7 +556,7 @@ public class MainActivity extends Activity {
         return l;
     }
 
-    private void menu(Object... labelsAndActions) {
+    void menu(Object... labelsAndActions) {
         List<String> l = new ArrayList<>(); List<Runnable> a = new ArrayList<>();
         for (int i = 0; i + 1 < labelsAndActions.length; i += 2) { l.add((String) labelsAndActions[i]); a.add((Runnable) labelsAndActions[i + 1]); }
         xmb.openMenu(l, a);
@@ -642,7 +649,7 @@ public class MainActivity extends Activity {
         toast("This Retroid has no screen mirroring built in. Install Google Home to cast to a Chromecast.");
     }
 
-    private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
+    void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
 
     private void startSafe(Intent i) {
         try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
@@ -982,7 +989,7 @@ public class MainActivity extends Activity {
         });
     }
 
-    private static Bitmap toBitmap(Drawable d, int sz) {
+    static Bitmap toBitmap(Drawable d, int sz) {
         Bitmap b = Bitmap.createBitmap(sz, sz, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(b);
         d.setBounds(0, 0, sz, sz); d.draw(c);
@@ -2365,6 +2372,7 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
+        if (widgets.onResult(req, res)) return;
         if (req == REQ_DELETE) { if (res == RESULT_OK) afterDelete(); else pendingDelete = null; return; }
         if (req == REQ_WALLPAPER && (res != RESULT_OK || data == null)) pickForLock = false;
         if (req == REQ_WALLPAPER && res == RESULT_OK && data != null && data.getData() != null) {

@@ -198,7 +198,21 @@ public class XmbView extends View {
         l.scroll = Math.max(0, Math.min(maxScroll(), l.scroll));
     }
 
-    private float homeTop() { return insTop() + getHeight() * 0.26f + getWidth() * (music() != null ? 0.42f : 0.24f); }
+    /** Where the widget stack starts on the portrait home screen (right under the clock / music controls). */
+    private float widgetTop() { return insTop() + getHeight() * 0.26f + getWidth() * (music() != null ? 0.42f : 0.24f); }
+    /** Height the widget stack takes; the app shortcuts start below it. */
+    public float widgetsH;
+    /** Tells MainActivity where (and whether) to show the home screen widgets: show, top, room left above the tab bar. */
+    public interface WidgetArea { void place(boolean show, int top, int bottomGap); }
+    public WidgetArea widgetArea;
+    private boolean lastShow; private int lastTop = -1, lastGap = -1;
+    private void placeWidgets(boolean show) {
+        int top = (int) widgetTop(), gap = (int) (getHeight() - tabTop());
+        if (show == lastShow && (!show || (top == lastTop && gap == lastGap))) return;
+        lastShow = show; lastTop = top; lastGap = gap;
+        if (widgetArea != null) post(() -> widgetArea.place(show, top, gap));
+    }
+    private float homeTop() { return widgetTop() + (widgetsH > 0 ? widgetsH + 8 * dp : 0); }
     private float homeCell() { return 104 * dp; }
     /** Index of the home shortcut under a point, or -1 (empty space). */
     private int homeAt(float x, float y) {
@@ -566,6 +580,7 @@ public class XmbView extends View {
 
         drawBackground(c, w, h, t);
         if (fullscreen != null) {
+            placeWidgets(false);
             fullscreen.over(c, w, h);
             drawStatus(c, w, h);
             postInvalidateOnAnimation();
@@ -573,6 +588,7 @@ public class XmbView extends View {
         }
 
         if (portrait()) { drawPortrait(c, w, h); return; }
+        placeWidgets(false);
 
         Category cur = current();
         boolean nested = cur.stack.size() > 1;
@@ -683,6 +699,7 @@ public class XmbView extends View {
             drawMusicControls(c, w, cy0 + w * 0.3f);
             drawHome(c, w);
         }
+        placeWidgets(!panelOpen && !menuOpen() && menuAnim == 0);
         drawTabBar(c, w, h);
         drawStatus(c, w, h);
         float target = menuOpen() ? 1f : 0f;
@@ -806,7 +823,7 @@ public class XmbView extends View {
         int cols = cols(); float cw = w / (float) cols, r = homeCell(), top = homeTop(), bottom = tabTop();
         if (home.isEmpty()) {
             text.setTextAlign(Paint.Align.CENTER); text.setTextSize(13 * dp); text.setAlpha(150);
-            c.drawText("Long-press here to add apps or folders", w / 2f, top + 40 * dp, text);
+            c.drawText("Long-press here to add apps, folders or widgets", w / 2f, top + 40 * dp, text);
             text.setTextAlign(Paint.Align.LEFT); text.setAlpha(255);
             return;
         }
