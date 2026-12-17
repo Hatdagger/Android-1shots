@@ -8,6 +8,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Built-in updater installs newer RockSync builds from GitHub -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- "Copy to phone" on Android 9 and older saves into Downloads -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 
@@ -38,5 +40,6 @@
         </activity>
 
         <service android:name=".WorkService" android:exported="false" />
+        <receiver android:name=".Updater$Result" android:exported="false" />
     </application>
 </manifest>

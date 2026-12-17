@@ -39,7 +39,7 @@ Manages music and video on a Rockbox player (iPod, Sansa, iriver, FiiO and other
 - **Player:** browse what's on the player, see free space, remove files (now or at the next sync), or copy them back to the phone.
 - **Downloader:** yt-dlp and FFmpeg come bundled (youtubedl-android); yt-dlp updates itself from GitHub twice a day, since YouTube changes often. Settings has *Update now*.
 - **Needs:** Android 7 or newer, and a phone that supports USB drives over OTG (most do). Players formatted for Mac (HFS+) can't be read by Android; FAT32 works.
-- **Download:** grab `RockSync-arm64.apk` (most phones) or `RockSync-arm32.apk` (older phones) from the [Releases](../../releases) page, or install it from App Hub.
+- **Download:** grab `RockSync-arm64.apk` (most phones) or `RockSync-arm32.apk` (older phones) from the [Releases](../../releases) page, or install it from App Hub. RockSync keeps itself up to date: it checks GitHub when it opens and shows an *Update* button on the Sync screen (Settings › *Check for updates now* checks straight away).
 - **Code:** `rock-sync/app/src/main/java/com/rocksync/app/`. `Downloader.java` runs yt-dlp and the Rockbox video conversion, `Device.java` finds the player and reads its `.rockbox/rockbox-info.txt` for the model and screen size, `WorkService.java` runs downloads and the sync in the background, `DriveView.java` is the cartoon coastal drive animation, `MainActivity.java` is the four screens.
 
 Any push that changes `rock-sync/` rebuilds the APKs and publishes a new release.
