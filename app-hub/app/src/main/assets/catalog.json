@@ -32,6 +32,8 @@
       "about": "Removes, disables and restores any app, system apps too, over Wireless debugging." },
     { "name": "RockSync", "kind": "app", "repo": "Hatdagger/Android-1shots", "tags": ["rocksync-v*"], "asset": "RockSync-arm64.apk", "package": "com.rocksync.app", "minSdk": 24, "abi": "arm64-v8a",
       "about": "Queue YouTube music and video, then sync it to a Rockbox player over USB." },
+    { "name": "Jellyfin Home", "kind": "app", "repo": "Hatdagger/Android-1shots", "tags": ["jellyfinhome-v*", "jellyfinhome-preview"], "asset": "JellyfinHome.apk", "package": "com.hatdagger.jellyfinhome", "minSdk": 21,
+      "about": "The Jellyfin app with our server built in: internet by default, home network when you're on Wi-Fi." },
     { "name": "AIM", "kind": "app", "repo": "Hatdagger/Aim-for-android", "tags": ["latest"], "asset": "aim-android.apk", "package": "com.hatdagger.aim_for_android", "minSdk": 21,
       "about": "AIM chat client." },
     { "name": "AIM Server", "kind": "app", "repo": "Hatdagger/Aim-for-android", "tags": ["server-latest"], "asset": "aim-server-android.apk", "package": "com.hatdagger.aimserver", "minSdk": 21,

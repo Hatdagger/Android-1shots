@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Jellyfin Home</string>
+    <string name="app_name_short" translatable="false">Jellyfin</string>
+
+    <!-- Our server: internet address first, home network offered when found -->
+    <string name="home_network_found_title" translatable="false">Home network found</string>
+    <string name="home_network_found_message" translatable="false">%1$s is on this Wi-Fi at %2$s.\n\nSwitch to the home connection? It\'s faster and doesn\'t use your internet.</string>
+    <string name="home_network_switch" translatable="false">Switch</string>
+    <string name="home_network_always" translatable="false">Always switch</string>
+    <string name="home_network_stay" translatable="false">Stay on internet</string>
+    <string name="home_network_switched" translatable="false">Using the home network</string>
+    <string name="home_network_lost" translatable="false">Home network not answering. Using the internet address.</string>
+    <string name="home_network_remote_down" translatable="false">Internet address not answering. Using the home network.</string>
+</resources>

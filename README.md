@@ -179,3 +179,16 @@ A comic and manga reader for CBZ, CBR (including RAR5) and CB7 files, plus a mak
 - **Uses:** 7-Zip-JBinding-4Android (LGPL 2.1) to read RAR and 7z files.
 
 Any push that changes `longbox/` rebuilds the APK and publishes a new release.
+
+## Jellyfin Home
+
+The official Jellyfin Android app (version 2.7.3, GPL-2.0, see `jellyfin-home/LICENSE.md`) with our server built in. Everything after connecting works exactly like the normal app: the same web interface, native video player, downloads, Chromecast and Android Auto.
+
+- **Starts on the internet address** `https://24-4-51-249.sslip.io`, no typing needed. Sign in once.
+- **Home network:** each time the app opens it looks for the same server on the Wi-Fi (Jellyfin's own discovery). When it finds it, it asks *Switch*, *Always switch* or *Stay on internet*. The sign-in carries over, so switching doesn't ask for the password again.
+- **Falls back by itself:** if the home address stops answering (you left the house) it moves back to the internet address, and if the internet address is down while you're home it uses the home one.
+- **Installs next to the official app** (`com.hatdagger.jellyfinhome`), named *Jellyfin Home*.
+- **Download:** the newest `JellyfinHome.apk` from the [Releases](../../releases) page, or install it from App Hub.
+- **Code:** our changes are in `jellyfin-home/app/src/main/java/org/jellyfin/mobile/home/HomeServer.kt` (addresses, scan, sign-in carry-over), plus small hooks in `MainActivity.kt`, `MainViewModel.kt`, `webapp/WebViewFragment.kt` and `webapp/JellyfinWebViewClient.kt`. The server address is `REMOTE_URL` in `HomeServer.kt`.
+
+Any push that changes `jellyfin-home/` rebuilds the APK and publishes a new release.
