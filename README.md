@@ -179,3 +179,17 @@ A comic and manga reader for CBZ, CBR (including RAR5) and CB7 files, plus a mak
 - **Uses:** 7-Zip-JBinding-4Android (LGPL 2.1) to read RAR and 7z files.
 
 Any push that changes `longbox/` rebuilds the APK and publishes a new release.
+
+## Retro Finder
+
+GameStop's retro section, made easy to shop. The app opens gamestop.com with the Retro Finder on top (the red *🕹️ Retro Finder* button brings it back after you close it).
+
+- **Stock:** show everything, or only games in stock online or at stores near you; hide what's out of stock everywhere.
+- **Sorting and filters:** price, popularity, nearest store, most stores nearby, name, platform, rating, newest; search, platforms, condition and price range.
+- **Stores near you:** enter your ZIP and a radius (15 to 200 miles). Each game shows how many stores have it and the closest one; tap it for every store with address, phone and directions. The *Stores nearby* tab lists every store in range, closest first; tap one to see just that store's games.
+- **Back button:** closes the store sheet, then the finder, then goes back on the site. *Open on GameStop* shows the product page over the finder, so your list stays put.
+- **Needs:** Android 7 or newer with an up-to-date *Android System WebView* (or Chrome).
+- **Download:** grab the newest `RetroFinder` APK from the [Releases](../../releases) page, or install it from App Hub.
+- **Code:** `retro-finder/app/src/main/assets/app.js` is the finder itself (plain JavaScript, also usable as a browser userscript: `retro-finder/userscript/build.sh`), `MainActivity.java` is the app around it. `retro-finder/userscript/HANDOVER.md` explains how it reads GameStop's stock.
+
+Any push that changes `retro-finder/` rebuilds the APK and publishes a new release.
