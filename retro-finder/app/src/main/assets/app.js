@@ -91,7 +91,14 @@
   const defaults = {
     zip: '', radius: 200, q: '', platforms: [], conditions: [], pmin: '', pmax: '',
     sort: 'relevance', stock: 'any', view: 'grid', hidePlatformSuffix: true,
+    catalog: 'retro',   // retro | modern | all | consoles
   };
+  // Which GameStop games to look through. Modern = the Video Games section limited to current platforms.
+  const MODERN_PLATS = ['PlayStation 5', 'PlayStation 4', 'PlayStation VR2', 'Nintendo Switch 2', 'Nintendo Switch',
+    'Xbox Series X', 'Xbox One', 'PC'];
+  const noun = (n) => (S.catalog === 'consoles' ? 'item' : 'game') + (n === 1 ? '' : 's');
+  const groupId = () => ({ retro: 'retro', consoles: 'consoles' })[S.catalog] || 'video-games';  // consoles = Consoles & Hardware, retro ones included
+  const activePlatforms = () => S.platforms.length ? S.platforms : (S.catalog === 'modern' ? MODERN_PLATS : []);
   let S = Object.assign({}, defaults);
   try { Object.assign(S, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} };
@@ -111,13 +118,13 @@
 
   // ---------------------------------------------------------------- data: catalog
   function cnUrl(page) {
-    const path = S.q.trim() ? '/search/' + encodeURIComponent(S.q.trim()) : '/browse/group_id/retro';
+    const path = S.q.trim() ? '/search/' + encodeURIComponent(S.q.trim()) : '/browse/group_id/' + groupId();
     const u = new URL(CN + path);
     const p = u.searchParams;
     p.set('key', CN_KEY); p.set('c', 'ciojs-2.1503.24'); p.set('i', 'grf'); p.set('s', '1');
     p.set('num_results_per_page', PAGE_SIZE); p.set('page', page);
-    if (S.q.trim()) { p.set('section', 'Products'); p.append('filters[group_id]', 'retro'); }
-    S.platforms.forEach(v => p.append('filters[platform]', v));
+    if (S.q.trim()) { p.set('section', 'Products'); p.append('filters[group_id]', groupId()); }
+    activePlatforms().forEach(v => p.append('filters[platform]', v));
     S.conditions.forEach(v => p.append('filters[condition]', v));
     if (S.pmin !== '' || S.pmax !== '') p.append('filters[price]', (S.pmin === '' ? '0' : S.pmin) + '-' + (S.pmax === '' ? '100000' : S.pmax));
     const srv = { popular: ['unitsOrderedLast7Days', 'descending'], price_asc: ['price', 'ascending'], price_desc: ['price', 'descending'], newest: ['streetDateOrAvailableDate', 'descending'] }[S.sort];
@@ -125,10 +132,10 @@
     return u.toString();
   }
   async function loadFacets() {
-    if (st.facets) return st.facets;
-    const u = `${CN}/browse/group_id/retro?key=${CN_KEY}&c=ciojs-2.1503.24&i=grf&s=1&num_results_per_page=1`;
+    if (st.facets && st.facets.group === groupId()) return st.facets;
+    const u = `${CN}/browse/group_id/${groupId()}?key=${CN_KEY}&c=ciojs-2.1503.24&i=grf&s=1&num_results_per_page=1`;
     const j = await (await fetch(u)).json();
-    const f = {};
+    const f = { group: groupId() };
     for (const x of j.response.facets) f[x.name] = x.options.map(o => ({ v: o.value, n: o.count }));
     st.facets = f;
     return f;
@@ -457,7 +464,10 @@
       <div class="top">
         <div class="row"><h1>🕹️ GameStop <span>Retro Finder</span></h1><button class="x" data-a="close" title="Close">✕</button></div>
         <div class="row">
-          <input class="q" type="search" placeholder="Search retro games…" value="${esc(S.q)}">
+          <input class="q" type="search" placeholder="${({ retro: 'Search retro games…', consoles: 'Search consoles…' })[S.catalog] || 'Search games…'}" value="${esc(S.q)}">
+          <select class="catalog" title="Which games">
+            <option value="retro">🕹️ Retro games</option><option value="modern">🎮 Modern games</option><option value="all">All games</option><option value="consoles">🖥️ Consoles</option>
+          </select>
           <select class="sort" title="Sort">
             <option value="relevance">Sort: Relevance</option><option value="popular">Most popular</option>
             <option value="price_asc">Price: low → high</option><option value="price_desc">Price: high → low</option>
@@ -485,13 +495,17 @@
         <div class="chips plats"></div>
         </div>
         <div class="status"><span class="counts"></span><span class="prog">${esc(st.progress.text)}</span><span class="stopwrap"></span></div>
-        <div class="tabs"><button class="tab ${tab === 'items' ? 'on' : ''}" data-a="tab-items">Games</button><button class="tab ${tab === 'stores' ? 'on' : ''}" data-a="tab-stores">Stores nearby</button></div>
+        <div class="tabs"><button class="tab ${tab === 'items' ? 'on' : ''}" data-a="tab-items">${S.catalog === 'consoles' ? 'Consoles' : 'Games'}</button><button class="tab ${tab === 'stores' ? 'on' : ''}" data-a="tab-stores">Stores nearby</button></div>
       </div>
       <div class="barwrap"></div>
       <div class="body"></div>
     </div>`;
     const $ = s => appEl.querySelector(s);
-    $('.sort').value = S.sort; $('.stock').value = S.stock;
+    $('.sort').value = S.sort; $('.stock').value = S.stock; $('.catalog').value = S.catalog;
+    $('.catalog').onchange = e => {
+      S.catalog = e.target.value; S.platforms = []; save();
+      shown = 120; buildShell(); restart();
+    };
     $('.sort').onchange = e => {
       const prev = S.sort; S.sort = e.target.value; save();
       const srvOf = s => ['popular', 'price_asc', 'price_desc', 'newest'].includes(s) ? s : 'relevance';
@@ -509,7 +523,8 @@
     const f = st.facets; if (!f || !open) return;
     const pl = appEl.querySelector('.plats'); if (!pl) return;
     const sel = o => S.platforms.includes(o.v) ? 1 : 0;
-    const plats = (f.platform || []).filter(o => o.n > 3 || sel(o)).sort((a, b) => sel(b) - sel(a) || b.n - a.n);
+    const fits = o => S.catalog !== 'modern' || MODERN_PLATS.includes(o.v);
+    const plats = (f.platform || []).filter(o => (o.n > 3 && fits(o)) || sel(o)).sort((a, b) => sel(b) - sel(a) || b.n - a.n);
     pl.innerHTML = plats.map(o => `<button class="chip ${S.platforms.includes(o.v) ? 'on' : ''}" data-plat="${esc(o.v)}">${esc(o.v)}<small>${o.n}</small></button>`).join('');
     const cs = appEl.querySelector('.conds');
     cs.innerHTML = (f.condition || []).map(o => `<button class="chip ${S.conditions.includes(o.v) ? 'on' : ''}" data-cond="${esc(o.v)}">${esc(o.v)}</button>`).join(' ');
@@ -582,7 +597,7 @@
     const y = body.scrollTop; body.innerHTML = html; body.scrollTop = y;
   }
   function card(it) {
-    const name = S.hidePlatformSuffix ? stripPlatform(it.name, it.platform) : it.name;
+    const name = S.hidePlatformSuffix && S.catalog !== 'consoles' ? stripPlatform(it.name, it.platform) : it.name;
     const onl = it.online == null ? `<span class="b wait">online…</span>` : it.online ? `<span class="b ok">Online ✓</span>` : `<span class="b no">Online ✗</span>`;
     let near = '';
     if (S.zip) {
@@ -602,9 +617,9 @@
     if (!S.zip) return `<div class="empty">Enter your ZIP above and tap Apply. Stores within your radius that have any of the loaded games will appear here, closest first.</div>`;
     const list = [...st.stores.values()].sort((a, b) => a.dist - b.dist);
     if (!list.length) return `<div class="empty">${st.loading ? 'Checking stores…' : 'No stores with these games found yet. Load more games to find more.'}</div>`;
-    return `<div class="meta" style="margin-bottom:6px">Stores within ${S.radius} mi of ${esc(S.zip)} that have at least one of the ${st.order.length} games loaded so far. Tap a store to browse its stock.</div><div class="stores">` + list.map(s => {
+    return `<div class="meta" style="margin-bottom:6px">Stores within ${S.radius} mi of ${esc(S.zip)} that have at least one of the ${st.order.length} ${noun(2)} loaded so far. Tap a store to browse its stock.</div><div class="stores">` + list.map(s => {
       const n = [...s.items].filter(pid => { const it = st.items.get(pid); return it; }).length;
-      return `<div class="st-row" data-store="${s.id}"><div class="d">${s.dist.toFixed(1)} mi</div><div class="i"><b>${esc(s.name)}</b>${s.brand ? ' <span class="b st">Retro store</span>' : ''}<div class="meta">${esc(s.addr)}, ${esc(s.city)}, ${esc(s.state)} ${esc(s.zip)}${s.phone ? ' · ' + esc(s.phone) : ''}${s.open != null ? ` · ${s.open ? 'Open, closes ' + esc(s.closes || '') : 'Closed now'}` : ''}</div></div><span class="cnt ${n ? 'has' : ''}">${n} game${n === 1 ? '' : 's'}</span></div>`;
+      return `<div class="st-row" data-store="${s.id}"><div class="d">${s.dist.toFixed(1)} mi</div><div class="i"><b>${esc(s.name)}</b>${s.brand ? ' <span class="b st">Retro store</span>' : ''}<div class="meta">${esc(s.addr)}, ${esc(s.city)}, ${esc(s.state)} ${esc(s.zip)}${s.phone ? ' · ' + esc(s.phone) : ''}${s.open != null ? ` · ${s.open ? 'Open, closes ' + esc(s.closes || '') : 'Closed now'}` : ''}</div></div><span class="cnt ${n ? 'has' : ''}">${n} ${noun(n)}</span></div>`;
     }).join('') + '</div>';
   }
   function renderDetail() {
