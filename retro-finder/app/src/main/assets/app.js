@@ -91,12 +91,13 @@
   const defaults = {
     zip: '', radius: 200, q: '', platforms: [], conditions: [], pmin: '', pmax: '',
     sort: 'relevance', stock: 'any', view: 'grid', hidePlatformSuffix: true,
-    catalog: 'retro',   // retro | modern | all
+    catalog: 'retro',   // retro | modern | all | consoles
   };
   // Which GameStop games to look through. Modern = the Video Games section limited to current platforms.
   const MODERN_PLATS = ['PlayStation 5', 'PlayStation 4', 'PlayStation VR2', 'Nintendo Switch 2', 'Nintendo Switch',
     'Xbox Series X', 'Xbox One', 'PC'];
-  const groupId = () => S.catalog === 'retro' ? 'retro' : 'video-games';
+  const noun = (n) => (S.catalog === 'consoles' ? 'item' : 'game') + (n === 1 ? '' : 's');
+  const groupId = () => ({ retro: 'retro', consoles: 'consoles' })[S.catalog] || 'video-games';  // consoles = Consoles & Hardware, retro ones included
   const activePlatforms = () => S.platforms.length ? S.platforms : (S.catalog === 'modern' ? MODERN_PLATS : []);
   let S = Object.assign({}, defaults);
   try { Object.assign(S, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch (e) {}
@@ -463,9 +464,9 @@
       <div class="top">
         <div class="row"><h1>🕹️ GameStop <span>Retro Finder</span></h1><button class="x" data-a="close" title="Close">✕</button></div>
         <div class="row">
-          <input class="q" type="search" placeholder="${S.catalog === 'retro' ? 'Search retro games…' : 'Search games…'}" value="${esc(S.q)}">
+          <input class="q" type="search" placeholder="${({ retro: 'Search retro games…', consoles: 'Search consoles…' })[S.catalog] || 'Search games…'}" value="${esc(S.q)}">
           <select class="catalog" title="Which games">
-            <option value="retro">🕹️ Retro games</option><option value="modern">🎮 Modern games</option><option value="all">All games</option>
+            <option value="retro">🕹️ Retro games</option><option value="modern">🎮 Modern games</option><option value="all">All games</option><option value="consoles">🖥️ Consoles</option>
           </select>
           <select class="sort" title="Sort">
             <option value="relevance">Sort: Relevance</option><option value="popular">Most popular</option>
@@ -494,7 +495,7 @@
         <div class="chips plats"></div>
         </div>
         <div class="status"><span class="counts"></span><span class="prog">${esc(st.progress.text)}</span><span class="stopwrap"></span></div>
-        <div class="tabs"><button class="tab ${tab === 'items' ? 'on' : ''}" data-a="tab-items">Games</button><button class="tab ${tab === 'stores' ? 'on' : ''}" data-a="tab-stores">Stores nearby</button></div>
+        <div class="tabs"><button class="tab ${tab === 'items' ? 'on' : ''}" data-a="tab-items">${S.catalog === 'consoles' ? 'Consoles' : 'Games'}</button><button class="tab ${tab === 'stores' ? 'on' : ''}" data-a="tab-stores">Stores nearby</button></div>
       </div>
       <div class="barwrap"></div>
       <div class="body"></div>
@@ -596,7 +597,7 @@
     const y = body.scrollTop; body.innerHTML = html; body.scrollTop = y;
   }
   function card(it) {
-    const name = S.hidePlatformSuffix ? stripPlatform(it.name, it.platform) : it.name;
+    const name = S.hidePlatformSuffix && S.catalog !== 'consoles' ? stripPlatform(it.name, it.platform) : it.name;
     const onl = it.online == null ? `<span class="b wait">online…</span>` : it.online ? `<span class="b ok">Online ✓</span>` : `<span class="b no">Online ✗</span>`;
     let near = '';
     if (S.zip) {
@@ -616,9 +617,9 @@
     if (!S.zip) return `<div class="empty">Enter your ZIP above and tap Apply. Stores within your radius that have any of the loaded games will appear here, closest first.</div>`;
     const list = [...st.stores.values()].sort((a, b) => a.dist - b.dist);
     if (!list.length) return `<div class="empty">${st.loading ? 'Checking stores…' : 'No stores with these games found yet. Load more games to find more.'}</div>`;
-    return `<div class="meta" style="margin-bottom:6px">Stores within ${S.radius} mi of ${esc(S.zip)} that have at least one of the ${st.order.length} games loaded so far. Tap a store to browse its stock.</div><div class="stores">` + list.map(s => {
+    return `<div class="meta" style="margin-bottom:6px">Stores within ${S.radius} mi of ${esc(S.zip)} that have at least one of the ${st.order.length} ${noun(2)} loaded so far. Tap a store to browse its stock.</div><div class="stores">` + list.map(s => {
       const n = [...s.items].filter(pid => { const it = st.items.get(pid); return it; }).length;
-      return `<div class="st-row" data-store="${s.id}"><div class="d">${s.dist.toFixed(1)} mi</div><div class="i"><b>${esc(s.name)}</b>${s.brand ? ' <span class="b st">Retro store</span>' : ''}<div class="meta">${esc(s.addr)}, ${esc(s.city)}, ${esc(s.state)} ${esc(s.zip)}${s.phone ? ' · ' + esc(s.phone) : ''}${s.open != null ? ` · ${s.open ? 'Open, closes ' + esc(s.closes || '') : 'Closed now'}` : ''}</div></div><span class="cnt ${n ? 'has' : ''}">${n} game${n === 1 ? '' : 's'}</span></div>`;
+      return `<div class="st-row" data-store="${s.id}"><div class="d">${s.dist.toFixed(1)} mi</div><div class="i"><b>${esc(s.name)}</b>${s.brand ? ' <span class="b st">Retro store</span>' : ''}<div class="meta">${esc(s.addr)}, ${esc(s.city)}, ${esc(s.state)} ${esc(s.zip)}${s.phone ? ' · ' + esc(s.phone) : ''}${s.open != null ? ` · ${s.open ? 'Open, closes ' + esc(s.closes || '') : 'Closed now'}` : ''}</div></div><span class="cnt ${n ? 'has' : ''}">${n} ${noun(n)}</span></div>`;
     }).join('') + '</div>';
   }
   function renderDetail() {

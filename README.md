@@ -182,7 +182,7 @@ Any push that changes `longbox/` rebuilds the APK and publishes a new release.
 
 ## Retro Finder
 
-GameStop's games, made easy to shop: retro by default, or switch to modern games (PS5, Switch 2, Xbox Series X and the rest) or all games. The app opens gamestop.com with the Retro Finder on top (the red *🕹️ Retro Finder* button brings it back after you close it).
+GameStop's games, made easy to shop: retro by default, or switch to modern games (PS5, Switch 2, Xbox Series X and the rest), all games, or consoles. The app opens gamestop.com with the Retro Finder on top (the red *🕹️ Retro Finder* button brings it back after you close it).
 
 - **Stock:** show everything, or only games in stock online or at stores near you; hide what's out of stock everywhere.
 - **Sorting and filters:** price, popularity, nearest store, most stores nearby, name, platform, rating, newest; search, platforms, condition and price range.
