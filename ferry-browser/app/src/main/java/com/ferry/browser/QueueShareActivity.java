@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.util.TypedValue;
+import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -66,6 +67,18 @@ public class QueueShareActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(pad, dp(8), pad, 0);
 
+        // where it goes: this phone, or the PC running Ferry Dock
+        box.addView(label("Save to"));
+        final android.widget.RadioGroup where = new android.widget.RadioGroup(this);
+        final android.widget.RadioButton phone = new android.widget.RadioButton(this);
+        phone.setText("This phone");
+        phone.setId(View.generateViewId());
+        final android.widget.RadioButton pc = new android.widget.RadioButton(this);
+        pc.setId(View.generateViewId());
+        where.addView(phone);
+        where.addView(pc);
+        box.addView(where);
+
         box.addView(label(single ? "File name" : urls.size() + " links: each keeps the name the server gives it"));
         final EditText name = new EditText(this);
         name.setSingleLine(true);
@@ -77,7 +90,8 @@ public class QueueShareActivity extends Activity {
         final TextView sizeLine = label("");
         if (single) box.addView(sizeLine);
 
-        box.addView(label("Save in Download/ (leave empty for Download itself)"));
+        final TextView folderLabel = label("");
+        box.addView(folderLabel);
         final EditText folder = new EditText(this);
         folder.setSingleLine(true);
         folder.setHint("e.g. Videos");
@@ -94,8 +108,30 @@ public class QueueShareActivity extends Activity {
         wifi.setChecked(DownloadQueue.lastWifi(this));
         box.addView(wifi);
 
-        int ahead = DownloadQueue.pending(this);
-        box.addView(label(ahead == 0 ? "Starts right away." : ahead + (ahead == 1 ? " download" : " downloads") + " ahead in the queue."));
+        final int ahead = DownloadQueue.pending(this);
+        final TextView aheadLine = label("");
+        box.addView(aheadLine);
+
+        // what the form shows for each choice
+        final Runnable update = () -> {
+            boolean toPc = pc.isChecked();
+            pc.setText(PcLink.paired(this) ? "My PC: " + PcLink.name(this) : "My PC (set up…)");
+            folderLabel.setText(toPc ? "Folder inside the PC's download folder (leave empty for the folder itself)"
+                    : "Save in Download/ (leave empty for Download itself)");
+            wifi.setVisibility(toPc ? View.GONE : View.VISIBLE);
+            aheadLine.setText(toPc ? "The PC downloads it, one file at a time. This phone can sleep."
+                    : ahead == 0 ? "Starts right away." : ahead + (ahead == 1 ? " download" : " downloads") + " ahead in the queue.");
+        };
+        boolean lastPc = PcLink.paired(this) && getSharedPreferences("pc", MODE_PRIVATE).getBoolean("lastToPc", false);
+        (lastPc ? pc : phone).setChecked(true);
+        update.run();
+        where.setOnCheckedChangeListener((g, id) -> {
+            if (id == pc.getId() && !PcLink.paired(this)) {
+                phone.setChecked(true);
+                PcLink.setup(this, () -> { pc.setChecked(true); update.run(); });
+            }
+            update.run();
+        });
 
         final android.widget.ScrollView sv = new android.widget.ScrollView(this);
         sv.addView(box);
@@ -129,7 +165,10 @@ public class QueueShareActivity extends Activity {
                         }
                         items.add(it);
                     }
-                    if (!single) {
+                    getSharedPreferences("pc", MODE_PRIVATE).edit().putBoolean("lastToPc", pc.isChecked()).apply();
+                    if (pc.isChecked()) {
+                        sendToPc(items, !single);
+                    } else if (!single) {
                         // ask each server for its real file name before queueing
                         Toast.makeText(this, "Queueing " + items.size() + " downloads…", Toast.LENGTH_SHORT).show();
                         final android.content.Context app = getApplicationContext();
@@ -150,7 +189,7 @@ public class QueueShareActivity extends Activity {
                 .setNegativeButton("Cancel", null)
                 .setNeutralButton("Show queue", (x, w) -> startActivity(new Intent(this, QueueActivity.class)))
                 .create();
-        d.setOnDismissListener(x -> finish());
+        d.setOnDismissListener(x -> { if (!sending) finish(); });
         d.show();
 
         if (single && knownName != null) {
@@ -171,6 +210,47 @@ public class QueueShareActivity extends Activity {
                 });
             }).start();
         }
+    }
+
+    private boolean sending;
+
+    /** Hands the downloads to Ferry Dock. If the PC can't be reached, offers this phone instead. */
+    private void sendToPc(final List<DownloadQueue.Item> items, final boolean probeNames) {
+        sending = true;
+        final android.content.Context app = getApplicationContext();
+        Toast.makeText(this, "Sending to " + PcLink.name(this) + "…", Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            if (probeNames) for (DownloadQueue.Item it : items) {
+                String[] p = DownloadQueue.probe(it.url, it.userAgent, it.cookie, it.referer);
+                it.name = p[0]; it.mime = p[1];
+            }
+            try {
+                int ahead = PcLink.send(app, items);
+                runOnUiThread(() -> {
+                    Toast.makeText(app, "Sent to " + PcLink.name(app) + (ahead > 0 ? " (" + ahead + " ahead)" : ""), Toast.LENGTH_LONG).show();
+                    finish();
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    if (isFinishing()) return;
+                    AlertDialog fail = new AlertDialog.Builder(this)
+                            .setTitle("Couldn't reach " + PcLink.name(this))
+                            .setMessage((e.getMessage() != null ? e.getMessage() + ". " : "")
+                                    + "Is Ferry Dock running, and is this phone on the same Wi-Fi?")
+                            .setPositiveButton("Save on this phone", (x, w) -> {
+                                for (DownloadQueue.Item it : items) it.wifiOnly = DownloadQueue.lastWifi(this);
+                                DownloadQueue.add(app, items);
+                                Toast.makeText(app, "Queued on this phone", Toast.LENGTH_SHORT).show();
+                            })
+                            .setNeutralButton("Try again", (x, w) -> { sendToPc(items, false); })
+                            .setNegativeButton("Cancel", null)
+                            .create();
+                    fail.setOnDismissListener(x -> { if (!sending) finish(); });
+                    sending = false;
+                    fail.show();
+                });
+            }
+        }).start();
     }
 
     private TextView label(String t) {

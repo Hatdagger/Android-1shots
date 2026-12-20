@@ -653,6 +653,7 @@ public class MainActivity extends Activity {
                 "Home page: " + homePage(),
                 "Ad and tracker blocker: " + (adBlock ? "On" : "Off"),
                 "Block third-party cookies: " + (block3p ? "On" : "Off"),
+                "Send downloads to PC: " + (PcLink.paired(this) ? PcLink.name(this) : "not set up"),
                 "Make Ferry the default browser",
                 "Clear history",
                 "Delete cookies and site data",
@@ -668,9 +669,10 @@ public class MainActivity extends Activity {
                             for (Tab t : tabs) CookieManager.getInstance().setAcceptThirdPartyCookies(t.web, block3p);
                             showSettings();
                             break;
-                        case 3: openDefaultBrowserSettings(); break;
-                        case 4: prefs.edit().remove("history").apply(); Toast.makeText(this, "History cleared", Toast.LENGTH_SHORT).show(); break;
-                        case 5:
+                        case 3: pcSettings(); break;
+                        case 4: openDefaultBrowserSettings(); break;
+                        case 5: prefs.edit().remove("history").apply(); Toast.makeText(this, "History cleared", Toast.LENGTH_SHORT).show(); break;
+                        case 6:
                             CookieManager.getInstance().removeAllCookies(null);
                             android.webkit.WebStorage.getInstance().deleteAllData();
                             for (Tab t : tabs) t.web.clearCache(true);
@@ -678,6 +680,18 @@ public class MainActivity extends Activity {
                             break;
                     }
                 })
+                .show();
+    }
+
+    private void pcSettings() {
+        if (!PcLink.paired(this)) { PcLink.setup(this, null); return; }
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Send downloads to PC")
+                .setMessage("Paired with " + PcLink.name(this) + ". When you download, pick \"My PC\" and the PC saves the file, "
+                        + "one at a time, while Ferry Dock is running there.")
+                .setPositiveButton("Pair another PC", (d, w) -> PcLink.setup(this, null))
+                .setNeutralButton("Unpair", (d, w) -> { PcLink.forget(this); Toast.makeText(this, "Unpaired", Toast.LENGTH_SHORT).show(); })
+                .setNegativeButton("Close", null)
                 .show();
     }
 

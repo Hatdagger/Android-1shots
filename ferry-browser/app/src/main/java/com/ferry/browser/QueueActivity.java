@@ -28,8 +28,22 @@ public class QueueActivity extends Activity {
     private TextView pauseBtn, summary;
     private final Handler h = new Handler();
     private final Runnable tick = new Runnable() {
-        @Override public void run() { refresh(); h.postDelayed(this, 1000); }
+        @Override public void run() { refresh(); fetchPc(); h.postDelayed(this, 1000); }
     };
+    private volatile org.json.JSONObject pcState;
+    private volatile boolean pcFetching, pcDown;
+
+    /** Asks Ferry Dock for its queue in the background; the next refresh shows it. */
+    private void fetchPc() {
+        if (pcFetching || !PcLink.paired(this)) return;
+        pcFetching = true;
+        new Thread(() -> {
+            org.json.JSONObject o = PcLink.list(getApplicationContext());
+            pcDown = o == null;
+            if (o != null) pcState = o;
+            pcFetching = false;
+        }).start();
+    }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -163,6 +177,94 @@ public class QueueActivity extends Activity {
             lp.bottomMargin = dp(8);
             list.addView(row, lp);
         }
+        if (PcLink.paired(this)) addPcRows();
+    }
+
+    private void addPcRows() {
+        TextView head = new TextView(this);
+        head.setTextColor(FG);
+        head.setTextSize(16);
+        head.setPadding(dp(4), dp(14), dp(4), dp(8));
+        org.json.JSONObject st = pcState;
+        String extra = pcDown ? "  ·  not reachable (is Ferry Dock running?)"
+                : st != null && st.optBoolean("paused") ? "  ·  paused" : "";
+        head.setText("On " + PcLink.name(this) + extra);
+        list.addView(head);
+        if (st == null) return;
+        org.json.JSONArray arr = st.optJSONArray("items");
+        if (arr == null || arr.length() == 0) {
+            TextView e = new TextView(this);
+            e.setText("Nothing queued on the PC. Pick \"My PC\" when you download.");
+            e.setTextColor(DIM);
+            e.setPadding(dp(4), 0, dp(4), 0);
+            list.addView(e);
+            return;
+        }
+        int pos = 0;
+        for (int k = 0; k < arr.length(); k++) {
+            final org.json.JSONObject it = arr.optJSONObject(k);
+            if (it == null) continue;
+            String status = it.optString("status");
+            long done = it.optLong("done"), total = it.optLong("total");
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setPadding(dp(14), dp(12), dp(14), dp(12));
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setColor(ROW);
+            g.setCornerRadius(dp(10));
+            row.setBackground(g);
+            TextView name = new TextView(this);
+            name.setText("🖥  " + it.optString("name"));
+            name.setTextColor(FG);
+            name.setTextSize(15);
+            name.setSingleLine(true);
+            name.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+            row.addView(name);
+            String line;
+            int color = DIM;
+            ProgressBar pb = null;
+            switch (status) {
+                case "downloading":
+                    color = ACCENT;
+                    pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+                    pb.setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+                    if (total > 0) { line = (done * 100 / total) + "%  ·  " + DownloadQueue.size(done) + " of " + DownloadQueue.size(total); pb.setMax(1000); pb.setProgress((int) (done * 1000 / total)); }
+                    else { line = "Downloading  ·  " + DownloadQueue.size(done); pb.setIndeterminate(true); }
+                    break;
+                case "waiting": pos++; line = "#" + pos + " in line" + (it.optInt("tries") > 0 ? "  ·  retrying: " + it.optString("error") : ""); break;
+                case "done": line = "Done  ·  " + it.optString("path"); color = 0xFF81C995; break;
+                case "skipped": line = "Skipped: " + it.optString("error"); break;
+                default: line = "Failed: " + it.optString("error"); color = 0xFFF28B82; break;
+            }
+            TextView s2 = new TextView(this);
+            s2.setText(line);
+            s2.setTextColor(color);
+            s2.setTextSize(12);
+            row.addView(s2);
+            if (pb != null) row.addView(pb, new LinearLayout.LayoutParams(-1, dp(8)));
+            row.setOnClickListener(v -> pcItemMenu(it));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+            lp.bottomMargin = dp(8);
+            list.addView(row, lp);
+        }
+    }
+
+    private void pcItemMenu(final org.json.JSONObject it) {
+        final long id = it.optLong("id");
+        String status = it.optString("status");
+        final List<String> n = new ArrayList<>(), acts = new ArrayList<>();
+        if (status.equals("failed") || status.equals("skipped")) { n.add("Try again"); acts.add("retry"); }
+        if (status.equals("waiting")) { n.add("Move to the front"); acts.add("front"); n.add("Move up"); acts.add("up"); n.add("Move down"); acts.add("down"); }
+        n.add(status.equals("downloading") ? "Cancel download" : status.equals("waiting") ? "Take out of queue" : "Remove from list"); acts.add("remove");
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(it.optString("name"))
+                .setItems(n.toArray(new String[0]), (d, i) -> new Thread(() -> {
+                    try { PcLink.action(getApplicationContext(), id, acts.get(i)); }
+                    catch (Exception e) { runOnUiThread(() -> Toast.makeText(this, "Couldn't reach the PC", Toast.LENGTH_SHORT).show()); }
+                    pcFetching = false;
+                    fetchPc();
+                }).start())
+                .show();
     }
 
     private void itemMenu(final DownloadQueue.Item it) {

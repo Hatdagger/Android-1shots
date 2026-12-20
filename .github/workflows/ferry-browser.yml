@@ -29,20 +29,34 @@ jobs:
         working-directory: ferry-browser
         run: gradle --no-daemon :app:assembleDebug
 
+      # Ferry Dock: the PC program that downloads what the phone sends it
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Build Ferry Dock
+        working-directory: ferry-browser/pc
+        run: |
+          GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o ../../FerryDock.exe .
+          GOOS=darwin GOARCH=arm64 go build -ldflags "-s -w" -o ../../FerryDock-mac .
+          GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -o ../../FerryDock-linux .
+
       - name: Rename APK
         run: cp ferry-browser/app/build/outputs/apk/debug/app-debug.apk "FerryBrowser-1.${{ github.run_number }}.apk"
 
       - uses: actions/upload-artifact@v4
         with:
           name: FerryBrowser-apk
-          path: FerryBrowser-*.apk
+          path: |
+            FerryBrowser-*.apk
+            FerryDock*
 
       - name: Publish release
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "ferrybrowser-v1.${{ github.run_number }}" FerryBrowser-*.apk \
+          gh release create "ferrybrowser-v1.${{ github.run_number }}" FerryBrowser-*.apk FerryDock.exe FerryDock-mac FerryDock-linux \
             --title "Ferry Browser 1.${{ github.run_number }}" \
             --notes "Automatic build from commit ${{ github.sha }}." \
             --target "${{ github.sha }}"
@@ -55,7 +69,7 @@ jobs:
         run: |
           cp FerryBrowser-*.apk FerryBrowser-preview.apk
           gh release delete ferrybrowser-preview --cleanup-tag -y || true
-          gh release create ferrybrowser-preview FerryBrowser-preview.apk --prerelease \
+          gh release create ferrybrowser-preview FerryBrowser-preview.apk FerryDock.exe FerryDock-mac FerryDock-linux --prerelease \
             --title "Ferry Browser preview (build 1.${{ github.run_number }})" \
             --notes "Test build from branch ${{ github.ref_name }}, commit ${{ github.sha }}." \
             --target "${{ github.sha }}"
