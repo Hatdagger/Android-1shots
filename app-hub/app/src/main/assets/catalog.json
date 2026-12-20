@@ -14,6 +14,8 @@
     { "name": "OpenRA", "kind": "game", "repo": "Hatdagger/OpenRA-Android", "tags": ["nightly"], "asset": "OpenRA-Android.apk", "package": "net.openra.android", "minSdk": 24, "abi": "arm64-v8a",
       "about": "Classic real-time strategy (nightly build)." },
 
+    { "name": "Ferry Browser", "kind": "app", "repo": "Hatdagger/Android-1shots", "tags": ["ferrybrowser-v*"], "package": "com.ferry.browser", "minSdk": 21,
+      "about": "Phone web browser with an ad blocker; downloads wait in a queue, one at a time." },
     { "name": "PocketBar", "kind": "app", "repo": "Hatdagger/Android-1shots", "tags": ["pocketbar-v*"], "package": "com.pocketbar.launcher", "minSdk": 16,
       "about": "PSP-style home screen with music, photos, browser and file sharing." },
     { "name": "SwipeKey", "kind": "app", "repo": "Hatdagger/Android-1shots", "tags": ["swipekey-v*"], "package": "com.swipekey.app", "minSdk": 19,
