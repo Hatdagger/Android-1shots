@@ -1684,9 +1684,9 @@ public class MainActivity extends Activity {
         return out;
     }
 
-    /** Portrait: hand web links to the user's preferred browser instead of the built-in one. */
+    /** Only when the built-in browser can't run here (no WebView): hand web links to another browser. */
     private boolean systemBrowser(String url) {
-        if (!xmb.portrait() && Compat.hasBrowser()) return false;
+        if (Compat.hasBrowser()) return false;   // built-in browser in landscape and portrait alike
         try {
             Intent i;
             if (url != null && !url.isEmpty()) {
