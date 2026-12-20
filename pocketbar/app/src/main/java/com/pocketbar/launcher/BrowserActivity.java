@@ -57,6 +57,7 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
         super.onCreate(b);
         prefs = getSharedPreferences("pocketbar", MODE_PRIVATE);
         adBlock = prefs.getBoolean("adblock", true);
+        if (!isPrivate()) new Thread(() -> DownloadQueue.pump(getApplicationContext())).start();   // catch up on the download queue
         loadAdHosts();
         FrameLayout root = new FrameLayout(this);
         LinearLayout col = new LinearLayout(this);
@@ -122,7 +123,7 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
                 if (p >= 100) updateBar();
             }
         });
-        w.setDownloadListener((url, ua, disposition, mime, length) -> download(url, ua, disposition, mime));
+        w.setDownloadListener((url, ua, disposition, mime, length) -> download(url, ua, disposition, mime, length));
         // finger long press on a link or picture
         w.setOnLongClickListener(v -> {
             WebView.HitTestResult h = w.getHitTestResult();
@@ -429,13 +430,13 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
         if (href != null) {
             n.add("Open link"); a.add(() -> web.loadUrl(href));
             n.add("Open in new tab"); a.add(() -> openInNewTab(href));
-            n.add("Download link"); a.add(() -> download(href, s(web), null, null));
+            n.add("Download link"); a.add(() -> download(href, s(web), null, null, -1));
             n.add("Copy link address"); a.add(() -> copy(href));
             if (!isPrivate()) { n.add("Bookmark link"); a.add(() -> addBookmark(href)); }
         }
         if (img != null) {
             n.add("Open image"); a.add(() -> web.loadUrl(img));
-            n.add("Save image"); a.add(() -> download(img, s(web), null, null));
+            n.add("Save image"); a.add(() -> download(img, s(web), null, null, -1));
             n.add("Copy image address"); a.add(() -> copy(img));
         }
         showActions(href != null ? href : img, n, a);
@@ -464,37 +465,181 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
         Toast.makeText(this, TAB_NAMES[t] + " tab", Toast.LENGTH_SHORT).show();
     }
 
-    /** Saves a file into Download/ with Android's downloader (progress in the notification shade). */
-    private void download(String u, String ua, String disposition, String mime) {
+    // ---- download queue ---------------------------------------------------------------------
+    // Downloads don't start right away: everything is asked here, then the file joins the queue
+    // and the queue saves one file at a time, so it can be left running unattended.
+
+    private void download(String u, String ua, String disposition, String mime, long length) {
         if (u == null) return;
         if (!u.startsWith("http://") && !u.startsWith("https://")) {
             Toast.makeText(this, "This site's download can't be saved here", Toast.LENGTH_LONG).show();
             return;
         }
-        if (android.os.Build.VERSION.SDK_INT < 29 && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        if (android.os.Build.VERSION.SDK_INT >= 23 && android.os.Build.VERSION.SDK_INT < 29 && checkSelfPermission(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
                 != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{android.Manifest.permission.WRITE_EXTERNAL_STORAGE}, 7);
             Toast.makeText(this, "Allow storage, then try again", Toast.LENGTH_LONG).show();
             return;
         }
-        try {
-            String name = android.webkit.URLUtil.guessFileName(u, disposition, mime);
-            android.app.DownloadManager.Request r = new android.app.DownloadManager.Request(android.net.Uri.parse(u));
-            if (mime != null) r.setMimeType(mime);
-            String ck = android.webkit.CookieManager.getInstance().getCookie(u);
-            if (ck != null) r.addRequestHeader("Cookie", ck);
-            if (ua != null) r.addRequestHeader("User-Agent", ua);
-            String ref = web.getUrl();
-            if (ref != null && ref.startsWith("http")) r.addRequestHeader("Referer", ref);
-            r.setTitle(name);
-            r.setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-            r.setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, name);
-            getSystemService(android.app.DownloadManager.class).enqueue(r);
-            Sounds.ok();
-            Toast.makeText(this, "Downloading " + name + " to Download", Toast.LENGTH_LONG).show();
-        } catch (Exception ex) {
-            Toast.makeText(this, "Couldn't download: " + ex.getMessage(), Toast.LENGTH_LONG).show();
+        final DownloadQueue.Item it = new DownloadQueue.Item();
+        it.url = u;
+        it.userAgent = ua;
+        it.cookie = android.webkit.CookieManager.getInstance().getCookie(u);
+        String ref = web.getUrl();
+        if (ref != null && ref.startsWith("http")) it.referer = ref;
+        it.mime = mime;
+        it.size = length;
+        it.folder = DownloadQueue.lastFolder(this);
+        it.wifiOnly = DownloadQueue.lastWifi(this);
+        it.keepBoth = DownloadQueue.lastKeepBoth(this);
+        if (disposition != null || mime != null) {
+            it.name = DownloadQueue.cleanName(android.webkit.URLUtil.guessFileName(u, disposition, mime));
+            queuePrompt(it, 0);
+            return;
         }
+        // Picked from the link menu: ask the server for the real file name and size first
+        Toast.makeText(this, "Checking the file…", Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            String[] p = DownloadQueue.probe(u, it.userAgent, it.cookie, it.referer);
+            runOnUiThread(() -> {
+                if (isFinishing()) return;
+                it.name = p[0];
+                if (it.mime == null) it.mime = p[1];
+                try { it.size = Long.parseLong(p[2]); } catch (Exception ignored) { }
+                queuePrompt(it, 0);
+            });
+        }).start();
+    }
+
+    /** Every question for the download, asked now, so nothing has to be answered later. */
+    private void queuePrompt(DownloadQueue.Item it, int sel) {
+        menu.closeMenu();
+        int ahead = DownloadQueue.pending(this);
+        java.util.List<String> n = PspBrowserMenu.list("Add to queue", "File name", "Save in", "If the name is taken", "Network", "Cancel");
+        java.util.List<String> sub = PspBrowserMenu.list(
+                ahead == 0 ? "Starts right away" : ahead + (ahead == 1 ? " download" : " downloads") + " ahead of it",
+                it.name + (it.size > 0 ? "  ·  " + DownloadQueue.size(it.size) : ""),
+                it.folder.isEmpty() ? "Download" : "Download/" + it.folder,
+                it.keepBoth ? "Keep both (adds a number)" : "Skip this download",
+                it.wifiOnly ? "Wi-Fi only (waits for Wi-Fi)" : "Any connection",
+                "Don't download");
+        menu.showList("Queue download", n, sub, sel, i -> {
+            switch (i) {
+                case 0:
+                    menu.closeList();
+                    java.util.List<DownloadQueue.Item> one = new java.util.ArrayList<>();
+                    one.add(it);
+                    DownloadQueue.send(this, one);
+                    Sounds.ok();
+                    Toast.makeText(this, ahead == 0 ? "Downloading " + it.name : "Queued " + it.name + " (" + ahead + " ahead)", Toast.LENGTH_LONG).show();
+                    break;
+                case 1:
+                    menu.closeList();
+                    osk.open("File name", it.name, false, new OskView.Listener() {
+                        @Override public void onDone(String t) {
+                            if (!t.trim().isEmpty()) it.name = DownloadQueue.cleanName(t);
+                            queuePrompt(it, 1);
+                        }
+                        @Override public void onCancel() { queuePrompt(it, 1); }
+                    });
+                    break;
+                case 2: pickFolder(it); break;
+                case 3: it.keepBoth = !it.keepBoth; queuePrompt(it, 3); break;
+                case 4: it.wifiOnly = !it.wifiOnly; queuePrompt(it, 4); break;
+                default: menu.closeList(); break;
+            }
+        });
+    }
+
+    private void pickFolder(DownloadQueue.Item it) {
+        final java.util.List<String> names = new java.util.ArrayList<>(), dirs = new java.util.ArrayList<>();
+        names.add("Download"); dirs.add("");
+        java.io.File[] fs = DownloadQueue.downloadDir().listFiles();
+        if (fs != null) {
+            java.util.Arrays.sort(fs, (x, y) -> x.getName().compareToIgnoreCase(y.getName()));
+            for (java.io.File f : fs) if (f.isDirectory() && !f.getName().startsWith(".")) { names.add("Download/" + f.getName()); dirs.add(f.getName()); }
+        }
+        if (!it.folder.isEmpty() && !dirs.contains(it.folder)) { names.add("Download/" + it.folder); dirs.add(it.folder); }
+        names.add("New folder…"); dirs.add(null);
+        int sel = Math.max(0, dirs.indexOf(it.folder));
+        menu.showList("Save in", names, null, sel, i -> {
+            if (dirs.get(i) != null) { it.folder = dirs.get(i); queuePrompt(it, 2); return; }
+            menu.closeList();
+            osk.open("New folder in Download", "", false, new OskView.Listener() {
+                @Override public void onDone(String t) {
+                    String f = DownloadQueue.cleanName(t);
+                    if (!t.trim().isEmpty()) it.folder = f;
+                    queuePrompt(it, 2);
+                }
+                @Override public void onCancel() { queuePrompt(it, 2); }
+            });
+        });
+    }
+
+    /** The queue itself: what's downloading, what's next, what failed. */
+    private void showQueue(int sel) {
+        final java.util.List<DownloadQueue.Item> items = DownloadQueue.load(this);
+        android.app.DownloadManager dm = (android.app.DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+        boolean paused = DownloadQueue.isPaused(this);
+        java.util.List<String> n = new java.util.ArrayList<>(), sub = new java.util.ArrayList<>();
+        n.add("Refresh"); sub.add(items.isEmpty() ? "The queue is empty" : DownloadQueue.pending(this) + " left to download");
+        n.add(paused ? "Resume queue" : "Pause after this download"); sub.add(paused ? "Queue is paused" : "Queue is running");
+        n.add("Clear finished"); sub.add("Removes done, failed and skipped from the list");
+        int pos = 0;
+        for (DownloadQueue.Item it : items) {
+            String st;
+            if (DownloadQueue.RUNNING.equals(it.status)) {
+                long[] q = DownloadQueue.queryLong(dm, it.dmId);
+                if (q != null && q[0] == android.app.DownloadManager.STATUS_PAUSED) st = "Waiting for the network";
+                else if (q != null && q[3] > 0) st = "Downloading " + (q[2] * 100 / q[3]) + "%  ·  " + DownloadQueue.size(q[2]) + " of " + DownloadQueue.size(q[3]);
+                else if (q != null && q[2] > 0) st = "Downloading  ·  " + DownloadQueue.size(q[2]);
+                else st = "Starting";
+            } else if (DownloadQueue.WAITING.equals(it.status)) {
+                pos++;
+                st = "#" + pos + " in line" + (it.tries > 0 ? "  ·  retrying: " + it.error : "") + (it.wifiOnly ? "  ·  Wi-Fi only" : "");
+            } else if (DownloadQueue.DONE.equals(it.status)) {
+                st = "Done  ·  " + it.relPath();
+            } else if (DownloadQueue.SKIPPED.equals(it.status)) {
+                st = "Skipped: " + it.error;
+            } else {
+                st = "Failed: " + it.error;
+            }
+            n.add(it.shownName()); sub.add(st);
+        }
+        menu.showList("Download queue", n, sub, sel, i -> {
+            if (i == 0) { DownloadQueue.pump(this); showQueue(0); return; }
+            if (i == 1) { DownloadQueue.setPaused(this, !paused); showQueue(1); return; }
+            if (i == 2) { DownloadQueue.clearFinished(this); showQueue(2); return; }
+            queueItemMenu(items.get(i - 3), i);
+        });
+    }
+
+    private void queueItemMenu(DownloadQueue.Item it, int back) {
+        java.util.List<String> n = new java.util.ArrayList<>(); java.util.List<Runnable> a = new java.util.ArrayList<>();
+        boolean finished = !DownloadQueue.WAITING.equals(it.status) && !DownloadQueue.RUNNING.equals(it.status);
+        if (DownloadQueue.DONE.equals(it.status)) {
+            n.add("Open"); a.add(() -> {
+                android.net.Uri uri = ((android.app.DownloadManager) getSystemService(DOWNLOAD_SERVICE)).getUriForDownloadedFile(it.dmId);
+                if (uri == null) { Toast.makeText(this, "The file isn't there any more", Toast.LENGTH_SHORT).show(); return; }
+                try {
+                    startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW).setDataAndType(uri, it.mime != null ? it.mime : "*/*")
+                            .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION));
+                } catch (Exception e) { Toast.makeText(this, "No app opens this file", Toast.LENGTH_SHORT).show(); }
+            });
+        }
+        if (DownloadQueue.FAILED.equals(it.status) || DownloadQueue.SKIPPED.equals(it.status)) {
+            n.add("Try again"); a.add(() -> { DownloadQueue.retry(this, it.id); showQueue(back); });
+        }
+        if (DownloadQueue.WAITING.equals(it.status)) {
+            n.add("Move up"); a.add(() -> { DownloadQueue.move(this, it.id, -1); showQueue(Math.max(3, back - 1)); });
+            n.add("Move down"); a.add(() -> { DownloadQueue.move(this, it.id, 1); showQueue(back + 1); });
+        }
+        n.add("Copy link address"); a.add(() -> { copy(it.url); showQueue(back); });
+        n.add(DownloadQueue.RUNNING.equals(it.status) ? "Cancel download" : finished ? "Remove from list" : "Take out of queue");
+        a.add(() -> { DownloadQueue.remove(this, it.id); showQueue(Math.max(0, back - 1)); });
+        n.add("Back"); a.add(() -> showQueue(back));
+        Sounds.ok();
+        menu.showList(it.shownName(), n, null, 0, i -> a.get(i).run());
     }
 
     private void click() {
@@ -658,12 +803,15 @@ public class BrowserActivity extends Activity implements PspBrowserMenu.Host {
 
     private void showTools() {
         java.util.List<String> names = new java.util.ArrayList<>(), subs = new java.util.ArrayList<>();
+        int left = DownloadQueue.pending(this);
+        if (!isPrivate()) { names.add("Download queue"); subs.add(left == 0 ? "Nothing waiting" : left + " left to download"); }
         names.add("Ad blocker"); subs.add(adBlock ? "On" : "Off");
         names.add("Display mode"); subs.add(desktop ? "Desktop site" : "Mobile site");
         if (!isPrivate()) { names.add("Open private browsing"); subs.add("Nothing is saved"); }
         names.add("Delete cookies and cache"); subs.add("Signs you out of sites");
         menu.showList("Tools", names, subs, 0, i -> {
             String n = names.get(i);
+            if (n.equals("Download queue")) { showQueue(0); return; }
             if (n.equals("Ad blocker")) {
                 adBlock = !adBlock; prefs.edit().putBoolean("adblock", adBlock).apply();
                 Toast.makeText(this, "Ad blocker " + (adBlock ? "on" : "off"), Toast.LENGTH_SHORT).show(); web.reload();
