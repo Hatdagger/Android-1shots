@@ -1,0 +1,32 @@
+# Pop-up, pop-under and redirect ad networks (on top of adhosts.txt).
+# These open new windows or send the page somewhere else when you tap. Add more here, one per line.
+adsterra.com
+adsterratech.com
+galaksion.com
+pushground.com
+richpush.co
+mondiad.com
+popads.net
+popcash.net
+propellerads.com
+propellerclick.com
+onclickads.net
+onclkds.com
+onclickperformance.com
+clickadu.com
+hilltopads.net
+adcash.com
+admaven.com
+ad-maven.com
+adxpremium.services
+trafficstars.com
+exoclick.com
+juicyads.com
+evadav.com
+monetag.com
+pushhouse.io
+realsrv.com
+popmyads.com
+popunder.net
+clickaine.com
+adspyglass.com

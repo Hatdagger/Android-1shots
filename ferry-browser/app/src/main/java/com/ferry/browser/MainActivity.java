@@ -343,7 +343,7 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setSupportMultipleWindows(true);
-        s.setJavaScriptCanOpenWindowsAutomatically(false);
+        s.setJavaScriptCanOpenWindowsAutomatically(true);   // pop-ups land in onCreateWindow -> new tab
         s.setMediaPlaybackRequiresUserGesture(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
         s.setTextZoom(prefs.getInt("textZoom", 100));
@@ -362,7 +362,12 @@ public class MainActivity extends Activity {
                 saveTabs();
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                return otherApp(r.getUrl().toString());
+                String to = r.getUrl().toString();
+                if (r.isForMainFrame() && hijack(v, r)) {
+                    blockedRedirect(t, to);
+                    return true;
+                }
+                return otherApp(to);
             }
             @SuppressWarnings("deprecation")
             @Override public boolean shouldOverrideUrlLoading(WebView v, String url) { return otherApp(url); }
@@ -383,8 +388,10 @@ public class MainActivity extends Activity {
             }
             @Override public void onReceivedTitle(WebView v, String title) { if (t == cur && !address.hasFocus()) updateBar(); }
             @Override public boolean onCreateWindow(WebView v, boolean dialog, boolean user, Message msg) {
-                if (!user) return false;   // pop-ups nobody asked for stay blocked
-                Tab nt = newTab(null, true);
+                // window.open and target=_blank always get their own tab, so the page you're on stays put.
+                // Ones you tapped open in front; ones a script opened on its own wait in the background.
+                Tab nt = newTab(null, user);
+                if (!user) Toast.makeText(MainActivity.this, "A pop-up opened in a background tab", Toast.LENGTH_SHORT).show();
                 ((WebView.WebViewTransport) msg.obj).setWebView(nt.web);
                 msg.sendToTarget();
                 return true;
@@ -422,6 +429,48 @@ public class MainActivity extends Activity {
             return false;
         });
         return w;
+    }
+
+    /**
+     * Ad scripts send the whole tab to another site without you tapping anything. A main-page
+     * load to a different site with no tap behind it is stopped. Server redirects (sign-in
+     * pages, link shorteners) still go through, unless they lead to a known ad host.
+     */
+    private boolean hijack(WebView v, WebResourceRequest r) {
+        Uri to = r.getUrl();
+        String scheme = to.getScheme() == null ? "" : to.getScheme().toLowerCase(Locale.ROOT);
+        if (!scheme.equals("http") && !scheme.equals("https")) return false;   // app links: otherApp() decides
+        if (adBlock && isAd(to)) return true;            // never navigate the tab to an ad network
+        if (r.hasGesture() || r.isRedirect()) return false;
+        String from = v.getUrl();
+        if (from == null || !from.startsWith("http")) return false;   // first page of a new tab
+        return !sameSite(Uri.parse(from).getHost(), to.getHost());
+    }
+
+    /** Same site = same registrable domain (news.example.co.uk and www.example.co.uk match). */
+    static boolean sameSite(String a, String b) {
+        if (a == null || b == null) return false;
+        return site(a).equals(site(b));
+    }
+
+    static String site(String host) {
+        String[] p = host.toLowerCase(Locale.ROOT).split("\\.");
+        if (p.length <= 2) return host.toLowerCase(Locale.ROOT);
+        String last = p[p.length - 1], second = p[p.length - 2];
+        // country domains like co.uk, com.au, ne.jp keep three parts
+        int keep = last.length() == 2 && second.length() <= 3 ? 3 : 2;
+        StringBuilder b = new StringBuilder();
+        for (int i = Math.max(0, p.length - keep); i < p.length; i++) { if (b.length() > 0) b.append('.'); b.append(p[i]); }
+        return b.toString();
+    }
+
+    private void blockedRedirect(Tab t, final String to) {
+        t.blocked++;
+        if (t != cur) return;
+        updateShield();
+        String host = Uri.parse(to).getHost();
+        android.widget.Toast.makeText(this, "Stopped this page from sending you to " + (host != null ? host : "another site"),
+                Toast.LENGTH_SHORT).show();
     }
 
     /** Links like mailto:, tel:, intent: and market: go to the app that handles them. */
@@ -843,10 +892,12 @@ public class MainActivity extends Activity {
     static synchronized void loadAdHosts(Context c) {
         if (adHosts != null) return;
         HashSet<String> h = new HashSet<>(120000);
-        try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getAssets().open("adhosts.txt")))) {
-            String l;
-            while ((l = r.readLine()) != null) { l = l.trim(); if (!l.isEmpty() && !l.startsWith("#")) h.add(l); }
-        } catch (Exception ignored) { }
+        for (String file : new String[]{"adhosts.txt", "popups.txt"}) {
+            try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getAssets().open(file)))) {
+                String l;
+                while ((l = r.readLine()) != null) { l = l.trim().toLowerCase(Locale.ROOT); if (!l.isEmpty() && !l.startsWith("#")) h.add(l); }
+            } catch (Exception ignored) { }
+        }
         adHosts = h;
     }
 
