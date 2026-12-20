@@ -144,6 +144,28 @@ public class WorkService extends Service {
                 store.changed(true);
                 return;
             }
+            if (it.playlist) {
+                // Split the playlist into one queue item per song, so each gets its own progress and can be retried
+                Downloader.Playlist pl = dl.readPlaylist(it, p);
+                if (store.find(it.id) == null) return;
+                List<Item> songs = new ArrayList<>();
+                int n = 0;
+                for (String[] e : pl.entries) {
+                    Item s = new Item();
+                    s.kind = it.kind;
+                    s.source = Item.FROM_YOUTUBE;
+                    s.videoId = e[0];
+                    s.url = "https://www.youtube.com/watch?v=" + e[0];
+                    s.title = e[1].isEmpty() ? e[0] : e[1];
+                    s.album = pl.title;
+                    s.track = ++n;
+                    s.ext = it.ext;
+                    s.state = Item.WAITING;
+                    songs.add(s);
+                }
+                store.replace(it, songs);
+                return;
+            }
             List<Downloader.Result> res = dl.download(it, p);
             if (store.find(it.id) == null) { cleanup(res); return; }  // removed from the queue meanwhile
             if (res.size() == 1 && !it.playlist) {
@@ -159,6 +181,7 @@ public class WorkService extends Service {
                     s.kind = it.kind;
                     s.source = Item.FROM_YOUTUBE;
                     s.title = r.title;
+                    s.album = it.album;
                     fill(s, r);
                     s.state = Item.READY;
                     songs.add(s);
@@ -283,19 +306,48 @@ public class WorkService extends Service {
             tellSync(true, it.isVideo());
         }
         store.clearSent();
+        writePlaylists(cr, pl);
         // fresh free space for the screen
         Device.Status after = Device.scan(this);
         if (after.player != null) { pl.free = after.player.free; }
+    }
+
+    /** Playlist folders touched in this sync: folder doc id -> playlist name. */
+    private final java.util.Map<String, String> albumDirs = new java.util.HashMap<>();
+
+    /** Writes a Rockbox playlist (.m3u8) into each playlist folder, listing its songs in track order. */
+    private void writePlaylists(ContentResolver cr, Device.Player pl) {
+        for (java.util.Map.Entry<String, String> e : albumDirs.entrySet()) {
+            try {
+                List<String> names = new ArrayList<>();
+                for (Device.Entry f : Device.list(cr, pl, e.getKey())) {
+                    String ext = Downloader.extOf(f.name);
+                    if (f.isDir() || f.name.startsWith(".") || ext.equals("m3u8") || ext.equals("m3u")) continue;
+                    names.add(f.name);
+                }
+                java.util.Collections.sort(names, String.CASE_INSENSITIVE_ORDER);
+                StringBuilder b = new StringBuilder();
+                for (String n : names) b.append(n).append("\n");
+                String file = e.getValue() + ".m3u8";
+                Device.Entry old = Device.child(cr, pl, e.getKey(), file);
+                if (old != null) Device.delete(cr, pl, old.docId);
+                Uri made = DocumentsContract.createDocument(cr, pl.docUri(e.getKey()), "application/octet-stream", file);
+                if (made == null) continue;
+                OutputStream out = cr.openOutputStream(made, "w");
+                out.write(b.toString().getBytes("UTF-8"));
+                out.close();
+            } catch (Exception ignored) { }
+        }
+        albumDirs.clear();
     }
 
     /** Copies one item into its folder on the player. Returns false when the same file was already there. */
     private boolean send(ContentResolver cr, Device.Player pl, Item it, long startT) throws Exception {
         String folder;
         if (it.isVideo()) folder = prefs.videoFolder();
-        else {
-            folder = prefs.musicFolder();
-            if (prefs.artistFolders() && it.artist != null) folder += "/" + Device.safeName(it.artist);
-        }
+        else folder = prefs.musicFolder();
+        if (it.album != null) folder += "/" + Device.safeName(it.album);   // a playlist gets its own folder
+        else if (!it.isVideo() && prefs.artistFolders() && it.artist != null) folder += "/" + Device.safeName(it.artist);
         String dirId = Device.ensureDir(cr, pl, folder);
 
         String name;
@@ -311,6 +363,8 @@ public class WorkService extends Service {
             in = cr.openInputStream(u);
         }
         name = Device.safeName(Downloader.stripExt(name)) + "." + Downloader.extOf(name);
+        if (it.album != null && it.track > 0) name = String.format(java.util.Locale.US, "%02d - %s", it.track, name);  // keeps playlist order
+        if (it.album != null) albumDirs.put(dirId, Device.safeName(it.album));
 
         Device.Entry existing = Device.child(cr, pl, dirId, name);
         if (existing != null) {

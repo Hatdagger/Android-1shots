@@ -97,6 +97,50 @@ public class Downloader {
         return d;
     }
 
+    /** A playlist's name and its videos (id, title), in order. */
+    public static class Playlist {
+        public String title;
+        public List<String[]> entries = new ArrayList<>();
+    }
+
+    /** Reads a playlist's contents without downloading anything (Mixes, which never end, stop at 50). */
+    public Playlist readPlaylist(Item item, Progress p) throws Exception {
+        cancelled = false;
+        prepare(p);
+        p.update("Reading the playlist…", -1);
+        YoutubeDLRequest r = new YoutubeDLRequest(item.url);
+        r.addOption("--flat-playlist");
+        r.addOption("--yes-playlist");
+        r.addOption("-J");
+        r.addOption("--playlist-end", item.url.contains("list=RD") ? "50" : "500");
+        final String procId = "list-" + item.id + "-" + System.currentTimeMillis();
+        runningId = procId;
+        com.yausername.youtubedl_android.YoutubeDLResponse res;
+        try {
+            res = YoutubeDL.getInstance().execute(r, procId, null);
+        } catch (YoutubeDL.CanceledException e) {
+            throw new Exception("Stopped");
+        } finally {
+            runningId = null;
+        }
+        if (cancelled) throw new Exception("Stopped");
+        org.json.JSONObject o = new org.json.JSONObject(res.getOut());
+        Playlist pl = new Playlist();
+        pl.title = o.optString("title", "Playlist");
+        org.json.JSONArray es = o.optJSONArray("entries");
+        if (es != null) for (int i = 0; i < es.length(); i++) {
+            org.json.JSONObject e = es.optJSONObject(i);
+            if (e == null) continue;
+            String id = e.optString("id", null);
+            if (id == null || id.length() != 11) continue;
+            String t = e.optString("title", "");
+            if (t.equals("[Private video]") || t.equals("[Deleted video]")) continue;
+            pl.entries.add(new String[]{id, t});
+        }
+        if (pl.entries.isEmpty()) throw new Exception("This playlist is empty or private");
+        return pl;
+    }
+
     /** A finished file and the artist it belongs to. */
     public static class Result {
         public File file;
@@ -119,8 +163,7 @@ public class Downloader {
         r.addOption("-o", jobDir.getAbsolutePath() + "/%(artist,creator,uploader,channel|Unknown)s/%(title).150B.%(ext)s");
         r.addOption("--windows-filenames");   // safe names for the player's FAT file system
         r.addOption("--no-mtime");
-        r.addOption(item.playlist ? "--yes-playlist" : "--no-playlist");
-        if (item.playlist) r.addOption("--ignore-errors");
+        r.addOption("--no-playlist");
         r.addOption("--newline");
 
         if (item.isVideo()) {

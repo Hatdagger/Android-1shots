@@ -70,7 +70,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** RockSync: browse YouTube, queue music and video, and sync it all to a Rockbox player over USB. */
-public class MainActivity extends Activity implements QueueStore.Listener, WorkService.SyncListener {
+public class MainActivity extends Activity implements QueueStore.Listener, WorkService.SyncListener, Updater.Listener {
     private static final int TAB_YOUTUBE = 0, TAB_QUEUE = 1, TAB_SYNC = 2, TAB_PLAYER = 3;
     private static final int REQ_PICK = 1, REQ_TREE = 2;
     private static final Pattern VIDEO_ID = Pattern.compile("(?:[?&]v=|/shorts/|youtu\\.be/|/live/|/embed/)([A-Za-z0-9_-]{11})");
@@ -144,12 +144,16 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         onQueueChanged();
         onSyncProgress();
         scanLoop.run();
+        Updater.setListener(this);
+        Updater.check(this, true);
+        onUpdaterChanged();
     }
 
     @Override protected void onPause() {
         resumed = false;
         store.removeListener(this);
         WorkService.removeSyncListener(this);
+        Updater.setListener(null);
         try { unregisterReceiver(mediaReceiver); } catch (Exception ignored) { }
         main.removeCallbacks(scanLoop);
         if (web != null) web.onPause();
@@ -276,7 +280,10 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
     private LinearLayout sheet;
     private TextView sheetTitle, sheetSub;
     private Button sheetMusic, sheetVideo;
-    private String sheetUrl, dismissedUrl, pageTitle;
+    private String sheetUrl, dismissedUrl, pageTitle, listId;
+    private boolean wholeList;
+    private LinearLayout scopeRow;
+    private TextView scopeOne, scopeAll;
 
     private View buildYouTube() {
         LinearLayout page = Ui.col(this);
@@ -383,6 +390,23 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         top.addView(close, Ui.lp(dp(44), dp(44)));
         sheet.addView(top);
 
+        // "This video" / "Whole playlist" when the video is playing from a playlist
+        scopeRow = Ui.row(this);
+        scopeRow.setBackground(Ui.round(Ui.BG, Ui.LINE, 14, this));
+        scopeRow.setPadding(dp(4), dp(4), dp(4), dp(4));
+        scopeOne = Ui.text(this, "This video", 14, Ui.DIM);
+        scopeAll = Ui.text(this, "Whole playlist", 14, Ui.DIM);
+        for (final TextView t : new TextView[]{scopeOne, scopeAll}) {
+            t.setGravity(Gravity.CENTER);
+            t.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { wholeList = t == scopeAll; updateScope(); }
+            });
+            scopeRow.addView(t, Ui.lp(0, dp(38), 1));
+        }
+        LinearLayout.LayoutParams srl = Ui.lp(-1, -2);
+        srl.topMargin = dp(12);
+        sheet.addView(scopeRow, srl);
+
         LinearLayout btns = Ui.row(this);
         btns.setPadding(0, dp(14), 0, 0);
         sheetMusic = bigChoice(Ui.IC_MUSIC, "Music", Ui.ORANGE, Ui.ORANGE_BG, Ui.ORANGE_LINE);
@@ -457,8 +481,12 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         if (url == null) return;
         boolean video = VIDEO_ID.matcher(url).find() && (url.contains("youtube.com") || url.contains("youtu.be"));
         boolean list = url.contains("/playlist?") && url.contains("list=");
+        Matcher lm = Pattern.compile("[?&]list=([A-Za-z0-9_-]+)").matcher(url);
+        String newList = lm.find() ? lm.group(1) : null;
         if ((video || list) && !url.equals(dismissedUrl)) {
             if (!url.equals(sheetUrl)) {
+                if (!TextUtils.equals(newList, listId)) wholeList = false;
+                listId = newList;
                 sheetUrl = url;
                 sheetMusic.setEnabled(true);
                 sheetVideo.setEnabled(true);
@@ -466,12 +494,26 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                 sheetSub.setText(list ? "Every video in it, as music or video" : "Goes into your queue, ready for the next sync");
                 updateSheetTitle();
                 updateChoiceLabels();
+                scopeRow.setVisibility(video && listId != null && !list ? View.VISIBLE : View.GONE);
+                updateScope();
             }
             showSheet(true);
         } else {
             if (!(video || list)) sheetUrl = null;
             showSheet(false);
         }
+    }
+
+    private void updateScope() {
+        TextView on = wholeList ? scopeAll : scopeOne, off = wholeList ? scopeOne : scopeAll;
+        on.setTextColor(Ui.TEXT);
+        on.setTypeface(Ui.medium());
+        on.setBackground(Ui.round(Ui.LINE2, 0, 10, this));
+        off.setTextColor(Ui.DIM);
+        off.setTypeface(android.graphics.Typeface.DEFAULT);
+        off.setBackground(null);
+        if (sheetUrl != null && !sheetUrl.contains("/playlist?"))
+            sheetSub.setText(wholeList ? "Every video in this playlist, in order" : "Goes into your queue, ready for the next sync");
     }
 
     private void updateChoiceLabels() {
@@ -514,18 +556,21 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         Item it = new Item();
         it.kind = kind;
         it.source = Item.FROM_YOUTUBE;
-        it.playlist = sheetUrl.contains("/playlist?");
+        boolean playlistPage = sheetUrl.contains("/playlist?");
+        it.playlist = playlistPage || (wholeList && listId != null);
         Matcher m = VIDEO_ID.matcher(sheetUrl);
-        if (!it.playlist && m.find()) {
-            it.videoId = m.group(1);
-            it.url = "https://www.youtube.com/watch?v=" + it.videoId;
-        } else it.url = sheetUrl.replace("://m.youtube.com", "://www.youtube.com");
-        it.title = sheetTitle.getText().toString();
+        if (m.find()) it.videoId = m.group(1);
+        if (it.playlist && listId != null) it.url = "https://www.youtube.com/playlist?list=" + listId;
+        else if (!it.playlist && it.videoId != null) it.url = "https://www.youtube.com/watch?v=" + it.videoId;
+        else it.url = sheetUrl.replace("://m.youtube.com", "://www.youtube.com");
+        it.title = playlistPage ? sheetTitle.getText().toString()
+                : it.playlist ? "Playlist with " + sheetTitle.getText() : sheetTitle.getText().toString();
         it.ext = Item.VIDEO.equals(kind) ? (prefs.rockboxVideo() ? "mpg" : "mp4") : prefs.musicFormat();
         store.add(it);
         WorkService.kick(this);
         sheetSub.setTextColor(Ui.GOOD);
-        sheetSub.setText(Item.VIDEO.equals(kind) ? "Added as video. Downloading now…" : "Added as music. Downloading now…");
+        sheetSub.setText(it.playlist ? (Item.VIDEO.equals(kind) ? "Playlist added as video. Reading it now…" : "Playlist added as music. Reading it now…")
+                : Item.VIDEO.equals(kind) ? "Added as video. Downloading now…" : "Added as music. Downloading now…");
         pulse(navItems[TAB_QUEUE]);
     }
 
@@ -800,7 +845,9 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
             String from = Item.FROM_PHONE.equals(it.source) ? "From phone · " : "";
             switch (it.state) {
                 case Item.WAITING:
-                    status.setText(from + (Item.FROM_PHONE.equals(it.source) ? "Waiting to convert" : "Waiting to download"));
+                    status.setText(it.playlist ? "Playlist · waiting to read its songs"
+                            : from + (Item.FROM_PHONE.equals(it.source) ? "Waiting to convert" : "Waiting to download")
+                            + (it.album != null ? " · " + it.album : ""));
                     status.setTextColor(Ui.DIM);
                     break;
                 case Item.WORKING:
@@ -928,6 +975,24 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         head.addView(gear, Ui.lp(dp(44), dp(44)));
         page.addView(head);
 
+        updBanner = Ui.row(this);
+        updBanner.setBackground(Ui.round(Ui.ACCENT_BG, Ui.ACCENT_LINE, 16, this));
+        updBanner.setPadding(dp(14), dp(8), dp(8), dp(8));
+        updText = Ui.text(this, "", 14, Ui.TEXT);
+        updText.setTypeface(Ui.medium());
+        updBanner.addView(updText, Ui.lp(0, -2, 1));
+        updBtn = Ui.button(this, "Update", true);
+        updBtn.setMinHeight(dp(40));
+        updBtn.setBackground(Ui.pressable(Ui.round(Ui.ACCENT, 0, 20, this), this));
+        updBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { Updater.install(MainActivity.this); }
+        });
+        updBanner.addView(updBtn, Ui.lp(-2, dp(40)));
+        updBanner.setVisibility(View.GONE);
+        LinearLayout.LayoutParams ubl = Ui.lp(-1, -2);
+        ubl.setMargins(dp(16), dp(8), dp(16), 0);
+        page.addView(updBanner, ubl);
+
         radar = new DriveView(this);
         LinearLayout.LayoutParams rl = Ui.lp(-1, -2);
         rl.setMargins(dp(16), dp(8), dp(16), 0);
@@ -961,6 +1026,26 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         page.addView(actionCard, al);
         sv.addView(page);
         return sv;
+    }
+
+    private LinearLayout updBanner;
+    private TextView updText;
+    private Button updBtn;
+
+    @Override public void onUpdaterChanged() {
+        if (Updater.message != null) { toast(Updater.message); Updater.message = null; }
+        if (updBanner == null) return;
+        boolean show = Updater.downloading || Updater.updateAvailable(this);
+        updBanner.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (Updater.downloading) {
+            updText.setText(Updater.percent >= 100 ? "Installing update…" : "Downloading update… " + Math.max(0, Updater.percent) + "%");
+            updBtn.setEnabled(false);
+            updBtn.setAlpha(0.5f);
+        } else {
+            updText.setText("RockSync 1." + Updater.latest + " is out" + (Updater.latestSize > 0 ? " · " + Ui.size(Updater.latestSize) : ""));
+            updBtn.setEnabled(true);
+            updBtn.setAlpha(1f);
+        }
     }
 
     private static final int CARD_SEARCH = 0, CARD_ACCESS = 1, CARD_READY = 2, CARD_SYNCING = 3, CARD_DONE = 4;
@@ -1589,6 +1674,22 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                 main.post(() -> { upd.setEnabled(true); upd.setText("Update now"); ver.setText(fm); });
             });
         });
+        f.addView(section("Put Rockbox on an iPod"));
+        f.addView(Ui.text(this, "Turns a stock iPod (1G to 5.5G Video, Mini, Photo/Color, Nano 1G) into a Rockbox player, right from this phone.", 14, Ui.SOFT));
+        final Button ipod = Ui.button(this, "Install Rockbox on an iPod", false);
+        LinearLayout.LayoutParams il = Ui.lp(-1, dp(48));
+        il.topMargin = dp(8);
+        f.addView(ipod, il);
+        ipod.setOnClickListener(v -> startActivity(new Intent(this, IpodActivity.class)));
+
+        f.addView(section("App updates"));
+        f.addView(Ui.text(this, "RockSync " + versionName() + " checks GitHub for a newer build each time it opens (every few hours) and shows an Update button on the Sync screen.", 14, Ui.SOFT));
+        final Button appUpd = Ui.button(this, "Check for updates now", false);
+        LinearLayout.LayoutParams aul = Ui.lp(-1, dp(48));
+        aul.topMargin = dp(8);
+        f.addView(appUpd, aul);
+        appUpd.setOnClickListener(v -> { toast("Checking…"); Updater.check(this, false); });
+
         TextView about = Ui.text(this, "RockSync " + versionName() + " · Downloads use yt-dlp and FFmpeg. Only download what you have the right to keep.", 12, Ui.DIM);
         about.setPadding(0, dp(16), 0, 0);
         f.addView(about);
