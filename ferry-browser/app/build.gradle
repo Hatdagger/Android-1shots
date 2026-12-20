@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Every GitHub build gets a higher version number, so new builds install over old ones.
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'com.ferry.browser'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.ferry.browser'
+        minSdk 21   // Android 5: modern WebView APIs
+        targetSdk 28  // older target on purpose: full Download folder access, so "skip if the name is taken" sees every file
+        versionCode buildNumber
+        versionName "1.${buildNumber}"
+    }
+
+    signingConfigs {
+        // Fixed key kept in the repo, so every build installs over the last one.
+        fixed {
+            storeFile rootProject.file('ferrybrowser.keystore')
+            storePassword 'ferrybrowser'
+            keyAlias 'ferrybrowser'
+            keyPassword 'ferrybrowser'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.fixed }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+}
