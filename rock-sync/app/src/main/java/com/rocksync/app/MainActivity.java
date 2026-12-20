@@ -1674,6 +1674,14 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                 main.post(() -> { upd.setEnabled(true); upd.setText("Update now"); ver.setText(fm); });
             });
         });
+        f.addView(section("Put Rockbox on an iPod"));
+        f.addView(Ui.text(this, "Turns a stock iPod (1G to 5.5G Video, Mini, Photo/Color, Nano 1G) into a Rockbox player, right from this phone.", 14, Ui.SOFT));
+        final Button ipod = Ui.button(this, "Install Rockbox on an iPod", false);
+        LinearLayout.LayoutParams il = Ui.lp(-1, dp(48));
+        il.topMargin = dp(8);
+        f.addView(ipod, il);
+        ipod.setOnClickListener(v -> startActivity(new Intent(this, IpodActivity.class)));
+
         f.addView(section("App updates"));
         f.addView(Ui.text(this, "RockSync " + versionName() + " checks GitHub for a newer build each time it opens (every few hours) and shows an Update button on the Sync screen.", 14, Ui.SOFT));
         final Button appUpd = Ui.button(this, "Check for updates now", false);

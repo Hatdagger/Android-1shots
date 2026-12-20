@@ -110,7 +110,10 @@ public class Device {
     private static void t(String id, String name, String screen) { TARGETS.put(id, new String[]{name, screen}); }
 
     /** Looks for a plugged-in player. Safe to call often; does a few quick provider queries. */
-    public static Status scan(Context c) {
+    public static Status scan(Context c) { return scan(c, null); }
+
+    /** Like {@link #scan(Context)}, but when onlyUuid is set, only that volume counts. */
+    public static Status scan(Context c, String onlyUuid) {
         Status st = new Status();
         ContentResolver cr = c.getContentResolver();
         StorageManager sm = (StorageManager) c.getSystemService(Context.STORAGE_SERVICE);
@@ -120,6 +123,7 @@ public class Device {
             for (StorageVolume v : sm.getStorageVolumes()) {
                 if (v.isPrimary() || !v.isRemovable() || v.getUuid() == null) continue;
                 if (!Environment.MEDIA_MOUNTED.equals(v.getState())) continue;
+                if (onlyUuid != null && !onlyUuid.equalsIgnoreCase(v.getUuid())) continue;
                 removable.add(v);
             }
         } catch (Exception ignored) { }
@@ -132,6 +136,7 @@ public class Device {
             try { rootId = DocumentsContract.getTreeDocumentId(tree); } catch (Exception e) { continue; }
             if (rootId.startsWith("primary:") || rootId.startsWith("home:")) continue;
             String uuid = rootId.substring(0, Math.max(0, rootId.indexOf(':')));
+            if (onlyUuid != null && !onlyUuid.equalsIgnoreCase(uuid)) continue;
             boolean mounted = removable.isEmpty();  // some phones don't list USB drives; then just try it
             for (StorageVolume v : removable) if (uuid.equalsIgnoreCase(v.getUuid())) mounted = true;
             if (!mounted) continue;
@@ -265,6 +270,18 @@ public class Device {
             cur = DocumentsContract.getDocumentId(made);
         }
         return cur;
+    }
+
+    /** UUIDs of the removable drives mounted right now. */
+    public static java.util.Set<String> mountedUuids(Context c) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        try {
+            StorageManager sm = (StorageManager) c.getSystemService(Context.STORAGE_SERVICE);
+            for (StorageVolume v : sm.getStorageVolumes())
+                if (!v.isPrimary() && v.isRemovable() && v.getUuid() != null && Environment.MEDIA_MOUNTED.equals(v.getState()))
+                    out.add(v.getUuid().toUpperCase(Locale.ROOT));
+        } catch (Exception ignored) { }
+        return out;
     }
 
     public static boolean delete(ContentResolver cr, Player p, String docId) {
