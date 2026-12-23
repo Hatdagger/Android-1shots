@@ -56,11 +56,9 @@ public class UsbMsd {
             conn.close();
             throw new IOException("Couldn't take over the USB disk");
         }
-        // Start from a clean protocol state (Android's own driver may have been mid-command)
-        if (!reset()) {
-            close();
-            throw new IOException("The iPod didn't answer a reset. Unplug it and try again.");
-        }
+        // No reset here: a disk that is working doesn't need one, and an iPod can go quiet for seconds after a
+        // mass storage reset. If Android's own driver left it mid-command, the first command fails and the
+        // error path below resets it then.
     }
 
     /** Asks the disk who it is and how big it is. */
@@ -71,12 +69,14 @@ public class UsbMsd {
         product = new String(inq, 16, 16, "US-ASCII").trim();
         // The disk may need a moment after being claimed
         IOException last = null;
-        for (int i = 0; i < 20; i++) {
+        for (int i = 0; i < 60; i++) {   // up to 15 s: an iPod's hard disk has to spin up
             try {
                 command(new byte[]{0, 0, 0, 0, 0, 0}, null, 0, false);
                 last = null;
                 break;
             } catch (IOException e) {
+                // Only "not ready yet" is worth waiting for; a disk that doesn't answer at all won't start to
+                if (e.getMessage() == null || !e.getMessage().startsWith("Disk said no")) throw e;
                 last = e;
                 try { Thread.sleep(250); } catch (InterruptedException ignored) { }
             }
@@ -145,12 +145,14 @@ public class UsbMsd {
 
     /** One SCSI command: command block, optional data in or out, then the status. */
     private synchronized void command(byte[] cb, byte[] data, int len, boolean dataIn) throws IOException {
-        for (int attempt = 0; attempt < 2; attempt++) {
+        String why = "";
+        for (int attempt = 0; attempt < 3; attempt++) {
             int t = tag++;
             ByteBuffer cbw = ByteBuffer.allocate(31).order(ByteOrder.LITTLE_ENDIAN);
             cbw.putInt(0x43425355).putInt(t).putInt(len).put((byte) (dataIn ? 0x80 : 0)).put((byte) 0).put((byte) cb.length);
             cbw.put(cb);
-            if (bulk(out, cbw.array(), 0, 31) != 31) { resetOrThrow(); continue; }
+            int sent = bulk(out, cbw.array(), 0, 31);
+            if (sent != 31) { why = "command not taken, usb " + sent; resetOrThrow(why); continue; }
 
             int done = 0;
             if (len > 0) {
@@ -171,28 +173,32 @@ public class UsbMsd {
                 clearHalt(in);
                 n = bulk(in, csw, 0, 13);
             }
-            if (n != 13) { resetOrThrow(); continue; }
+            if (n != 13) { why = "no status, usb " + n + ", data " + done + "/" + len; resetOrThrow(why); continue; }
             ByteBuffer s = ByteBuffer.wrap(csw).order(ByteOrder.LITTLE_ENDIAN);
-            if (s.getInt(0) != 0x53425355 || s.getInt(4) != t) { resetOrThrow(); continue; }
+            if (s.getInt(0) != 0x53425355 || s.getInt(4) != t) { why = "bad status block"; resetOrThrow(why); continue; }
             int status = csw[12];
             int residue = s.getInt(8);
             if (status == 0) {
                 // Only a full data phase counts: a partial read or write must never pass as done
                 if (done == len && residue == 0) return;
-                if (cb[0] == 0x12 && done >= 5) return;   // INQUIRY may legally send less
-                resetOrThrow();
+                // INQUIRY and REQUEST SENSE may legally send less than asked
+                if ((cb[0] == 0x12 && done >= 5) || (cb[0] == 0x03 && done >= 14)) return;
+                why = "short data " + done + "/" + len + ", left " + residue;
+                resetOrThrow(why);
                 continue;
             }
             if (status == 1) {
                 if (cb[0] == 0x03) throw new IOException("Disk error");
                 byte[] sense = new byte[18];
                 try { command(new byte[]{0x03, 0, 0, 0, 18, 0}, sense, 18, true); } catch (IOException ignored) { }
-                if (attempt == 0 && (sense[2] & 0x0F) == 0x06) continue;   // unit attention: just retry once
+                if (attempt < 2 && (sense[2] & 0x0F) == 0x06) continue;   // unit attention: just retry
                 throw new IOException(String.format("Disk said no (sense %X/%02X/%02X)", sense[2] & 0x0F, sense[12], sense[13]));
             }
-            resetOrThrow();
+            why = "phase error, status " + status;
+            resetOrThrow(why);
         }
-        throw new IOException("The disk stopped answering. Unplug it and try again.");
+        throw new IOException("The disk stopped answering. Unplug it and try again.\n\n(Details: command "
+                + String.format("%02X", cb[0] & 0xff) + ", " + why + ")");
     }
 
     private int bulk(UsbEndpoint ep, byte[] buf, int off, int len) {
@@ -200,8 +206,13 @@ public class UsbMsd {
         return conn.bulkTransfer(ep, buf, off, len, TIMEOUT);
     }
 
+    /**
+     * Clears a stalled endpoint. The raw CLEAR_FEATURE resets only the disk's data toggle; SET_INTERFACE afterwards
+     * resets the host's too, so the two sides don't end up out of step (which would look like a dead disk).
+     */
     private void clearHalt(UsbEndpoint ep) {
         conn.controlTransfer(0x02, 0x01, 0, ep.getAddress(), null, 0, TIMEOUT);
+        try { conn.setInterface(iface); } catch (Exception ignored) { }
     }
 
     /**
@@ -213,11 +224,13 @@ public class UsbMsd {
         int a = conn.controlTransfer(0x02, 0x01, 0, in.getAddress(), null, 0, TIMEOUT);
         int b = conn.controlTransfer(0x02, 0x01, 0, out.getAddress(), null, 0, TIMEOUT);
         try { conn.setInterface(iface); } catch (Exception ignored) { }
+        // Give the disk time to recover from the reset before the next command
+        try { Thread.sleep(2000); } catch (InterruptedException ignored) { }
         return r >= 0 && a >= 0 && b >= 0;
     }
 
     /** Resets before a retry; if the reset didn't work, retrying (above all a write) would send garbage, so stop. */
-    private void resetOrThrow() throws IOException {
-        if (!reset()) throw new IOException("The iPod stopped answering. Unplug it and try again.");
+    private void resetOrThrow(String why) throws IOException {
+        if (!reset()) throw new IOException("The iPod stopped answering. Unplug it and try again.\n\n(Details: " + why + ", reset refused)");
     }
 }
