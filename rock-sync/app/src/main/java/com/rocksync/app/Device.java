@@ -272,6 +272,43 @@ public class Device {
         return cur;
     }
 
+    /** Every removable drive Android knows about right now, mounted or not. */
+    public static List<StorageVolume> removableVolumes(Context c) {
+        List<StorageVolume> out = new ArrayList<>();
+        try {
+            StorageManager sm = (StorageManager) c.getSystemService(Context.STORAGE_SERVICE);
+            for (StorageVolume v : sm.getStorageVolumes()) if (!v.isPrimary() && v.isRemovable()) out.add(v);
+        } catch (Exception ignored) { }
+        return out;
+    }
+
+    /** The saved "Allow access" for the top folder of the drive with this id, or null. */
+    public static Uri grantedTree(ContentResolver cr, String uuid) {
+        for (UriPermission perm : cr.getPersistedUriPermissions()) {
+            Uri tree = perm.getUri();
+            if (!AUTHORITY.equals(tree.getAuthority()) || !perm.isWritePermission()) continue;
+            String rootId;
+            try { rootId = DocumentsContract.getTreeDocumentId(tree); } catch (Exception e) { continue; }
+            if (rootId.equalsIgnoreCase(uuid + ":")) return tree;
+        }
+        return null;
+    }
+
+    /** Opens the drive behind an allowed top folder, or null when it doesn't answer. */
+    public static Player open(Context c, Uri tree) {
+        ContentResolver cr = c.getContentResolver();
+        Player p = new Player();
+        try { p.rootId = DocumentsContract.getTreeDocumentId(tree); } catch (Exception e) { return null; }
+        p.tree = tree;
+        p.uuid = p.rootId.substring(0, Math.max(0, p.rootId.indexOf(':')));
+        if (!exists(cr, p, p.rootId)) return null;
+        for (StorageVolume v : removableVolumes(c))
+            if (p.uuid.equalsIgnoreCase(v.getUuid())) p.name = v.getDescription(c);
+        readInfo(cr, p);
+        readSpace(cr, p);
+        return p;
+    }
+
     /** UUIDs of the removable drives mounted right now. */
     public static java.util.Set<String> mountedUuids(Context c) {
         java.util.Set<String> out = new java.util.HashSet<>();
