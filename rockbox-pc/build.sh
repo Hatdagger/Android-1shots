@@ -32,12 +32,13 @@ i686-w64-mingw32-windres rockboxpc.rc -O coff -o rockboxpc-res.o
 rm rockboxui.exe
 make >> make.log 2>&1 || { tail -40 make.log; exit 1; }
 i686-w64-mingw32-strip -s -o ../RockboxPC.exe rockboxui.exe
-# Have Windows run it from memory rather than from the iPod's disk
+# Have Windows run it from memory rather than from the iPod's disk, and without a console window
 python3 - ../RockboxPC.exe <<'P'
 import struct, sys
 d = bytearray(open(sys.argv[1], 'rb').read())
 o = struct.unpack_from('<I', d, 60)[0] + 22
 struct.pack_into('<H', d, o, struct.unpack_from('<H', d, o)[0] | 0x0C00)
+struct.pack_into('<H', d, o + 70, 2) # subsystem: Windows GUI
 open(sys.argv[1], 'wb').write(d)
 P
 ls -l ../RockboxPC.exe
