@@ -696,7 +696,7 @@ public class IpodActivity extends Activity {
     /** Runs on the worker thread, unless the screen is already gone. */
     private void bg(Runnable r) {
         if (io.isShutdown()) return;
-        try { bg(r); } catch (java.util.concurrent.RejectedExecutionException ignored) { }
+        try { io.execute(r); } catch (java.util.concurrent.RejectedExecutionException ignored) { }
     }
 
     private int dp(float v) { return Ui.dp(this, v); }
