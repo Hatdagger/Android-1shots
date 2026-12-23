@@ -133,7 +133,7 @@ public class Device {
         // Drives we were already allowed to use and that answer right now. One with Rockbox on it wins; a drive we
         // can't recognise only counts when it isn't the device's own SD card and nothing else is plugged in.
         java.util.Set<String> allowed = new java.util.HashSet<>();
-        Player other = null;
+        Player other = null, unsure = null;
         for (UriPermission perm : cr.getPersistedUriPermissions()) {
             Uri tree = perm.getUri();
             if (!AUTHORITY.equals(tree.getAuthority()) || !perm.isWritePermission()) continue;
@@ -154,6 +154,11 @@ public class Device {
             if (vol != null) p.name = vol.getDescription(c);
             readInfo(cr, p);
             if (p.rockbox) {
+                // Rockbox files can end up on the SD card by accident; that still doesn't make it the player
+                if (vol != null && onlyUuid == null && isSdCard(c, vol)) {
+                    if (!saysSdCard(c, vol) && unsure == null) unsure = p;
+                    continue;
+                }
                 readSpace(cr, p);
                 st.player = p;
                 return st;
@@ -174,6 +179,7 @@ public class Device {
                 st.needsAccessName = v.getDescription(c);
             }
         }
+        if (st.needsAccess == null && other == null) other = unsure;
         if (st.needsAccess == null && other != null) {
             readSpace(cr, other);
             st.player = other;
@@ -181,11 +187,16 @@ public class Device {
         return st;
     }
 
+    private static boolean saysSdCard(Context c, StorageVolume v) {
+        String d = String.valueOf(v.getDescription(c)).toLowerCase(Locale.ROOT);
+        return d.contains("sd card") || d.contains("sdcard");
+    }
+
     /** Is this the phone's or tablet's own SD card, and not something plugged in over USB? */
     private static boolean isSdCard(Context c, StorageVolume v) {
         String d = String.valueOf(v.getDescription(c)).toLowerCase(Locale.ROOT);
+        if (saysSdCard(c, v)) return true;
         if (d.contains("usb") || d.contains("ipod")) return false;
-        if (d.contains("sd card") || d.contains("sdcard")) return true;
         // A card can carry its own name; it's still a card when no USB drive is plugged in
         try {
             android.hardware.usb.UsbManager um = (android.hardware.usb.UsbManager) c.getSystemService(Context.USB_SERVICE);
