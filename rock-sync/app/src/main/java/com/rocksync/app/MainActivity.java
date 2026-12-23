@@ -1200,7 +1200,9 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                 if (s.removed > 0) b.append(" · ").append(s.removed).append(" removed");
                 if (s.failed > 0) b.append(" · ").append(s.failed).append(" failed (see Queue)");
                 if (s.message != null) b.append("\n").append(s.message);
-                b.append("\n\nEject the player before unplugging it. Rockbox finds the new files after a database update (Settings › General Settings › Database › Initialize Now), or straight away in the File Browser.");
+                if (s.where != null) b.append("\nSaved in ").append(s.where);
+                b.append("\n\nEject the player in Android's notifications before unplugging it. To play, open Files › ").append(prefs.musicFolder().replace("/", " › "))
+                        .append(" on the player. The Database menu shows new songs after Settings › General Settings › Database › Initialize Now.");
                 cardBody.setText(b.toString());
             }
             cardBtn.setText("Done");

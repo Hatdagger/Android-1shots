@@ -38,6 +38,8 @@ public class WorkService extends Service {
         public volatile int done, total, sent, removed, skipped, failed;
         public volatile long bytesDone, bytesTotal, speed;
         public volatile String current = "", currentKind = Item.MUSIC, message;
+        /** Drive and folder the files went to, e.g. "iPod Video › Music". */
+        public volatile String where;
     }
 
     public interface SyncListener {
@@ -229,6 +231,7 @@ public class WorkService extends Service {
         SYNC.running = true;
         SYNC.finished = false;
         SYNC.message = null;
+        SYNC.where = null;
         SYNC.done = SYNC.sent = SYNC.removed = SYNC.skipped = SYNC.failed = 0;
         SYNC.bytesDone = 0;
         SYNC.speed = 0;
@@ -403,6 +406,10 @@ public class WorkService extends Service {
         }
         out.close();
         in.close();
+        // Only call it sent when the player really has all of it (the phone's copy is deleted afterwards)
+        Device.Entry there = Device.child(cr, pl, dirId, name);
+        if (there == null || there.size != mine) throw new Exception("The player didn't keep the whole file. Try the sync again.");
+        SYNC.where = pl.name + " › " + folder.substring(0, folder.indexOf('/') < 0 ? folder.length() : folder.indexOf('/'));
         return true;
     }
 
