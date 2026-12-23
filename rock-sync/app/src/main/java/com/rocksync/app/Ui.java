@@ -132,7 +132,7 @@ public class Ui {
 
     public static final int IC_YOUTUBE = 0, IC_QUEUE = 1, IC_SYNC = 2, IC_PLAYER = 3, IC_GEAR = 4, IC_MUSIC = 5,
             IC_VIDEO = 6, IC_FOLDER = 7, IC_PLUS = 8, IC_BACK = 9, IC_LINK = 10, IC_SEARCH = 11, IC_TRASH = 12,
-            IC_CLOSE = 13, IC_PHONE = 14, IC_CHEVRON = 15, IC_RETRY = 16, IC_MORE = 17, IC_UP = 18;
+            IC_CLOSE = 13, IC_PHONE = 14, IC_CHEVRON = 15, IC_RETRY = 16, IC_MORE = 17, IC_UP = 18, IC_ROCKBOX = 19;
 
     /** A 24x24 line icon in the given colour. */
     public static class Icon extends Drawable {
@@ -215,6 +215,11 @@ public class Ui {
                     path.moveTo(9, 7); path.lineTo(9, 4); path.lineTo(15, 4); path.lineTo(15, 7);
                     path.moveTo(6, 7); path.lineTo(7, 20); path.lineTo(17, 20); path.lineTo(18, 7);
                     c.drawPath(path, p); break;
+                case IC_ROCKBOX:
+                    path.moveTo(12, 2.5f); path.lineTo(20.5f, 7.2f); path.lineTo(20.5f, 16.8f); path.lineTo(12, 21.5f);
+                    path.lineTo(3.5f, 16.8f); path.lineTo(3.5f, 7.2f); path.close();
+                    path.moveTo(3.5f, 7.2f); path.lineTo(12, 12); path.lineTo(20.5f, 7.2f);
+                    path.moveTo(12, 12); path.lineTo(12, 21.5f); c.drawPath(path, p); break;
                 case IC_CLOSE:
                     c.drawLine(6, 6, 18, 18, p); c.drawLine(18, 6, 6, 18, p); break;
                 case IC_RETRY:

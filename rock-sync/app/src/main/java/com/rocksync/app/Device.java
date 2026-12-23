@@ -37,6 +37,8 @@ public class Device {
         /** A USB drive is plugged in but the app may not use it yet. */
         public StorageVolume needsAccess;
         public String needsAccessName;
+        /** Some removable drive (maybe just the SD card) is there that the app may not use. */
+        public boolean otherDrives;
     }
 
     /** A connected player we have access to. */
@@ -128,7 +130,10 @@ public class Device {
             }
         } catch (Exception ignored) { }
 
-        // A drive we were already allowed to use and that answers right now
+        // Drives we were already allowed to use and that answer right now. One with Rockbox on it wins; a drive we
+        // can't recognise only counts when it isn't the device's own SD card and nothing else is plugged in.
+        java.util.Set<String> allowed = new java.util.HashSet<>();
+        Player other = null;
         for (UriPermission perm : cr.getPersistedUriPermissions()) {
             Uri tree = perm.getUri();
             if (!AUTHORITY.equals(tree.getAuthority()) || !perm.isWritePermission()) continue;
@@ -137,26 +142,74 @@ public class Device {
             if (rootId.startsWith("primary:") || rootId.startsWith("home:")) continue;
             String uuid = rootId.substring(0, Math.max(0, rootId.indexOf(':')));
             if (onlyUuid != null && !onlyUuid.equalsIgnoreCase(uuid)) continue;
-            boolean mounted = removable.isEmpty();  // some phones don't list USB drives; then just try it
-            for (StorageVolume v : removable) if (uuid.equalsIgnoreCase(v.getUuid())) mounted = true;
-            if (!mounted) continue;
+            StorageVolume vol = null;
+            for (StorageVolume v : removable) if (uuid.equalsIgnoreCase(v.getUuid())) vol = v;
+            if (vol == null && !removable.isEmpty()) continue;  // some phones don't list USB drives; then just try it
             Player p = new Player();
             p.tree = tree;
             p.rootId = rootId;
             p.uuid = uuid;
             if (!exists(cr, p, rootId)) continue;
-            for (StorageVolume v : removable) if (uuid.equalsIgnoreCase(v.getUuid())) p.name = v.getDescription(c);
+            allowed.add(uuid.toUpperCase(Locale.ROOT));
+            if (vol != null) p.name = vol.getDescription(c);
             readInfo(cr, p);
-            readSpace(cr, p);
-            st.player = p;
-            return st;
+            if (p.rockbox) {
+                readSpace(cr, p);
+                st.player = p;
+                return st;
+            }
+            if (other == null && (vol == null || onlyUuid != null || !isSdCard(c, vol))) other = p;
         }
 
-        if (!removable.isEmpty()) {
-            st.needsAccess = removable.get(0);
-            st.needsAccessName = removable.get(0).getDescription(c);
+        int best = -1;
+        for (StorageVolume v : removable) {
+            if (allowed.contains(v.getUuid().toUpperCase(Locale.ROOT))) continue;
+            st.otherDrives = true;
+            if (isSdCard(c, v)) continue;
+            String d = String.valueOf(v.getDescription(c)).toLowerCase(Locale.ROOT);
+            int score = d.contains("ipod") || d.contains("apple") ? 2 : d.contains("usb") ? 1 : 0;
+            if (score > best) {
+                best = score;
+                st.needsAccess = v;
+                st.needsAccessName = v.getDescription(c);
+            }
+        }
+        if (st.needsAccess == null && other != null) {
+            readSpace(cr, other);
+            st.player = other;
         }
         return st;
+    }
+
+    /** Is this the phone's or tablet's own SD card, and not something plugged in over USB? */
+    private static boolean isSdCard(Context c, StorageVolume v) {
+        String d = String.valueOf(v.getDescription(c)).toLowerCase(Locale.ROOT);
+        if (d.contains("usb") || d.contains("ipod")) return false;
+        if (d.contains("sd card") || d.contains("sdcard")) return true;
+        // A card can carry its own name; it's still a card when no USB drive is plugged in
+        try {
+            android.hardware.usb.UsbManager um = (android.hardware.usb.UsbManager) c.getSystemService(Context.USB_SERVICE);
+            if (um == null) return false;
+            for (android.hardware.usb.UsbDevice u : um.getDeviceList().values())
+                for (int i = 0; i < u.getInterfaceCount(); i++)
+                    if (u.getInterface(i).getInterfaceClass() == android.hardware.usb.UsbConstants.USB_CLASS_MASS_STORAGE) return false;
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Every player we know: {Rockbox name, friendly name, screen size}, sorted by friendly name. */
+    public static List<String[]> models() {
+        List<String[]> out = new ArrayList<>();
+        for (Map.Entry<String, String[]> e : TARGETS.entrySet()) out.add(new String[]{e.getKey(), e.getValue()[0], e.getValue()[1]});
+        java.util.Collections.sort(out, (a, b) -> a[1].compareToIgnoreCase(b[1]));
+        return out;
+    }
+
+    public static String modelName(String target) {
+        String[] t = TARGETS.get(target);
+        return t == null ? target : t[0];
     }
 
     /** The "Allow access" screen for a drive (opens on its top folder on Android 10+). */
