@@ -50,7 +50,7 @@ index ebb7f28..143ad4b 100644
  
  size_t strlen_ucs2utf8(const unsigned short *ucs2)
 diff --git a/firmware/target/hosted/sdl/button-sdl.c b/firmware/target/hosted/sdl/button-sdl.c
-index 734d6e4..2ff6790 100644
+index 734d6e4..401f2cb 100644
 --- a/firmware/target/hosted/sdl/button-sdl.c
 +++ b/firmware/target/hosted/sdl/button-sdl.c
 @@ -37,6 +37,8 @@
@@ -99,9 +99,12 @@ index 734d6e4..2ff6790 100644
          break;
      }
  #endif
-@@ -413,89 +429,42 @@ void gui_message_loop(void)
+@@ -411,119 +427,77 @@ void gui_message_loop(void)
+ }
+ 
  #if defined(SIMULATOR)
- static void show_sim_help(void)
+-static void show_sim_help(void)
++void rbpc_help(void)
  {
 -    extern SDL_Window *sdlWindow;
 -    extern struct button_map bm[];
@@ -190,7 +193,10 @@ index 734d6e4..2ff6790 100644
 +        "+ / -\twheel right / left\n"
 +        "Hold a key for a long press.\n\n"
 +        "Window\n"
-+        "Tab\tshow or hide the iPod around the screen\n"
++        "Right-click\tiPod colors and themes, size and more\n"
++        "B\tnext iPod color or theme (Shift+B: previous)\n"
++        "Tab\tscreen only, or with the iPod around it\n"
++        "F11\tfull screen\n"
 +        "1, 2, 3\twindow size\n"
 +        "0\thalf size\n"
 +        "4\tsmooth or sharp picture\n"
@@ -219,7 +225,51 @@ index 734d6e4..2ff6790 100644
      switch (key)
      {
  #ifdef SIMULATOR
-@@ -542,40 +511,6 @@ static void button_event(int key, bool pressed)
+     case SDLK_HELP:
+     case SDLK_F1:
+         if (!pressed)
+-            show_sim_help();
++            rbpc_help();
+         return;
+     case SDLK_TAB:
+         if (!pressed)
+-        {
+-            SDL_LockMutex(window_mutex);
+-            background = !background;
+-            sdl_window_adjustment_needed(true);
+-            SDL_UnlockMutex(window_mutex);
+-#if !defined(__WIN32) && !defined (__APPLE__)
+-            button_queue_post(SDLK_UNKNOWN, 0); /* update window on main thread */
+-#endif
+-        }
++            rbpc_toggle_screen_only();
++        return;
++    case SDLK_b:
++        if (!pressed)
++            rbpc_step_skin(SDL_GetModState() & KMOD_SHIFT ? -1 : 1);
++        return;
++    case SDLK_F11:
++        if (!pressed)
++            rbpc_toggle_fullscreen();
+         return;
+     case SDLK_0:
+-        display_zoom = 0.5;
++        if (!pressed)
++            rbpc_set_size(50);
++        return;
+     case SDLK_1:
+-        display_zoom = display_zoom ?: 1;
+     case SDLK_2:
+-        display_zoom = display_zoom ?: 2;
+     case SDLK_3:
+-        display_zoom = display_zoom ?: 3;
++        if (!pressed)
++            rbpc_set_size((key - SDLK_0) * 100);
++        return;
+     case SDLK_4:
+         if (pressed)
+         {
+@@ -542,40 +516,6 @@ static void button_event(int key, bool pressed)
          button_queue_post(SDLK_UNKNOWN, 0); /* update window on main thread */
  #endif
          return;
@@ -260,7 +310,7 @@ index 734d6e4..2ff6790 100644
  #endif
  #if (CONFIG_PLATFORM & PLATFORM_PANDORA)
      case SDLK_LCTRL:
-@@ -628,16 +563,6 @@ static void button_event(int key, bool pressed)
+@@ -628,16 +568,6 @@ static void button_event(int key, bool pressed)
              }
          break;
  #endif
@@ -396,16 +446,109 @@ index 3568910..461b6b0 100644
  void sim_exit_irq_handler(void);
  void sim_kernel_shutdown(void);
  void sys_poweroff(void);
+diff --git a/firmware/target/hosted/sdl/window-sdl.c b/firmware/target/hosted/sdl/window-sdl.c
+index fce800d..fad7984 100644
+--- a/firmware/target/hosted/sdl/window-sdl.c
++++ b/firmware/target/hosted/sdl/window-sdl.c
+@@ -24,6 +24,7 @@
+ #include "lcd-sdl.h"
+ #include "misc.h"
+ #include "panic.h"
++#include "rockboxpc.h"
+ 
+ extern SDL_Surface *lcd_surface;
+ #ifdef HAVE_REMOTE_LCD
+@@ -37,7 +38,7 @@ SDL_mutex *window_mutex;
+ 
+ SDL_Window   *sdlWindow;
+ static SDL_Renderer *sdlRenderer;
+-static SDL_Surface  *picture_surface;
++static SDL_Texture  *body_texture;
+ 
+ static bool new_gui_texture_needed = true;
+ static bool window_adjustment_needed;
+@@ -91,7 +92,6 @@ static void restore_aspect_ratio(int w, int h)
+ 
+ static void rebuild_gui_texture(void)
+ {
+-    SDL_Surface *gui_surface;
+     int prev_w, prev_h, x, y,
+         w, h, depth = LCD_DEPTH < 8 ? 16 : LCD_DEPTH;
+     Uint32 flags = SDL_GetWindowFlags(sdlWindow);
+@@ -111,7 +111,7 @@ static void rebuild_gui_texture(void)
+         SDL_GetWindowSize(sdlWindow, &x, NULL);
+ 
+         /* Maintain LCD's size */
+-        float ratio = (float) x / prev_w;
++        float ratio = rbpc_fitting((double) x / prev_w);
+         SDL_SetWindowSize(sdlWindow, w * ratio, h * ratio);
+ 
+         /* move LCD back into previous position */
+@@ -126,14 +126,20 @@ static void rebuild_gui_texture(void)
+             x += (UI_LCD_POSX * ratio);
+             y += (UI_LCD_POSY * ratio);
+         }
+-        SDL_SetWindowPosition(sdlWindow, x > 0 ? x : 0, y > 0 ? y : 0);
++        rbpc_keep_visible(&x, &y, w * ratio, h * ratio);
++        SDL_SetWindowPosition(sdlWindow, x, y);
+     }
+ 
+-    if (background && picture_surface &&
+-        (gui_surface = SDL_ConvertSurface(picture_surface, sim_lcd_surface->format, 0)))
++    if (body_texture)
++        SDL_DestroyTexture(body_texture);
++    body_texture = NULL;
++    SDL_Surface *body = background ? rbpc_body() : NULL;
++    if (body)
+     {
+-        SDL_UpdateTexture(gui_texture, NULL, gui_surface->pixels, gui_surface->pitch);
+-        SDL_FreeSurface(gui_surface);
++        body_texture = SDL_CreateTextureFromSurface(sdlRenderer, body);
++        SDL_FreeSurface(body);
++        if (body_texture)
++            SDL_SetTextureScaleMode(body_texture, SDL_ScaleModeBest);
+     }
+ 
+     sdl_gui_update(lcd_surface, 0, 0, SIM_LCD_WIDTH, SIM_LCD_HEIGHT,
+@@ -160,7 +166,16 @@ void sdl_window_render(void)
+     else
+     {
+         SDL_RenderClear(sdlRenderer);
+-        SDL_RenderCopy(sdlRenderer, gui_texture, NULL, NULL);
++        if (background)
++        {
++            /* The body has its own, sharper picture; the screen goes on top */
++            const SDL_Rect lcd = { UI_LCD_POSX, UI_LCD_POSY, SIM_LCD_WIDTH, SIM_LCD_HEIGHT };
++            if (body_texture)
++                SDL_RenderCopy(sdlRenderer, body_texture, NULL, NULL);
++            SDL_RenderCopy(sdlRenderer, gui_texture, &lcd, &lcd);
++        }
++        else
++            SDL_RenderCopy(sdlRenderer, gui_texture, NULL, NULL);
+         SDL_RenderPresent(sdlRenderer);
+     }
+ }
+@@ -220,9 +235,6 @@ void sdl_window_setup(void)
+         flags |= SDL_WINDOW_RESIZABLE;
+ #endif
+ 
+-    if (!(picture_surface = SDL_LoadBMP("UI256.bmp")))
+-        background = false;
+-
+     get_window_dimensions(&width, &height);
+ 
+     if ((sdlWindow = SDL_CreateWindow(UI_TITLE, SDL_WINDOWPOS_CENTERED,
 diff --git a/uisimulator/common/SOURCES b/uisimulator/common/SOURCES
-index 6d15a04..0137c14 100644
+index 6d15a04..72d454c 100644
 --- a/uisimulator/common/SOURCES
 +++ b/uisimulator/common/SOURCES
-@@ -9,6 +9,8 @@ filesystem-sim.c
+@@ -9,6 +9,9 @@ filesystem-sim.c
  
  #ifdef WIN32
  time-win32.c
 +rockboxpc.c
 +rockboxpc-input.c
++rockboxpc-window.c
  #endif
  
  #ifndef __PCTOOL__

@@ -287,6 +287,15 @@ bool rbpc_rmdir(const char *ospath, int *rc)
     return true;
 }
 
+FILE * rbpc_home_file(const char *name, const char *mode)
+{
+    wchar_t p[PATHLEN], m[8];
+    snwprintf(p, PATHLEN, name ? L"%ls\\%hs" : L"%ls\\skins\\skins.txt",
+              name ? home : payload, name);
+    snwprintf(m, 8, L"%hs", mode);
+    return _wfopen(p, m);
+}
+
 /** start-up **/
 
 static bool has_rockbox(const wchar_t *dir)
@@ -487,6 +496,7 @@ void rbpc_init(const char *root_override)
     sim_root_dir = root_utf8;
     active = true;
 
-    /* Finds UI256.bmp here, and doesn't hold the iPod's folder open */
+    /* Finds the iPod bodies here, and doesn't hold the iPod's folder open */
     SetCurrentDirectoryW(payload);
+    rbpc_window_prefs();
 }

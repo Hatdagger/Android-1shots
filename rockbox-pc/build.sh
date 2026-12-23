@@ -14,13 +14,12 @@ echo "$sdl_sha  sdl.tgz" | sha256sum -c
 tar xzf sdl.tgz
 export PATH="$work/SDL2-$sdl/i686-w64-mingw32/bin:$PATH"
 
-rm -rf rockbox build inst
+rm -rf rockbox build inst skins
 git clone -q --depth 1 -c core.autocrlf=false -b v4.0-final https://github.com/Rockbox/rockbox.git rockbox
 [ "$(git -C rockbox rev-parse HEAD)" = "$rockbox" ]
 git -C rockbox apply --whitespace=nowarn "$here/rockbox-4.0.patch"
 cp "$here"/src/* rockbox/uisimulator/common/
-rsvg-convert "$here/ipod-body.svg" | convert - -background white -flatten -type truecolor \
-    BMP3:rockbox/uisimulator/bitmaps/UI-ipodvideo.bmp
+python3 "$here/skins.py" "$work/skins"
 
 mkdir build; cd build
 ../rockbox/tools/configure --target=ipodvideo --ram=32 --type=AWs --no-ccache </dev/null
@@ -28,7 +27,7 @@ make -j"$(nproc)" > make.log 2>&1 || { tail -40 make.log; exit 1; }
 make fullinstall PREFIX="$work/inst" > /dev/null
 
 # Pack codecs and plugins into the exe and link it again
-python3 "$here/pack.py" ../inst/.rockbox UI256.bmp "$here/icon.ico" "$PWD" i686-w64-mingw32-strip "$version"
+python3 "$here/pack.py" ../inst/.rockbox ../skins "$here/icon.ico" "$PWD" i686-w64-mingw32-strip "$version"
 i686-w64-mingw32-windres rockboxpc.rc -O coff -o rockboxpc-res.o
 rm rockboxui.exe
 make >> make.log 2>&1 || { tail -40 make.log; exit 1; }

@@ -33,7 +33,7 @@
 extern const char *sim_root_dir;
 
 /* Lets tests feed in reports: wParam 1 = consumer usage, 2 = virtual key,
- * 3 = virtual key with Shift; lParam = the code */
+ * 3 = virtual key with Shift, 4 = menu command; lParam = the code */
 #define WM_RBPC_TEST    (WM_APP + 1)
 
 static HWND hwnd;
@@ -306,9 +306,14 @@ static LRESULT CALLBACK wndproc(HWND w, UINT msg, WPARAM wp, LPARAM lp)
                     MAKELPARAM(0, media_keys[wp - TIMER_HOTKEY - HOTKEY_BASE].cmd));
         }
         return 0;
+    case WM_RBPC_MENU:
+        rbpc_show_menu();
+        return 0;
     case WM_RBPC_TEST:
         if (wp == 1)
             consumer_report(lp);
+        else if (wp == 4)
+            rbpc_menu_command(lp);
         else
             key_report(lp, wp == 3);
         return 0;
@@ -344,6 +349,7 @@ void rbpc_input_init(void)
                          wc.hInstance, NULL);
     if (!hwnd)
         return;
+    rbpc_window_ready(hwnd);
 
     RAWINPUTDEVICE rid[] =
     {

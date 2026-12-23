@@ -1,9 +1,9 @@
-"""Packs the PC codecs, plugins and iPod picture, and makes the exe's resource script.
-Usage: pack.py <installed .rockbox> <UI256.bmp> <icon.ico> <output folder> <strip command> <version>"""
+"""Packs the PC codecs, plugins and iPod bodies, and makes the exe's resource script.
+Usage: pack.py <installed .rockbox> <skins folder> <icon.ico> <output folder> <strip command> <version>"""
 import os, shutil, struct, subprocess, sys, zlib
-src, bmp, ico, out, strip, version = sys.argv[1:7]
+src, skins, ico, out, strip, version = sys.argv[1:7]
 CODE = ('.rock', '.codec', '.ovl')
-files = [('UI256.bmp', bmp)]
+files = [('skins/' + n, os.path.join(skins, n)) for n in sorted(os.listdir(skins))]
 for top in ('codecs', 'rocks'):
     for d, dirs, names in os.walk(os.path.join(src, top)):
         dirs.sort()
