@@ -31,6 +31,8 @@ public class RockboxInstaller {
     private static final String FALLBACK_BUILD = "https://download.rockbox.org/release/%VERSION%/rockbox-%TARGET%-%VERSION%.zip";
     private static final String FALLBACK_FONTS = "https://download.rockbox.org/release/%VERSION%/rockbox-fonts-%VERSION%.zip";
     private static final String FALLBACK_BOOT = "https://download.rockbox.org/bootloader";
+    /** Backup copies of the official files (same file names), for when download.rockbox.org can't be reached. */
+    private static final String MIRROR = "https://raw.githubusercontent.com/Hatdagger/Android-1shots/main/rockbox-mirror/";
 
     public interface Progress { void update(String what, int percent); }
 
@@ -90,8 +92,45 @@ public class RockboxInstaller {
 
     // ------------------------------------------------------------------ downloads
 
+    private interface Fetch<T> { T from(String url) throws IOException; }
+
+    /**
+     * Tries the official address (twice, a few seconds apart), then the backup copy with the same file name.
+     * When everything fails, the error is the official address's, in plain words.
+     */
+    private static <T> T withMirror(String url, Fetch<T> f) throws IOException {
+        IOException first;
+        try {
+            return f.from(url);
+        } catch (IOException e) {
+            first = e;
+        }
+        if (!(first instanceof HttpError)) {
+            try { Thread.sleep(3000); } catch (InterruptedException ignored) { }
+            try { return f.from(url); } catch (IOException e) { first = e; }
+        }
+        String name = Uri.parse(url).getLastPathSegment();
+        if (name != null && !url.startsWith(MIRROR) && !url.equals(BUILD_INFO)) {
+            try { return f.from(MIRROR + name); } catch (IOException ignored) { }
+        }
+        if (first instanceof java.net.UnknownHostException)
+            throw new IOException("This device couldn't find " + Uri.parse(url).getHost() + " on the internet. Check the "
+                    + "Wi-Fi, and turn off any VPN, ad blocker or Private DNS, then try again. Nothing on the iPod was changed.");
+        throw first;
+    }
+
+    private static class HttpError extends IOException {
+        HttpError(String m) { super(m); }
+    }
+
     /** Downloads a small file into memory. */
-    public static byte[] get(String url, int max, Progress p) throws IOException {
+    public static byte[] get(final String url, final int max, final Progress p) throws IOException {
+        return withMirror(url, new Fetch<byte[]>() {
+            @Override public byte[] from(String u) throws IOException { return get1(u, max, p); }
+        });
+    }
+
+    private static byte[] get1(String url, int max, Progress p) throws IOException {
         HttpURLConnection c = open(url);
         try {
             long total = c.getContentLengthLong();
@@ -105,7 +144,13 @@ public class RockboxInstaller {
     }
 
     /** Downloads a file to disk (through a temp file, so a cut-off download never looks finished). */
-    public static File download(String url, File dest, String label, Progress p) throws IOException {
+    public static File download(final String url, final File dest, final String label, final Progress p) throws IOException {
+        return withMirror(url, new Fetch<File>() {
+            @Override public File from(String u) throws IOException { return download1(u, dest, label, p); }
+        });
+    }
+
+    private static File download1(String url, File dest, String label, Progress p) throws IOException {
         File tmp = new File(dest.getPath() + ".part");
         HttpURLConnection c = open(url);
         try (OutputStream out = new FileOutputStream(tmp)) {
@@ -136,7 +181,7 @@ public class RockboxInstaller {
             }
             if (code != 200) {
                 c.disconnect();
-                throw new IOException("Download failed (HTTP " + code + ") for " + Uri.parse(url).getLastPathSegment());
+                throw new HttpError("Download failed (HTTP " + code + ") for " + Uri.parse(url).getLastPathSegment());
             }
             return c;
         }
