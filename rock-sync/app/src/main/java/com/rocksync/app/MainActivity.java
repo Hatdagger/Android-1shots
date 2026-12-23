@@ -71,7 +71,7 @@ import java.util.regex.Pattern;
 
 /** RockSync: browse YouTube, queue music and video, and sync it all to a Rockbox player over USB. */
 public class MainActivity extends Activity implements QueueStore.Listener, WorkService.SyncListener, Updater.Listener {
-    private static final int TAB_YOUTUBE = 0, TAB_QUEUE = 1, TAB_SYNC = 2, TAB_PLAYER = 3;
+    private static final int TAB_YOUTUBE = 0, TAB_QUEUE = 1, TAB_SYNC = 2, TAB_PLAYER = 3, TAB_ROCKBOX = 4, TABS = 5;
     private static final int REQ_PICK = 1, REQ_TREE = 2;
     private static final Pattern VIDEO_ID = Pattern.compile("(?:[?&]v=|/shorts/|youtu\\.be/|/live/|/embed/)([A-Za-z0-9_-]{11})");
 
@@ -80,12 +80,13 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
     private QueueStore store;
     private Prefs prefs;
     private FrameLayout content;
-    private final View[] pages = new View[4];
-    private final LinearLayout[] navItems = new LinearLayout[4];
-    private final Ui.Icon[] navIcons = new Ui.Icon[4];
-    private final TextView[] navLabels = new TextView[4];
+    private final View[] pages = new View[TABS];
+    private final LinearLayout[] navItems = new LinearLayout[TABS];
+    private final Ui.Icon[] navIcons = new Ui.Icon[TABS];
+    private final TextView[] navLabels = new TextView[TABS];
     private TextView queueBadge;
     private int tab = TAB_SYNC;
+    private RockboxTab rockbox;
     private boolean resumed;
 
     private Device.Status status = new Device.Status();
@@ -113,6 +114,11 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         pages[TAB_QUEUE] = buildQueue();
         pages[TAB_SYNC] = buildSync();
         pages[TAB_PLAYER] = buildPlayer();
+        rockbox = new RockboxTab(this, prefs, new RockboxTab.Host() {
+            @Override public void askAccess() { requestAccess(status.needsAccess); }
+            @Override public void pickDrive() { requestAccess(null); }
+        });
+        pages[TAB_ROCKBOX] = rockbox.view();
         for (View p : pages) { p.setVisibility(View.GONE); content.addView(p, new FrameLayout.LayoutParams(-1, -1)); }
         showTab(store.snapshot().isEmpty() ? TAB_YOUTUBE : TAB_SYNC);
 
@@ -196,6 +202,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         if (s.player != null && s.player.screen != null) prefs.setLastPlayerScreen(s.player.screen);
         refreshSync();
         refreshQueueBanner();
+        rockbox.onStatus(s);
         if (!TextUtils.equals(before, after)) {
             browseStack.clear();
             refreshPlayer();
@@ -205,6 +212,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
     @Override public void onBackPressed() {
         if (tab == TAB_YOUTUBE && web != null && web.canGoBack()) { web.goBack(); return; }
         if (tab == TAB_PLAYER && browseStack.size() > 0) { browseStack.remove(browseStack.size() - 1); loadFolder(); return; }
+        if (tab == TAB_ROCKBOX && rockbox.onBack()) return;
         if (tab != TAB_SYNC) { showTab(TAB_SYNC); return; }
         super.onBackPressed();
     }
@@ -215,9 +223,9 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         LinearLayout nav = Ui.row(this);
         nav.setBackgroundColor(Ui.NAV);
         nav.setPadding(dp(6), dp(6), dp(6), dp(8));
-        String[] names = {"YouTube", "Queue", "Sync", "Player"};
-        int[] icons = {Ui.IC_YOUTUBE, Ui.IC_QUEUE, Ui.IC_SYNC, Ui.IC_PLAYER};
-        for (int i = 0; i < 4; i++) {
+        String[] names = {"YouTube", "Queue", "Sync", "Player", "Rockbox"};
+        int[] icons = {Ui.IC_YOUTUBE, Ui.IC_QUEUE, Ui.IC_SYNC, Ui.IC_PLAYER, Ui.IC_ROCKBOX};
+        for (int i = 0; i < TABS; i++) {
             final int t = i;
             LinearLayout item = Ui.col(this);
             item.setGravity(Gravity.CENTER);
@@ -242,6 +250,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
             item.addView(iconBox, Ui.lp(-2, dp(26)));
             navLabels[i] = Ui.text(this, names[i], 12, Ui.DIM);
             navLabels[i].setPadding(0, dp(3), 0, 0);
+            navLabels[i].setGravity(Gravity.CENTER);
             item.addView(navLabels[i]);
             item.setContentDescription(names[i]);
             item.setOnClickListener(new View.OnClickListener() {
@@ -256,7 +265,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
     private void showTab(int t) {
         if (tab == TAB_YOUTUBE && t != TAB_YOUTUBE && web != null) web.onPause();
         tab = t;
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < TABS; i++) {
             pages[i].setVisibility(i == t ? View.VISIBLE : View.GONE);
             int c = i == t ? Ui.ACCENT : Ui.DIM;
             navIcons[i].setColor(c);
@@ -271,6 +280,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         } else hideKeyboard();
         if (t == TAB_PLAYER) refreshPlayer();
         if (t == TAB_SYNC) refreshSync();
+        if (t == TAB_ROCKBOX) rockbox.onShow(); else rockbox.onHide();
     }
 
     // ================================================================ YouTube tab
@@ -1248,8 +1258,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
     private void onCardButton() {
         switch (shownCard) {
             case CARD_ACCESS:
-                try { startActivityForResult(Device.accessIntent(status.needsAccess), REQ_TREE); }
-                catch (Exception e) { toast("Couldn't open the access screen"); }
+                requestAccess(status.needsAccess);
                 break;
             case CARD_READY: startSync(); break;
             case CARD_SYNCING: WorkService.stopSync(this); break;
@@ -1261,7 +1270,13 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         }
     }
 
+    private void requestAccess(android.os.storage.StorageVolume v) {
+        try { startActivityForResult(Device.accessIntent(v), REQ_TREE); }
+        catch (Exception e) { toast("Couldn't open the access screen"); }
+    }
+
     private void startSync() {
+        if (ThemeInstaller.busy) { toast("Wait for the theme to finish first"); return; }
         doneDismissed = false;
         WorkService.SYNC.running = true;   // show the syncing card straight away
         WorkService.SYNC.total = 0;
@@ -1674,14 +1689,6 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                 main.post(() -> { upd.setEnabled(true); upd.setText("Update now"); ver.setText(fm); });
             });
         });
-        f.addView(section("Put Rockbox on an iPod"));
-        f.addView(Ui.text(this, "Turns a stock iPod (1G to 5.5G Video, Mini, Photo/Color, Nano 1G) into a Rockbox player, right from this phone.", 14, Ui.SOFT));
-        final Button ipod = Ui.button(this, "Install Rockbox on an iPod", false);
-        LinearLayout.LayoutParams il = Ui.lp(-1, dp(48));
-        il.topMargin = dp(8);
-        f.addView(ipod, il);
-        ipod.setOnClickListener(v -> startActivity(new Intent(this, IpodActivity.class)));
-
         f.addView(section("App updates"));
         f.addView(Ui.text(this, "RockSync " + versionName() + " checks GitHub for a newer build each time it opens (every few hours) and shows an Update button on the Sync screen.", 14, Ui.SOFT));
         final Button appUpd = Ui.button(this, "Check for updates now", false);
@@ -1844,12 +1851,12 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         return b;
     }
 
-    private void hideKeyboard() {
+    void hideKeyboard() {
         InputMethodManager im = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
         if (search != null) im.hideSoftInputFromWindow(search.getWindowToken(), 0);
     }
 
-    private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
+    void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
 
     private int dp(float v) { return Ui.dp(this, v); }
 }

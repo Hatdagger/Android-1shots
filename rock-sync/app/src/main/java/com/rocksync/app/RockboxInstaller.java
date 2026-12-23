@@ -36,6 +36,9 @@ public class RockboxInstaller {
 
     public interface Progress { void update(String what, int percent); }
 
+    /** Picks which files of a zip to unpack (paths use "/" and have no leading slash). */
+    public interface Filter { boolean wants(String path); }
+
     /** Where to get each piece for one target. */
     public static class Release {
         public String version, buildUrl, fontsUrl, bootloaderUrl;
@@ -110,7 +113,7 @@ public class RockboxInstaller {
             try { return f.from(url); } catch (IOException e) { first = e; }
         }
         String name = Uri.parse(url).getLastPathSegment();
-        if (name != null && !url.startsWith(MIRROR) && !url.equals(BUILD_INFO)) {
+        if (name != null && url.startsWith("https://download.rockbox.org/") && !url.equals(BUILD_INFO)) {
             try { return f.from(MIRROR + name); } catch (IOException ignored) { }
         }
         if (first instanceof java.net.UnknownHostException)
@@ -150,7 +153,8 @@ public class RockboxInstaller {
         });
     }
 
-    private static File download1(String url, File dest, String label, Progress p) throws IOException {
+    /** One attempt, no retry and no backup copy (used for theme previews). */
+    static File download1(String url, File dest, String label, Progress p) throws IOException {
         File tmp = new File(dest.getPath() + ".part");
         HttpURLConnection c = open(url);
         try (OutputStream out = new FileOutputStream(tmp)) {
@@ -176,7 +180,7 @@ public class RockboxInstaller {
                 String loc = c.getHeaderField("Location");
                 c.disconnect();
                 if (loc == null) break;
-                url = new URL(new URL(url), loc).toString();
+                url = new URL(new URL(url), loc.replace(" ", "%20")).toString();   // some theme files have spaces in their names
                 continue;
             }
             if (code != 200) {
@@ -279,6 +283,11 @@ public class RockboxInstaller {
 
         /** Unpacks every entry of the zip. Returns how many files were written. */
         public int unpack(File zipFile, String label, Progress p) throws IOException {
+            return unpack(zipFile, label, p, null);
+        }
+
+        /** Like {@link #unpack(File, String, Progress)}, but only the files the filter wants. */
+        public int unpack(File zipFile, String label, Progress p, Filter filter) throws IOException {
             int written = 0;
             try (ZipFile z = new ZipFile(zipFile)) {
                 int total = z.size(), i = 0;
@@ -290,6 +299,7 @@ public class RockboxInstaller {
                     String name = ze.getName().replace('\\', '/');
                     while (name.startsWith("/")) name = name.substring(1);
                     if (name.isEmpty() || name.contains("../") || name.equals("..")) continue;
+                    if (filter != null && (ze.isDirectory() || name.endsWith("/") || !filter.wants(name))) continue;
                     if (ze.isDirectory() || name.endsWith("/")) {
                         String d = name;
                         while (d.endsWith("/")) d = d.substring(0, d.length() - 1);

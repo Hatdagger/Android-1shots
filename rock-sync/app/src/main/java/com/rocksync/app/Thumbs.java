@@ -24,6 +24,44 @@ public class Thumbs {
     private static final ExecutorService pool = Executors.newFixedThreadPool(3);
     private static final Handler main = new Handler(Looper.getMainLooper());
 
+    /** Loads any small picture (theme previews), cached the same way. */
+    public static void loadUrl(final Context c, final String url, final ImageView into) {
+        if (url != null && url.equals(into.getTag()) && into.getDrawable() != null) return;
+        into.setTag(url);
+        into.setImageDrawable(null);
+        if (url == null) return;
+        Bitmap b = mem.get(url);
+        if (b != null) { into.setImageBitmap(b); return; }
+        final File cache = new File(c.getCacheDir(), "thumbs/t" + Integer.toHexString(url.hashCode()) + "_" + url.length());
+        pool.execute(new Runnable() {
+            @Override public void run() {
+                if (!url.equals(into.getTag())) return;   // scrolled past already
+                Bitmap bm = null;
+                try {
+                    if (!cache.exists()) {
+                        cache.getParentFile().mkdirs();
+                        RockboxInstaller.download1(url, cache, "", null);
+                    }
+                    BitmapFactory.Options o = new BitmapFactory.Options();
+                    o.inJustDecodeBounds = true;
+                    BitmapFactory.decodeFile(cache.getPath(), o);
+                    o.inSampleSize = Math.max(1, Math.max(o.outWidth, o.outHeight) / 640);
+                    o.inJustDecodeBounds = false;
+                    bm = BitmapFactory.decodeFile(cache.getPath(), o);
+                    if (bm == null) cache.delete();
+                } catch (Exception ignored) { }
+                final Bitmap done = bm;
+                if (done == null) return;
+                mem.put(url, done);
+                main.post(new Runnable() {
+                    @Override public void run() {
+                        if (url.equals(into.getTag())) into.setImageBitmap(done);
+                    }
+                });
+            }
+        });
+    }
+
     public static void load(final Context c, final String videoId, final ImageView into) {
         into.setTag(videoId);
         if (videoId == null) { into.setImageDrawable(null); return; }

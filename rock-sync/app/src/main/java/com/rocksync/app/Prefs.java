@@ -33,6 +33,10 @@ public class Prefs {
     public String lastPlayerScreen() { return p.getString("lastPlayerScreen", "320x240"); }
     public void setLastPlayerScreen(String v) { p.edit().putString("lastPlayerScreen", v).apply(); }
 
+    /** Rockbox name of the player to show themes for (the last one connected, or the one picked). */
+    public String themeTarget() { return p.getString("themeTarget", "ipodvideo"); }
+    public void setThemeTarget(String v) { if (!v.equals(themeTarget())) p.edit().putString("themeTarget", v).apply(); }
+
     /** The video size to convert to: {width, height}. */
     public int[] videoSize() {
         String s = screen();
