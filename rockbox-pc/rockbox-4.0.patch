@@ -1,0 +1,569 @@
+diff --git a/firmware/backlight.c b/firmware/backlight.c
+index f3d82d7..0c7f70b 100644
+--- a/firmware/backlight.c
++++ b/firmware/backlight.c
+@@ -848,6 +848,7 @@ bool is_backlight_on(bool ignore_always_off)
+ /* return value in ticks; 0 means always on, <0 means always off */
+ int backlight_get_current_timeout(void)
+ {
++    return 0; /* RockboxPC: the PC looks after its own screen */
+     if ((backlight_on_button_hold != 0)
+ #if (defined(HAVE_REMOTE_LCD_AS_MAIN) && defined(HAS_REMOTE_BUTTON_HOLD))
+         && remote_button_hold()
+diff --git a/firmware/target/hosted/filesystem-win32.c b/firmware/target/hosted/filesystem-win32.c
+index ebb7f28..143ad4b 100644
+--- a/firmware/target/hosted/filesystem-win32.c
++++ b/firmware/target/hosted/filesystem-win32.c
+@@ -66,8 +66,22 @@ static int win32_stat(const char *ospath, LPBY_HANDLE_FILE_INFORMATION lpInfo);
+ unsigned short * strcpy_utf8ucs2(unsigned short *buffer,
+                                  const unsigned char *utf8)
+ {
+-    for (wchar_t *ucs2 = buffer;
+-         ((utf8 = utf8decode(utf8, ucs2)), *ucs2); ucs2++);
++    unsigned short *ucs2 = buffer;
++    while (*utf8)
++    {
++        if (utf8[0] >= 0xf0 && utf8[0] < 0xf5 && (utf8[1] & 0xc0) == 0x80 &&
++            (utf8[2] & 0xc0) == 0x80 && (utf8[3] & 0xc0) == 0x80)
++        {
++            unsigned long cp = ((utf8[0] & 7ul) << 18 | (utf8[1] & 0x3ful) << 12 |
++                                (utf8[2] & 0x3ful) << 6 | (utf8[3] & 0x3ful)) - 0x10000;
++            *ucs2++ = 0xd800 | (cp >> 10);
++            *ucs2++ = 0xdc00 | (cp & 0x3ff);
++            utf8 += 4;
++        }
++        else
++            utf8 = utf8decode(utf8, ucs2++);
++    }
++    *ucs2 = 0;
+     return buffer;
+ }
+ 
+@@ -96,7 +110,8 @@ size_t strlen_utf8ucs2(const unsigned char *utf8)
+ 
+ size_t strlen_utf8ucs2(const unsigned char *utf8)
+ {
+-    return utf8length(utf8);
++    /* room for a surrogate pair per character */
++    return 2 * utf8length(utf8);
+ }
+ 
+ size_t strlen_ucs2utf8(const unsigned short *ucs2)
+diff --git a/firmware/target/hosted/sdl/button-sdl.c b/firmware/target/hosted/sdl/button-sdl.c
+index 734d6e4..2ff6790 100644
+--- a/firmware/target/hosted/sdl/button-sdl.c
++++ b/firmware/target/hosted/sdl/button-sdl.c
+@@ -37,6 +37,8 @@
+ #include "debug.h"
+ #include "powermgmt.h"
+ #include "storage.h"
++#include "misc.h"
++#include "rockboxpc.h"
+ 
+ #ifdef HAVE_TOUCHSCREEN
+ #include "touchscreen.h"
+@@ -140,6 +142,18 @@ static void scrollwheel_event(int x, int y)
+     (void)x;
+ }
+ #endif
++/* The iPod's own wheel: 1 is clockwise */
++void rbpc_wheel(int direction)
++{
++    scrollwheel_event(0, -direction);
++}
++
++/* On a PC, up means louder on the playing screen and up in a list */
++static int pc_direction(int y)
++{
++    return get_current_activity() == ACTIVITY_WPS ? -y : y;
++}
++
+ static void mouse_event(SDL_MouseButtonEvent *event, bool button_up)
+ {
+ #define SQUARE(x) ((x)*(x))
+@@ -301,6 +315,8 @@ static bool event_handler(SDL_Event *event)
+                 ev_key = SDLK_DOWN;
+         }
+ #endif
++        if (rbpc_input_is_echo(ev_key, event->type == SDL_KEYDOWN))
++            break;
+         button_event(ev_key, event->type == SDL_KEYDOWN);
+         break;
+ 
+@@ -366,7 +382,7 @@ static bool event_handler(SDL_Event *event)
+ #ifdef HAVE_SCROLLWHEEL
+     case SDL_MOUSEWHEEL:
+     {
+-        scrollwheel_event(event->wheel.x, event->wheel.y);
++        scrollwheel_event(event->wheel.x, pc_direction(event->wheel.y));
+         break;
+     }
+ #endif
+@@ -413,89 +429,42 @@ void gui_message_loop(void)
+ #if defined(SIMULATOR)
+ static void show_sim_help(void)
+ {
+-    extern SDL_Window *sdlWindow;
+-    extern struct button_map bm[];
+-
+-    uint32_t flags = SDL_MESSAGEBOX_INFORMATION;
+-    static char helptext[4096] = {'\0'};
+-
+-    if (helptext[0] != '\0')
+-    {
+-        SDL_ShowSimpleMessageBox(flags, UI_TITLE, helptext, sdlWindow);
+-        return;
+-    }
+-
+-    const char *keyname = SDL_GetKeyName(SDLK_HELP);
+-    strlcat(helptext, "Rockbox simulator\n[Key] Description\n\n[", sizeof(helptext)-1);
+-    /* simulator keys */
+-    #define HELPTXT(SDLK,litdesc)                       \
+-        keyname = SDL_GetKeyName(SDLK);                 \
+-        if (keyname[0]) {                               \
+-        strlcat(helptext, keyname, sizeof(helptext)-1); \
+-        strlcat(helptext, "] "litdesc"\n[", sizeof(helptext)-1);}
+-    /*HELPTXT(, "");*/
+-    HELPTXT(SDLK_HELP, "display this window");
+-    HELPTXT(SDLK_KP_0, "screendump");
+-    HELPTXT(SDLK_F5, "screendump");
+-    HELPTXT(SDLK_TAB, "hide device background");
+-    HELPTXT(SDLK_0, "zoom display level 1/2");
+-    HELPTXT(SDLK_1, "zoom display level 1");
+-    HELPTXT(SDLK_2, "zoom display level 2");
+-    HELPTXT(SDLK_3, "zoom display level 3");
+-    HELPTXT(SDLK_4, "toggle display quality");
+-    HELPTXT(USB_KEY, "toggle USB");
+-
+-#ifdef HAVE_HEADPHONE_DETECTION
+-    HELPTXT(SDLK_p, "toggle headphone");
+-#endif
+-#ifdef HAVE_LINEOUT_DETECTION
+-    HELPTXT(SDLK_p, "toggle lineout");
+-#endif
+-#ifdef HAVE_HOTSWAP
+-    HELPTXT(EXT_KEY, "toggle external drive");
+-#endif
+-#if (CONFIG_PLATFORM & PLATFORM_PANDORA)
+-    HELPTXT(SDLK_LCTRL, "shutdown");
+-#endif
+-#ifdef HAS_BUTTON_HOLD
+-    HELPTXT(SDLK_h, "toggle hold button");
+-#endif
+-#ifdef HAS_REMOTE_BUTTON_HOLD
+-    HELPTXT(SDLK_j, "toggle remote hold button");
+-#endif
+-#if defined(IRIVER_H100_SERIES) || defined (IRIVER_H300_SERIES)
+-    HELPTXT(SDLK_t, "toggle remote type");
+-#endif
+-#ifdef HAVE_TOUCHSCREEN
+-    HELPTXT(SDLK_F4, "toggle touch mode");
+-#endif
+-
+-    /* device specific keymap */
+-    for (int i = 0; bm[i].button; i++)
+-    {
+-        keyname = SDL_GetKeyName(bm[i].button);
+-        strlcat(helptext, keyname, sizeof(helptext)-1);
+-        strlcat(helptext, "] ", sizeof(helptext)-1);
+-        strlcat(helptext, bm[i].description, sizeof(helptext)-1);
+-        strlcat(helptext, "\n[", sizeof(helptext)-1);
+-    }
+-
+-    /* last one doesn't use the macro */
+-    keyname = SDL_GetKeyName(SDLK_F1);
+-    strlcat(helptext, keyname, sizeof(helptext)-1);
+-    strlcat(helptext, "] display this window\n\n", sizeof(helptext)-1);
+-
+-strlcat(helptext, "Note: If you don't have a keypad\n" \
+-                  "alternate keys are in uisimulator/buttonmap\n\n", sizeof(helptext)-1);
+-
+-    DEBUGF("[%u] characters\n%s", (unsigned int)strlen(helptext), helptext);
+-    SDL_ShowSimpleMessageBox(flags, UI_TITLE, helptext, sdlWindow);
++    static const char helptext[] =
++        "Keyboard\n"
++        "Up / Down\tscroll, or volume on the playing screen\n"
++        "Enter\tselect\n"
++        "Esc or Backspace\tmenu\n"
++        "Left / Right\tback / forward, previous / next song\n"
++        "Space\tplay or pause\n"
++        "+ / -\twheel right / left\n"
++        "Hold a key for a long press.\n\n"
++        "Window\n"
++        "Tab\tshow or hide the iPod around the screen\n"
++        "1, 2, 3\twindow size\n"
++        "0\thalf size\n"
++        "4\tsmooth or sharp picture\n"
++        "H\thold switch\n\n"
++        "iPod\n"
++        "Plug it in while Rockbox is running and use its wheel and buttons.\n"
++        "For long presses, press Select+Right on the iPod until it says\n"
++        "Presentation Mode, and keep this window in front.\n";
++    rbpc_message(helptext);
+ }
+ #endif
+ 
+ static void button_event(int key, bool pressed)
+ {
+     int new_btn = 0;
++    if ((key == SDLK_UP || key == SDLK_DOWN) && pressed)
++    {
++        scrollwheel_event(0, pc_direction(key == SDLK_UP ? 1 : -1));
++        return;
++    }
++    if ((key == SDLK_EQUALS || key == SDLK_PLUS || key == SDLK_MINUS) && pressed)
++    {
++        scrollwheel_event(0, key == SDLK_MINUS ? 1 : -1);
++        return;
++    }
+     switch (key)
+     {
+ #ifdef SIMULATOR
+@@ -542,40 +511,6 @@ static void button_event(int key, bool pressed)
+         button_queue_post(SDLK_UNKNOWN, 0); /* update window on main thread */
+ #endif
+         return;
+-    case USB_KEY:
+-        if (!pressed)
+-        {
+-            static bool usb_connected = false;
+-            usb_connected = !usb_connected;
+-            sim_trigger_usb(usb_connected);
+-        }
+-        return;
+-#ifdef HAVE_HEADPHONE_DETECTION
+-    case SDLK_p:
+-        if (!pressed)
+-        {
+-            static bool hp_connected = true;
+-            hp_connected = !hp_connected;
+-            sim_trigger_hp(hp_connected);
+-        }
+-        return;
+-#endif
+-#ifdef HAVE_LINEOUT_DETECTION
+-    case SDLK_l:
+-        if (!pressed)
+-        {
+-            static bool lo_connected = false;
+-            lo_connected = !lo_connected;
+-            sim_trigger_lo(lo_connected);
+-        }
+-        return;
+-#endif
+-#ifdef HAVE_HOTSWAP
+-    case EXT_KEY:
+-        if (!pressed)
+-            sim_trigger_external(!storage_present(1));
+-        return;
+-#endif
+ #endif
+ #if (CONFIG_PLATFORM & PLATFORM_PANDORA)
+     case SDLK_LCTRL:
+@@ -628,16 +563,6 @@ static void button_event(int key, bool pressed)
+             }
+         break;
+ #endif
+-#ifndef APPLICATION
+-    case SDLK_KP_0:
+-    case SDLK_F5:
+-        if(pressed)
+-        {
+-            sim_trigger_screendump();
+-            return;
+-        }
+-        break;
+-#endif
+ #ifdef HAVE_TOUCHSCREEN
+     case SDLK_F4:
+         if(pressed)
+diff --git a/firmware/target/hosted/sdl/kernel-sdl.c b/firmware/target/hosted/sdl/kernel-sdl.c
+index bcad39b..32a266f 100644
+--- a/firmware/target/hosted/sdl/kernel-sdl.c
++++ b/firmware/target/hosted/sdl/kernel-sdl.c
+@@ -108,7 +108,7 @@ void sim_exit_irq_handler(void)
+ #endif
+ }
+ 
+-static bool sim_kernel_init(void)
++bool sim_kernel_init(void)
+ {
+     sim_irq_mtx = SDL_CreateMutex();
+     if (sim_irq_mtx == NULL)
+@@ -181,12 +181,6 @@ Uint32 tick_timer(Uint32 interval, void *param)
+ 
+ void tick_start(unsigned int interval_in_ms)
+ {
+-    if (!sim_kernel_init())
+-    {
+-        panicf("Could not initialize kernel!");
+-        exit(-1);
+-    }
+-
+     if (tick_timer_id != 0)
+     {
+         SDL_RemoveTimer(tick_timer_id);
+diff --git a/firmware/target/hosted/sdl/sim-ui-defines.h b/firmware/target/hosted/sdl/sim-ui-defines.h
+index b8a9741..193c9bd 100644
+--- a/firmware/target/hosted/sdl/sim-ui-defines.h
++++ b/firmware/target/hosted/sdl/sim-ui-defines.h
+@@ -96,7 +96,7 @@
+ #define UI_LCD_POSY                 33 /* y position of lcd */
+ 
+ #elif defined(IPOD_VIDEO)
+-#define UI_TITLE                    "iPod Video"
++#define UI_TITLE                    "RockboxPC"
+ #define UI_WIDTH                    350 /* width of GUI window */
+ #define UI_HEIGHT                   591 /* height of GUI window */
+ #define UI_LCD_POSX                 14 /* x position of lcd */
+diff --git a/firmware/target/hosted/sdl/system-sdl.c b/firmware/target/hosted/sdl/system-sdl.c
+index af067d8..d731010 100644
+--- a/firmware/target/hosted/sdl/system-sdl.c
++++ b/firmware/target/hosted/sdl/system-sdl.c
+@@ -21,6 +21,7 @@
+ 
+ #include <SDL.h>
+ #include <SDL_thread.h>
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <inttypes.h>
+@@ -40,6 +41,7 @@
+ #endif
+ #include "panic.h"
+ #include "debug.h"
++#include "rockboxpc.h"
+ 
+ #if (CONFIG_PLATFORM & PLATFORM_MAEMO)
+ #include <glib.h>
+@@ -85,6 +87,7 @@ static int sdl_event_thread(void * param)
+     SDL_SetHint(SDL_HINT_WINDOWS_DPI_SCALING, "1");
+     SDL_InitSubSystem(SDL_INIT_VIDEO);
+     sdl_window_setup();
++    rbpc_input_init();
+ #endif
+ 
+ #if (CONFIG_PLATFORM & PLATFORM_MAEMO)
+@@ -231,6 +234,14 @@ void system_init(void)
+ #endif
+ 
+ #ifndef __APPLE__ /* MacOS requires events to be handled on main thread */
++    /* The event thread enters the irq handler from its first event, so the
++     * handler's mutex and condition must exist before it starts. */
++    if (!sim_kernel_init())
++    {
++        panicf("Could not initialize kernel!");
++        exit(-1);
++    }
++
+     s = SDL_CreateSemaphore(0); /* 0-count so it blocks */
+     evt_thread = SDL_CreateThread(sdl_event_thread, NULL, s);
+     SDL_SemWait(s);
+@@ -279,6 +290,7 @@ int hostfs_flush(void)
+ 
+ void sys_handle_argv(int argc, char *argv[])
+ {
++    const char *root = NULL;
+     if (argc >= 1)
+     {
+         int x;
+@@ -329,8 +341,8 @@ void sys_handle_argv(int argc, char *argv[])
+                 x++;
+                 if (x < argc)
+                 {
+-                    sim_root_dir = argv[x];
+-                    printf("Root directory: %s\n", sim_root_dir);
++                    root = argv[x];
++                    printf("Root directory: %s\n", root);
+                 }
+             }
+             else if (!strcmp("--mapping", argv[x]))
+@@ -376,4 +388,5 @@ void sys_handle_argv(int argc, char *argv[])
+     if (display_zoom != 1) {
+         background = false;
+     }
++    rbpc_init(root);
+ }
+diff --git a/firmware/target/hosted/sdl/system-sdl.h b/firmware/target/hosted/sdl/system-sdl.h
+index 3568910..461b6b0 100644
+--- a/firmware/target/hosted/sdl/system-sdl.h
++++ b/firmware/target/hosted/sdl/system-sdl.h
+@@ -50,6 +50,7 @@ void wait_for_interrupt(void);
+ #include "system-hosted.h"
+ 
+ void sim_enter_irq_handler(void);
++bool sim_kernel_init(void);
+ void sim_exit_irq_handler(void);
+ void sim_kernel_shutdown(void);
+ void sys_poweroff(void);
+diff --git a/uisimulator/common/SOURCES b/uisimulator/common/SOURCES
+index 6d15a04..0137c14 100644
+--- a/uisimulator/common/SOURCES
++++ b/uisimulator/common/SOURCES
+@@ -9,6 +9,8 @@ filesystem-sim.c
+ 
+ #ifdef WIN32
+ time-win32.c
++rockboxpc.c
++rockboxpc-input.c
+ #endif
+ 
+ #ifndef __PCTOOL__
+diff --git a/uisimulator/common/filesystem-sim.c b/uisimulator/common/filesystem-sim.c
+index dc9d3ec..a417c00 100644
+--- a/uisimulator/common/filesystem-sim.c
++++ b/uisimulator/common/filesystem-sim.c
+@@ -35,6 +35,7 @@
+ #include "string-extra.h"
+ #include "debug.h"
+ #include "mv.h"
++#include "rockboxpc.h"
+ 
+ #ifndef os_fstatat
+ #define USE_OSDIRNAME /* we need to remember the open directory path */
+@@ -432,6 +433,9 @@ int sim_open(const char *path, int oflag, ...)
+     if (pprc < 0)
+         return -2;
+ 
++    rbpc_redirect(ospath, sizeof (ospath), (oflag & O_ACCMODE) == O_RDONLY ? RBPC_READ :
++        (oflag & O_TRUNC) ? RBPC_CREATE : RBPC_WRITE);
++
+     filestr->osfd = os_open(ospath, oflag | O_BINARY __OPEN_MODE_ARG);
+     if (filestr->osfd < 0)
+         return -3;
+@@ -534,7 +538,11 @@ int sim_remove(const char *path)
+     if (sim_get_os_path(ospath, path, sizeof (ospath)) < 0)
+         return -1;
+ 
+-    int rc = os_remove(ospath);
++    int rc;
++    if (rbpc_remove(ospath, &rc))
++        return rc;
++
++    rc = os_remove(ospath);
+ 
+ #ifdef HAVE_DIRCACHE
+     if (rc >= 0)
+@@ -563,7 +571,11 @@ int sim_rename(const char *old, const char *new)
+         return -1;
+     }
+ 
+-    int rc = os_rename(osold, osnew);
++    int rc;
++    if (rbpc_rename(osold, osnew, &rc))
++        return rc;
++
++    rc = os_rename(osold, osnew);
+ 
+ #ifdef HAVE_DIRCACHE
+     if (rc >= 0)
+@@ -627,6 +639,7 @@ bool sim_file_exists(const char *path)
+     if (sim_get_os_path(ospath, path, sizeof (ospath)) < 0)
+         return false;
+ 
++    rbpc_redirect(ospath, sizeof (ospath), RBPC_READ);
+     return os_file_exists(ospath);
+ }
+ 
+@@ -646,6 +659,7 @@ DIR * sim_opendir(const char *dirname)
+     if (pprc < 0)
+         return NULL;
+ 
++    rbpc_redirect(osdirname, sizeof (osdirname), RBPC_DIR);
+     int rc = os_opendir_and_fd(osdirname, &dirstr->osdirp, &dirstr->osfd);
+     if (rc < 0)
+         return NULL;
+@@ -712,7 +726,11 @@ int sim_mkdir(const char *path)
+     if (sim_get_os_path(ospath, path, sizeof (ospath)) < 0)
+         return -1;
+ 
+-    int rc = os_mkdir(ospath __MKDIR_MODE_ARG);
++    int rc;
++    if (rbpc_mkdir(ospath, &rc))
++        return rc;
++
++    rc = os_mkdir(ospath __MKDIR_MODE_ARG);
+ 
+ #ifdef HAVE_DIRCACHE
+     if (rc >= 0)
+@@ -728,7 +746,11 @@ int sim_rmdir(const char *path)
+     if (sim_get_os_path(ospath, path, sizeof (ospath)) < 0)
+         return -1;
+ 
+-    int rc = os_rmdir(ospath);
++    int rc;
++    if (rbpc_rmdir(ospath, &rc))
++        return rc;
++
++    rc = os_rmdir(ospath);
+ 
+ #ifdef HAVE_DIRCACHE
+     if (rc >= 0)
+@@ -757,6 +779,7 @@ bool sim_dir_exists(const char *dirname)
+     if (sim_get_os_path(osdirname, dirname, sizeof (osdirname)) < 0)
+         return false;
+ 
++    rbpc_redirect(osdirname, sizeof (osdirname), RBPC_DIR);
+     OS_DIR_T *dirp = os_opendir(osdirname);
+     if (!dirp)
+         return false;
+diff --git a/uisimulator/common/load_code-sim.c b/uisimulator/common/load_code-sim.c
+index 59ca97a..b9e9082 100644
+--- a/uisimulator/common/load_code-sim.c
++++ b/uisimulator/common/load_code-sim.c
+@@ -26,6 +26,7 @@
+ #include "load_code.h"
+ #include "rbpaths.h"
+ #include "debug.h"
++#include "rockboxpc.h"
+ 
+ void * lc_open(const char *filename, unsigned char *buf, size_t buf_size)
+ {
+@@ -33,6 +34,7 @@ void * lc_open(const char *filename, unsigned char *buf, size_t buf_size)
+     if (sim_get_os_path(osfilename, filename, sizeof (osfilename)) < 0)
+         return NULL;
+ 
++    rbpc_redirect(osfilename, sizeof (osfilename), RBPC_READ);
+     return os_lc_open(osfilename);
+     (void)buf; (void)buf_size;
+ }
+diff --git a/uisimulator/common/powermgmt-sim.c b/uisimulator/common/powermgmt-sim.c
+index c3f4cef..d5d588b 100644
+--- a/uisimulator/common/powermgmt-sim.c
++++ b/uisimulator/common/powermgmt-sim.c
+@@ -49,6 +49,7 @@ void powermgmt_init_target(void) {}
+ 
+ static void battery_status_update(void)
+ {
++    return; /* RockboxPC: stays full */
+     /* Delay next battery update until tick */
+     static long update_after_tick = 0;
+ #if CONFIG_CHARGING >= CHARGING_MONITOR
+@@ -146,8 +147,7 @@ int _battery_current(void)
+ #if CONFIG_CHARGING
+ unsigned int power_input_status(void)
+ {
+-    unsigned int status = charger_input_state >= CHARGER_PLUGGED
+-            ? POWER_INPUT_CHARGER : POWER_INPUT_NONE;
++    unsigned int status = POWER_INPUT_CHARGER; /* RockboxPC */
+ 
+ #ifdef HAVE_BATTERY_SWITCH
+     status |= POWER_INPUT_BATTERY;
+diff --git a/uisimulator/uisimulator.make b/uisimulator/uisimulator.make
+index f63b9e6..ff7c926 100644
+--- a/uisimulator/uisimulator.make
++++ b/uisimulator/uisimulator.make
+@@ -30,11 +30,11 @@ $(SIMLIB): $$(SIMOBJ) $(UIBMP)
+ 	$(SILENT)$(shell rm -f $@)
+ 	$(call PRINTS,AR $(@F))$(AR) rcs $@ $(SIMOBJ) >/dev/null
+ 
+-$(BUILDDIR)/$(BINARY): $$(OBJ) $(FIRMLIB) $(VOICESPEEXLIB) $(CORE_LIBS) $(SIMLIB)
++$(BUILDDIR)/$(BINARY): $$(OBJ) $(FIRMLIB) $(VOICESPEEXLIB) $(CORE_LIBS) $(SIMLIB) $(wildcard $(BUILDDIR)/rockboxpc-res.o)
+ ifeq ($(UNAME), Darwin)
+ 	$(call PRINTS,LD $(BINARY))$(CC) -o $@ $^ $(LDOPTS) $(GLOBAL_LDOPTS) -Wl,$(LDMAP_OPT),$(BUILDDIR)/rockbox.map
+ else
+-	$(call PRINTS,LD $(BINARY))$(CC) -o $@ -Wl,--start-group $^ -Wl,--end-group $(LDOPTS) $(GLOBAL_LDOPTS) \
++	$(call PRINTS,LD $(BINARY))$(CC) -o $@ -Wl,--start-group $^ -Wl,--end-group $(LDOPTS) -lz $(GLOBAL_LDOPTS) \
+ 	-Wl,$(LDMAP_OPT),$(BUILDDIR)/rockbox.map
+ endif
+ 	$(SILENT)$(call objcopy,$@,$@)
