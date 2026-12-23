@@ -70,8 +70,8 @@ public class IpodActivity extends Activity {
     private volatile boolean detachedWhileBusy;
     /** Removable drives that were mounted before the replug in step 2 (the iPod is the new one). */
     private java.util.Set<String> drivesBefore;
-    /** Step 2 found a drive that doesn't look like the iPod; the person said to use it anyway. */
-    private boolean useAnyDrive;
+    /** The folder picker just answered and its result is on screen; don't re-scan over it when the screen resumes. */
+    private boolean skipResumeCheck;
     private android.os.PowerManager.WakeLock wake;
 
     // ------------------------------------------------------------------ lifecycle
@@ -144,6 +144,7 @@ public class IpodActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (skipResumeCheck) { skipResumeCheck = false; return; }
         if (waitingForDrive && !busy) checkDrive();
         else if (!busy && ip == null && disk == null) showFind();
     }
@@ -461,7 +462,6 @@ public class IpodActivity extends Activity {
         bg(this::closeDisk);
         ip = null;
         waitingForDrive = true;
-        useAnyDrive = false;
         // The iPod is held raw right now, so it isn't among these; after the replug it's the new drive
         drivesBefore = Device.mountedUuids(this);
         screen("STEP 2 OF 2", "Unplug the iPod, then plug it back in",
@@ -474,43 +474,77 @@ public class IpodActivity extends Activity {
 
     // ------------------------------------------------------------------ step 2: files
 
+    /**
+     * Finds the iPod among the drives Android has mounted. Drives RockSync already knows that aren't an iPod (the
+     * tablet's SD card, say) are passed over, never offered as the iPod.
+     */
     private void checkDrive() {
         if (destroyed || busy) return;
         waitingForDrive = true;
-        String only = null;
-        if (drivesBefore != null) {
-            for (String u : Device.mountedUuids(this)) if (!drivesBefore.contains(u)) { only = u; break; }
-        }
-        Device.Status s = Device.scan(this, only);
-        if (s.player != null) {
-            if (only == null && !useAnyDrive && !looksLikeIpod(s.player)) {
-                screen("STEP 2 OF 2", "Is " + s.player.name + " the iPod?",
-                        "RockSync found a drive, but it doesn't look like an iPod (no iPod_Control folder). "
-                                + "If another USB drive or memory card is in, remove it and look again.");
-                final Device.Player pl = s.player;
-                addButton("Look again", true, v -> checkDrive());
-                addButton("It's the iPod, use it", false, v -> { useAnyDrive = true; showCopy(pl); });
-                return;
+        main.removeCallbacks(recheck);
+        Device.Player ipod = null, maybe = null;
+        android.os.storage.StorageVolume ask = null;
+        int askScore = -1;
+        StringBuilder seen = new StringBuilder();
+        for (android.os.storage.StorageVolume v : Device.removableVolumes(this)) {
+            String uuid = v.getUuid(), state = v.getState(), desc = String.valueOf(v.getDescription(this));
+            seen.append("\n• ").append(desc).append(" (").append(state).append(")");
+            if (uuid == null || !android.os.Environment.MEDIA_MOUNTED.equals(state)) continue;
+            boolean isNew = drivesBefore != null && !drivesBefore.contains(uuid.toUpperCase(java.util.Locale.ROOT));
+            Uri tree = Device.grantedTree(getContentResolver(), uuid);
+            if (tree != null) {
+                Device.Player p = Device.open(this, tree);
+                if (p == null) continue;
+                if (looksLikeIpod(p)) { ipod = p; break; }
+                if (isNew) maybe = p;
+                continue;
             }
-            showCopy(s.player);
-        } else if (s.needsAccess != null) {
+            String d = desc.toLowerCase(java.util.Locale.ROOT);
+            int score = (isNew ? 4 : 0) + (d.contains("ipod") || d.contains("apple") ? 2 : 0) + (d.contains("usb") ? 1 : 0)
+                    - (d.contains("sd card") ? 1 : 0);
+            if (score > askScore) { askScore = score; ask = v; }
+        }
+        if (ipod != null) { showCopy(ipod); return; }
+        if (maybe != null) { confirmDrive(maybe); return; }
+        if (ask != null) {
             screen("STEP 2 OF 2", "Let RockSync use the iPod drive",
-                    "Android shows the iPod as \"" + s.needsAccessName + "\". Tap below, then tap \"Use this folder\" and \"Allow\" "
-                            + "on the iPod's top folder.");
-            final android.os.storage.StorageVolume v = s.needsAccess;
-            addButton("Allow access to the iPod", true, x -> {
+                    "Android shows a drive called \"" + ask.getDescription(this) + "\". If that's the iPod, tap below, then tap "
+                            + "\"Use this folder\" and \"Allow\" on its top folder.\n\nDrives Android sees right now:" + seen);
+            final android.os.storage.StorageVolume v = ask;
+            addButton("Allow access to " + ask.getDescription(this), true, x -> {
                 try { startActivityForResult(Device.accessIntent(v), REQ_TREE); }
                 catch (Exception e) { toast("This phone has no folder picker"); }
             });
-        } else {
-            screen("STEP 2 OF 2", "Waiting for the iPod drive",
-                    "Plug the iPod back in. It can take a few seconds for Android to show it as a drive.\n\n"
-                            + "If the iPod is plugged in but nothing happens, unplug it, hold MENU and SELECT until it restarts, "
-                            + "then hold SELECT and PLAY to enter disk mode.");
-            addButton("Look again", false, v -> checkDrive());
-            main.removeCallbacks(recheck);
-            main.postDelayed(recheck, 3000);
+            addButton("Choose the iPod drive myself", false, x -> pickDrive());
+            addButton("Look again", false, x -> checkDrive());
+            return;
         }
+        screen("STEP 2 OF 2", "Waiting for the iPod drive",
+                "Plug the iPod in. It can take up to a minute for Android to show it as a drive.\n\n"
+                        + "If the iPod shows text instead of \"Do not disconnect\", unplug it, hold MENU and SELECT until it "
+                        + "restarts, then hold SELECT and PLAY to enter disk mode, and plug it in.\n\n"
+                        + (seen.length() > 0 ? "Drives Android sees right now:" + seen : "Android doesn't see any removable drive right now."));
+        addButton("Look again", false, v -> checkDrive());
+        addButton("Choose the iPod drive myself", false, v -> pickDrive());
+        main.postDelayed(recheck, 3000);
+    }
+
+    /** Opens Android's folder picker so the person can point at the iPod's top folder themselves. */
+    private void pickDrive() {
+        main.removeCallbacks(recheck);
+        try { startActivityForResult(Device.accessIntent(null), REQ_TREE); }
+        catch (Exception e) { toast("This phone has no folder picker"); }
+    }
+
+    /** A drive that has no iPod_Control folder: only use it when the person says it's the iPod. */
+    private void confirmDrive(final Device.Player p) {
+        main.removeCallbacks(recheck);
+        screen("STEP 2 OF 2", "Is " + p.name + " the iPod?",
+                "This drive has no iPod_Control folder, so RockSync can't tell on its own. Rockbox will be copied into a "
+                        + ".rockbox folder on it. Only say yes if this is the iPod.");
+        addButton("No, look again", true, v -> checkDrive());
+        addButton("Choose the iPod drive myself", false, v -> pickDrive());
+        addButton("Yes, it's the iPod", false, v -> showCopy(p));
     }
 
     private boolean looksLikeIpod(Device.Player p) {
@@ -685,12 +719,20 @@ public class IpodActivity extends Activity {
             getContentResolver().takePersistableUriPermission(tree,
                     Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
         } catch (Exception e) { toast("Android didn't give access. Try again."); return; }
-        if (DocumentsContract.getTreeDocumentId(tree).startsWith("primary:")) {
+        String rootId = DocumentsContract.getTreeDocumentId(tree);
+        if (rootId.startsWith("primary:") || rootId.startsWith("home:")) {
             toast("That's the phone's own storage. Pick the iPod instead.");
             return;
         }
+        if (!rootId.endsWith(":")) {
+            toast("Pick the iPod's top folder, not a folder inside it.");
+            return;
+        }
+        Device.Player p = Device.open(this, tree);
+        if (p == null) { toast("That drive isn't answering. Try again."); return; }
         waitingForDrive = true;
-        checkDrive();
+        skipResumeCheck = true;
+        if (looksLikeIpod(p)) showCopy(p); else confirmDrive(p);
     }
 
     /** Runs on the worker thread, unless the screen is already gone. */
