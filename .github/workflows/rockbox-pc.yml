@@ -22,7 +22,7 @@ jobs:
           sudo apt-get install -y mingw-w64 libz-mingw-w64-dev librsvg2-bin imagemagick fonts-dejavu-core
 
       - name: Build
-        run: rockbox-pc/build.sh "$RUNNER_TEMP/rbpc" "1.${{ github.run_number }}" && cp "$RUNNER_TEMP/rbpc/RockboxPC.exe" .
+        run: rockbox-pc/build.sh "$RUNNER_TEMP/rbpc" "1.${{ github.run_number }}" && cp "$RUNNER_TEMP/rbpc/RockboxPC.exe" . && zip -9 RockboxPC.zip RockboxPC.exe
 
       - uses: actions/upload-artifact@v4
         with:
@@ -34,7 +34,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "rockboxpc-v1.${{ github.run_number }}" RockboxPC.exe \
+          gh release create "rockboxpc-v1.${{ github.run_number }}" RockboxPC.exe RockboxPC.zip \
             --title "RockboxPC 1.${{ github.run_number }}" \
             --notes "Automatic build from commit ${{ github.sha }}." \
             --target "${{ github.sha }}"
@@ -46,7 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete rockboxpc-preview --cleanup-tag -y || true
-          gh release create rockboxpc-preview RockboxPC.exe --prerelease \
+          gh release create rockboxpc-preview RockboxPC.exe RockboxPC.zip --prerelease \
             --title "RockboxPC preview (build 1.${{ github.run_number }})" \
             --notes "Test build from branch ${{ github.ref_name }}, commit ${{ github.sha }}." \
             --target "${{ github.sha }}"
