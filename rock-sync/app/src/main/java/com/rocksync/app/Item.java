@@ -48,6 +48,8 @@ public class Item {
     /** For songs from a playlist: the playlist's name (their folder on the player) and position in it. */
     public String album;
     public int track;
+    /** Already saved into the folder on this device. */
+    public boolean exported;
 
     public boolean isRemoval() { return REMOVE.equals(kind); }
     public boolean isVideo() { return VIDEO.equals(kind); }
@@ -59,7 +61,7 @@ public class Item {
                     .put("url", url).put("videoId", videoId).put("uri", uri).put("localPath", localPath)
                     .put("deviceDocId", deviceDocId).put("devicePath", devicePath).put("artist", artist)
                     .put("ext", ext).put("size", size).put("state", state).put("error", error)
-                    .put("playlist", playlist).put("album", album).put("track", track);
+                    .put("playlist", playlist).put("album", album).put("track", track).put("exported", exported);
         } catch (JSONException ignored) { }
         return o;
     }
@@ -84,6 +86,7 @@ public class Item {
         i.playlist = o.optBoolean("playlist");
         i.album = str(o, "album");
         i.track = o.optInt("track");
+        i.exported = o.optBoolean("exported");
         // Work that was cut off when the app closed starts again
         if (i.state == WORKING) i.state = WAITING;
         if (i.state == SENDING) i.state = READY;

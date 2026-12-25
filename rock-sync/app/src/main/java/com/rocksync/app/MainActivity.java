@@ -72,7 +72,7 @@ import java.util.regex.Pattern;
 /** RockSync: browse YouTube, queue music and video, and sync it all to a Rockbox player over USB. */
 public class MainActivity extends Activity implements QueueStore.Listener, WorkService.SyncListener, Updater.Listener {
     private static final int TAB_YOUTUBE = 0, TAB_QUEUE = 1, TAB_SYNC = 2, TAB_PLAYER = 3, TAB_ROCKBOX = 4, TABS = 5;
-    private static final int REQ_PICK = 1, REQ_TREE = 2;
+    private static final int REQ_PICK = 1, REQ_TREE = 2, REQ_EXPORT = 3;
     private static final Pattern VIDEO_ID = Pattern.compile("(?:[?&]v=|/shorts/|youtu\\.be/|/live/|/embed/)([A-Za-z0-9_-]{11})");
 
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -599,6 +599,12 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
     private View queueEmpty;
     private TextView bannerTitle, bannerSub;
     private Button bannerBtn;
+    private LinearLayout saveRow;
+    private TextView saveTitle, saveSub;
+    private Button saveBtn;
+    /** What to save once a folder has been chosen: nothing, the queue, or a folder on the player. */
+    private boolean saveAfterPick;
+    private String savePlayerFolder;
 
     private View buildQueue() {
         LinearLayout page = Ui.col(this);
@@ -670,6 +676,30 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         listBox.addView(empty, new FrameLayout.LayoutParams(-1, -1));
         page.addView(listBox, Ui.lp(-1, 0, 1));
 
+        saveRow = Ui.row(this);
+        saveRow.setBackground(Ui.round(Ui.CARD, Ui.LINE, 18, this));
+        saveRow.setPadding(dp(16), dp(10), dp(12), dp(10));
+        LinearLayout sw = Ui.col(this);
+        saveTitle = Ui.text(this, "Play on this device", 15, Ui.TEXT);
+        saveTitle.setTypeface(Ui.medium());
+        saveSub = Ui.text(this, "", 12, Ui.DIM);
+        saveSub.setMaxLines(2);
+        saveSub.setEllipsize(TextUtils.TruncateAt.END);
+        sw.addView(saveTitle);
+        sw.addView(saveSub);
+        sw.setPadding(0, 0, dp(10), 0);
+        saveRow.addView(sw, Ui.lp(0, -2, 1));
+        saveBtn = Ui.button(this, "Save", false);
+        saveBtn.setMinHeight(dp(44));
+        saveBtn.setOnClickListener(v -> {
+            if (Exporter.STATE.running) { Exporter.stop = true; return; }
+            saveToDevice(null);
+        });
+        saveRow.addView(saveBtn, Ui.lp(-2, dp(44)));
+        LinearLayout.LayoutParams srl = Ui.lp(-1, -2);
+        srl.setMargins(dp(14), 0, dp(14), dp(8));
+        page.addView(saveRow, srl);
+
         LinearLayout banner = Ui.row(this);
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(
                 android.graphics.drawable.GradientDrawable.Orientation.TL_BR, new int[]{0xFF0F2A33, 0xFF0E1D2B});
@@ -737,8 +767,108 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         refreshSync();
     }
 
+    // ---------------------------------------------------------------- saving on this device
+
+    private void refreshSaveRow() {
+        if (saveRow == null) return;
+        Exporter.State s = Exporter.STATE;
+        String tree = prefs.exportTree();
+        int n = Exporter.exportable(store).size();
+        if (s.running) {
+            saveTitle.setText(s.total == 0 ? "Saving on this device…" : "Saving " + Math.min(s.done + 1, s.total) + " of " + s.total);
+            saveSub.setText(s.current);
+        } else {
+            saveTitle.setText("Play on this device");
+            String where = tree == null ? null : Exporter.folderName(tree);
+            if (s.message != null) saveSub.setText(s.message + (where == null ? "" : "\nFolder: " + where));
+            else if (where == null) saveSub.setText("Save your downloads to a folder here, for any music app");
+            else if (n > 0) saveSub.setText(n + (n == 1 ? " download" : " downloads") + " to save in " + where);
+            else saveSub.setText(prefs.autoExport() ? "New downloads are saved in " + where : "Everything here is saved in " + where);
+        }
+        saveBtn.setText(s.running ? "Stop" : tree == null ? "Choose folder" : "Save");
+        saveBtn.setEnabled(s.running || tree == null || n > 0);
+        saveBtn.setAlpha(saveBtn.isEnabled() ? 1f : 0.4f);
+        if (playerSave != null) playerSave.setText(s.running ? "Saving " + Math.min(s.done + 1, Math.max(1, s.total)) + " of " + s.total + " · Stop" : "Save this folder to this device");
+        // Tell the person how it went when they started it from the Player tab
+        if (saveWasRunning && !s.running && tab == TAB_PLAYER && s.message != null) toast(s.message);
+        saveWasRunning = s.running;
+    }
+
+    private boolean saveWasRunning;
+
+    /** Saves the queue's downloads (null) or a folder of the player, asking for a place to put them the first time. */
+    private void saveToDevice(String playerFolder) {
+        if (WorkService.SYNC.running) { toast("Wait for the sync to finish first"); return; }
+        if (Exporter.STATE.running) { toast("Already saving. Wait for it to finish."); return; }
+        if (prefs.exportTree() == null) {
+            saveAfterPick = true;
+            savePlayerFolder = playerFolder;
+            new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle("Choose a folder")
+                    .setMessage("Pick where your music should go on this device. The Music folder is a good choice.\n\nOpen it, tap \"Use this folder\", then \"Allow\". Android only asks once.")
+                    .setPositiveButton("Choose", (d, w) -> pickExportFolder())
+                    .setNegativeButton("Cancel", null).show();
+            return;
+        }
+        if (playerFolder == null) WorkService.export(this); else WorkService.exportFromPlayer(this, playerFolder);
+    }
+
+    private void pickExportFolder() {
+        Intent i = Device.accessIntent(null);
+        if (Build.VERSION.SDK_INT >= 26) {
+            String old = prefs.exportTree();
+            Uri start = DocumentsContract.buildDocumentUri(Device.AUTHORITY, "primary:Music");
+            if (old != null) try {
+                Uri t = Uri.parse(old);
+                start = DocumentsContract.buildDocumentUriUsingTree(t, DocumentsContract.getTreeDocumentId(t));
+            } catch (Exception ignored) { }
+            i.putExtra(DocumentsContract.EXTRA_INITIAL_URI, start);
+        }
+        try { startActivityForResult(i, REQ_EXPORT); }
+        catch (Exception e) { toast("No folder picker on this device"); }
+    }
+
+    private void onExportFolder(Uri tree) {
+        if (tree == null) return;
+        String uuid = "";
+        try { uuid = DocumentsContract.getTreeDocumentId(tree); } catch (Exception ignored) { }
+        boolean isPlayer = status.player != null && uuid.toLowerCase(Locale.ROOT).startsWith(status.player.uuid.toLowerCase(Locale.ROOT) + ":");
+        if (isPlayer || Device.onPluggedInDrive(this, tree)) {
+            toast("That's on the plugged-in drive. Pick a folder on this device.");
+            return;
+        }
+        int flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+        try { getContentResolver().takePersistableUriPermission(tree, flags); }
+        catch (Exception e) { toast("Android didn't give access. Try again."); return; }
+        String old = prefs.exportTree();
+        if (!tree.toString().equals(old)) {
+            if (old != null) try { getContentResolver().releasePersistableUriPermission(Uri.parse(old), flags); } catch (Exception ignored) { }
+            prefs.setExportTree(tree.toString());
+            // nothing is in the new folder yet
+            for (Item it : store.snapshot()) it.exported = false;
+            Exporter.STATE.message = null;
+            store.changed(true);
+        }
+        final boolean go = saveAfterPick;
+        final String folder = savePlayerFolder;
+        saveAfterPick = false;
+        savePlayerFolder = null;
+        if (old == null) {
+            new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle("Save new downloads here too?")
+                    .setMessage("Every new download can go into " + Exporter.folderName(tree.toString()) + " by itself, and stays there after a sync. You can change this in Settings.")
+                    .setPositiveButton("Yes, always", (d, w) -> prefs.setAutoExport(true))
+                    .setNegativeButton("Only when I tap Save", (d, w) -> prefs.setAutoExport(false))
+                    .setOnDismissListener(d -> refreshSaveRow())
+                    .show();
+        }
+        if (go && (folder != null || !Exporter.exportable(store).isEmpty())) saveToDevice(folder);
+        refreshSaveRow();
+    }
+
     private void refreshQueueBanner() {
         if (bannerTitle == null) return;
+        refreshSaveRow();
         List<Item> ready = store.readyToSync();
         long bytes = 0;
         for (Item i : ready) bytes += i.size;
@@ -871,7 +1001,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                 case Item.READY:
                     if (it.isRemoval()) { status.setText("Remove from player at next sync"); status.setTextColor(Ui.BAD); }
                     else {
-                        status.setText(from + "Ready to sync" + (it.size > 0 ? " · " + Ui.size(it.size) : ""));
+                        status.setText(from + "Ready to sync" + (it.size > 0 ? " · " + Ui.size(it.size) : "") + (it.exported ? " · Saved here" : ""));
                         status.setTextColor(Ui.GOOD);
                     }
                     break;
@@ -1279,6 +1409,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
 
     private void startSync() {
         if (ThemeInstaller.busy) { toast("Wait for the theme to finish first"); return; }
+        if (Exporter.STATE.running) { toast("Wait until the music is saved on this device first"); return; }
         doneDismissed = false;
         WorkService.SYNC.running = true;   // show the syncing card straight away
         WorkService.SYNC.total = 0;
@@ -1309,6 +1440,9 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
     private final List<String> browseStack = new ArrayList<>();
     private EntryAdapter entries;
     private ImageButton upBtn;
+    private Button playerSave;
+    /** The player folder on screen (null while loading or when it doesn't exist). */
+    private String shownFolder;
     private int loadToken;
 
     private View buildPlayer() {
@@ -1403,6 +1537,15 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         folderNote.setPadding(dp(40), dp(40), dp(40), 0);
         lb.addView(folderNote, new FrameLayout.LayoutParams(-1, -2));
         playerConnected.addView(lb, Ui.lp(-1, 0, 1));
+        playerSave = Ui.button(this, "Save this folder to this device", false);
+        playerSave.setOnClickListener(v -> {
+            if (Exporter.STATE.running) { Exporter.stop = true; return; }
+            if (shownFolder == null) { toast("There's no folder to save here"); return; }
+            saveToDevice(shownFolder);
+        });
+        LinearLayout.LayoutParams psl = Ui.lp(-1, dp(48));
+        psl.setMargins(dp(16), dp(4), dp(16), dp(10));
+        playerConnected.addView(playerSave, psl);
         page.addView(playerConnected, new FrameLayout.LayoutParams(-1, -1));
         return page;
     }
@@ -1449,6 +1592,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         final String docId = browseStack.isEmpty() ? null : browseStack.get(browseStack.size() - 1);
         upBtn.setVisibility(browseStack.isEmpty() ? View.INVISIBLE : View.VISIBLE);
         final int token = ++loadToken;
+        shownFolder = null;
         folderNote.setText("Loading…");
         folderNote.setVisibility(View.VISIBLE);
         entries.items = new ArrayList<>();
@@ -1481,10 +1625,12 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                     }
                 });
                 final String path = id == null ? rootRel : p.pathOf(id);
+                final String folderId = id;
                 final String fnote = note != null ? note : got.isEmpty() ? "This folder is empty" : null;
                 main.post(new Runnable() {
                     @Override public void run() {
                         if (token != loadToken) return;
+                        shownFolder = folderId;
                         crumbs.setText(path.isEmpty() ? "Top of the player" : path.replace("/", " › "));
                         entries.items = got;
                         entries.notifyDataSetChanged();
@@ -1669,6 +1815,26 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         final CheckBox keep = check("Keep a copy on the phone after syncing", prefs.keepCopies());
         f.addView(keep);
 
+        f.addView(section("Play on this device"));
+        final TextView where = Ui.text(this, prefs.exportTree() == null ? "Save music and videos into a folder here, so any music app can play them."
+                : "Saved in " + Exporter.folderName(prefs.exportTree()), 14, Ui.SOFT);
+        f.addView(where);
+        final CheckBox auto = check("Save every new download there too", prefs.autoExport());
+        auto.setVisibility(prefs.exportTree() == null ? View.GONE : View.VISIBLE);
+        f.addView(auto);
+        final Button choose = Ui.button(this, prefs.exportTree() == null ? "Choose folder" : "Change folder", false);
+        LinearLayout.LayoutParams chl = Ui.lp(-1, dp(48));
+        chl.topMargin = dp(8);
+        f.addView(choose, chl);
+        final AlertDialog[] dialog = new AlertDialog[1];
+        choose.setOnClickListener(v -> {
+            if (Exporter.STATE.running) { toast("Wait until saving is done first"); return; }
+            saveAfterPick = false;
+            // Keep the other choices made on this screen
+            dialog[0].getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            pickExportFolder();
+        });
+
         f.addView(section("YouTube downloader"));
         final TextView ver = Ui.text(this, "", 14, Ui.SOFT);
         f.addView(ver);
@@ -1703,7 +1869,7 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
         about.setPadding(0, dp(16), 0, 0);
         f.addView(about);
 
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        dialog[0] = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle("Settings")
                 .setView(sv)
                 .setPositiveButton("Save", (d, w) -> {
@@ -1716,7 +1882,9 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                     prefs.setVideoFolder(vf.getText().toString());
                     prefs.setArtistFolders(artists.isChecked());
                     prefs.setKeepCopies(keep.isChecked());
+                    if (prefs.exportTree() != null) prefs.setAutoExport(auto.isChecked());
                     updateChoiceLabels();
+                    refreshSaveRow();
                     if (tab == TAB_PLAYER) { browseStack.clear(); loadFolder(); }
                 })
                 .setNegativeButton("Cancel", null)
@@ -1787,6 +1955,8 @@ public class MainActivity extends Activity implements QueueStore.Listener, WorkS
                 toast(added == 1 ? "Added to the queue" : added + " added to the queue");
                 WorkService.kick(this);
             }
+        } else if (req == REQ_EXPORT) {
+            onExportFolder(data.getData());
         } else if (req == REQ_TREE) {
             Uri tree = data.getData();
             if (tree == null) return;

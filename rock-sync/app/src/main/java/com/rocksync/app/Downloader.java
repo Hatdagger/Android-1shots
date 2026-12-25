@@ -145,6 +145,8 @@ public class Downloader {
     public static class Result {
         public File file;
         public String artist, title;
+        /** The MP4 the Rockbox video was made from, kept only when downloads are also saved on this device. */
+        public File original;
     }
 
     /**
@@ -232,7 +234,7 @@ public class Downloader {
                 String label = out.size() > 1 ? "Converting for Rockbox " + (i + 1) + " of " + out.size() : "Converting for Rockbox";
                 File mpg = new File(res.file.getParentFile(), stripExt(res.file.getName()) + ".mpg");
                 toRockboxVideo(res.file, mpg, label, p);
-                res.file.delete();
+                if (prefs.autoExport()) res.original = res.file; else res.file.delete();
                 res.file = mpg;
             }
         }
