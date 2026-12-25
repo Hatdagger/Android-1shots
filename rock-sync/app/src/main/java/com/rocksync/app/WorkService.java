@@ -30,7 +30,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public class WorkService extends Service {
     public static final String ACTION_WORK = "work", ACTION_SYNC = "sync", ACTION_STOP_SYNC = "stopSync",
-            ACTION_CANCEL_ITEM = "cancelItem";
+            ACTION_CANCEL_ITEM = "cancelItem", ACTION_EXPORT = "export";
 
     /** Live sync progress for the Sync screen. */
     public static class SyncState {
@@ -59,7 +59,7 @@ public class WorkService extends Service {
     private final Handler main = new Handler(Looper.getMainLooper());
     private QueueStore store;
     private Prefs prefs;
-    private Thread downloadThread, syncThread;
+    private Thread downloadThread, syncThread, exportThread;
     private volatile boolean stopSync;
     private PowerManager.WakeLock wake;
     private long lastNote;
@@ -73,6 +73,14 @@ public class WorkService extends Service {
     public static void sync(Context c) { start(c, new Intent(c, WorkService.class).setAction(ACTION_SYNC)); }
 
     public static void stopSync(Context c) { start(c, new Intent(c, WorkService.class).setAction(ACTION_STOP_SYNC)); }
+
+    /** Saves the queue's finished downloads into the folder on this device. */
+    public static void export(Context c) { start(c, new Intent(c, WorkService.class).setAction(ACTION_EXPORT)); }
+
+    /** Saves a folder of the player, with everything in it, into the folder on this device. */
+    public static void exportFromPlayer(Context c, String docId) {
+        start(c, new Intent(c, WorkService.class).setAction(ACTION_EXPORT).putExtra("playerFolder", docId));
+    }
 
     private static void start(Context c, Intent i) {
         if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(i); else c.startService(i);
@@ -99,6 +107,7 @@ public class WorkService extends Service {
         String a = intent == null ? ACTION_WORK : intent.getAction();
         if (ACTION_SYNC.equals(a)) startSync();
         else if (ACTION_STOP_SYNC.equals(a)) stopSync = true;
+        else if (ACTION_EXPORT.equals(a)) startExport(intent.getStringExtra("playerFolder"));
         startDownloads();
         maybeStop();
         return START_NOT_STICKY;
@@ -115,6 +124,7 @@ public class WorkService extends Service {
                 Downloader dl = new Downloader(WorkService.this);
                 Item it;
                 while ((it = store.nextWaiting()) != null) process(dl, it);
+                if (autoSaver != null) { autoSaver.writePlaylists(); autoSaver = null; }
                 downloadText = null;
                 main.post(new Runnable() { @Override public void run() { maybeStop(); } });
             }
@@ -174,6 +184,8 @@ public class WorkService extends Service {
                 Downloader.Result r = res.get(0);
                 fill(it, r);
                 if (it.title == null || it.title.isEmpty() || it.title.startsWith("http")) it.title = r.title;
+                autoSave(it, r, p);
+                if (store.find(it.id) == null) { cleanup(res); return; }
                 it.state = Item.READY;
                 store.changed(true);
             } else {
@@ -185,6 +197,7 @@ public class WorkService extends Service {
                     s.title = r.title;
                     s.album = it.album;
                     fill(s, r);
+                    autoSave(s, r, p);
                     s.state = Item.READY;
                     songs.add(s);
                 }
@@ -206,7 +219,128 @@ public class WorkService extends Service {
     }
 
     private static void cleanup(List<Downloader.Result> res) {
-        for (Downloader.Result r : res) r.file.delete();
+        for (Downloader.Result r : res) {
+            r.file.delete();
+            if (r.original != null) r.original.delete();
+        }
+    }
+
+    // ---------------------------------------------------------------- saving on this device
+
+    /** Used by the download thread only. */
+    private Exporter autoSaver;
+
+    /** Saves a new download into the folder on this device, when that's switched on. A problem here never fails the download. */
+    private void autoSave(Item it, Downloader.Result r, Downloader.Progress p) {
+        try {
+            if (!prefs.autoExport()) return;
+            p.update("Saving on this device", -1);
+            if (autoSaver == null) autoSaver = new Exporter(this);
+            // The MP4 plays in any video app; the Rockbox version mostly doesn't
+            autoSaver.save(it, r.original != null ? r.original : r.file);
+            it.exported = true;
+        } catch (Exception e) {
+            autoSaver = null;
+            Exporter.STATE.message = "Couldn't save " + it.title + ": " + shortError(e);
+        } finally {
+            if (r.original != null) r.original.delete();
+        }
+    }
+
+    private synchronized void startExport(final String playerFolder) {
+        if (exportThread != null && exportThread.isAlive()) return;
+        final Exporter.State s = Exporter.STATE;
+        Exporter.stop = false;
+        s.done = s.total = s.saved = s.skipped = s.failed = 0;
+        s.message = null;
+        s.current = "Getting ready…";
+        s.running = true;
+        wake.acquire(6 * 3600 * 1000L);
+        exportThread = new Thread(new Runnable() {
+            @Override public void run() {
+                String problem = null;
+                try {
+                    Exporter ex = new Exporter(WorkService.this);
+                    problem = playerFolder == null ? exportQueue(ex) : exportPlayer(ex, playerFolder);
+                    ex.writePlaylists();
+                } catch (Throwable e) {
+                    problem = shortError(e);
+                }
+                StringBuilder b = new StringBuilder();
+                if (s.saved > 0) b.append(s.saved).append(" saved");
+                if (s.skipped > 0) b.append(b.length() > 0 ? " · " : "").append(s.skipped).append(" already there");
+                if (s.failed > 0) b.append(b.length() > 0 ? " · " : "").append(s.failed).append(" failed");
+                if (Exporter.stop) problem = "Stopped";
+                if (problem != null) b.append(b.length() > 0 ? " · " : "").append(problem);
+                s.message = b.length() == 0 ? "Nothing to save" : b.toString();
+                s.running = false;
+                store.changed(true);
+                main.post(new Runnable() { @Override public void run() { maybeStop(); } });
+            }
+        }, "export");
+        exportThread.start();
+        store.changed(false);
+    }
+
+    /** Returns the last problem, or null. */
+    private String exportQueue(Exporter ex) {
+        Exporter.State s = Exporter.STATE;
+        List<Item> todo = Exporter.exportable(store);
+        s.total = todo.size();
+        String problem = null;
+        for (Item it : todo) {
+            if (Exporter.stop) break;
+            tellExport(it.title);
+            try {
+                File f = new File(it.localPath);
+                if (!f.exists()) throw new Exception("The downloaded file is gone");
+                if (ex.save(it, f)) s.saved++; else s.skipped++;
+                it.exported = true;
+            } catch (Exception e) {
+                s.failed++;
+                problem = shortError(e);
+            }
+            s.done++;
+        }
+        return problem;
+    }
+
+    private String exportPlayer(Exporter ex, String folder) throws Exception {
+        Exporter.State s = Exporter.STATE;
+        Device.Player pl = Device.scan(this).player;
+        if (pl == null) throw new Exception("Your player isn't connected");
+        ContentResolver cr = getContentResolver();
+        List<Device.Entry> files = new ArrayList<>();
+        List<String> dirs = new ArrayList<>();
+        dirs.add(folder);
+        while (!dirs.isEmpty() && !Exporter.stop) {
+            for (Device.Entry e : Device.list(cr, pl, dirs.remove(dirs.size() - 1))) {
+                if (e.name == null || e.name.startsWith(".")) continue;
+                if (e.isDir()) dirs.add(e.docId);
+                else if (Exporter.isMedia(e.name)) files.add(e);
+            }
+        }
+        s.total = files.size();
+        String problem = null;
+        for (Device.Entry e : files) {
+            if (Exporter.stop) break;
+            tellExport(e.name);
+            try {
+                if (ex.saveFromPlayer(pl, e, pl.pathOf(e.docId))) s.saved++; else s.skipped++;
+            } catch (Exception x) {
+                s.failed++;
+                problem = shortError(x);
+                if (!Device.exists(cr, pl, pl.rootId)) throw new Exception("The player was unplugged");
+            }
+            s.done++;
+        }
+        return problem;
+    }
+
+    private void tellExport(String name) {
+        Exporter.STATE.current = name;
+        store.changed(false);
+        updateNote();
     }
 
     static String shortError(Throwable e) {
@@ -320,27 +454,7 @@ public class WorkService extends Service {
 
     /** Writes a Rockbox playlist (.m3u8) into each playlist folder, listing its songs in track order. */
     private void writePlaylists(ContentResolver cr, Device.Player pl) {
-        for (java.util.Map.Entry<String, String> e : albumDirs.entrySet()) {
-            try {
-                List<String> names = new ArrayList<>();
-                for (Device.Entry f : Device.list(cr, pl, e.getKey())) {
-                    String ext = Downloader.extOf(f.name);
-                    if (f.isDir() || f.name.startsWith(".") || ext.equals("m3u8") || ext.equals("m3u")) continue;
-                    names.add(f.name);
-                }
-                java.util.Collections.sort(names, String.CASE_INSENSITIVE_ORDER);
-                StringBuilder b = new StringBuilder();
-                for (String n : names) b.append(n).append("\n");
-                String file = e.getValue() + ".m3u8";
-                Device.Entry old = Device.child(cr, pl, e.getKey(), file);
-                if (old != null) Device.delete(cr, pl, old.docId);
-                Uri made = DocumentsContract.createDocument(cr, pl.docUri(e.getKey()), "application/octet-stream", file);
-                if (made == null) continue;
-                OutputStream out = cr.openOutputStream(made, "w");
-                out.write(b.toString().getBytes("UTF-8"));
-                out.close();
-            } catch (Exception ignored) { }
-        }
+        for (java.util.Map.Entry<String, String> e : albumDirs.entrySet()) Exporter.writePlaylist(cr, pl, e.getKey(), e.getValue());
         albumDirs.clear();
     }
 
@@ -365,8 +479,7 @@ public class WorkService extends Service {
             name = Downloader.nameAndSize(cr, u)[0];
             in = cr.openInputStream(u);
         }
-        name = Device.safeName(Downloader.stripExt(name)) + "." + Downloader.extOf(name);
-        if (it.album != null && it.track > 0) name = String.format(java.util.Locale.US, "%02d - %s", it.track, name);  // keeps playlist order
+        name = Exporter.fileName(it, name);
         if (it.album != null) albumDirs.put(dirId, Device.safeName(it.album));
 
         Device.Entry existing = Device.child(cr, pl, dirId, name);
@@ -436,6 +549,10 @@ public class WorkService extends Service {
         if (SYNC.running) {
             text = "Syncing " + Math.min(SYNC.done + 1, Math.max(1, SYNC.total)) + " of " + SYNC.total + " · " + SYNC.current;
             if (SYNC.bytesTotal > 0) pct = (int) (SYNC.bytesDone * 100 / SYNC.bytesTotal);
+        } else if (Exporter.STATE.running) {
+            Exporter.State s = Exporter.STATE;
+            text = "Saving " + Math.min(s.done + 1, Math.max(1, s.total)) + " of " + s.total + " on this device · " + s.current;
+            if (s.total > 0) pct = s.done * 100 / s.total;
         } else if (downloadText != null) {
             text = downloadText;
         } else text = "Working…";
@@ -455,7 +572,8 @@ public class WorkService extends Service {
     private void maybeStop() {
         boolean dl = downloadThread != null && downloadThread.isAlive();
         boolean sy = syncThread != null && syncThread.isAlive();
-        if (dl || sy) return;
+        boolean ex = exportThread != null && exportThread.isAlive();
+        if (dl || sy || ex) return;
         if (store.anyWaiting()) { startDownloads(); return; }
         if (wake.isHeld()) wake.release();
         stopForeground(true);

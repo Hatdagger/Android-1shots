@@ -62,6 +62,14 @@ public class Prefs {
     public boolean keepCopies() { return p.getBoolean("keepCopies", false); }
     public void setKeepCopies(boolean v) { p.edit().putBoolean("keepCopies", v).apply(); }
 
+    /** The folder on this phone or tablet that music and videos are saved into (its storage access address), or null. */
+    public String exportTree() { return p.getString("exportTree", null); }
+    public void setExportTree(String v) { p.edit().putString("exportTree", v).apply(); }
+
+    /** Save every new download into that folder too. */
+    public boolean autoExport() { return exportTree() != null && p.getBoolean("autoExport", false); }
+    public void setAutoExport(boolean v) { p.edit().putBoolean("autoExport", v).apply(); }
+
     public long lastDownloaderUpdate() { return p.getLong("lastYtdlpUpdate", 0); }
     public void setLastDownloaderUpdate(long t) { p.edit().putLong("lastYtdlpUpdate", t).apply(); }
 

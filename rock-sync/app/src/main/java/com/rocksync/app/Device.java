@@ -134,9 +134,11 @@ public class Device {
         // can't recognise only counts when it isn't the device's own SD card and nothing else is plugged in.
         java.util.Set<String> allowed = new java.util.HashSet<>();
         Player other = null, unsure = null;
+        String exportTree = new Prefs(c).exportTree();
         for (UriPermission perm : cr.getPersistedUriPermissions()) {
             Uri tree = perm.getUri();
             if (!AUTHORITY.equals(tree.getAuthority()) || !perm.isWritePermission()) continue;
+            if (tree.toString().equals(exportTree)) continue;  // the folder for playing on this device is never the player
             String rootId;
             try { rootId = DocumentsContract.getTreeDocumentId(tree); } catch (Exception e) { continue; }
             if (rootId.startsWith("primary:") || rootId.startsWith("home:")) continue;
@@ -210,6 +212,16 @@ public class Device {
         }
     }
 
+    /** Is this folder on a plugged-in drive (so on the player), and not on the phone or its SD card? */
+    public static boolean onPluggedInDrive(Context c, Uri tree) {
+        if (!AUTHORITY.equals(tree.getAuthority())) return false;
+        String id = DocumentsContract.getTreeDocumentId(tree);
+        if (id.startsWith("primary:") || id.startsWith("home:")) return false;
+        String uuid = id.substring(0, Math.max(0, id.indexOf(':')));
+        for (StorageVolume v : removableVolumes(c)) if (uuid.equalsIgnoreCase(v.getUuid())) return !isSdCard(c, v);
+        return true;
+    }
+
     /** Every player we know: {Rockbox name, friendly name, screen size}, sorted by friendly name. */
     public static List<String[]> models() {
         List<String[]> out = new ArrayList<>();
@@ -236,7 +248,7 @@ public class Device {
         return i;
     }
 
-    private static boolean exists(ContentResolver cr, Player p, String docId) {
+    static boolean exists(ContentResolver cr, Player p, String docId) {
         Cursor q = null;
         try {
             q = cr.query(p.docUri(docId), new String[]{Document.COLUMN_DOCUMENT_ID}, null, null, null);
