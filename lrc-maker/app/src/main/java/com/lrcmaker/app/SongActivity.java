@@ -329,7 +329,7 @@ public class SongActivity extends Activity implements WorkService.Listener {
         int un = lrc.untimed(), q = 0;
         for (Lrc.Line l : lrc.lines) if (l.guessed) q++;
         String n = none && why != null && !busy ? why + "."
-                : !none && un > 0 && !tapping ? (un == lrc.lines.size() ? "These lines have no times yet. Tap them in, or let Automatic time them." : un + " lines have no time yet.")
+                : !none && un > 0 && !tapping ? (lrc.noTimes() ? "These lines have no times yet. Tap them in, or let Automatic time them." : un + (un == 1 ? " line has" : " lines have") + " no time yet.")
                 : q > 0 && !tapping ? "Times with a ? were estimated because those lines weren't heard clearly."
                 : !none && Store.toCheck(this).contains(song.path) && !tapping ? "Written by ear. Play it once and fix any wrong words, then save." : "";
         note.setText(n);
@@ -640,7 +640,7 @@ public class SongActivity extends Activity implements WorkService.Listener {
     private boolean save() {
         if (tapping) stopTapping();
         int un = lrc.untimed();
-        if (un > 0 && un < lrc.lines.size()) { toast(un + (un == 1 ? " line still has" : " lines still have") + " no time. Tap times to add them."); return false; }
+        if (un > 0 && !lrc.noTimes()) { toast(un + (un == 1 ? " line still has" : " lines still have") + " no time. Tap times to add them."); return false; }
         if (un > 0) { toast("Add times first: Tap times, or Automatic"); return false; }
         try {
             settleBlanks();

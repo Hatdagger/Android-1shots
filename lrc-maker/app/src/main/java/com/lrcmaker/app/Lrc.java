@@ -94,6 +94,12 @@ public class Lrc {
         return n;
     }
 
+    /** True while nothing has a time at all. */
+    public boolean noTimes() {
+        for (Line l : lines) if (l.time >= 0 && !l.text.isEmpty()) return false;
+        return true;
+    }
+
     /** The line being sung at this moment, or -1 before the first one. */
     public int at(long ms) {
         int r = -1;

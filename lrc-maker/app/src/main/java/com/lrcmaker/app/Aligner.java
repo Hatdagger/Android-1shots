@@ -210,7 +210,8 @@ public class Aligner {
                 int len = width(cur);
                 boolean stop = p.text.matches(".*[.!?。！？…]$"), comma = p.text.matches(".*[,;:、，]$");
                 // whisper starts most sung lines with a capital, even without a full stop before it
-                boolean caps = Character.isUpperCase(w.text.codePointAt(0)) && !w.text.matches("I|I'.*") && !p.text.matches("(?i)the|a|an|my|in");
+                boolean caps = Character.isUpperCase(w.text.codePointAt(0)) && !w.text.matches("I|I'.*") && !p.text.matches("(?i)the|a|an|my|in")
+                        && i + 1 < words.size() && words.get(i + 1).segment == w.segment;      // a name at the end isn't a new line
                 boolean newPart = w.segment != p.segment;
                 long gap = w.start - p.end;
                 if (gap > 4000 || (newPart && (gap > 1200 || caps || stop || comma || isWide(w.text.codePointAt(0)))) || (stop && len > 6) || (comma && len > 22) || (caps && len > 14)) {
