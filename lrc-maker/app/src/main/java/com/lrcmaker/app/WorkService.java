@@ -108,6 +108,7 @@ public class WorkService extends Service {
     }
 
     private void work() {
+        android.os.Process.setThreadPriority(5);      // the screen stays smooth; the listening threads inherit this
         lock = ((PowerManager) getSystemService(POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "lrcmaker:work");
         lock.acquire(12 * 3600 * 1000L);
         try {
@@ -172,7 +173,7 @@ public class WorkService extends Service {
     private void show(String text, int pct) {
         if (stop) return;
         stage = text;
-        percent = pct;
+        percent = pct == 0 ? -1 : pct;        // a moving bar until there is something to show
         tell();
         long now = System.currentTimeMillis();
         if (now - lastNote > 900) {

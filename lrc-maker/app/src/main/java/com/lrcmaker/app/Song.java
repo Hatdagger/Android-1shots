@@ -36,7 +36,8 @@ public class Song {
         Map<String, Set<String>> folders = new HashMap<>();
         String[] cols = {MediaStore.Audio.Media.DATA, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST,
                 MediaStore.Audio.Media.ALBUM, MediaStore.Audio.Media.DURATION};
-        String where = MediaStore.Audio.Media.IS_MUSIC + " != 0";
+        // no value yet = Android has seen the file but not read its tags
+        String where = "(" + MediaStore.Audio.Media.IS_MUSIC + " != 0 OR " + MediaStore.Audio.Media.IS_MUSIC + " IS NULL)";
         try (Cursor q = c.getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, cols, where, null, null)) {
             while (q != null && q.moveToNext()) {
                 Song s = of(q.getString(0), q.getString(1), q.getString(2), q.getString(3), q.getLong(4));

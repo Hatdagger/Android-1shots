@@ -240,7 +240,7 @@ public class SongActivity extends Activity implements WorkService.Listener {
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar s, int p, boolean user) { if (user) time.setText(Ui.clock(p)); }
             @Override public void onStartTrackingTouch(SeekBar s) { dragging = true; }
-            @Override public void onStopTrackingTouch(SeekBar s) { dragging = false; seekTo(s.getProgress()); }
+            @Override public void onStopTrackingTouch(SeekBar s) { dragging = false; drawn = -1; seekTo(s.getProgress()); }
         });
         sr.addView(time);
         sr.addView(seek, Ui.lp(0, Ui.dp(this, 40), 1));
@@ -345,10 +345,16 @@ public class SongActivity extends Activity implements WorkService.Listener {
 
     private final Runnable follow = () -> following = true;
 
+    private long drawn = -1;
+
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             long t = now();
-            if (!dragging) { seek.setProgress((int) t); time.setText(Ui.clock(t)); }
+            if (!dragging && t != drawn) {
+                if (t / 1000 != drawn / 1000 || drawn < 0) time.setText(Ui.clock(t));
+                drawn = t;
+                seek.setProgress((int) t);
+            }
             int c = lrc.at(t);
             if (c != current && !tapping) {
                 current = c;

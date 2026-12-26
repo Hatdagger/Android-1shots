@@ -66,7 +66,7 @@ public class Maker {
             st.onStage("Listening", 0);
             String lang = Store.language(c);
             if (lang.equals("auto")) lang = Ears.language(handle, pcm, Ears.threads());
-            byte[] raw = stop.stopped() ? null : Ears.listen(handle, pcm, lang, hint(words), Ears.threads(), p -> st.onStage("Listening", p));
+            byte[] raw = stop.stopped() ? null : Ears.listen(handle, pcm, lang, Ears.threads(), p -> st.onStage("Listening", p));
             if (stop.stopped()) throw new Problem("Stopped");
             if (raw == null) throw new Problem("Listening failed on this song");
             heard = Ears.parse(raw);
@@ -85,13 +85,6 @@ public class Maker {
             if (r.lrc.lines.size() < 2) throw new Problem("Couldn't hear any singing");
         }
         return r;
-    }
-
-    /** The first lines of the known words. Whisper hears names and unusual words better after reading them. */
-    private static String hint(String words) {
-        if (words == null) return null;
-        String s = Lrc.parse(words).plain().replaceAll("\\s+", " ");
-        return s.length() > 600 ? s.substring(0, 600) : s;
     }
 
     /** Frees the memory the listener holds (a few hundred MB). */

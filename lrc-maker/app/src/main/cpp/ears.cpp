@@ -2,6 +2,7 @@
 #include <jni.h>
 #include <algorithm>
 #include <atomic>
+#include <cmath>
 #include <cstdio>
 #include <string>
 #include <vector>
@@ -25,6 +26,26 @@ static void on_progress(whisper_context *, whisper_state *, int pct, void *data)
     p->last = pct;
     p->env->CallVoidMethod(p->cb, p->mid, (jint) pct);
     if (p->env->ExceptionCheck()) p->env->ExceptionClear();
+}
+
+// In songs whisper likes to write music notes, emoji and "[Music]" instead of the words. These tokens are ruled out
+// before it chooses, so it has to put down what is sung.
+static void no_notes(whisper_context *ctx, whisper_state *, const whisper_token_data *, int, float *logits, void *data) {
+    for (whisper_token t : *(std::vector<whisper_token> *) data) logits[t] = -INFINITY;
+}
+
+static std::vector<whisper_token> note_tokens(whisper_context *ctx) {
+    std::vector<whisper_token> r;
+    for (whisper_token t = 0; t < whisper_token_eot(ctx); t++) {
+        const std::string s = whisper_token_to_str(ctx, t);
+        bool bad = false;
+        for (size_t i = 0; i < s.size() && !bad; i++) {
+            unsigned char c = (unsigned char) s[i], d = i + 1 < s.size() ? (unsigned char) s[i + 1] : 0;
+            bad = c >= 0xF0 || c == '[' || c == ']' || c == '(' || c == ')' || c == '*' || c == '#' || (c == 0xE2 && (d == 0x99 || d == 0x98));
+        }
+        if (bad) r.push_back(t);
+    }
+    return r;
 }
 
 // True when the text ends in the middle of a UTF-8 character (whisper tokens can split one)
@@ -102,28 +123,25 @@ Java_com_lrcmaker_app_Ears_language(JNIEnv *env, jclass, jlong h, jfloatArray pc
 
 // Returns one line per word: segment, start, end (1/100 s), confidence, text. Null if stopped or failed.
 extern "C" JNIEXPORT jbyteArray JNICALL
-Java_com_lrcmaker_app_Ears_listen(JNIEnv *env, jclass, jlong h, jfloatArray pcm, jstring lang, jstring prompt,
+Java_com_lrcmaker_app_Ears_listen(JNIEnv *env, jclass, jlong h, jfloatArray pcm, jstring lang,
                                   jint threads, jobject cb) {
     whisper_context *ctx = (whisper_context *) h;
     whisper_full_params wp = whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
     const char *l = env->GetStringUTFChars(lang, nullptr);
     std::string language(l);
     env->ReleaseStringUTFChars(lang, l);
-    std::string hint;
-    if (prompt != nullptr) {
-        const char *q = env->GetStringUTFChars(prompt, nullptr);
-        hint = q;
-        env->ReleaseStringUTFChars(prompt, q);
-    }
     wp.n_threads = threads;
     wp.language = language.c_str();
-    wp.initial_prompt = hint.empty() ? nullptr : hint.c_str();
-    wp.no_context = true;              // otherwise one misheard line can repeat to the end of the song
+    wp.no_context = true;
+    wp.n_max_text_ctx = 0;             // otherwise one misheard line can spoil everything after it
     wp.suppress_nst = true;
     wp.print_progress = wp.print_realtime = wp.print_timestamps = wp.print_special = false;
     wp.greedy.best_of = 2;
     wp.temperature_inc = 0.4f;
     wp.token_timestamps = false;
+    std::vector<whisper_token> notes = note_tokens(ctx);
+    wp.logits_filter_callback = no_notes;
+    wp.logits_filter_callback_user_data = &notes;
     Progress pr = {env, cb, nullptr, -1};
     if (cb != nullptr) {
         jclass c = env->GetObjectClass(cb);

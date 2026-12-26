@@ -111,15 +111,16 @@ public class Lrc {
     public Lrc withText(String text) {
         Lrc n = parse(text);
         if (n.isTimed()) return n;
+        if (n.lines.size() == lines.size()) {        // only reworded: every line stays where it was
+            for (int i = 0; i < lines.size(); i++) { n.lines.get(i).time = lines.get(i).time; n.lines.get(i).guessed = lines.get(i).guessed; }
+            return n;
+        }
         int from = 0;
         for (Line l : n.lines) {
             if (l.text.isEmpty()) continue;
             for (int i = from; i < lines.size(); i++)
                 if (lines.get(i).text.equals(l.text)) { l.time = lines.get(i).time; l.guessed = lines.get(i).guessed; from = i + 1; break; }
         }
-        // same number of lines: a line in the same place was only reworded
-        if (n.lines.size() == lines.size())
-            for (int i = 0; i < lines.size(); i++) if (n.lines.get(i).time < 0) n.lines.get(i).time = lines.get(i).time;
         long last = -1;
         for (Line l : n.lines) if (l.time >= 0) { if (l.time < last) l.time = -1; else last = l.time; }
         return n;

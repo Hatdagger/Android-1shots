@@ -17,7 +17,7 @@ public class Ears {
     static native void close(long handle);
     static native void cancel(boolean on);
     static native String language(long handle, float[] pcm, int threads);
-    static native byte[] listen(long handle, float[] pcm, String lang, String prompt, int threads, Percent cb);
+    static native byte[] listen(long handle, float[] pcm, String lang, int threads, Percent cb);
 
     /** Loads the listening part. False if it can't run on this device. */
     public static synchronized boolean load(String libraryDir) {
