@@ -1,0 +1,65 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Every GitHub build gets a higher version number, so new builds install over old ones.
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+
+android {
+    namespace 'com.lrcmaker.app'
+    compileSdk 34
+    ndkVersion '27.2.12479018'
+
+    defaultConfig {
+        applicationId 'com.lrcmaker.app'
+        minSdk 24
+        targetSdk 33       // keeps the "make lyrics" service a plain foreground service
+        versionCode buildNumber
+        versionName "1.${buildNumber}"
+        ndk { abiFilters(*(project.findProperty('abis') ?: 'arm64-v8a,armeabi-v7a').split(',')) }
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=c++_shared', '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    signingConfigs {
+        // Fixed key kept in the repo, so every build installs over the last one.
+        fixed {
+            storeFile rootProject.file('lrcmaker.keystore')
+            storePassword 'lrcmaker'
+            keyAlias 'lrcmaker'
+            keyPassword 'lrcmaker'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.fixed }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    packagingOptions {
+        // the processor-specific parts are looked up as files, so they must be unpacked on install
+        jniLibs {
+            useLegacyPackaging true
+            excludes += '**/libparakeet.so'      // built along with whisper.cpp, not used here
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

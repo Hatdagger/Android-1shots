@@ -32,6 +32,8 @@
       "about": "Removes, disables and restores any app, system apps too, over Wireless debugging." },
     { "name": "RockSync", "kind": "app", "repo": "Hatdagger/Android-1shots", "tags": ["rocksync-v*"], "asset": "RockSync-arm64.apk", "package": "com.rocksync.app", "minSdk": 24, "abi": "arm64-v8a",
       "about": "Queue YouTube music and video, then sync it to a Rockbox player over USB." },
+    { "name": "LRC Maker", "kind": "app", "repo": "Hatdagger/Android-1shots", "tags": ["lrcmaker-v*", "lrcmaker-preview"], "package": "com.lrcmaker.app", "minSdk": 24,
+      "about": "Makes timed .lrc lyrics for the songs on your phone, online or by listening." },
     { "name": "Retro Finder", "kind": "app", "repo": "Hatdagger/Android-1shots", "tags": ["retrofinder-v*", "retrofinder-preview"], "package": "com.retrofinder.app", "minSdk": 24,
       "about": "GameStop retro games: real sorting, hide out-of-stock, store stock within 200 miles." },
     { "name": "AIM", "kind": "app", "repo": "Hatdagger/Aim-for-android", "tags": ["latest"], "asset": "aim-android.apk", "package": "com.hatdagger.aim_for_android", "minSdk": 21,

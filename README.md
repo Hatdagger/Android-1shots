@@ -46,6 +46,19 @@ Manages music and video on a Rockbox player (iPod, Sansa, iriver, FiiO and other
 
 Any push that changes `rock-sync/` rebuilds the APKs and publishes a new release.
 
+## LRC Maker
+
+Makes timed lyrics (`.lrc` files) for the music on your phone or tablet and saves each one next to its song, where music players, Rockbox included, look for it.
+
+- **Automatic:** *Make lyrics for N songs* does every song in the list that has none; search first to do just one artist or folder. It looks the song up on [LRCLIB](https://lrclib.net) (free, no account). If only untimed words are found, the phone listens to the song and times them. If nothing is found, it writes the words by ear as well, and marks the song *Check words*, because some will be wrong.
+- **Listening** runs on the phone with [whisper.cpp](https://github.com/ggml-org/whisper.cpp). It needs a one-time download: *Accurate* (190 MB) or *Quick* (60 MB). Your music isn't sent anywhere.
+- **By hand:** open a song to play it with its lyrics. *Edit words* to paste or fix them, *Tap times* to tap as each line starts (*Slower* plays at 70%), long-press a line to nudge, reword, add or delete it. *More* searches online by name or moves all times at once.
+- **Needs:** Android 7 or newer. Listening is much faster on phones from about 2018 on.
+- **Download:** the newest `LrcMaker` APK from the [Releases](../../releases) page, or App Hub. The app checks for its own updates.
+- **Code:** `lrc-maker/app/src/main/java/com/lrcmaker/app/`. `Maker.java` is the online-then-listen order, `Online.java` the lookup, `Decoder.java` turns a song into sound samples, `Ears.java` and `cpp/ears.cpp` run whisper.cpp, `Aligner.java` matches known words to heard ones and builds lines, `Lrc.java` reads and writes the format, `SongActivity.java` is the player and editor.
+
+Any push that changes `lrc-maker/` rebuilds the APK and publishes a new release.
+
 ## Gate Runner
 
 An endless crowd-runner: steer your squad through math gates (+, ×, −, ÷), outnumber the red squads, and dodge the giant popstar's boots.
