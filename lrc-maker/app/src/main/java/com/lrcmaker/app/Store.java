@@ -110,5 +110,9 @@ public class Store {
 
     public static boolean online(Context c) { return prefs(c).getBoolean("online", true); }
     public static boolean listen(Context c) { return prefs(c).getBoolean("listen", true); }
+    /** For Japanese songs. */
+    public static boolean romaji(Context c) { return prefs(c).getBoolean("romaji", true); }
+    public static boolean english(Context c) { return prefs(c).getBoolean("english", true); }
+    public static boolean keepJapanese(Context c) { return prefs(c).getBoolean("keepJapanese", false); }
     public static String language(Context c) { return prefs(c).getString("language", "auto"); }
 }

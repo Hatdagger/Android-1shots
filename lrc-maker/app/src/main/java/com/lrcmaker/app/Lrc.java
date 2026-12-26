@@ -14,6 +14,7 @@ public class Lrc {
         public long time;          // ms, or -1 while it has no time yet
         public String text;
         public boolean guessed;    // the time was filled in between its neighbours, not heard
+        String more;               // lines shown together with this one, while they're folded away
 
         public Line(long time, String text) { this.time = time; this.text = text; }
     }
@@ -24,6 +25,8 @@ public class Lrc {
     private static final Pattern WORD_STAMP = Pattern.compile("<\\d{1,3}:\\d{1,2}(?:[.:]\\d{1,3})?>");
 
     public final List<Line> lines = new ArrayList<>();
+    public boolean google;         // has lines from Google Translate, which has to be said wherever they show
+    private static final String GOOGLE = "English by Google Translate";
 
     /** Reads .lrc text. Lines without a time are kept (time -1), so plain lyrics work too. */
     public static Lrc parse(String s) {
@@ -48,6 +51,7 @@ public class Lrc {
             }
             String text = WORD_STAMP.matcher(raw.substring(end)).replaceAll("").replaceAll("\\s+", " ").trim();
             if (times.isEmpty()) {
+                if (raw.contains(GOOGLE)) l.google = true;
                 if (!TAG.matcher(raw).matches()) l.lines.add(new Line(-1, text));
             } else {
                 timed = true;
@@ -80,6 +84,40 @@ public class Lrc {
         Collections.sort(lines, new Comparator<Line>() {
             @Override public int compare(Line a, Line b) { return Long.compare(a.time, b.time); }
         });
+    }
+
+    /** Is this line shown together with the one before it, such as a translation? */
+    public boolean twin(int i) {
+        return i > 0 && lines.get(i).time >= 0 && lines.get(i).time == lines.get(i - 1).time && !lines.get(i).text.isEmpty() && !lines.get(i - 1).text.isEmpty();
+    }
+
+    /** The words with each group of lines that show together on one line, for unfold() to take apart again. */
+    public String folded() {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < lines.size(); i++) b.append(i == 0 ? "" : twin(i) ? "\u0001" : "\n").append(lines.get(i).text);
+        return b.toString();
+    }
+
+    void hideFolded() {
+        for (Line l : lines) {
+            int k = l.text.indexOf('\u0001');
+            if (k >= 0) { l.more = l.text.substring(k + 1); l.text = l.text.substring(0, k); }
+        }
+    }
+
+    void unfold() {
+        List<Line> r = new ArrayList<>();
+        for (Line l : lines) {
+            r.add(l);
+            if (l.more != null) for (String t : l.more.split("\u0001")) {
+                Line n = new Line(l.time, t);
+                n.guessed = l.guessed;
+                r.add(n);
+            }
+            l.more = null;
+        }
+        lines.clear();
+        lines.addAll(r);
     }
 
     public boolean isTimed() {
@@ -116,6 +154,7 @@ public class Lrc {
     /** New words from the text editor, keeping the time of every line that didn't change. */
     public Lrc withText(String text) {
         Lrc n = parse(text);
+        n.google = google;
         if (n.isTimed()) return n;
         if (n.lines.size() == lines.size()) {        // only reworded: every line stays where it was
             for (int i = 0; i < lines.size(); i++) { n.lines.get(i).time = lines.get(i).time; n.lines.get(i).guessed = lines.get(i).guessed; }
@@ -143,7 +182,7 @@ public class Lrc {
         tag(b, "ar", artist);
         tag(b, "al", album);
         if (durationMs > 0) tag(b, "length", String.format(Locale.US, "%02d:%02d", durationMs / 60000, durationMs / 1000 % 60));
-        tag(b, "re", "LRC Maker");
+        tag(b, "re", google ? "LRC Maker, " + GOOGLE : "LRC Maker");
         for (Line l : lines) if (l.time >= 0) b.append('[').append(stamp(l.time)).append(']').append(l.text).append('\n');
         return b.toString();
     }

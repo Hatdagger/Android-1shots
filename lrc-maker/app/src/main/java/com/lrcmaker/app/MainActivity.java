@@ -464,6 +464,13 @@ public class MainActivity extends Activity implements WorkService.Listener, Upda
             }).show();
         });
         l.addView(lang, Ui.gap(this, Ui.lp(Ui.MATCH, Ui.WRAP, 0), 0, 8, 0, 0));
+        l.addView(Ui.bold(Ui.text(this, "Japanese songs", 16, Ui.TEXT)), Ui.gap(this, Ui.lp(Ui.MATCH, Ui.WRAP, 0), 0, 20, 0, 0));
+        l.addView(toggle("Write the words in romaji", "romaji", true));
+        l.addView(toggle("Add an English translation", "english", true));
+        l.addView(toggle("Keep the Japanese writing too", "keepJapanese", false));
+        note(l, "Each goes on its own line with the same time. English is translated automatically by Google Translate, on this device after a one-time download of about 50 MB.");
+        TextView legal = Ui.text(this, "This service may contain translations powered by Google. Google disclaims all warranties related to the translations, express or implied, including any warranties of accuracy, reliability, and any implied warranties of merchantability, fitness for a particular purpose and noninfringement.", 11, Ui.DIM);
+        l.addView(legal, Ui.gap(this, Ui.lp(Ui.MATCH, Ui.WRAP, 0), 0, 6, 0, 0));
         Button up = Ui.button(this, "Check for updates", false);
         up.setOnClickListener(v -> { Updater.check(this, false); toast("Checking…"); });
         l.addView(up, Ui.gap(this, Ui.lp(Ui.MATCH, Ui.WRAP, 0), 0, 8, 0, 0));

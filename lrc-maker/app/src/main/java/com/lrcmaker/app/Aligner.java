@@ -15,7 +15,10 @@ public class Aligner {
     private static final float GAP_OPEN = -0.9f, GAP_MORE = -0.12f;
 
     /** Fills in the time of every line. Returns the share of the lyrics' words that were heard (0 to 1). */
-    public static float align(Lrc lrc, List<Word> heard, long durationMs) {
+    public static float align(Lrc lrc, List<Word> heard, long durationMs) { return align(lrc, heard, durationMs, 280); }
+
+    /** wordMs = how long a word usually lasts. */
+    static float align(Lrc lrc, List<Word> heard, long durationMs, long wordMs) {
         List<String> a = new ArrayList<>();
         List<Integer> lineOf = new ArrayList<>(), posIn = new ArrayList<>();
         int[] count = new int[lrc.lines.size()];
@@ -51,13 +54,13 @@ public class Aligner {
             if (match[i] < 0 || l.time >= 0) continue;
             // one stray little word in a long line isn't proof of where the line is
             if (lineHits[line] * 4 < count[line] && count[line] > 3) continue;
-            long t = when.get(match[i])[0] - posIn.get(i) * 280L;
+            long t = when.get(match[i])[0] - posIn.get(i) * wordMs;
             if (posIn.get(i) > 0) {
                 // don't reach back over words that belong to the line before
                 int p = i - posIn.get(i) - 1;
                 if (p >= 0 && match[p] >= 0) t = Math.max(t, when.get(match[p])[1]);
             }
-            l.time = Math.max(Math.max(0, prev), t);
+            l.time = Math.max(prev < 0 ? 0 : prev + 20, t);     // the same time would make them a pair
             prev = l.time;
         }
         fill(lrc, count, durationMs);

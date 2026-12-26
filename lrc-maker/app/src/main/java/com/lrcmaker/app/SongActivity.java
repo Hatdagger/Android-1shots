@@ -80,13 +80,14 @@ public class SongActivity extends Activity implements WorkService.Listener {
         for (int i = 0; i < n; i++) t[i] = lrc.lines.get(i).time;
         b.putString("lrc", text(false));
         b.putLongArray("times", t);
-        b.putBoolean("dirty", dirty);
+        b.putBoolean("dirty", dirty); b.putBoolean("google", lrc.google);
         b.putInt("at", (int) now());
     }
 
     private Lrc fromState(Bundle b) {
         Lrc l = new Lrc();
         long[] t = b.getLongArray("times");
+        l.google = b.getBoolean("google");
         String[] s = b.getString("lrc").split("\n", -1);
         for (int i = 0; t != null && i < t.length && i < s.length; i++) l.lines.add(new Lrc.Line(t[i], s[i]));
         return l;
@@ -284,9 +285,11 @@ public class SongActivity extends Activity implements WorkService.Listener {
             TextView t = Ui.text(this, "", 13, Ui.DIM);
             t.setFontFeatureSettings("tnum");
             r.addView(t, Ui.lp(Ui.dp(this, 62), Ui.WRAP, 0));
-            r.addView(Ui.text(this, "", 19, Ui.TEXT), Ui.lp(0, Ui.WRAP, 1));
+            boolean twin = lrc.twin(i);                 // a translation: smaller, close under its line
+            if (twin) { r.setMinimumHeight(0); r.setPadding(Ui.dp(this, 8), 0, Ui.dp(this, 8), Ui.dp(this, 9)); }
+            r.addView(Ui.text(this, "", twin ? 16 : 19, Ui.TEXT), Ui.lp(0, Ui.WRAP, 1));
             r.setOnClickListener(v -> {
-                if (tapping) { next = k; paint(); return; }
+                if (tapping) { next = head(k); paint(); return; }
                 if (selected >= 0) select(k);
                 long at = lrc.lines.get(k).time;
                 if (at >= 0) { seekTo(at); start(); } else select(k);
@@ -306,9 +309,9 @@ public class SongActivity extends Activity implements WorkService.Listener {
             LinearLayout r = (LinearLayout) lines.getChildAt(i);
             Lrc.Line l = lrc.lines.get(i);
             TextView t = (TextView) r.getChildAt(0), w = (TextView) r.getChildAt(1);
-            t.setText(l.time < 0 ? "\u2013:\u2013\u2013" : Ui.fine(l.time) + (l.guessed ? " ?" : ""));
+            t.setText(lrc.twin(i) ? "" : l.time < 0 ? "\u2013:\u2013\u2013" : Ui.fine(l.time) + (l.guessed ? " ?" : ""));
             t.setTextColor(l.guessed ? Ui.WARN : Ui.DIM);
-            boolean hot = tapping ? i == next : i == current;
+            boolean hot = together(i, tapping ? next : current);
             w.setText(l.text.isEmpty() ? "\u266a" : l.text);
             w.setTextColor(hot ? Ui.SUNG : l.text.isEmpty() ? Ui.DIM : Ui.TEXT);
             w.setAlpha(hot || tapping && i > next || !tapping && (current < 0 || i > current) ? 1f : 0.55f);
@@ -332,12 +335,25 @@ public class SongActivity extends Activity implements WorkService.Listener {
                 : !none && un > 0 && !tapping ? (lrc.noTimes() ? "These lines have no times yet. Tap them in, or let Automatic time them." : un + (un == 1 ? " line has" : " lines have") + " no time yet.")
                 : q > 0 && !tapping ? "Times with a ? were estimated because those lines weren't heard clearly."
                 : !none && Store.toCheck(this).contains(song.path) && !tapping ? "Written by ear. Play it once and fix any wrong words, then save." : "";
+        note.setTextColor(n.isEmpty() ? Ui.DIM : Ui.WARN);
+        if (lrc.google && !tapping) n = (n.isEmpty() ? "" : n + " ") + "English translated automatically by Google Translate.";
         note.setText(n);
         note.setVisibility(n.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
+    private boolean together(int i, int k) {
+        if (i == k) return true;
+        if (k < 0 || k >= lrc.lines.size()) return false;
+        for (int j = Math.min(i, k) + 1; j <= Math.max(i, k); j++) if (!lrc.twin(j)) return false;
+        return true;
+    }
+
+    /** The first line of the group this one shows with. */
+    private int head(int i) { while (i > 0 && lrc.twin(i)) i--; return i; }
+
     private void center(int i, boolean smooth) {
         if (i < 0 || i >= lines.getChildCount()) return;
+        i = head(i);
         View v = lines.getChildAt(i);
         int y = Math.max(0, lines.getTop() + v.getTop() - scroll.getHeight() / 3);
         if (smooth) scroll.smoothScrollTo(0, y); else scroll.scrollTo(0, y);
@@ -446,7 +462,7 @@ public class SongActivity extends Activity implements WorkService.Listener {
         if (some && lrc.untimed() == 0) {
             dialog("Tap the times again?", "Choose where to start. Lines after that point get new times as you tap.")
                     .setPositiveButton("From the beginning", (d, w) -> tapFrom(0))
-                    .setNeutralButton("From here", (d, w) -> tapFrom(Math.max(0, lrc.at(now()))))
+                    .setNeutralButton("From here", (d, w) -> tapFrom(head(Math.max(0, lrc.at(now())))))
                     .setNegativeButton("Cancel", null).show();
             return;
         }
@@ -475,12 +491,14 @@ public class SongActivity extends Activity implements WorkService.Listener {
         long t = Math.max(0, now() - (long) (REACTION * (slowOn ? 0.7f : 1f)));
         Lrc.Line l = lrc.lines.get(next);
         for (int i = next - 1; i >= 0 && t < lrc.lines.get(i).time; i--) t = lrc.lines.get(i).time;
+        t = apart(next, t);
         tapped.add(next);
         before.add(l.time);
-        l.time = t;
-        l.guessed = false;
+        int end = next + 1;
+        while (end < lrc.lines.size() && lrc.twin(end)) end++;
+        for (int i = next; i < end; i++) { lrc.lines.get(i).time = t; lrc.lines.get(i).guessed = false; }
         dirty = true;
-        next++;
+        next = end;
         skipBlank();
         if (next >= lrc.lines.size()) { stopTapping(); toast("All lines have a time. Play it to check, then save."); return; }
         paint();
@@ -490,7 +508,10 @@ public class SongActivity extends Activity implements WorkService.Listener {
     private void undoTap() {
         if (tapped.isEmpty()) return;
         int i = tapped.remove(tapped.size() - 1);
-        lrc.lines.get(i).time = before.remove(before.size() - 1);
+        long was = before.remove(before.size() - 1);
+        int end = i + 1;
+        while (end < lrc.lines.size() && lrc.twin(end)) end++;
+        for (int k = i; k < end; k++) lrc.lines.get(k).time = was;
         next = i;
         seekTo(now() - 4000);
         start();
@@ -532,10 +553,21 @@ public class SongActivity extends Activity implements WorkService.Listener {
 
     private void setTime(long t) {
         Lrc.Line l = lrc.lines.get(selected);
-        l.time = Math.max(0, t);
-        l.guessed = false;
+        int first = head(selected), end = selected + 1;
+        while (end < lrc.lines.size() && lrc.twin(end)) end++;
+        t = apart(first, Math.max(0, t));
+        for (int i = first; i < end; i++) { lrc.lines.get(i).time = t; lrc.lines.get(i).guessed = false; }
         dirty = true;
         if (lrc.untimed() == 0) { settleBlanks(); lrc.sort(); selected = lrc.lines.indexOf(l); show(); } else paint();
+    }
+
+    /** Lines with the very same time count as one line and its translation, so others keep a moment between them. */
+    private long apart(int first, long t) {
+        int end = first + 1;
+        while (end < lrc.lines.size() && lrc.twin(end)) end++;
+        t = (t + 5) / 10 * 10;                              // what the file can hold
+        for (int i = 0; i < lrc.lines.size(); i++) if ((i < first || i >= end) && (lrc.lines.get(i).time + 5) / 10 == t / 10 && !lrc.lines.get(i).text.isEmpty()) { t += 10; i = -1; }
+        return t;
     }
 
     private void settleBlanks() { for (Lrc.Line l : lrc.lines) if (l.time < 0) { settle(); return; } }
@@ -598,7 +630,7 @@ public class SongActivity extends Activity implements WorkService.Listener {
 
     private void automatic() {
         dialog("Automatic", null).setItems(new String[]{"Time these words by listening", "Start over: find or write new lyrics"}, (d, i) -> {
-            if (i == 0) make(text(true)); else make(null);
+            if (i == 0) make(lrc.folded()); else make(null);
         }).show();
     }
 
@@ -671,8 +703,11 @@ public class SongActivity extends Activity implements WorkService.Listener {
         List<String> n = new ArrayList<>();
         n.add("Search online by name");
         if (!lrc.lines.isEmpty()) { n.add("Move all times"); n.add("Mark as checked"); n.add("Delete lyrics file"); }
+        String ja = !Store.english(this) ? "Write in romaji" : (Store.romaji(this) ? "Write in romaji and t" : "T") + "ranslate with Google";
+        if (Japanese.is(lrc)) n.add(ja);
         dialog(song.title, null).setItems(n.toArray(new String[0]), (d, i) -> {
-            if (i == 0) ask("Search online", (song.artist + " " + Names.title(song.title)).trim(), false, this::searchFor);
+            if (n.get(i).equals(ja)) readable();
+            else if (i == 0) ask("Search online", (song.artist + " " + Names.title(song.title)).trim(), false, this::searchFor);
             else if (i == 1) moveAll();
             else if (i == 2) { Store.setCheck(this, song.path, false); paint(); }
             else dialog("Delete the lyrics file?", song.lrc().getName()).setPositiveButton("Delete", (x, w) -> {
@@ -683,6 +718,31 @@ public class SongActivity extends Activity implements WorkService.Listener {
                 show();
             }).setNegativeButton("Cancel", null).show();
         }).show();
+    }
+
+    /** Turns the Japanese lines on screen into what Settings asks for. */
+    private void readable() {
+        if (!lrc.isTimed()) { toast("Give these lines their times first"); return; }
+        if (!Store.romaji(this) && !Store.english(this)) { toast("Both are switched off in Settings"); return; }
+        toast("Working on it…");
+        Lrc work = new Lrc();
+        work.google = lrc.google;
+        for (Lrc.Line l : lrc.lines) work.lines.add(new Lrc.Line(l.time, l.text));
+        Lrc from = lrc;
+        new Thread(() -> {
+            String problem;
+            try { problem = Maker.readable(getApplicationContext(), work, this::isFinishing, (t, p) -> { }); }
+            catch (Throwable e) { problem = "That didn't work: " + e.getMessage(); }
+            String said = problem;
+            runOnUiThread(() -> {
+                if (isFinishing() || lrc != from) return;
+                lrc = work;
+                dirty = true;
+                selected = -1;
+                show();
+                toast(said != null ? said : "Done. Save to keep it.");
+            });
+        }, "readable").start();
     }
 
     private void moveAll() {

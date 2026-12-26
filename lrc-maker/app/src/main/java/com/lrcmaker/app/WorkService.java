@@ -43,6 +43,7 @@ public class WorkService extends Service {
     public static volatile String stage = "";
     public static volatile int percent = -1, done, total, made, online, timed, byEar;
     public static volatile String packProblem;
+    private static volatile boolean packFailed;
     public static final List<Failed> failed = new ArrayList<>();
     private static volatile boolean stop;
 
@@ -55,6 +56,7 @@ public class WorkService extends Service {
             if (!running && queue.isEmpty()) {
                 done = total = made = online = timed = byEar = 0;
                 packProblem = null;
+                packFailed = false;
                 needsFolder = false;
                 synchronized (failed) { failed.clear(); }
             }
@@ -149,15 +151,17 @@ public class WorkService extends Service {
     private void one(Job j) {
         try {
             int size = Models.chosen(this);
-            if (Store.listen(this) && !Models.have(this, size) && packProblem == null) {
+            if (Store.listen(this) && !Models.have(this, size) && !packFailed) {
                 try {
                     Models.download(this, size, () -> stop, p -> show("Downloading the listening pack (once)", p));
-                } catch (Exception e) { if (!stop) packProblem = "The listening pack didn't download: " + e.getMessage(); }
+                } catch (Exception e) { if (!stop) packFailed = true;
+                    if (!stop) packProblem = "The listening pack didn't download: " + e.getMessage(); }
             }
             Maker.Result r = Maker.make(this, j.song, j.words, () -> stop, this::show);
             Store.write(this, j.song.lrc(), r.lrc.format(j.song.title, j.song.artist, j.song.album, j.song.duration));
             Store.setCheck(this, j.song.path, r.how == Maker.BY_EAR || (r.how == Maker.TIMED && r.heard < 0.45f));
             j.song.hasLrc = true;
+            if (r.note != null) packProblem = r.note;
             made++;
             if (r.how == Maker.ONLINE) online++; else if (r.how == Maker.TIMED) timed++; else byEar++;
         } catch (Maker.Problem e) {

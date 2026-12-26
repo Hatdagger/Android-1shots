@@ -78,6 +78,7 @@ public class Models {
             if (code == 416) { h.disconnect(); break; }          // already complete
             if (code != 200 && code != 206) { h.disconnect(); throw new IOException("the download site said " + code); }
             if (code == 200) have = 0;
+            long left = h.getContentLengthLong(), total = left > 0 ? have + left : 0;
             try (InputStream in = h.getInputStream(); FileOutputStream out = new FileOutputStream(part, have > 0)) {
                 byte[] buf = new byte[1 << 16];
                 int n, shown = -1;
@@ -89,6 +90,8 @@ public class Models {
                     if (pct != shown) p.onPercent(shown = pct);
                 }
             }
+            // what did arrive is kept, and the next try carries on from there
+            if (have < total) throw new IOException("the download was cut off");
             break;
         }
         boolean magic = false;

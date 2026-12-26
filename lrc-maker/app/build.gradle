@@ -52,6 +52,7 @@ android {
 
     packagingOptions {
         // the processor-specific parts are looked up as files, so they must be unpacked on install
+        resources { pickFirsts += ['META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/CONTRIBUTORS.md'] }
         jniLibs {
             useLegacyPackaging true
             excludes += '**/libparakeet.so'      // built along with whisper.cpp, not used here
@@ -62,4 +63,9 @@ android {
         abortOnError false
         checkReleaseBuilds false
     }
+}
+
+dependencies {
+    implementation 'com.atilika.kuromoji:kuromoji-ipadic:0.9.0'     // how Japanese words are read
+    implementation 'com.google.mlkit:translate:17.0.3'              // Japanese to English, on the device
 }
